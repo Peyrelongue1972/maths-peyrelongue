@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
-    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "dt": "{\\,\\mathrm{d}t}", "prob": "{\\mathbb{P}}"} },
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "dt": "{\\,\\mathrm{d}t}", "prob": "{\\mathbb{P}}", "norme": ["{\\left\\|#1\\right\\|}", 1], "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
     options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
   };
 </script>
@@ -20,6 +20,9 @@
   border-bottom:2px solid var(--couleur,#2b6cb0)}
 .cours h2 .num-section{color:var(--couleur,#2b6cb0)}
 .cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
 .cours p{margin:.65rem 0;text-align:justify}
 .cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
 .cours li{margin:.28rem 0}
@@ -70,16 +73,16 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#terminale-complementaire">← Retour au site</a></p>
   <h1>Chapitre 10 : Variables aléatoires continues</h1>
-  <p class="sous-titre">Terminale complémentaire · Chapitre 10 — Variables aléatoires continues · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Terminale complémentaire · Chapitre 10 - Variables aléatoires continues · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Variables aléatoires continues</span><a class="onglet" href="../pdf/terminale-complementaire/10-variables-aleatoires-continues.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../quiz/terminale-complementaire-10.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Définitions</a></li><li><a href="#s2">II Propriétés</a></li><li><a href="#s3">III Caractéristiques d'une variable aléatoire continue</a></li><li><a href="#s4">IV Lois usuelles</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Définitions</h2>
-<h3>1.1  Variable aléatoire continue</h3>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Variable aléatoire continue</span><div class="boite-corps"><p>Une variable aléatoire $X$ est <strong>continue</strong> signifie qu'elle prend toutes les valeurs d'un intervalle de $\R$.</p></div></section>
+<h3 id="s1-1">1.1  Variable aléatoire continue</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Variable aléatoire continue</span><div class="boite-corps"><p>Une variable aléatoire $X$ est <strong>continue</strong> signifie qu'elle prend toutes les valeurs d'un intervalle de $ℝ$.</p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Deux exemples</span><div class="boite-corps"><p>Variable aléatoire continue : $T$, temps d'attente du bus.</p>
 <p>Variable aléatoire discrète : lancer de dé ; $X$ valeur de la face.</p>
 <table class="tableau"><tr><td>$k$</td><td>$1$</td><td>$2$</td><td>$3$</td><td>$4$</td><td>$5$</td><td>$6$</td></tr><tr><td>$\prob(X=k)$</td><td>$1/6$</td><td>$1/6$</td><td>$1/6$</td><td>$1/6$</td><td>$1/6$</td><td>$1/6$</td></tr></table></div></section>
-<h3>1.2  Fonction de densité</h3>
+<h3 id="s1-2">1.2  Fonction de densité</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction de densité</span><div class="boite-corps"><p>Soient deux réels $a$ et $b$ avec $a\leqslant b$ : toute fonction $f$ vérifiant les trois conditions</p>
 <ul><li>$f$ est continue sur $[a\,;b]$, sauf éventuellement en un nombre fini de valeurs ;</li><li>$f$ est positive sur $[a\,;b]$ : pour tout $x\in[a\,;b]$, $f(x)\geqslant 0$ ;</li><li>$\displaystyle\int_{a}^{b}f(x)\dx=1$</li></ul>
 <p>est appelée <strong>fonction de densité</strong>.</p></div></section>
@@ -92,14 +95,166 @@ f(x)=
 \]</div>
 <p>$f$ est continue sur $[2\,;4]$ et $\displaystyle\int_{2}^{4}f(x)\dx=1$ et $f(x)\geqslant 0$.</p>
 <p>Cette fonction est une fonction de densité !</p></div></section>
-<h3>1.3  Probabilité</h3>
-<section class="boite boite-info"><p>Soit $f$ une fonction de densité définie sur un intervalle $[a\,;b]$ de $\R$, avec $a\leqslant b$. Soit $X$ une variable aléatoire associée à la fonction de densité $f$.</p>
+<h3 id="s1-3">1.3  Probabilité</h3>
+<section class="boite boite-info"><p>Soit $f$ une fonction de densité définie sur un intervalle $[a\,;b]$ de $ℝ$, avec $a\leqslant b$. Soit $X$ une variable aléatoire associée à la fonction de densité $f$.</p>
 <p>Pour tout intervalle $[c\,;d]$ contenu dans $[a\,;b]$ avec $c\leqslant d$, la probabilité de l'événement « $X\in[c\,;d]$ » est donnée par</p>
 <div class="maths">\[
 \prob\bigl(X\in[c\,;d]\bigr)=\prob(c\leqslant X\leqslant d)
 =\int_{c}^{d}f(x)\dx .
 \]</div></section>
-<figure class="figure-cours"><img src="img/terminale-complementaire-ch10-fig01.png" alt="figure 1 du cours"></figure>
+<section class="applet" id="applet-densite-intervalle">
+  <h3>Animation — la probabilité $\prob(c\leqslant X\leqslant d)$ est une aire</h3>
+  <p class="applet-consigne">
+    Si $f$ est une fonction de densité et $X$ la variable aléatoire associée, alors
+    $\prob(c\leqslant X\leqslant d)=\displaystyle\int_c^d f(x)\,\mathrm{d}x$ : c'est l'<strong>aire sous la courbe</strong>
+    entre les abscisses $c$ et $d$. Déplacez $c$ et $d$ pour voir l'aire varier.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="di-svg" viewBox="0 0 520 400" role="img" aria-label="Aire sous la courbe de densité gaussienne entre c et d">
+      <defs><clipPath id="di-clip"><rect x="56" y="20" width="440" height="320"/></clipPath></defs>
+      <g id="di-grid"></g>
+      <g clip-path="url(#di-clip)">
+        <polygon id="di-aire" fill="rgba(31,138,76,0.28)" stroke="#14663a" stroke-width="1.4"/>
+        <polyline id="di-courbe" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
+        <line id="di-c" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="2"/>
+        <line id="di-d" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="2"/>
+      </g>
+      <g id="di-axes"></g>
+      <g id="di-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="ligne-var">
+        <span class="lib">Borne c</span>
+        <input id="di-cr" type="range" min="-2" max="6" step="0.25" value="0.5">
+        <output id="di-cv">0,50</output>
+      </div>
+      <div class="ligne-var">
+        <span class="lib">Borne d</span>
+        <input id="di-dr" type="range" min="-2" max="6" step="0.25" value="3.5">
+        <output id="di-dv">3,50</output>
+      </div>
+      <dl class="applet-lecture">
+        <dt>Densité utilisée</dt>
+        <dd id="di-f" style="color:#0b5678">f(x) = 1/√(2π) × exp(−(x − 2)²/2)</dd>
+        <dt>Probabilité (aire colorée)</dt>
+        <dd id="di-proba" style="font-weight:800;color:#14663a">P(0,5 ⩽ X ⩽ 3,5) ≈ 0,87</dd>
+        <dt>Aire totale sous la courbe</dt>
+        <dd id="di-total">1,00 (propriété d'une densité)</dd>
+      </dl>
+      <p class="applet-note" id="di-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#di-svg{flex:0 0 450px;max-width:450px;width:450px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:245px;font-size:.9rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.ligne-var .lib{flex:0 0 30%;font-size:.85rem;color:#1b2733}
+.ligne-var input[type=range]{flex:1 1 auto;min-width:70px;margin:0}
+.ligne-var output{flex:0 0 44px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:850px){.applet-corps{flex-wrap:wrap}#di-svg{flex:1 1 auto;width:100%;max-width:100%}}
+</style>
+
+<script>
+(function () {
+  const L = 56, T = 20, W = 440, H = 320;
+  const XMIN = -3, XMAX = 7, YMAX = 0.42;
+  const MU = 2, SIGMA = 1;
+  const el = id => document.getElementById(id);
+  const dec = v => (v < 0.001 ? v.toFixed(4).replace('.', ',') : v.toFixed(3).replace('.', ','));
+
+  const f = x => Math.exp(-Math.pow(x - MU, 2) / (2 * SIGMA * SIGMA)) / (SIGMA * Math.sqrt(2 * Math.PI));
+
+  // fonction de répartition : Phi(z) via une approximation de erf
+  function erf(z) {
+    const s = z < 0 ? -1 : 1;
+    const a = Math.abs(z);
+    const t = 1 / (1 + 0.3275911 * a);
+    const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-a * a);
+    return s * y;
+  }
+  const Phi = z => 0.5 * (1 + erf(z / Math.SQRT2));
+  const F = x => Phi((x - MU) / SIGMA);
+
+  const px = x => L + ((x - XMIN) / (XMAX - XMIN)) * W;
+  const py = y => T + H - (y / YMAX) * H;
+
+  let g = '';
+  for (let i = XMIN; i <= XMAX; i++) g += '<line x1="' + px(i) + '" y1="' + T + '" x2="' + px(i) + '" y2="' + (T + H) + '" stroke="#f2f6fa"/>';
+  for (let j = 1; j <= 4; j++) {
+    const y = j * 0.1;
+    g += '<line x1="' + L + '" y1="' + py(y) + '" x2="' + (L + W) + '" y2="' + py(y) + '" stroke="#f2f6fa"/>';
+  }
+  el('di-grid').innerHTML = g;
+
+  el('di-axes').innerHTML =
+    '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + (L + W + 14) + '" y2="' + (T + H) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + L + '" y2="' + (T - 8) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<text x="' + (L + W + 16) + '" y="' + (T + H + 18) + '" font-size="13" font-style="italic" fill="#33475b">x</text>' +
+    '<text x="' + (L - 10) + '" y="' + (T + 12) + '" font-size="12" fill="#33475b" text-anchor="end">y = f(x)</text>' +
+    '<text x="' + (L - 8) + '" y="' + (T + H + 18) + '" font-size="12" fill="#33475b" text-anchor="end">0</text>' +
+    '<line x1="' + px(MU) + '" y1="' + (T + H) + '" x2="' + px(MU) + '" y2="' + py(f(MU)) + '" stroke="#7d4bb3" stroke-width="1.4" stroke-dasharray="5 4"/>' +
+    '<text x="' + px(MU) + '" y="' + (T - 2) + '" font-size="12" fill="#6a3f9c" text-anchor="middle">x = 2</text>';
+
+  let lab = '';
+  for (let i = XMIN; i <= XMAX; i++) lab += '<text x="' + px(i) + '" y="' + (T + H + 16) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + i + '</text>';
+  for (let j = 1; j <= 4; j++) {
+    const y = j * 0.1;
+    lab += '<text x="' + (L - 6) + '" y="' + (py(y) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + y.toFixed(1).replace('.', ',') + '</text>';
+  }
+  el('di-labels').innerHTML = lab;
+
+  const pts = [];
+  for (let i = 0; i <= 300; i++) {
+    const x = XMIN + (XMAX - XMIN) * i / 300;
+    pts.push(px(x).toFixed(1) + ',' + py(f(x)).toFixed(1));
+  }
+  el('di-courbe').setAttribute('points', pts.join(' '));
+
+  const cr = el('di-cr'), dr = el('di-dr');
+  const cv = el('di-cv'), dv = el('di-dv');
+  const proba = el('di-proba'), note = el('di-note'), total = el('di-total');
+
+  function maj() {
+    let c = parseFloat(cr.value), d = parseFloat(dr.value);
+    if (c > d) { const t = c; c = d; d = t; cr.value = c; dr.value = d; }
+    cv.textContent = c.toFixed(2).replace('.', ',');
+    dv.textContent = d.toFixed(2).replace('.', ',');
+
+    const poly = [px(c) + ',' + py(0)];
+    const n = 60;
+    for (let i = 0; i <= n; i++) {
+      const x = c + (d - c) * i / n;
+      poly.push(px(x).toFixed(1) + ',' + py(f(x)).toFixed(1));
+    }
+    poly.push(px(d) + ',' + py(0));
+    el('di-aire').setAttribute('points', poly.join(' '));
+
+    const lc = el('di-c'), ld = el('di-d');
+    lc.setAttribute('x1', px(c)); lc.setAttribute('y1', py(0)); lc.setAttribute('x2', px(c)); lc.setAttribute('y2', py(f(c)));
+    ld.setAttribute('x1', px(d)); ld.setAttribute('y1', py(0)); ld.setAttribute('x2', px(d)); ld.setAttribute('y2', py(f(d)));
+
+    const p = F(d) - F(c);
+    proba.textContent = 'P(' + c.toFixed(2).replace('.', ',') + ' ⩽ X ⩽ ' + d.toFixed(2).replace('.', ',') + ') ≈ ' + dec(p);
+    total.textContent = '1,00 (propriété d’une densité)';
+
+    if (Math.abs(c - d) < 1e-9) {
+      note.textContent = 'c = d : l’intervalle est réduit à un point, l’aire est nulle — donc P(X = x) = 0 pour tout x.';
+      return;
+    }
+    note.textContent = 'L’aire colorée vaut F(d) − F(c) ≈ ' + dec(F(d)) + ' − ' + dec(F(c)) + ' ≈ ' + dec(p) +
+      '. La courbe est la cloche de Gauss de centre x = 2 : elle est maximale en 2 et décroît de part et d’autre.';
+  }
+
+  [cr, dr].forEach(r => r.addEventListener('input', maj));
+  maj();
+})();
+</script>
+
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Temps d'attente du bus</span><div class="boite-corps"><p>Soit $T$ la variable aléatoire de temps d'attente du bus qui suit une loi uniforme sur $[0\,;10]$.</p>
 <div class="maths">\[
 U(t)=
@@ -120,16 +275,16 @@ U(t)=
 <div class="maths">        \[
         \prob(X\leqslant x)=\prob(X&lt;x)+\prob(X=x)=\prob(X&lt;x).
         \]</div></li></ul>
-<h3>1.4  Fonction de répartition</h3>
+<h3 id="s1-4">1.4  Fonction de répartition</h3>
 <p>La fonction de répartition de la variable aléatoire $X$ est la fonction :</p>
 <div class="maths">\[
-F:\R\longrightarrow\R,\qquad x\longmapsto \prob(X\leqslant x).
+F:ℝ\longrightarrowℝ,\qquad x\longmapsto \prob(X\leqslant x).
 \]</div>
 <div class="maths">\[
 F(x)=\prob(X\leqslant x)\quad\text{: fonction de répartition.}
 \]</div>
 <h2 id="s2"><span class="num-section">II.</span> Propriétés</h2>
-<h3>2.1  Propriétés de la fonction de répartition</h3>
+<h3 id="s2-1">2.1  Propriétés de la fonction de répartition</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriété 1</span><div class="boite-corps"><p>Soit $X$ une variable aléatoire ayant pour $f$ une densité de probabilité : alors la fonction de répartition $F$ vérifie</p>
 <ul><li><p>si $x\in\left]-\infty\,;a\right]$, alors</p>
 <div class="maths">        \[
@@ -152,21 +307,21 @@ F(x)=\prob(X\leqslant x)\quad\text{: fonction de répartition.}
 =\int_{-\infty}^{b}f(t)\dt+\int_{b}^{+\infty}f(t)\dt
 =F(b)+\int_{b}^{+\infty}f(t)\dt .
 \]</div>
-<ul><li><p>Si la fonction de densité ne s'annule pas sur $\R$, alors on calcule $\displaystyle\int_{m}^{x}f(t)\dt$ pour tous réels $m$ et $x$ tels que $m\leqslant x$. Ainsi $F(x)$ est égale à la limite, lorsque $m$ tend vers $-\infty$, de $\displaystyle\int_{m}^{x}f(t)\dt$. On peut donc noter :</p>
+<ul><li><p>Si la fonction de densité ne s'annule pas sur $ℝ$, alors on calcule $\displaystyle\int_{m}^{x}f(t)\dt$ pour tous réels $m$ et $x$ tels que $m\leqslant x$. Ainsi $F(x)$ est égale à la limite, lorsque $m$ tend vers $-\infty$, de $\displaystyle\int_{m}^{x}f(t)\dt$. On peut donc noter :</p>
 <div class="maths">        \[
-        \text{Pour tout } x\in\R,\quad
+        \text{Pour tout } x\inℝ,\quad
         F(x)=\lim_{m\to-\infty}\int_{m}^{x}f(t)\dt=\int_{-\infty}^{x}f(t)\dt .
         \]</div></li></ul>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriété 2</span><div class="boite-corps"><p>$F$ est la primitive de $f$ qui s'annule en $m$, autrement dit</p>
 <div class="maths">\[
 \forall x\in[m\,;+\infty[,\quad F'(x)=f(x).
 \]</div></div></section>
-<p><strong>Remarque.</strong>  On peut étendre cette propriété à toute fonction $f$ de densité qui ne s'annule pas sur $\R$, autrement dit $\forall x\in\R$, $F'(x)=f(x)$.</p>
+<p><strong>Remarque.</strong>  On peut étendre cette propriété à toute fonction $f$ de densité qui ne s'annule pas sur $ℝ$, autrement dit $\forall x\inℝ$, $F'(x)=f(x)$.</p>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriété 3</span><div class="boite-corps"><p>La fonction de répartition $F$ d'une variable aléatoire continue $X$ a les propriétés suivantes :</p>
-<ol><li>$F$ est une fonction croissante sur $\R$ ;</li><li>pour tout $x\in\R$, $F(x)=\lim\limits_{m\to-\infty}\displaystyle\int_{m}^{x}f(t)\dt$ ;</li><li>$\lim\limits_{x\to+\infty}F(x)=1$ et $\lim\limits_{x\to-\infty}F(x)=0$.</li></ol></div></section>
+<ol><li>$F$ est une fonction croissante sur $ℝ$ ;</li><li>pour tout $x\inℝ$, $F(x)=\lim\limits_{m\to-\infty}\displaystyle\int_{m}^{x}f(t)\dt$ ;</li><li>$\lim\limits_{x\to+\infty}F(x)=1$ et $\lim\limits_{x\to-\infty}F(x)=0$.</li></ol></div></section>
 <figure class="figure-cours"><img src="img/terminale-complementaire-ch10-fig02.png" alt="figure 2 du cours"></figure>
 <h2 id="s3"><span class="num-section">III.</span> Caractéristiques d'une variable aléatoire continue</h2>
-<h3>3.1  Moyenne – Variance – Écart type</h3>
+<h3 id="s3-1">3.1  Moyenne – Variance – Écart type</h3>
 <section class="boite boite-info"><p>L'<strong>espérance</strong> d'une variable aléatoire $X$ à densité sur un intervalle $[a\,;b]$ est :</p>
 <div class="maths">\[
 E(X)=\int_{a}^{b}t\times f(t)\dt,
@@ -187,7 +342,7 @@ V(X)=\int_{a}^{b}t^{2}\times f(t)\dt-\bigl(E(X)\bigr)^{2},
 <div class="maths">        \[
         V(X)=\sum_{i=1}^{n}x_{i}^{2}\,p(X=x_{i})-\bigl(E(X)\bigr)^{2} ;
         \]</div></li><li>l'expression de la densité $f(x)$ remplace la probabilité $p(X=x_{i})$ ;</li><li>la notation « $\displaystyle\int_{a}^{b}$ » remplace la somme « $\displaystyle\sum_{i=1}^{n}$ ».</li></ul>
-<h3>3.2  Propriétés</h3>
+<h3 id="s3-2">3.2  Propriétés</h3>
 <p>On retrouve les mêmes résultats que pour les variables aléatoires discrètes, soit :</p>
 <section class="boite boite-info"><div class="maths">\[
 E(aX+bY)=aE(X)+bE(Y)
@@ -203,8 +358,8 @@ V(\lambda X)=\lambda^{2}V(X)
 \]</div></section>
 <p><strong>Remarque.</strong>  La linéarité de l'espérance est une conséquence de la linéarité de l'intégrale.</p>
 <h2 id="s4"><span class="num-section">IV.</span> Lois usuelles</h2>
-<h3>4.1  Loi uniforme</h3>
-<h3>4.1.1  Définition</h3>
+<h3 id="s4-1">4.1  Loi uniforme</h3>
+<h3 id="s4-2">4.1.1  Définition</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Loi uniforme</span><div class="boite-corps"><p>On dit qu'une variable aléatoire $X$ suit une <strong>loi uniforme</strong> sur $I=[a\,;b]$ (avec $a&lt;b$) lorsque sa densité de probabilité $f$ est une fonction constante.</p>
 <p>Comme l'aire sous la courbe de $f$ doit être égale à $1$, cela impose :</p>
 <div class="maths">\[
@@ -220,7 +375,7 @@ f(x)=0 \text{ partout ailleurs.}
 =\frac{b}{b-a}-\frac{a}{b-a}=\frac{b-a}{b-a}=1 .
 \]</div>
 <p>Donc c'est bien une fonction de densité : on l'appelle la <strong>loi de probabilité uniforme</strong> !</p>
-<h3>4.1.2  Propriétés</h3>
+<h3 id="s4-3">4.1.2  Propriétés</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Probabilité d'un événement</span><div class="boite-corps"><p>Pour tout intervalle $J=[\alpha\,;\beta]$ inclus dans $I=[a\,;b]$,</p>
 <div class="maths">\[
 \prob(\alpha\leqslant X\leqslant\beta)=\frac{1}{b-a}(\beta-\alpha).
@@ -286,7 +441,7 @@ V(X)&=E\left(X^{2}\right)-E(X)^{2}
 &=\frac{4a^{2}+4ab+4b^{2}}{12}-\frac{3a^{2}+6ab+3b^{2}}{12}
 =\frac{a^{2}-2ab+b^{2}}{12}=\frac{(a-b)^{2}}{12}.
 \end{aligned}\]</div>
-<h3>4.1.3  Cas d'utilisation de la loi uniforme</h3>
+<h3 id="s4-4">4.1.3  Cas d'utilisation de la loi uniforme</h3>
 <p>Cette loi modélise un phénomène uniforme sur un intervalle donné. La notion d'uniformité vient du fait que la probabilité qu'une valeur tirée d'une loi uniforme soit dans un certain intervalle ne dépend pas de la position de l'intervalle, mais uniquement de sa longueur.</p>
 <p>On l'utilise généralement lorsque la situation se ramène à choisir au hasard un réel dans un intervalle $[a\,;b]$.</p>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Le bus des Papangues</span><div class="boite-corps"><p>À l'arrêt de bus des Papangues, un bus passe toutes les $10$ minutes. Un voyageur ignore les horaires et arrive à cet arrêt de bus. On note $T$ la variable aléatoire représentant le temps d'attente, en minutes. On suppose que $T$ suit la loi uniforme $U(0\,;10)$.</p>
@@ -302,8 +457,8 @@ E(T)=\frac{b+a}{2}=\frac{10}{2}=5 \text{ minutes.}
 \sigma_{T}=\frac{b-a}{\sqrt{12}}=\frac{5\sqrt{3}}{3}=2{,}\dots
 \]</div>
 <p>L'écart type est important par rapport à l'intervalle, donc l'espérance n'aura pas une grande signification.</p></div></section>
-<h3>4.2  Loi exponentielle de paramètre $\lambda$</h3>
-<h3>4.2.1  Définition</h3>
+<h3 id="s4-5">4.2  Loi exponentielle de paramètre $\lambda$</h3>
+<h3 id="s4-6">4.2.1  Définition</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Loi exponentielle</span><div class="boite-corps"><p>On dit qu'une variable aléatoire $X$ suit une <strong>loi exponentielle</strong> de paramètre $\lambda&gt;0$ sur $I=[0\,;+\infty[$ lorsque sa densité de probabilité $f$ est une fonction définie par</p>
 <div class="maths">\[
 f(x)=
@@ -314,7 +469,7 @@ f(x)=
 \]</div></div></section>
 <figure class="figure-cours"><img src="img/terminale-complementaire-ch10-fig04.png" alt="figure 4 du cours"></figure>
 <p>Les trois conditions d'une fonction de densité sont vérifiées ; en effet :</p>
-<ol><li>$f$ est continue sur $\R$ sauf en $0$ ;</li><li>$f(x)\geqslant 0$ pour tout $x\in\R$ ;</li><li><div class="maths">        \[
+<ol><li>$f$ est continue sur $ℝ$ sauf en $0$ ;</li><li>$f(x)\geqslant 0$ pour tout $x\inℝ$ ;</li><li><div class="maths">        \[
         \int_{-\infty}^{+\infty}f(x)\dx
         =\int_{-\infty}^{0}f(x)\dx+\int_{0}^{+\infty}f(x)\dx
         \quad\text{(propriété de Chasles)}
@@ -323,7 +478,7 @@ f(x)=
         \int_{-\infty}^{0}0\dx+\int_{0}^{+\infty}\lambda\e^{-\lambda x}\dx
         =0+\left[-\e^{-\lambda x}\right]_{0}^{+\infty}=1 .
         \]</div></li></ol>
-<h3>4.2.2  Propriétés</h3>
+<h3 id="s4-7">4.2.2  Propriétés</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Probabilité d'un événement</span><div class="boite-corps"><p>$X$ suit la loi exponentielle de paramètre $\lambda$.</p>
 <ol><li>$\prob(X=x)=0$   ($X$ est une variable aléatoire continue).</li><li><p>Pour tout intervalle $J=[\alpha\,;\beta]$ inclus dans $I=[0\,;+\infty[$,</p>
 <div class="maths">        \[
@@ -431,9 +586,9 @@ V\left(X^{2}\right)=E\left(X^{2}\right)-E(X)^{2}
 \quad\text{et donc}\quad
 \sigma_{X}=\frac{1}{\lambda}.
 \]</div>
-<h3>4.2.3  Cas d'utilisation de la loi exponentielle</h3>
+<h3 id="s4-8">4.2.3  Cas d'utilisation de la loi exponentielle</h3>
 <p>Une loi exponentielle modélise la durée de vie d'un phénomène sans mémoire, ou sans vieillissement, ou sans usure. En d'autres termes, le fait que le phénomène ait duré pendant un temps $t$ ne change rien à son espérance de vie à partir du temps $t$. Elle permet entre autres de modéliser la durée de vie de la radioactivité ou d'un composant électronique, de décrire le temps écoulé entre deux moments…</p>
-<h3>4.2.4  Exemple : brevet de technicien supérieur Chimiste, session 2015</h3>
+<h3 id="s4-9">4.2.4  Exemple : brevet de technicien supérieur Chimiste, session 2015</h3>
 <p>Soit $X$ la variable aléatoire mesurant la durée de vie, en jours, d'un atome radioactif d'iode 131 avant sa désintégration. $X$ suit une loi exponentielle de paramètre $\lambda=0{,}087$ (exprimé en jour$^{-1}$).</p>
 <p><strong>1. a.</strong> Calculer la valeur exacte de $\prob(X\leqslant 6)$.</p>
 <p><strong>1<sup>re</sup> méthode :</strong> je connais la fonction de répartition de la loi exponentielle.</p>
@@ -546,5 +701,25 @@ t=\frac{\ln 2}{\lambda}.
   <p style="margin-top:2.5rem"><a href="../index.html#terminale-complementaire">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>
