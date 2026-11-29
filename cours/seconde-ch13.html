@@ -73,8 +73,8 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#seconde">← Retour au site</a></p>
   <h1>Chapitre 13 : Les fonctions de référence</h1>
-  <p class="sous-titre">Seconde · Chapitre 13 — Les fonctions de référence · cours de Frederik de Peyrelongue</p>
-<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Les fonctions de référence</span><a class="onglet" href="../pdf/seconde/13-les-fonctions-de-reference.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/seconde/td01-fonctions-de-reference.pdf" target="_blank" rel="noopener">TD n°1 — Fonctions de référence</a><a class="onglet" href="../pdf/seconde/td02-fonctions-de-reference.pdf" target="_blank" rel="noopener">TD n°2 — Fonctions de référence</a><a class="onglet" href="../quiz/seconde-13.html" target="_blank" rel="noopener">Quiz</a></nav>
+  <p class="sous-titre">Seconde · Chapitre 13 : Les fonctions de référence · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Chapitre 13 : Les fonctions de référence</span><a class="onglet" href="../pdf/seconde/13-les-fonctions-de-reference.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/seconde/td01-fonctions-de-reference.pdf" target="_blank" rel="noopener">TD n°1 — Fonctions de référence</a><a class="onglet" href="../pdf/seconde/td02-fonctions-de-reference.pdf" target="_blank" rel="noopener">TD n°2 — Fonctions de référence</a><a class="onglet" href="../quiz/seconde-13.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Fonction inverse</a></li><li><a href="#s2">II Fonction cube</a></li><li><a href="#s3">III Fonction racine carrée</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Fonction inverse</h2>
 <h3 id="s1-1"><span class="num-section">I.1</span> Définition et propriétés</h3>
@@ -86,9 +86,125 @@ x\longmapsto\frac{1}{x} .
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Courbe de la fonction inverse (admise)</span><div class="boite-corps"><p>La courbe représentative de la fonction inverse est une <strong>hyperbole</strong>.</p></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Parité</span><div class="boite-corps"><p>La fonction inverse est <strong>impaire</strong> :</p>
 <div class="maths">\[
-\forall x\in\R^{*},\quad f(-x)=-f(x) .
+\forall x\inℝ^{*},\quad f(-x)=-f(x) .
 \]</div></div></section>
-<p><strong>Preuve :</strong> $\forall x\in\R^{*}$, $f(-x)=\dfrac{1}{-x}=-\dfrac{1}{x}=-f(x)$.</p>
+<section class="applet" id="applet-inverse-parite">
+  <h3>Animation — la fonction inverse est impaire</h3>
+  <p class="applet-consigne">
+    La fonction inverse $f(x)=\dfrac{1}{x}$ vérifie $f(-x)=-f(x)$ pour tout $x\neq0$ : elle est <strong>impaire</strong>.
+    Autrement dit, les points $M\left(x\,;\dfrac{1}{x}\right)$ et $M'\left(-x\,;-\dfrac{1}{x}\right)$
+    sont <strong>symétriques par rapport à l'origine</strong> $O$ : la courbe est invariante par cette symétrie centrale.
+    Déplacez le point $M$ pour le vérifier.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="ip-svg" viewBox="0 0 460 400" role="img" aria-label="Symétrie centrale de la courbe de la fonction inverse">
+      <defs><clipPath id="ip-clip"><rect x="44" y="16" width="396" height="360"/></clipPath></defs>
+      <g id="ip-grid"></g>
+      <g clip-path="url(#ip-clip)">
+        <polyline id="ip-b1" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
+        <polyline id="ip-b2" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
+        <line id="ip-seg" x1="0" y1="0" x2="0" y2="0" stroke="#9aa8b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <circle id="ip-M" r="6.5" fill="#c0392b"/>
+        <circle id="ip-Mp" r="6.5" fill="#1f8a4c"/>
+      </g>
+      <g id="ip-axes"></g>
+      <g id="ip-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="ligne-var">
+        <span class="lib">Abscisse x de M</span>
+        <input id="ip-xr" type="range" min="-4" max="4" step="0.1" value="2">
+        <output id="ip-xv">2,0</output>
+      </div>
+      <dl class="applet-lecture">
+        <dt>Point M</dt>
+        <dd id="ip-mc" style="color:#a92e22">M(2 ; 0,5)</dd>
+        <dt>Point M′ (symétrique par rapport à O)</dt>
+        <dd id="ip-mpc" style="color:#14663a">M′(−2 ; −0,5)</dd>
+        <dt>Vérification</dt>
+        <dd id="ip-verif" style="font-weight:800">f(−x) = −f(x)</dd>
+      </dl>
+      <p class="applet-note" id="ip-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#ip-svg{flex:0 0 400px;max-width:400px;width:400px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:240px;font-size:.9rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem}
+.ligne-var .lib{flex:0 0 42%;font-size:.85rem;color:#1b2733}
+.ligne-var input[type=range]{flex:1 1 auto;min-width:70px;margin:0}
+.ligne-var output{flex:0 0 40px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:820px){.applet-corps{flex-wrap:wrap}#ip-svg{flex:1 1 auto;width:100%;max-width:100%}}
+</style>
+
+<script>
+(function () {
+  const CX = 242, CY = 196, U = 42;
+  const el = id => document.getElementById(id);
+  const dec = v => (Math.abs(v) < 1e-9 ? '0' : (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(2).replace('.', ',')));
+  const px = x => CX + x * U, py = y => CY - y * U;
+  const f = x => 1 / x;
+
+  let g = '';
+  for (let i = -4; i <= 4; i++) g += '<line x1="' + px(i) + '" y1="' + py(-4.2) + '" x2="' + px(i) + '" y2="' + py(4.2) + '" stroke="#f2f6fa"/>';
+  for (let j = -4; j <= 4; j++) g += '<line x1="' + px(-4.2) + '" y1="' + py(j) + '" x2="' + px(4.2) + '" y2="' + py(j) + '" stroke="#f2f6fa"/>';
+  el('ip-grid').innerHTML = g;
+  el('ip-axes').innerHTML =
+    '<line x1="' + px(-4.2) + '" y1="' + py(0) + '" x2="' + px(4.3) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<line x1="' + px(0) + '" y1="' + py(-4.2) + '" x2="' + px(0) + '" y2="' + py(4.3) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<text x="' + (px(4.3) + 4) + '" y="' + (py(0) - 8) + '" font-size="13" font-style="italic" fill="#33475b">x</text>' +
+    '<text x="' + (px(0) + 8) + '" y="' + (py(4.3)) + '" font-size="13" font-style="italic" fill="#33475b">y</text>' +
+    '<text x="' + (px(0) - 8) + '" y="' + (py(0) + 18) + '" font-size="12" font-style="italic" fill="#33475b" text-anchor="end">O</text>';
+  let lab = '';
+  for (let i = -4; i <= 4; i++) if (i) lab += '<text x="' + px(i) + '" y="' + (py(0) + 16) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + i + '</text>';
+  for (let j = -3; j <= 3; j++) if (j) lab += '<text x="' + (px(0) - 6) + '" y="' + (py(j) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + j + '</text>';
+  el('ip-labels').innerHTML = lab;
+
+  function branche(id, signe) {
+    const pts = [];
+    for (let i = 1; i <= 200; i++) {
+      const x = signe * (0.28 + (4.3 - 0.28) * i / 200);
+      const y = f(x);
+      if (Math.abs(y) > 6) continue;
+      pts.push(px(x).toFixed(1) + ',' + py(y).toFixed(1));
+    }
+    el(id).setAttribute('points', pts.join(' '));
+  }
+  branche('ip-b1', 1); branche('ip-b2', -1);
+
+  const xr = el('ip-xr'), xv = el('ip-xv');
+  const mc = el('ip-mc'), mpc = el('ip-mpc'), verif = el('ip-verif'), note = el('ip-note');
+
+  function maj() {
+    let x = parseFloat(xr.value);
+    if (Math.abs(x) < 0.3) { x = x >= 0 ? 0.3 : -0.3; xr.value = x; }
+    const y = f(x);
+    const M = el('ip-M'), Mp = el('ip-Mp');
+    M.setAttribute('cx', px(x)); M.setAttribute('cy', py(y));
+    Mp.setAttribute('cx', px(-x)); Mp.setAttribute('cy', py(-y));
+    const seg = el('ip-seg');
+    seg.setAttribute('x1', px(x)); seg.setAttribute('y1', py(y));
+    seg.setAttribute('x2', px(-x)); seg.setAttribute('y2', py(-y));
+
+    xv.textContent = dec(x);
+    mc.textContent = 'M(' + dec(x) + ' ; ' + dec(y) + ')';
+    mpc.textContent = 'M′(' + dec(-x) + ' ; ' + dec(-y) + ')';
+    verif.textContent = 'f(' + dec(-x) + ') = ' + dec(-y) + ' = −f(' + dec(x) + ')';
+    note.textContent = 'Le segment [MM′] passe par O, qui est son milieu : M′ est bien l’image de M par la symétrie centrale de centre O. ' +
+      'La courbe est donc symétrique par rapport à l’origine : la fonction inverse est impaire.';
+  }
+
+  xr.addEventListener('input', maj);
+  maj();
+})();
+</script>
+
+<p><strong>Preuve :</strong> $\forall x\inℝ^{*}$, $f(-x)=\dfrac{1}{-x}=-\dfrac{1}{x}=-f(x)$.</p>
 <p><strong>Conséquence :</strong> la courbe $\mathcal{C}$ représentant la fonction inverse est symétrique par rapport à l'origine.</p>
 <p><strong>Preuve :</strong> soit $M$ appartenant à $\mathcal{C}$ : $M$ a pour coordonnées $\begin{pmatrix}x\\ 1/x\end{pmatrix}$. Le point $M'$, symétrique de $M$ par rapport à l'origine, a donc pour coordonnées $\begin{pmatrix}-x\\ -1/x\end{pmatrix}$.</p>
 <p>Les coordonnées de $M'$ vérifient $f(-x)=\dfrac{1}{-x}$ : $M'$ appartient aussi à la courbe $\mathcal{C}$.</p>
@@ -113,6 +229,145 @@ x\longmapsto\frac{1}{x} .
 <div class="maths">\[
 \frac{1}{\pi}&lt;\frac{1}{3} .
 \]</div></div></section>
+
+<section class="applet" id="applet-comparaison-inverses">
+  <h3>Animation — comparer deux inverses</h3>
+  <p class="applet-consigne">
+    Pour comparer $\dfrac{1}{a}$ et $\dfrac{1}{b}$, on lit les <strong>ordonnées</strong> des points de la courbe
+    de la fonction inverse. Attention : la fonction inverse est <strong>décroissante sur chacun des intervalles</strong>
+    $\left]-\infty\,;0\right[$ et $\left]0\,;+\infty\right[$ — elle <strong>change l'ordre</strong>, mais seulement
+    à l'intérieur d'un même intervalle.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="ci-svg" viewBox="0 0 460 400" role="img" aria-label="Comparaison de deux inverses sur l'hyperbole">
+      <defs><clipPath id="ci-clip"><rect x="44" y="16" width="392" height="360"/></clipPath></defs>
+      <g id="ci-grid"></g>
+      <g clip-path="url(#ci-clip)">
+        <polyline id="ci-b1" fill="none" stroke="#0f6f9c" stroke-width="2.6"/>
+        <polyline id="ci-b2" fill="none" stroke="#0f6f9c" stroke-width="2.6"/>
+        <line id="ci-ha" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <line id="ci-hb" x1="0" y1="0" x2="0" y2="0" stroke="#1f8a4c" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <line id="ci-va" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <line id="ci-vb" x1="0" y1="0" x2="0" y2="0" stroke="#1f8a4c" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <circle id="ci-A" r="6.5" fill="#c0392b"/>
+        <circle id="ci-B" r="6.5" fill="#1f8a4c"/>
+      </g>
+      <g id="ci-axes"></g>
+      <g id="ci-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="ligne-var">
+        <span class="lib">Nombre a</span>
+        <input id="ci-ar" type="range" min="-4" max="4" step="0.25" value="0.5">
+        <output id="ci-av">0,50</output>
+      </div>
+      <div class="ligne-var">
+        <span class="lib">Nombre b</span>
+        <input id="ci-br" type="range" min="-4" max="4" step="0.25" value="2">
+        <output id="ci-bv">2,00</output>
+      </div>
+      <dl class="applet-lecture">
+        <dt>Valeurs des inverses</dt>
+        <dd id="ci-vals">1/a = 2,00 · 1/b = 0,50</dd>
+        <dt>Conclusion (en gras)</dt>
+        <dd id="ci-concl" style="font-weight:800">1/a &gt; 1/b</dd>
+      </dl>
+      <p class="applet-note" id="ci-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#ci-svg{flex:0 0 400px;max-width:400px;width:400px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:245px;font-size:.9rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.ligne-var .lib{flex:0 0 34%;font-size:.85rem;color:#1b2733}
+.ligne-var input[type=range]{flex:1 1 auto;min-width:70px;margin:0}
+.ligne-var output{flex:0 0 44px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:830px){.applet-corps{flex-wrap:wrap}#ci-svg{flex:1 1 auto;width:100%;max-width:100%}}
+</style>
+
+<script>
+(function () {
+  const CX = 232, CY = 196, U = 44;
+  const el = id => document.getElementById(id);
+  const dec = v => (Math.abs(v) < 1e-9 ? '0' : (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(2).replace('.', ',')));
+  const px = x => CX + x * U, py = y => CY - y * U;
+  const f = x => 1 / x;
+
+  let g = '';
+  for (let i = -4; i <= 4; i++) g += '<line x1="' + px(i) + '" y1="' + py(-3.6) + '" x2="' + px(i) + '" y2="' + py(3.6) + '" stroke="#f2f6fa"/>';
+  for (let j = -3; j <= 3; j++) g += '<line x1="' + px(-4) + '" y1="' + py(j) + '" x2="' + px(4) + '" y2="' + py(j) + '" stroke="#f2f6fa"/>';
+  el('ci-grid').innerHTML = g;
+  el('ci-axes').innerHTML =
+    '<line x1="' + px(-4) + '" y1="' + py(0) + '" x2="' + px(4.1) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<line x1="' + px(0) + '" y1="' + py(-3.6) + '" x2="' + px(0) + '" y2="' + py(3.7) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<text x="' + (px(4.1) + 4) + '" y="' + (py(0) - 8) + '" font-size="13" font-style="italic" fill="#33475b">x</text>' +
+    '<text x="' + (px(0) + 8) + '" y="' + (py(3.7)) + '" font-size="13" font-style="italic" fill="#33475b">y</text>' +
+    '<text x="' + (px(0) - 8) + '" y="' + (py(0) + 18) + '" font-size="12" font-style="italic" fill="#33475b" text-anchor="end">O</text>';
+  let lab = '';
+  for (let i = -4; i <= 4; i++) if (i) lab += '<text x="' + px(i) + '" y="' + (py(0) + 16) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + i + '</text>';
+  for (let j = -3; j <= 3; j++) if (j) lab += '<text x="' + (px(0) - 6) + '" y="' + (py(j) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + j + '</text>';
+  el('ci-labels').innerHTML = lab;
+
+  function branche(id, signe) {
+    const pts = [];
+    for (let i = 1; i <= 220; i++) {
+      const x = signe * (0.16 + (4.6 - 0.16) * i / 220);
+      const y = f(x);
+      if (Math.abs(y) > 4) continue;
+      pts.push(px(x).toFixed(1) + ',' + py(y).toFixed(1));
+    }
+    el(id).setAttribute('points', pts.join(' '));
+  }
+  branche('ci-b1', 1); branche('ci-b2', -1);
+
+  const ar = el('ci-ar'), br = el('ci-br');
+  const av = el('ci-av'), bv = el('ci-bv');
+  const vals = el('ci-vals'), concl = el('ci-concl'), note = el('ci-note');
+  const A = el('ci-A'), B = el('ci-B'), ha = el('ci-ha'), hb = el('ci-hb'), va = el('ci-va'), vb = el('ci-vb');
+
+  function maj() {
+    let a = parseFloat(ar.value), b = parseFloat(br.value);
+    if (Math.abs(a) < 0.25) { a = a >= 0 ? 0.25 : -0.25; ar.value = a; }
+    if (Math.abs(b) < 0.25) { b = b >= 0 ? 0.25 : -0.25; br.value = b; }
+
+    const ia = f(a), ib = f(b);
+    A.setAttribute('cx', px(a)); A.setAttribute('cy', py(ia));
+    B.setAttribute('cx', px(b)); B.setAttribute('cy', py(ib));
+    va.setAttribute('x1', px(a)); va.setAttribute('y1', py(0)); va.setAttribute('x2', px(a)); va.setAttribute('y2', py(ia));
+    vb.setAttribute('x1', px(b)); vb.setAttribute('y1', py(0)); vb.setAttribute('x2', px(b)); vb.setAttribute('y2', py(ib));
+    ha.setAttribute('x1', px(0)); ha.setAttribute('y1', py(ia)); ha.setAttribute('x2', px(a)); ha.setAttribute('y2', py(ia));
+    hb.setAttribute('x1', px(0)); hb.setAttribute('y1', py(ib)); hb.setAttribute('x2', px(b)); hb.setAttribute('y2', py(ib));
+
+    av.textContent = dec(a); bv.textContent = dec(b);
+    vals.textContent = '1/a = ' + dec(ia) + ' · 1/b = ' + dec(ib);
+    if (Math.abs(ia - ib) < 1e-12) {
+      concl.textContent = '1/a = 1/b';
+      note.textContent = 'a et b sont égaux : les inverses le sont aussi.';
+      return;
+    }
+    concl.textContent = '1/a ' + (ia < ib ? '<' : '>') + ' 1/b';
+
+    const memeSigne = (a > 0 && b > 0) || (a < 0 && b < 0);
+    if (memeSigne) {
+      note.textContent = 'a et b sont dans le même intervalle (tous deux positifs ou tous deux négatifs) : ' +
+        'la fonction inverse y est strictement décroissante, donc elle change l’ordre. ' +
+        'Ici a ' + (a < b ? '<' : '>') + ' b, et effectivement 1/a ' + (ia < ib ? '<' : '>') + ' 1/b.';
+    } else {
+      note.textContent = 'a et b ne sont pas dans le même intervalle (l’un est négatif, l’autre positif) : ' +
+        'on ne peut pas appliquer la décroissance, et le signe suffit à conclure — ici 1/a est ' +
+        (ia < 0 ? 'négatif' : 'positif') + ' et 1/b est ' + (ib < 0 ? 'négatif' : 'positif') + '.';
+    }
+  }
+
+  [ar, br].forEach(r => r.addEventListener('input', maj));
+  maj();
+})();
+</script>
 <h3 id="s1-2"><span class="num-section">I.2</span> Inéquation quotient</h3>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Résoudre $\dfrac{x-1}{x+5}\leqslant 0$</span><div class="boite-corps"><p>Pour résoudre cette inéquation, on va considérer la fonction $f(x)=\dfrac{x-1}{x+5}$ : elle est définie sur</p>
 <div class="maths">\[
@@ -124,21 +379,132 @@ D_{f}=\left]-\infty\,;-5\right[\cup\left]-5\,;+\infty\right[
 <p>L'ensemble des solutions est $S=\left]-5\,;1\right]$.</p></div></section>
 <h2 id="s2"><span class="num-section">II.</span> Fonction cube</h2>
 <h3 id="s2-1"><span class="num-section">II.1</span> Définition et propriétés</h3>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction cube</span><div class="boite-corps"><p>La <strong>fonction cube</strong> est la fonction $f$ définie sur $\R$ par</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction cube</span><div class="boite-corps"><p>La <strong>fonction cube</strong> est la fonction $f$ définie sur $ℝ$ par</p>
 <div class="maths">\[
 f(x)=x^{3} .
 \]</div></div></section>
-<p>La <strong>fonction cube</strong> est <strong>impaire</strong> : $\forall x\in\R$, $f(-x)=-f(x)$.</p>
-<p>La <strong>fonction cube</strong> est strictement croissante sur $\R$.</p>
-<p><strong>Propriétés de la courbe représentant la fonction cube</strong></p>
-<p><strong>Propriété :</strong> pour tout réel $x$, $x^{3}=-(-x)^{3}$.</p>
-<p>Soit $M\in\mathcal{C}_{f}$, donc les points $M\left(x\,;x^{3}\right)$, et $M'$ le symétrique de $M$ par rapport à $O$ : $M'$ a pour coordonnées $x_{M'}=-x$ et $y_{M'}=-y_{M}=-x^{3}$.</p>
+<p>La <strong>fonction cube</strong> est <strong>impaire</strong> : $\forall x\inℝ$, $f(-x)=-f(x)$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Etude parité</span><div class="boite-corps"><p>La fonction cube est impaire : Pour tout réel $x$, $x^{3}=-(-x)^{3}$.</p></div></section>
+<section class="applet" id="applet-cube-parite">
+  <h3>Animation — la fonction cube est impaire</h3>
+  <p class="applet-consigne">
+    La fonction cube $f(x)=x^3$ vérifie $f(-x)=-f(x)$ pour tout réel $x$ : elle est <strong>impaire</strong>.
+    Les points $M\left(x\,;x^3\right)$ et $M'\left(-x\,;-x^3\right)$ sont donc <strong>symétriques par rapport à
+    l'origine</strong> $O$ : la courbe est invariante par cette symétrie centrale. Déplacez le point $M$.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="cp-svg" viewBox="0 0 460 400" role="img" aria-label="Symétrie centrale de la courbe de la fonction cube">
+      <defs><clipPath id="cp-clip"><rect x="44" y="16" width="396" height="360"/></clipPath></defs>
+      <g id="cp-grid"></g>
+      <g clip-path="url(#cp-clip)">
+        <polyline id="cp-courbe" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
+        <line id="cp-seg" x1="0" y1="0" x2="0" y2="0" stroke="#9aa8b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <circle id="cp-M" r="6.5" fill="#c0392b"/>
+        <circle id="cp-Mp" r="6.5" fill="#1f8a4c"/>
+        <circle id="cp-O" r="4.5" fill="#33475b"/>
+      </g>
+      <g id="cp-axes"></g>
+      <g id="cp-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="ligne-var">
+        <span class="lib">Abscisse x de M</span>
+        <input id="cp-xr" type="range" min="-2" max="2" step="0.05" value="1.2">
+        <output id="cp-xv">1,20</output>
+      </div>
+      <dl class="applet-lecture">
+        <dt>Point M</dt>
+        <dd id="cp-mc" style="color:#a92e22">M(1,2 ; 1,73)</dd>
+        <dt>Point M′ (symétrique par rapport à O)</dt>
+        <dd id="cp-mpc" style="color:#14663a">M′(−1,2 ; −1,73)</dd>
+        <dt>Vérification</dt>
+        <dd id="cp-verif" style="font-weight:800">f(−x) = −f(x)</dd>
+      </dl>
+      <p class="applet-note" id="cp-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#cp-svg{flex:0 0 400px;max-width:400px;width:400px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:240px;font-size:.9rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem}
+.ligne-var .lib{flex:0 0 42%;font-size:.85rem;color:#1b2733}
+.ligne-var input[type=range]{flex:1 1 auto;min-width:70px;margin:0}
+.ligne-var output{flex:0 0 40px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:820px){.applet-corps{flex-wrap:wrap}#cp-svg{flex:1 1 auto;width:100%;max-width:100%}}
+</style>
+
+<script>
+(function () {
+  const CX = 242, CY = 196, U = 88;          // 1 unité = 88 px (x de -2 à 2, y de -8 à 8 clippé)
+  const el = id => document.getElementById(id);
+  const dec = v => (Math.abs(v) < 1e-9 ? '0' : (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(2).replace('.', ',')));
+  const px = x => CX + x * U, py = y => CY - y * U;
+  const f = x => x * x * x;
+
+  let g = '';
+  for (let i = -2; i <= 2; i++) g += '<line x1="' + px(i) + '" y1="' + py(-4.2) + '" x2="' + px(i) + '" y2="' + py(4.2) + '" stroke="#f2f6fa"/>';
+  for (let j = -4; j <= 4; j++) g += '<line x1="' + px(-2.2) + '" y1="' + py(j) + '" x2="' + px(2.2) + '" y2="' + py(j) + '" stroke="#f2f6fa"/>';
+  el('cp-grid').innerHTML = g;
+  el('cp-axes').innerHTML =
+    '<line x1="' + px(-2.25) + '" y1="' + py(0) + '" x2="' + px(2.3) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<line x1="' + px(0) + '" y1="' + py(-4.2) + '" x2="' + px(0) + '" y2="' + py(4.3) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<text x="' + (px(2.3) + 4) + '" y="' + (py(0) - 8) + '" font-size="13" font-style="italic" fill="#33475b">x</text>' +
+    '<text x="' + (px(0) + 8) + '" y="' + (py(4.3)) + '" font-size="13" font-style="italic" fill="#33475b">y</text>' +
+    '<text x="' + (px(0) - 8) + '" y="' + (py(0) + 18) + '" font-size="12" font-style="italic" fill="#33475b" text-anchor="end">O</text>';
+  let lab = '';
+  for (let i = -2; i <= 2; i++) if (i) lab += '<text x="' + px(i) + '" y="' + (py(0) + 16) + '" font-size="11" fill="#414f5c" text-anchor="middle">' + i + '</text>';
+  for (let j = -4; j <= 4; j += 2) if (j) lab += '<text x="' + (px(0) - 6) + '" y="' + (py(j) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + j + '</text>';
+  el('cp-labels').innerHTML = lab;
+
+  const pts = [];
+  for (let i = 0; i <= 240; i++) {
+    const x = -2.22 + (4.44) * i / 240;
+    pts.push(px(x).toFixed(1) + ',' + py(f(x)).toFixed(1));
+  }
+  el('cp-courbe').setAttribute('points', pts.join(' '));
+  el('cp-O').setAttribute('cx', px(0)); el('cp-O').setAttribute('cy', py(0));
+
+  const xr = el('cp-xr'), xv = el('cp-xv');
+  const mc = el('cp-mc'), mpc = el('cp-mpc'), verif = el('cp-verif'), note = el('cp-note');
+
+  function maj() {
+    const x = parseFloat(xr.value);
+    const y = f(x);
+    const M = el('cp-M'), Mp = el('cp-Mp');
+    M.setAttribute('cx', px(x)); M.setAttribute('cy', py(y));
+    Mp.setAttribute('cx', px(-x)); Mp.setAttribute('cy', py(-y));
+    const seg = el('cp-seg');
+    seg.setAttribute('x1', px(x)); seg.setAttribute('y1', py(y));
+    seg.setAttribute('x2', px(-x)); seg.setAttribute('y2', py(-y));
+
+    xv.textContent = dec(x);
+    mc.textContent = 'M(' + dec(x) + ' ; ' + dec(y) + ')';
+    mpc.textContent = 'M′(' + dec(-x) + ' ; ' + dec(-y) + ')';
+    verif.textContent = 'f(' + dec(-x) + ') = ' + dec(-y) + ' = −f(' + dec(x) + ')';
+    note.textContent = (Math.abs(x) < 1e-9)
+      ? 'x = 0 : les deux points sont confondus avec O.'
+      : 'O est le milieu du segment [MM′] : M′ est l’image de M par la symétrie centrale de centre O. ' +
+        'La courbe est donc symétrique par rapport à l’origine : la fonction cube est impaire.';
+  }
+
+  xr.addEventListener('input', maj);
+  maj();
+})();
+</script>
+
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>Soit $M\in\mathcal{C}_{f}$, donc les points $M\left(x\,;x^{3}\right)$, et $M'$ le symétrique de $M$ par rapport à $O$ : $M'$ a pour coordonnées $x_{M'}=-x$ et $y_{M'}=-y_{M}=-x^{3}$.</p>
 <p>Comme $f(-x)=-x^{3}$, le point $M'$ appartient à $\mathcal{C}_{f}$.</p>
-<p><strong>Conclusion :</strong> la courbe $\mathcal{C}_{f}$ est symétrique par rapport à $O$.</p>
+<p><strong>Conclusion :</strong> la courbe $\mathcal{C}_{f}$ est symétrique par rapport à $O$.</p></div></section>
 <figure class="figure-cours"><img src="img/seconde-ch13-fig03.png" alt="figure 3 du cours"></figure>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Variation de la fonction cube</span><div class="boite-corps"><p>La <strong>fonction cube</strong> est strictement croissante sur $ℝ$.</p></div></section>
 <p><strong>Tableau de variation de la fonction cube :</strong></p>
 <figure class="figure-cours"><img src="img/seconde-ch13-fig04.png" alt="figure 4 du cours"></figure>
-<p><strong>Démonstration :</strong> démontrons que $f$ est strictement croissante sur $\R$ : soit $a$ et $b$ deux nombres tels que $a&lt;b$.</p>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>soit $a$ et $b$ deux nombres tels que $a&lt;b$.</p>
 <p>Étudions le signe de</p>
 <div class="maths">\[
 f(a)-f(b)=a^{3}-b^{3}=(a-b)\left(a^{2}+ab+b^{2}\right) .
@@ -151,7 +517,7 @@ a^{2}+ab+b^{2}=\left(a+\frac{b}{2}\right)^{2}+\frac{3}{4}b^{2} :
 <p>On en déduit que le signe de $f(a)-f(b)$ est le même que le signe de $(a-b)$.</p>
 <p>Comme $a&lt;b$, on a $a-b&lt;0$ et, d'après la règle des signes d'un produit, $f(a)-f(b)&lt;0$.</p>
 <p><strong>Conclusion :</strong> pour tous nombres réels $a$ et $b$ tels que $a&lt;b$, on a $f(a)&lt;f(b)$.</p>
-<p><em>$f$ est donc strictement croissante sur $\R$.</em></p>
+<p><em>$f$ est donc strictement croissante sur $ℝ$.</em></p></div></section>
 <h3 id="s2-2"><span class="num-section">II.2</span> Comparer les cubes de deux nombres</h3>
 <p>En utilisant les variations de la fonction cube, on a la propriété suivante :</p>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Comparaison des cubes</span><div class="boite-corps"><p>Deux nombres réels et leurs cubes sont rangés dans le <strong>même ordre</strong> : pour tous réels $a$ et $b$ tels que $a&lt;b$, on a</p>
@@ -181,8 +547,8 @@ f(b)-f(a)=\sqrt{b}-\sqrt{a}
 =\frac{b-a}{\sqrt{b}+\sqrt{a}} .
 \]</div>
 <p>Étant donné que $b&gt;a$, le numérateur $(b-a)$ est toujours positif, tout comme le dénominateur qui est une somme de racines carrées : donc $f(b)-f(a)&gt;0$, ce qui montre que la fonction racine carrée est strictement <strong>croissante</strong> sur son ensemble de définition.</p>
-<figure class="figure-cours"><img src="img/seconde-ch13-fig06.png" alt="figure 6 du cours"></figure>
 <p><strong>Tableau de variations</strong></p>
+<figure class="figure-cours"><img src="img/seconde-ch13-fig06.png" alt="figure 6 du cours"></figure>
 <h3 id="s3-2"><span class="num-section">III.2</span> Comparaison de fonctions</h3>
 <h3 id="s3-3"><span class="num-section">III.3</span> Comparaison de $f(x)=\sqrt{x}$ et $g(x)=x$ sur l'ensemble des réels positifs</h3>
 <p>Pour comparer deux fonctions, on calcule la différence entre les deux fonctions et on étudie le signe :</p>
@@ -206,10 +572,29 @@ g(x)-h(x)=x-x^{2}=x(1-x) .
 <p>On en déduit donc que $g(x)-h(x)$ est positif sur l'intervalle $[0\,;1]$ et strictement négatif sur l'intervalle $\left]-\infty\,;0\right[\cup\left]1\,;+\infty\right[$.</p>
 <p>Par conséquent : sur $[0\,;1]$, $x\geqslant x^{2}$ et, sur $\left]-\infty\,;0\right[\cup\left]1\,;+\infty\right[$, $x&lt;x^{2}$.</p>
 <h3 id="s3-5"><span class="num-section">III.5</span> Comparaison de $\sqrt{x}$, $x$ et $x^{2}$</h3>
-<p>On déduit des comparaisons précédentes que :</p>
-<ul><li>sur $[0\,;1]$, $\sqrt{x}\geqslant x\geqslant x^{2}$ ;</li><li>sur $\left]1\,;+\infty\right[$, $\sqrt{x}&lt;x&lt;x^{2}$.</li></ul>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Comparaison puissance de x</span><div class="boite-corps"><ul><li>sur $[0\,;1]$, $0\leqslant x^{2}\leqslant x \leqslant \sqrt{x}\leqslant 1 $ ;</li><li>sur $\left]1\,;+\infty\right[$, $\sqrt{x}&lt;x&lt;x^{2}$.</li></ul></div></section>
   <p style="margin-top:2.5rem"><a href="../index.html#seconde">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>
