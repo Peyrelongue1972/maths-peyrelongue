@@ -11,7 +11,7 @@
     options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
   };
 </script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
 <style>
 .cours{max-width:900px;margin:0 auto;padding:1.2rem 1.3rem 3.5rem}
 .cours h1{font-size:1.75rem;margin:.4rem 0 .2rem}
@@ -73,23 +73,555 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#terminale-spe">← Retour au site</a></p>
   <h1>Chapitre 10 : Géométrie dans l&#x27;espace  Terminale spécialité</h1>
-  <p class="sous-titre">Terminale spécialité · Chapitre 10 — Géométrie dans l&#x27;espace · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Terminale spécialité · Chapitre 10 - Géométrie dans l&#x27;espace · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Géométrie dans l&#x27;espace</span><a class="onglet" href="../pdf/terminale-spe/10-geometrie-dans-l-espace.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-spe/fiche-ap-vecteurs-droites-plans.pdf" target="_blank" rel="noopener">Fiche AP</a><a class="onglet" href="../pdf/terminale-spe/fiche-methode-geometrie.pdf" target="_blank" rel="noopener">Fiche méthode</a><a class="onglet" href="../pdf/terminale-spe/td01-geometrie-vectorielle.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-spe/td02-equations-parametriques.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../quiz/terminale-spe-10.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Positions relatives de droites et de plans de l'espace</a></li><li><a href="#s2">II Droites et plans de l'espace</a></li><li><a href="#s3">III Bases et repères de l'espace</a></li><li><a href="#s4">IV Représentation paramétrique</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Positions relatives de droites et de plans de l'espace</h2>
-<h3 id="s1-1"><span class="num-section">I.1</span> Positions relatives de deux droites</h3>
+<h3 id="s1-1"><span class="num-section">I.1</span> Positions relatives de deux droites</h3><section class="applet" id="applet-droites">
+  <h3>Animation — positions relatives de deux droites de l'espace</h3>
+  <p class="applet-consigne">
+    Deux droites de l'espace sont <strong>sécantes</strong>, <strong>strictement parallèles</strong>,
+    <strong>confondues</strong> ou <strong>non coplanaires</strong>. Choisissez le cas, puis faites tourner le repère :
+    les droites non coplanaires, qui semblent se croiser sur le dessin, ne se rencontrent jamais.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="dr-svg" viewBox="0 0 560 400" role="img" aria-label="Positions relatives de deux droites de l'espace">
+      <g id="dr-repere"></g>
+      <polygon id="dr-plan" fill="rgba(15,111,156,0.10)" stroke="#9dc3dc" stroke-width="1.2"/>
+      <line id="dr-d1" x1="0" y1="0" x2="0" y2="0" stroke="#0f6f9c" stroke-width="3"/>
+      <line id="dr-d2" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="3"/>
+      <circle id="dr-I" r="6" fill="#7d4bb3"/>
+      <g id="dr-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="applet-choix">
+        <span>Configuration :</span>
+        <button id="dr-sec" type="button" class="applet-btn petit actif">sécantes</button>
+        <button id="dr-para" type="button" class="applet-btn petit">parallèles</button>
+      </div>
+      <div class="applet-choix">
+        <button id="dr-conf" type="button" class="applet-btn petit">confondues</button>
+        <button id="dr-coplan" type="button" class="applet-btn petit">non coplanaires</button>
+      </div>
+      <label>Rotation du repère : <output id="dr-rot-val">35</output>°
+        <input id="dr-rot-range" type="range" min="0" max="90" step="1" value="35">
+      </label>
+      <button id="dr-play" type="button" class="applet-btn">Faire tourner</button>
+      <dl class="applet-lecture">
+        <dt>Vecteurs directeurs</dt>
+        <dd id="dr-vect">u₁(1;1;0) et u₂(−1;1;0)</dd>
+        <dt>Point commun</dt>
+        <dd id="dr-point">oui : A(0;0;0)</dd>
+        <dt>Position</dt>
+        <dd id="dr-pos">sécantes en A</dd>
+      </dl>
+      <p class="applet-note" id="dr-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#dr-svg{flex:0 0 470px;max-width:470px;width:470px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:215px;font-size:.9rem}
+.applet-choix{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:.6rem;color:#1b2733}
+.applet-btn.petit{font-size:.78rem;padding:.3rem .5rem;margin:0}
+.applet-btn.petit.actif{background:#0b5678;box-shadow:0 0 0 2px #9fc3d8 inset}
+@media (max-width:840px){
+  .applet-corps{flex-wrap:wrap}
+  #dr-svg{flex:1 1 auto;width:100%;max-width:100%}
+}
+</style>
+
+<script>
+(function () {
+  const CX = 285, CY = 215, K = 74;
+  const el = id => document.getElementById(id);
+
+  let mode = 'sec';
+  let rot = 35 * Math.PI / 180;
+
+  function proj(x, y, z) {
+    const c = Math.cos(rot), s = Math.sin(rot);
+    const X = (x * c - y * s) * K;
+    const Y = (x * s + y * c) * 0.40 * K;
+    return [CX + X, CY + Y - z * K * 0.85];
+  }
+  function pour(p, q, t) {
+    return proj(p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1]), p[2] + t * (q[2] - p[2]));
+  }
+  function setLine(id, A, B) {
+    const a = proj(A[0], A[1], A[2]), b = proj(B[0], B[1], B[2]);
+    const l = el(id);
+    l.setAttribute('x1', a[0]); l.setAttribute('y1', a[1]);
+    l.setAttribute('x2', b[0]); l.setAttribute('y2', b[1]);
+  }
+
+  function maj() {
+    // repère
+    const O = proj(0, 0, 0), X = proj(1.5, 0, 0), Y = proj(0, 1.5, 0), Z = proj(0, 0, 1.5);
+    el('dr-repere').innerHTML =
+      '<line x1="' + O[0] + '" y1="' + O[1] + '" x2="' + X[0] + '" y2="' + X[1] + '" stroke="#33475b" stroke-width="1.4"/>' +
+      '<line x1="' + O[0] + '" y1="' + O[1] + '" x2="' + Y[0] + '" y2="' + Y[1] + '" stroke="#33475b" stroke-width="1.4"/>' +
+      '<line x1="' + O[0] + '" y1="' + O[1] + '" x2="' + Z[0] + '" y2="' + Z[1] + '" stroke="#33475b" stroke-width="1.4"/>';
+
+    let A, B, C, D, plan = null;
+    if (mode === 'sec') {
+      A = [-1.3, -1.3, 0]; B = [1.3, 1.3, 0];          // d1 : y = x, z = 0
+      C = [-1.3, 1.3, 0]; D = [1.3, -1.3, 0];          // d2 : y = -x, z = 0
+      plan = [proj(-1.5, -1.5, 0), proj(1.5, -1.5, 0), proj(1.5, 1.5, 0), proj(-1.5, 1.5, 0)];
+    } else if (mode === 'para') {
+      A = [-1.3, -0.7, 0]; B = [1.3, 0.6, 0];
+      C = [-1.3, 0.7, 0]; D = [1.3, 2.0, 0];
+    } else if (mode === 'conf') {
+      A = [-1.3, -0.7, 0]; B = [1.3, 0.6, 0];
+      C = [-1.3, -0.7, 0]; D = [1.3, 0.6, 0];
+    } else {
+      A = [-1.3, -0.2, 0]; B = [1.3, 0.9, 0];          // dans le plan z = 0
+      C = [-1.3, 0.2, 1.3]; D = [1.3, -0.7, 1.3];      // dans un plan z = 1,3 : non coplanaires
+    }
+
+    setLine('dr-d1', A, B);
+    setLine('dr-d2', C, D);
+    el('dr-plan').setAttribute('points', plan ? plan.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') : '');
+    el('dr-plan').setAttribute('visibility', plan ? 'visible' : 'hidden');
+
+    const I = el('dr-I');
+    if (mode === 'sec') {
+      const p = proj(0, 0, 0);
+      I.setAttribute('cx', p[0]); I.setAttribute('cy', p[1]);
+      I.setAttribute('visibility', 'visible');
+    } else {
+      I.setAttribute('visibility', 'hidden');
+    }
+
+    const lab = (t, P, couleur) => '<text x="' + (P[0] + 8) + '" y="' + (P[1] + 4) + '" font-size="13" fill="' + couleur + '">' + t + '</text>';
+    el('dr-labels').innerHTML =
+      '<text x="' + (X[0] + 6) + '" y="' + (X[1] + 4) + '" font-size="13" font-style="italic" fill="#33475b">x</text>' +
+      '<text x="' + (Y[0] - 4) + '" y="' + (Y[1] + 12) + '" font-size="13" font-style="italic" fill="#33475b" text-anchor="end">y</text>' +
+      '<text x="' + (Z[0] + 6) + '" y="' + (Z[1] - 4) + '" font-size="13" font-style="italic" fill="#33475b">z</text>' +
+      lab('d₁', proj(B[0], B[1], B[2]), '#0f6f9c') +
+      lab('d₂', proj(D[0], D[1], D[2]), '#c0392b');
+
+    // panneau
+    const v = el('dr-vect'), pt = el('dr-point'), pos = el('dr-pos'), note = el('dr-note');
+    if (mode === 'sec') {
+      v.textContent = 'u₁(1 ; 1 ; 0) et u₂(−1 ; 1 ; 0) : non colinéaires';
+      pt.textContent = 'oui : A(0 ; 0 ; 0)';
+      pos.textContent = 'sécantes en A';
+      note.textContent = 'Les deux droites sont coplanaires (dans le plan z = 0) et ont un point commun : elles sont sécantes.';
+    } else if (mode === 'para') {
+      v.textContent = 'u₁(1 ; 0,5 ; 0) et u₂(1 ; 0,5 ; 0) : colinéaires';
+      pt.textContent = 'aucun';
+      pos.textContent = 'strictement parallèles';
+      note.textContent = 'Vecteurs directeurs colinéaires et aucun point commun : les droites sont strictement parallèles.';
+    } else if (mode === 'conf') {
+      v.textContent = 'u₁ et u₂ colinéaires';
+      pt.textContent = 'une infinité : les points de d₁';
+      pos.textContent = 'confondues';
+      note.textContent = 'Vecteurs directeurs colinéaires et un point commun : les deux droites sont confondues.';
+    } else {
+      v.textContent = 'u₁(1 ; 0,4 ; 0) et u₂(1 ; −0,3 ; 0) : non colinéaires';
+      pt.textContent = 'aucun';
+      pos.textContent = 'non coplanaires';
+      note.textContent = 'Aucun point commun et directions non colinéaires : les droites ne sont pas dans un même plan.';
+    }
+  }
+
+  const tous = ['dr-sec', 'dr-para', 'dr-conf', 'dr-coplan'];
+  function active(id) { tous.forEach(k => el(k).classList.toggle('actif', k === id)); }
+  el('dr-sec').addEventListener('click', () => { mode = 'sec'; active('dr-sec'); maj(); });
+  el('dr-para').addEventListener('click', () => { mode = 'para'; active('dr-para'); maj(); });
+  el('dr-conf').addEventListener('click', () => { mode = 'conf'; active('dr-conf'); maj(); });
+  el('dr-coplan').addEventListener('click', () => { mode = 'coplan'; active('dr-coplan'); maj(); });
+
+  const range = el('dr-rot-range'), outRot = el('dr-rot-val');
+  range.addEventListener('input', () => {
+    rot = parseFloat(range.value) * Math.PI / 180;
+    outRot.textContent = range.value;
+    maj();
+  });
+
+  const btn = el('dr-play');
+  let anim = null;
+  btn.addEventListener('click', () => {
+    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Faire tourner'; return; }
+    btn.textContent = 'Arrêter';
+    let a = 0, sens = 1; range.value = 0; rot = 0; maj();
+    anim = setInterval(() => {
+      a += sens * 2;
+      if (a >= 90) { a = 90; sens = -1; }
+      if (a <= 0) { a = 0; sens = 1; }
+      range.value = a; outRot.textContent = a;
+      rot = a * Math.PI / 180;
+      maj();
+    }, 60);
+  });
+
+  maj();
+})();
+</script>
+
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Deux droites de l'espace</span><div class="boite-corps"><p>Deux droites de l'espace sont soit <strong>coplanaires</strong> (contenues dans un même plan), soit <strong>non coplanaires</strong>.</p></div></section>
-<table class="tableau"><tr><td><img class="img-cours" src="img/terminale-spe-ch10-image1.png" alt=""></td><td><img class="img-cours" src="img/terminale-spe-ch10-image2.png" alt=""></td><td><img class="img-cours" src="img/terminale-spe-ch10-image3.png" alt=""></td><td><img class="img-cours" src="img/terminale-spe-ch10-image4.png" alt=""></td></tr><tr><td>sécantes</td><td>strictement parallèles</td><td>confondues</td><td>non coplanaires</td></tr></table>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Les droites d'un cube</span><div class="boite-corps"><p>$ABCDEFGH$ est un cube.</p>
 <ul><li>Les droites $(EG)$ et $(FG)$ appartiennent au même plan $(EFG)$ et sont sécantes en $G$.</li><li>Les droites $(AD)$ et $(FG)$ appartiennent au même plan $(ADFG)$ et sont parallèles.</li><li>Les droites $(AD)$ et $(CG)$ sont non coplanaires.</li></ul></div></section>
 <p><img class="img-cours" src="img/terminale-spe-ch10-image5.png" alt=""></p>
-<h3 id="s1-2"><span class="num-section">I.2</span> Positions relatives de deux plans</h3>
+<h3 id="s1-2"><span class="num-section">I.2</span> Positions relatives de deux plans</h3><section class="applet" id="applet-plans">
+  <h3>Animation — positions relatives de deux plans</h3>
+  <p class="applet-consigne">
+    Deux plans de l'espace sont soit <strong>sécants</strong> suivant une droite, soit <strong>strictement parallèles</strong>,
+    soit <strong>confondus</strong>. Choisissez la configuration, puis faites tourner le repère pour voir l'intersection
+    sous un autre angle.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="pl-svg" viewBox="0 0 560 400" role="img" aria-label="Positions relatives de deux plans dans l'espace">
+      <g id="pl-repere"></g>
+      <polygon id="pl-p1" fill="rgba(15,111,156,0.18)" stroke="#0f6f9c" stroke-width="1.8"/>
+      <polygon id="pl-p2" fill="rgba(192,57,43,0.16)" stroke="#c0392b" stroke-width="1.8"/>
+      <line id="pl-inter" x1="0" y1="0" x2="0" y2="0" stroke="#7d4bb3" stroke-width="3"/>
+      <g id="pl-pts"></g>
+      <g id="pl-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="applet-choix">
+        <span>Configuration :</span>
+        <button id="pl-sec" type="button" class="applet-btn petit actif">sécants</button>
+        <button id="pl-para" type="button" class="applet-btn petit">parallèles</button>
+        <button id="pl-conf" type="button" class="applet-btn petit">confondus</button>
+      </div>
+      <label>Rotation du repère : <output id="pl-rot-val">35</output>°
+        <input id="pl-rot-range" type="range" min="0" max="90" step="1" value="35">
+      </label>
+      <button id="pl-play" type="button" class="applet-btn">Faire tourner</button>
+      <dl class="applet-lecture">
+        <dt>Équations</dt>
+        <dd id="pl-eq">P₁ : z = 0 &nbsp; P₂ : x = 0</dd>
+        <dt>Intersection</dt>
+        <dd id="pl-inter-d">la droite (Oy)</dd>
+        <dt>Normales</dt>
+        <dd id="pl-norm">n₁(0;0;1) et n₂(1;0;0) : non colinéaires</dd>
+      </dl>
+      <p class="applet-note" id="pl-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#pl-svg{flex:0 0 470px;max-width:470px;width:470px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:215px;font-size:.9rem}
+.applet-choix{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:.7rem;color:#1b2733}
+.applet-btn.petit{font-size:.78rem;padding:.3rem .5rem;margin:0}
+.applet-btn.petit.actif{background:#0b5678;box-shadow:0 0 0 2px #9fc3d8 inset}
+@media (max-width:840px){
+  .applet-corps{flex-wrap:wrap}
+  #pl-svg{flex:1 1 auto;width:100%;max-width:100%}
+}
+</style>
+
+<script>
+(function () {
+  const CX = 280, CY = 205, K = 62;
+  const el = id => document.getElementById(id);
+
+  let mode = 'sec';           // 'sec' | 'para' | 'conf'
+  let rot = 35 * Math.PI / 180;
+
+  // projection : x vers la droite, y vers la gauche-profondeur, z vers le haut
+  function proj(x, y, z) {
+    const c = Math.cos(rot), s = Math.sin(rot);
+    const X = (x * c - y * s) * K;
+    const Y = (x * s + y * c) * 0.42 * K;
+    return [CX + X, CY + Y - z * K * 0.9];
+  }
+  const poly = pts => pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+
+  function maj() {
+    const h = (mode === 'para') ? 1.4 : 0;      // altitude du plan P2 quand il est parallèle
+    // plan P1 : z = 0, carré [-1,1]²
+    el('pl-p1').setAttribute('points', poly([proj(-1, -1, 0), proj(1, -1, 0), proj(1, 1, 0), proj(-1, 1, 0)]));
+
+    // plan P2 : sécant (x = 0), parallèle (z = h) ou confondu (z = 0)
+    let p2;
+    if (mode === 'sec') {
+      p2 = [proj(0, -1, -1), proj(0, 1, -1), proj(0, 1, 1), proj(0, -1, 1)];
+    } else {
+      p2 = [proj(-1, -1, h), proj(1, -1, h), proj(1, 1, h), proj(-1, 1, h)];
+    }
+    el('pl-p2').setAttribute('points', poly(p2));
+
+    // intersection
+    const inter = el('pl-inter');
+    if (mode === 'sec') {
+      const A = proj(0, -1.15, 0), B = proj(0, 1.15, 0);
+      inter.setAttribute('x1', A[0]); inter.setAttribute('y1', A[1]);
+      inter.setAttribute('x2', B[0]); inter.setAttribute('y2', B[1]);
+      inter.setAttribute('visibility', 'visible');
+    } else {
+      inter.setAttribute('visibility', 'hidden');
+    }
+
+    // repère
+    const O = proj(0, 0, 0), X = proj(1.35, 0, 0), Y = proj(0, 1.35, 0), Z = proj(0, 0, 1.35);
+    el('pl-repere').innerHTML =
+      '<line x1="' + O[0] + '" y1="' + O[1] + '" x2="' + X[0] + '" y2="' + X[1] + '" stroke="#33475b" stroke-width="1.5"/>' +
+      '<line x1="' + O[0] + '" y1="' + O[1] + '" x2="' + Y[0] + '" y2="' + Y[1] + '" stroke="#33475b" stroke-width="1.5"/>' +
+      '<line x1="' + O[0] + '" y1="' + O[1] + '" x2="' + Z[0] + '" y2="' + Z[1] + '" stroke="#33475b" stroke-width="1.5"/>';
+
+    el('pl-labels').innerHTML =
+      '<text x="' + (X[0] + 6) + '" y="' + (X[1] + 4) + '" font-size="13" font-style="italic" fill="#33475b">x</text>' +
+      '<text x="' + (Y[0] - 4) + '" y="' + (Y[1] + 12) + '" font-size="13" font-style="italic" fill="#33475b" text-anchor="end">y</text>' +
+      '<text x="' + (Z[0] + 6) + '" y="' + (Z[1] - 4) + '" font-size="13" font-style="italic" fill="#33475b">z</text>' +
+      '<text x="' + (proj(-1.1, -1.1, 0)[0] - 10) + '" y="' + (proj(-1.1, -1.1, 0)[1] + 14) + '" font-size="13" fill="#0f6f9c">P₁</text>' +
+      '<text x="' + (p2[2][0] + 8) + '" y="' + (p2[2][1] + 4) + '" font-size="13" fill="#c0392b">P₂</text>';
+
+    // textes du panneau
+    const eq = el('pl-eq'), interTxt = el('pl-inter-d'), norm = el('pl-norm'), note = el('pl-note');
+    if (mode === 'sec') {
+      eq.textContent = 'P₁ : z = 0   ·   P₂ : x = 0';
+      interTxt.textContent = 'la droite (Oy) : x = 0 et z = 0';
+      norm.textContent = 'n₁(0 ; 0 ; 1) et n₂(1 ; 0 ; 0) : non colinéaires';
+      note.textContent = 'Les normales ne sont pas colinéaires : les plans sont sécants et leur intersection est une droite.';
+    } else if (mode === 'para') {
+      eq.textContent = 'P₁ : z = 0   ·   P₂ : z = 1,4';
+      interTxt.textContent = 'aucune : les plans sont strictement parallèles';
+      norm.textContent = 'n₁(0 ; 0 ; 1) et n₂(0 ; 0 ; 1) : colinéaires, plans distincts';
+      note.textContent = 'Normales colinéaires et plans distincts : aucune intersection, les plans sont strictement parallèles.';
+    } else {
+      eq.textContent = 'P₁ : z = 0   ·   P₂ : z = 0';
+      interTxt.textContent = 'le plan tout entier : les plans sont confondus';
+      norm.textContent = 'n₁(0 ; 0 ; 1) et n₂(0 ; 0 ; 1) : colinéaires, même plan';
+      note.textContent = 'Normales colinéaires et un point commun : les deux plans sont confondus.';
+    }
+  }
+
+  el('pl-sec').addEventListener('click', () => { mode = 'sec'; active('pl-sec'); maj(); });
+  el('pl-para').addEventListener('click', () => { mode = 'para'; active('pl-para'); maj(); });
+  el('pl-conf').addEventListener('click', () => { mode = 'conf'; active('pl-conf'); maj(); });
+  function active(id) {
+    ['pl-sec', 'pl-para', 'pl-conf'].forEach(k => el(k).classList.toggle('actif', k === id));
+  }
+
+  const range = el('pl-rot-range'), outRot = el('pl-rot-val');
+  range.addEventListener('input', () => {
+    rot = parseFloat(range.value) * Math.PI / 180;
+    outRot.textContent = range.value;
+    maj();
+  });
+
+  const btn = el('pl-play');
+  let anim = null;
+  btn.addEventListener('click', () => {
+    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Faire tourner'; return; }
+    btn.textContent = 'Arrêter';
+    let a = 0, sens = 1; range.value = 0; rot = 0; maj();
+    anim = setInterval(() => {
+      a += sens * 2;
+      if (a >= 90) { a = 90; sens = -1; }
+      if (a <= 0) { a = 0; sens = 1; }
+      range.value = a; outRot.textContent = a;
+      rot = a * Math.PI / 180;
+      maj();
+    }, 60);
+  });
+
+  maj();
+})();
+</script>
+
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Deux plans de l'espace</span><div class="boite-corps"><p>Deux plans de l'espace sont soit <strong>sécants</strong>, soit <strong>parallèles</strong>.</p></div></section>
-<table class="tableau"><tr><td><img class="img-cours" src="img/terminale-spe-ch10-plans-secants.png" alt=""></td><td><img class="img-cours" src="img/terminale-spe-ch10-plans-paralleles.png" alt=""></td><td><img class="img-cours" src="img/terminale-spe-ch10-plans-confondus.png" alt=""></td></tr><tr><td>sécants suivant la droite $d$</td><td>strictement parallèles</td><td>confondus</td></tr></table>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Les plans d'un parallélépipède</span><div class="boite-corps"><p>$ABCDEFGH$ est un parallélépipède rectangle.</p>
 <ul><li>Les plans $(BCG)$ et $(BCE)$ sont sécants suivant la droite $(BC)$.</li><li>Les plans $(ABC)$ et $(EFG)$ sont parallèles.</li></ul></div></section>
 <p><img class="img-cours" src="img/terminale-spe-ch10-pave-plan-ehcb.png" alt=""></p>
-<h3 id="s1-3"><span class="num-section">I.3</span> Positions relatives d'une droite et d'un plan</h3>
+<h3 id="s1-3"><span class="num-section">I.3</span> Positions relatives d'une droite et d'un plan</h3><section class="applet" id="applet-droite-plan">
+  <h3>Animation — positions relatives d'une droite et d'un plan</h3>
+  <p class="applet-consigne">
+    Une droite et un plan de l'espace sont <strong>sécants</strong> en un point, <strong>strictement parallèles</strong>,
+    ou la droite est <strong>incluse</strong> dans le plan. La partie de la droite située « derrière » le plan est tracée
+    en pointillé. Choisissez le cas, puis faites tourner le repère.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="dp-svg" viewBox="0 0 560 400" role="img" aria-label="Positions relatives d'une droite et d'un plan">
+      <g id="dp-repere"></g>
+      <polygon id="dp-plan2" fill="rgba(125,75,179,0.08)" stroke="#9a86c4" stroke-width="1.3" stroke-dasharray="6 5"/>
+      <polygon id="dp-plan" fill="rgba(15,111,156,0.12)" stroke="#0f6f9c" stroke-width="1.7"/>
+      <line id="dp-droite" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="3"/>
+      <line id="dp-cachee" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="2.2" stroke-dasharray="7 6" opacity="0.75"/>
+      <circle id="dp-I" r="6" fill="#7d4bb3"/>
+      <g id="dp-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="applet-choix">
+        <span>Configuration :</span>
+        <button id="dp-sec" type="button" class="applet-btn petit actif">sécants</button>
+        <button id="dp-para" type="button" class="applet-btn petit">parallèles</button>
+        <button id="dp-incl" type="button" class="applet-btn petit">incluse</button>
+      </div>
+      <label>Rotation du repère : <output id="dp-rot-val">35</output>°
+        <input id="dp-rot-range" type="range" min="0" max="90" step="1" value="35">
+      </label>
+      <button id="dp-play" type="button" class="applet-btn">Faire tourner</button>
+      <dl class="applet-lecture">
+        <dt>Vecteur directeur et normale</dt>
+        <dd id="dp-vect">u(1;1;2) · n(0;0;1)</dd>
+        <dt>Produit scalaire u·n</dt>
+        <dd id="dp-ps">2 ≠ 0</dd>
+        <dt>Point commun</dt>
+        <dd id="dp-point">un seul : A(0,4 ; −0,3 ; 0)</dd>
+      </dl>
+      <p class="applet-note" id="dp-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#dp-svg{flex:0 0 470px;max-width:470px;width:470px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:215px;font-size:.9rem}
+.applet-choix{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:.65rem;color:#1b2733}
+.applet-btn.petit{font-size:.78rem;padding:.3rem .5rem;margin:0}
+.applet-btn.petit.actif{background:#0b5678;box-shadow:0 0 0 2px #9fc3d8 inset}
+@media (max-width:840px){
+  .applet-corps{flex-wrap:wrap}
+  #dp-svg{flex:1 1 auto;width:100%;max-width:100%}
+}
+</style>
+
+<script>
+(function () {
+  const CX = 285, CY = 215, K = 74;
+  const el = id => document.getElementById(id);
+  let mode = 'sec';
+  let rot = 35 * Math.PI / 180;
+
+  function proj(x, y, z) {
+    const c = Math.cos(rot), s = Math.sin(rot);
+    const X = (x * c - y * s) * K;
+    const Y = (x * s + y * c) * 0.40 * K;
+    return [CX + X, CY + Y - z * K * 0.85];
+  }
+  function poly(pts) {
+    return pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  }
+  function setSeg(id, A, B) {
+    const l = el(id);
+    if (!A || !B) { l.setAttribute('visibility', 'hidden'); return; }
+    const a = proj(A[0], A[1], A[2]), b = proj(B[0], B[1], B[2]);
+    l.setAttribute('visibility', 'visible');
+    l.setAttribute('x1', a[0]); l.setAttribute('y1', a[1]);
+    l.setAttribute('x2', b[0]); l.setAttribute('y2', b[1]);
+  }
+
+  function maj() {
+    const O = proj(0, 0, 0), X = proj(1.5, 0, 0), Y = proj(0, 1.5, 0), Z = proj(0, 0, 1.5);
+    el('dp-repere').innerHTML =
+      '<line x1="' + O[0] + '" y1="' + O[1] + '" x2="' + X[0] + '" y2="' + X[1] + '" stroke="#33475b" stroke-width="1.4"/>' +
+      '<line x1="' + O[0] + '" y1="' + O[1] + '" x2="' + Y[0] + '" y2="' + Y[1] + '" stroke="#33475b" stroke-width="1.4"/>' +
+      '<line x1="' + O[0] + '" y1="' + O[1] + '" x2="' + Z[0] + '" y2="' + Z[1] + '" stroke="#33475b" stroke-width="1.4"/>';
+
+    // plan P : z = 0
+    el('dp-plan').setAttribute('points', poly([proj(-1.5, -1.5, 0), proj(1.5, -1.5, 0), proj(1.5, 1.5, 0), proj(-1.5, 1.5, 0)]));
+
+    let A, B, sec = null;
+    if (mode === 'sec') {
+      // la droite passe par A(0,4 ; −0,3 ; −1,1) et ressort en (1,15 ; 0,45 ; 1,15)
+      A = [0.4 - 0.45, -0.3 - 0.45, -1.1];      // point « bas » (z < 0)
+      B = [0.4 + 0.45, -0.3 + 0.45, 1.15];      // point « haut » (z > 0)
+      const t = (0 - A[2]) / (B[2] - A[2]);
+      sec = [A[0] + t * (B[0] - A[0]), A[1] + t * (B[1] - A[1]), 0];
+      el('dp-plan2').setAttribute('visibility', 'hidden');
+    } else if (mode === 'para') {
+      // droite dans le plan translaté z = 1,3, direction (1 ; 0,4 ; 0) : u·n = 0
+      A = [-1.2, -0.9, 1.3]; B = [1.2, 0.06, 1.3];
+      el('dp-plan2').setAttribute('points', poly([proj(-1.5, -1.5, 1.3), proj(1.5, -1.5, 1.3), proj(1.5, 1.5, 1.3), proj(-1.5, 1.5, 1.3)]));
+      el('dp-plan2').setAttribute('visibility', 'visible');
+    } else {
+      A = [-1.2, -0.9, 0]; B = [1.2, 0.06, 0];
+      el('dp-plan2').setAttribute('visibility', 'hidden');
+    }
+
+    // partie visible / cachée
+    const I = el('dp-I');
+    if (mode === 'sec' && sec) {
+      setSeg('dp-droite', sec, B);       // dessus du plan : trait plein
+      setSeg('dp-cachee', A, sec);       // dessous du plan : pointillé
+      const p = proj(sec[0], sec[1], sec[2]);
+      I.setAttribute('cx', p[0]); I.setAttribute('cy', p[1]);
+      I.setAttribute('visibility', 'visible');
+    } else {
+      setSeg('dp-droite', A, B);
+      setSeg('dp-cachee', null, null);
+      I.setAttribute('visibility', 'hidden');
+    }
+
+    const PA = proj(A[0], A[1], A[2]), PB = proj(B[0], B[1], B[2]);
+    const fmt = v => v.toFixed(1).replace('.', ',');
+    el('dp-labels').innerHTML =
+      '<text x="' + (X[0] + 6) + '" y="' + (X[1] + 4) + '" font-size="13" font-style="italic" fill="#33475b">x</text>' +
+      '<text x="' + (Y[0] - 4) + '" y="' + (Y[1] + 12) + '" font-size="13" font-style="italic" fill="#33475b" text-anchor="end">y</text>' +
+      '<text x="' + (Z[0] + 6) + '" y="' + (Z[1] - 4) + '" font-size="13" font-style="italic" fill="#33475b">z</text>' +
+      '<text x="' + (proj(-1.5, -1.5, 0)[0] - 6) + '" y="' + (proj(-1.5, -1.5, 0)[1] + 16) + '" font-size="14" fill="#0f6f9c" text-anchor="end">P</text>' +
+      '<text x="' + (PB[0] + 8) + '" y="' + (PB[1] + 4) + '" font-size="13" fill="#c0392b">d</text>' +
+      (sec ? '<text x="' + (proj(sec[0], sec[1], 0)[0] + 9) + '" y="' + (proj(sec[0], sec[1], 0)[1] - 10) + '" font-size="12" font-weight="700" fill="#7d4bb3">A(' + fmt(sec[0]) + ' ; ' + fmt(sec[1]) + ' ; 0)</text>' : '');
+
+    const v = el('dp-vect'), ps = el('dp-ps'), pt = el('dp-point'), note = el('dp-note');
+    if (mode === 'sec') {
+      v.textContent = 'u(0,9 ; 0,9 ; 2,25) et n(0 ; 0 ; 1)';
+      ps.textContent = 'u·n = 2,25 ≠ 0';
+      pt.textContent = 'un seul : A(' + fmt(sec[0]) + ' ; ' + fmt(sec[1]) + ' ; 0)';
+      note.textContent = 'u·n ≠ 0 : la droite perce le plan. La partie située derrière le plan est en pointillé.';
+    } else if (mode === 'para') {
+      v.textContent = 'u(2,4 ; 0,96 ; 0) et n(0 ; 0 ; 1)';
+      ps.textContent = 'u·n = 0';
+      pt.textContent = 'aucun : la droite est strictement parallèle au plan';
+      note.textContent = 'u·n = 0 et un point de la droite hors du plan (z = 1,3) : la droite est strictement parallèle à P. Le plan translaté en pointillé montre ce parallélisme.';
+    } else {
+      v.textContent = 'u(2,4 ; 0,96 ; 0) et n(0 ; 0 ; 1)';
+      ps.textContent = 'u·n = 0';
+      pt.textContent = 'une infinité : toute la droite';
+      note.textContent = 'u·n = 0 et un point de la droite dans le plan : la droite est incluse dans P.';
+    }
+  }
+
+  const tous = ['dp-sec', 'dp-para', 'dp-incl'];
+  function active(id) { tous.forEach(k => el(k).classList.toggle('actif', k === id)); }
+  el('dp-sec').addEventListener('click', () => { mode = 'sec'; active('dp-sec'); maj(); });
+  el('dp-para').addEventListener('click', () => { mode = 'para'; active('dp-para'); maj(); });
+  el('dp-incl').addEventListener('click', () => { mode = 'incl'; active('dp-incl'); maj(); });
+
+  const range = el('dp-rot-range'), outRot = el('dp-rot-val');
+  range.addEventListener('input', () => {
+    rot = parseFloat(range.value) * Math.PI / 180;
+    outRot.textContent = range.value;
+    maj();
+  });
+
+  const btn = el('dp-play');
+  let anim = null;
+  btn.addEventListener('click', () => {
+    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Faire tourner'; return; }
+    btn.textContent = 'Arrêter';
+    let a = 0, sens = 1; range.value = 0; rot = 0; maj();
+    anim = setInterval(() => {
+      a += sens * 2;
+      if (a >= 90) { a = 90; sens = -1; }
+      if (a <= 0) { a = 0; sens = 1; }
+      range.value = a; outRot.textContent = a;
+      rot = a * Math.PI / 180;
+      maj();
+    }, 60);
+  });
+
+  maj();
+})();
+</script>
+
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Une droite et un plan</span><div class="boite-corps"><p>Une droite et un plan de l'espace sont soit <strong>sécants</strong>, soit <strong>parallèles</strong>.</p></div></section>
 <table class="tableau"><tr><td><img class="img-cours" src="img/terminale-spe-ch10-droite-plan-secants.png" alt=""></td><td><img class="img-cours" src="img/terminale-spe-ch10-droite-plan-incluse.png" alt=""></td><td><img class="img-cours" src="img/terminale-spe-ch10-droite-plan-paralleles.png" alt=""></td></tr><tr><td>sécants en un point $I$</td><td>$d$ est incluse dans $P$</td><td>strictement parallèles</td></tr></table>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Droite et plan dans un cube</span><div class="boite-corps"><p>$ABCDEFGH$ est un cube.</p>
@@ -121,7 +653,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <p>Un point $M$ appartient au plan $P$ si et seulement si</p>
 <div class="maths">\[
 \vect{AM}=x\vec{u}+y\vec{v},
-\qquad\text{avec } x\in\R \text{ et } y\in\R .
+\qquad\text{avec } x\inℝ \text{ et } y\inℝ .
 \]</div></div></section>
 <p><img class="img-cours" src="img/terminale-spe-ch10-repere-plan.png" alt=""></p>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>Soit deux points $B$ et $C$ tels que $\vec{u}=\vect{AB}$ et $\vec{v}=\vect{AC}$.</p>
@@ -200,11 +732,11 @@ x=x_{A}+at\\
 y=y_{A}+bt\\
 z=z_{A}+ct
 \end{cases}
-\qquad,\ t\in\R
+\qquad,\ t\inℝ
 \]</div></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>sont colinéaires :</p>
 <div class="maths">\[
-\vect{AM}=t\vec{u}\quad\text{avec } t\in\R .
+\vect{AM}=t\vec{u}\quad\text{avec } t\inℝ .
 \]</div>
 <p>On obtient le système suivant :</p>
 <div class="maths">\[
@@ -233,7 +765,7 @@ x=2\\
 y=1+t\\
 z=-1-t
 \end{cases}
-\qquad,\ t\in\R
+\qquad,\ t\inℝ
 \]</div></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span><div class="boite-corps"><p>$A$ et $B$ ont pour coordonnées respectives $A\left(-2\,;1\,;0\right)$ et $B\left(2\,;3\,;1\right)$. Donner une représentation paramétrique de chacun des ensembles suivants : la droite $(AB)$, le segment $[AB]$ et la demi-droite $[BA)$.</p>
 <p>Un vecteur directeur de la droite $(AB)$ est $\vect{AB}=\left(4\,;2\,;1\right)$.</p>
@@ -245,7 +777,7 @@ z=-1-t
         y=1+2t\\
         z=t
         \end{cases}
-        \qquad,\ t\in\R
+        \qquad,\ t\inℝ
         \]</div></li><li><p>Pour déterminer l'intervalle du paramètre $t$ pour le segment $[AB]$, le point $A$ est défini avec $t=0$ et le point $B$ avec $t=1$. On a donc :</p>
 <div class="maths">        \[
         [AB]\
@@ -272,14 +804,14 @@ x=2t-1\\
 y=t\\
 z=1-3t
 \end{cases}
-\qquad ,\ t\in\R
+\qquad ,\ t\inℝ
 \qquad\text{et}\qquad
 \begin{cases}
 x=3-6s\\
 y=-3s+2\\
 z=9s-5
 \end{cases}
-\qquad ,\ s\in\R
+\qquad ,\ s\inℝ
 \]</div>
 <p>Soit $d_{1}$ et $d_{2}$ les droites associées à ces systèmes. On a $d_{1}=d_{2}$ si leurs vecteurs directeurs $\vec{u}_{1}$ et $\vec{u}_{2}$ sont colinéaires et si $d_{1}$ et $d_{2}$ ont un point commun.</p>
 <ul><li><p>À l'aide de ces systèmes, on déduit comme vecteurs directeurs respectifs :</p>
@@ -307,7 +839,7 @@ x=6-3s\\
 y=-7+2s\\
 z=-1+s
 \end{cases}
-,\ s\in\R
+,\ s\inℝ
 \qquad\text{et}\qquad
 d_{2}\,:\
 \begin{cases}
@@ -315,7 +847,7 @@ x=-3+t\\
 y=-3\\
 z=-5+2t
 \end{cases}
-,\ t\in\R
+,\ t\inℝ
 \]</div>
 <p>Démontrer que ces droites sont sécantes et déterminer leur point d'intersection.</p>
 <p>Les droites $d_{1}$ et $d_{2}$ sont sécantes si elles possèdent un unique point commun. On résout alors le système suivant :</p>
@@ -349,10 +881,10 @@ x=x_{A}+at+\alpha s\\
 y=y_{A}+bt+\beta s\\
 z=z_{A}+ct+\gamma s
 \end{cases}
-\qquad,\ (t,s)\in\R^{2}
+\qquad,\ (t,s)\inℝ^{2}
 \]</div></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><div class="maths">\[
-\vect{AM}=t\vec{u}+s\vec{v}\quad\text{avec}\quad (t,s)\in\R^{2},
+\vect{AM}=t\vec{u}+s\vec{v}\quad\text{avec}\quad (t,s)\inℝ^{2},
 \]</div>
 <p>d'où le système.</p></div></section>
 <section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>La représentation paramétrique d'un plan n'est pas unique.</p></div></section>
@@ -369,10 +901,30 @@ x=-1+2t+s\\
 y=2-2t\\
 z=5-7t-8s
 \end{cases}
-\qquad,\ (t,s)\in\R^{2}
+\qquad,\ (t,s)\inℝ^{2}
 \]</div></div></section>
   <p style="margin-top:2.5rem"><a href="../index.html#terminale-spe">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>

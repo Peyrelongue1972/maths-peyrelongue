@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
-    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "OI": "{\\overrightarrow{OI}}"} },
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "OI": "{\\overrightarrow{OI}}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
     options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
   };
 </script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
 <style>
 .cours{max-width:900px;margin:0 auto;padding:1.2rem 1.3rem 3.5rem}
 .cours h1{font-size:1.75rem;margin:.4rem 0 .2rem}
@@ -20,6 +20,9 @@
   border-bottom:2px solid var(--couleur,#2b6cb0)}
 .cours h2 .num-section{color:var(--couleur,#2b6cb0)}
 .cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
 .cours p{margin:.65rem 0;text-align:justify}
 .cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
 .cours li{margin:.28rem 0}
@@ -52,6 +55,8 @@
 .mini-fig{max-height:1.44rem;vertical-align:middle}
 .minipage{margin:.8rem 0}
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
+a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
+a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 .img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
@@ -68,48 +73,269 @@
 <main class="cours">
   <p><a href="../index.html#terminale-spe">← Retour au site</a></p>
   <h1>Chapitre 12 : Fonction circulaire</h1>
-  <p class="sous-titre">Terminale spécialité · Chapitre 12 — Fonction circulaire · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Terminale spécialité · Chapitre 12 - Fonction circulaire · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Fonction circulaire</span><a class="onglet" href="../pdf/terminale-spe/12-fonction-circulaire.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-spe/td01-fonctions-sinus-cosinus.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-spe/td02-fonctions-trigonometriques.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../quiz/terminale-spe-12.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Définition, périodicité, parité</a></li><li><a href="#s2">II Étude de fonction trigonométrique</a></li></ol></nav>
 <p>Dans ce chapitre, on se place dans un repère orthogonal $(O\,;I\,,J)$.</p>
-<h2 id="s1"><span class="num-section">I.</span> Définition, périodicité, parité</h2>
-<h3><span class="num-section">I.1</span> Définition</h3>
-<p>Si l'on considère les fonctions définies sur $\R$ par :</p>
+<h2 id="s1"><span class="num-section">I.</span> Définition, périodicité, parité</h2><section class="applet" id="applet-cos-sin-courbes">
+  <h3>Animation — du cercle aux courbes de cosinus et de sinus</h3>
+  <p class="applet-consigne">
+    À gauche, le point $M$ du cercle trigonométrique associé au réel $x$, avec ses projections :
+    l'abscisse vaut $\cos x$, l'ordonnée vaut $\sin x$. À droite, on reporte ces deux valeurs :
+    la courbe du cosinus se trace au fur et à mesure que $x$ augmente, et celle du sinus se trouve en dessous.
+    Faites varier $x$ dans $]-4\pi\,;4\pi]$ ou lancez l'animation.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="cc-svg" viewBox="0 0 920 560" role="img" aria-label="Cercle trigonométrique et courbes du cosinus et du sinus">
+      <g id="cc-grid"></g>
+
+      <!-- cercle -->
+      <circle cx="160" cy="250" r="118" fill="none" stroke="#33475b" stroke-width="2.2"/>
+      <line x1="30" y1="250" x2="300" y2="250" stroke="#33475b" stroke-width="1.4"/>
+      <line x1="160" y1="120" x2="160" y2="385" stroke="#33475b" stroke-width="1.4"/>
+      <path id="cc-angle" fill="none" stroke="#0f6f9c" stroke-width="2.2"/>
+      <text id="cc-lab-angle" font-size="14" font-weight="700" font-style="italic" fill="#0f6f9c" text-anchor="middle">x</text>
+      <line id="cc-rayon" x1="160" y1="250" x2="0" y2="0" stroke="#c0392b" stroke-width="1.8"/>
+      <line id="cc-cos" x1="160" y1="250" x2="0" y2="0" stroke="#1f8a4c" stroke-width="3.2"/>
+      <line id="cc-sin" x1="160" y1="250" x2="0" y2="0" stroke="#c0392b" stroke-width="3.2"/>
+      <line id="cc-tx" x1="0" y1="0" x2="0" y2="0" stroke="#1f8a4c" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <line id="cc-ty" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <circle id="cc-M" r="6.5" fill="#c0392b"/>
+      <text x="160" y="250" font-size="13" fill="#33475b" text-anchor="middle" dominant-baseline="middle">O</text>
+      <text id="cc-lab-cos" font-size="14" font-weight="700" fill="#14663a" text-anchor="middle">cos x</text>
+      <text id="cc-lab-sin" font-size="14" font-weight="700" fill="#a92e22" text-anchor="middle">sin x</text>
+
+      <!-- courbe du cosinus -->
+      <text x="330" y="30" font-size="15" font-weight="700" fill="#0f6f9c">y = cos x</text>
+      <g id="cc-axes-cos"></g>
+      <path id="cc-courbe-cos" fill="none" stroke="#0f6f9c" stroke-width="2.4"/>
+      <circle id="cc-pt-cos" r="5" fill="#0f6f9c"/>
+      <line id="cc-cur-cos" x1="0" y1="0" x2="0" y2="0" stroke="#9aa8b6" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+      <!-- courbe du sinus -->
+      <text x="330" y="330" font-size="15" font-weight="700" fill="#a92e22">y = sin x</text>
+      <g id="cc-axes-sin"></g>
+      <path id="cc-courbe-sin" fill="none" stroke="#a92e22" stroke-width="2.4"/>
+      <circle id="cc-pt-sin" r="5" fill="#a92e22"/>
+      <line id="cc-cur-sin" x1="0" y1="0" x2="0" y2="0" stroke="#9aa8b6" stroke-width="1.2" stroke-dasharray="4 4"/>
+    </svg>
+
+    <div class="applet-panneau">
+      <label>Réel x (radians) : <output id="cc-x-val">0,00</output>
+        <input id="cc-x-range" type="range" min="-12.566" max="12.566" step="0.0349" value="0">
+      </label>
+      <button id="cc-play" type="button" class="applet-btn">Tracer les courbes</button>
+      <dl class="applet-lecture">
+        <dt>Valeur de x</dt>
+        <dd id="cc-frac">0</dd>
+        <dt>cos x</dt>
+        <dd id="cc-cosv">1,000</dd>
+        <dt>sin x</dt>
+        <dd id="cc-sinv">0,000</dd>
+      </dl>
+      <p class="applet-note" id="cc-note">La courbe se dessine de gauche à droite : chaque position de $x$ ajoute un point à la courbe du cosinus (en haut) et à celle du sinus (en bas).</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .applet{border:1px solid #cdd8e2;border-radius:14px;padding:1rem 1.1rem;margin:1.6rem 0;background:#fbfdff}
+  .applet h3{margin:.1rem 0 .5rem;color:#0f6f9c;font-size:1.05rem}
+  .applet-consigne{margin:.2rem 0 .9rem;color:#1b2733;font-size:.95rem}
+  .applet-corps{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start}
+  #cc-svg{flex:1 1 520px;min-width:340px;max-width:920px;width:100%;height:auto;background:#fff;border-radius:10px}
+  .applet-panneau{flex:0 1 230px;min-width:210px;font-size:.9rem}
+  .applet-panneau label{display:block;margin-bottom:.75rem;color:#1b2733}
+  .applet-panneau input[type=range]{width:100%;margin-top:.25rem}
+  .applet-panneau output{font-weight:700;color:#0f6f9c}
+  .applet-btn{margin:.2rem 0 .8rem;padding:.45rem .8rem;border:0;border-radius:9px;background:#0f6f9c;color:#fff;
+    font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
+  .applet-btn:hover{background:#0b5678}
+  .applet-lecture{margin:0;display:grid;grid-template-columns:1fr;gap:.15rem}
+  .applet-lecture dt{color:#414f5c;font-size:.8rem;text-transform:uppercase;letter-spacing:.02em}
+  .applet-lecture dd{margin:0 0 .5rem;font-weight:700;font-size:1.02rem;color:#141414}
+  .applet-note{color:#414f5c;font-size:.82rem;margin:.4rem 0 0}
+</style>
+
+<script>
+(function () {
+  const CX = 160, CY = 250, R = 118;
+  const PI = Math.PI, XMIN = -4 * PI, XMAX = 4 * PI;
+  const el = id => document.getElementById(id);
+  const dec = v => v.toFixed(3).replace('.', ',');
+
+  // repères des courbes
+  const GX0 = 340, GX1 = 890;
+  const COS_Y0 = 60, COS_Y1 = 280;      // y = 1 en haut, y = -1 en bas
+  const SIN_Y0 = 360, SIN_Y1 = 540;
+
+  const pxX = x => GX0 + (x - XMIN) / (XMAX - XMIN) * (GX1 - GX0);
+  const pxY = (v, top, bot) => (top + bot) / 2 - v * (bot - top) / 2.6;
+
+  const range = el('cc-x-range'), outX = el('cc-x-val');
+  const outFrac = el('cc-frac'), outCos = el('cc-cosv'), outSin = el('cc-sinv'), note = el('cc-note');
+  const M = el('cc-M'), segCos = el('cc-cos'), segSin = el('cc-sin');
+  const tx = el('cc-tx'), ty = el('cc-ty'), rayon = el('cc-rayon');
+  const ang = el('cc-angle'), labAng = el('cc-lab-angle');
+  const labCos = el('cc-lab-cos'), labSin = el('cc-lab-sin');
+  const courbeCos = el('cc-courbe-cos'), courbeSin = el('cc-courbe-sin');
+  const ptCos = el('cc-pt-cos'), ptSin = el('cc-pt-sin');
+  const curCos = el('cc-cur-cos'), curSin = el('cc-cur-sin');
+
+  const remarquables = [[0, '0'], [1, 'π'], [-1, '−π'], [1 / 2, 'π/2'], [-1 / 2, '−π/2'], [1 / 3, 'π/3'],
+                        [-1 / 3, '−π/3'], [1 / 4, 'π/4'], [-1 / 4, '−π/4'], [2 / 3, '2π/3'], [3 / 4, '3π/4'],
+                        [5 / 6, '5π/6'], [7 / 6, '7π/6'], [4 / 3, '4π/3'], [3 / 2, '3π/2'], [5 / 3, '5π/3'],
+                        [2, '2π'], [-2, '−2π'], [3, '3π'], [-3, '−3π'], [4, '4π'], [-4, '−4π']];
+  function exact(x) {
+    for (const [k, lab] of remarquables) if (Math.abs(x - k * PI) < 0.04) return lab;
+    return dec(x) + ' rad';
+  }
+
+  // grilles et axes des deux courbes
+  let g = '';
+  for (let k = -4; k <= 4; k++) {
+    const X = pxX(k * PI);
+    g += '<line x1="' + X + '" y1="50" x2="' + X + '" y2="' + SIN_Y1 + '" stroke="#f2f6fa"/>';
+    g += '<text x="' + X + '" y="552" font-size="10" fill="#7b8896" text-anchor="middle">' +
+      (k === 0 ? '0' : (k === 1 ? 'π' : (k === -1 ? '−π' : k + 'π'))) + '</text>';
+  }
+  el('cc-grid').innerHTML = g;
+
+  const AXE0 = pxX(0);
+  el('cc-axes-cos').innerHTML =
+    '<line x1="' + GX0 + '" y1="' + (COS_Y0 + COS_Y1) / 2 + '" x2="' + GX1 + '" y2="' + (COS_Y0 + COS_Y1) / 2 + '" stroke="#33475b" stroke-width="1.3"/>' +
+    '<line x1="' + AXE0 + '" y1="' + COS_Y0 + '" x2="' + AXE0 + '" y2="' + COS_Y1 + '" stroke="#33475b" stroke-width="1.3"/>' +
+    '<text x="' + (AXE0 - 8) + '" y="' + (pxY(1, COS_Y0, COS_Y1) + 4) + '" font-size="11" fill="#414f5c" text-anchor="end">1</text>' +
+    '<text x="' + (AXE0 - 8) + '" y="' + (pxY(-1, COS_Y0, COS_Y1) + 4) + '" font-size="11" fill="#414f5c" text-anchor="end">−1</text>' +
+    '<text x="' + (AXE0 - 8) + '" y="' + ((COS_Y0 + COS_Y1) / 2 + 14) + '" font-size="11" fill="#414f5c" text-anchor="end">O</text>';
+  el('cc-axes-sin').innerHTML =
+    '<line x1="' + GX0 + '" y1="' + (SIN_Y0 + SIN_Y1) / 2 + '" x2="' + GX1 + '" y2="' + (SIN_Y0 + SIN_Y1) / 2 + '" stroke="#33475b" stroke-width="1.3"/>' +
+    '<line x1="' + AXE0 + '" y1="' + SIN_Y0 + '" x2="' + AXE0 + '" y2="' + SIN_Y1 + '" stroke="#33475b" stroke-width="1.3"/>' +
+    '<text x="' + (AXE0 - 8) + '" y="' + (pxY(1, SIN_Y0, SIN_Y1) + 4) + '" font-size="11" fill="#414f5c" text-anchor="end">1</text>' +
+    '<text x="' + (AXE0 - 8) + '" y="' + (pxY(-1, SIN_Y0, SIN_Y1) + 4) + '" font-size="11" fill="#414f5c" text-anchor="end">−1</text>' +
+    '<text x="' + (AXE0 - 8) + '" y="' + ((SIN_Y0 + SIN_Y1) / 2 + 14) + '" font-size="11" fill="#414f5c" text-anchor="end">O</text>';
+
+  function chemin(f, top, bot, jusqua) {
+    let d = '', premier = true;
+    for (let t = XMIN; t <= jusqua + 1e-9; t += (XMAX - XMIN) / 480) {
+      const X = pxX(t), Y = pxY(f(t), top, bot);
+      d += (premier ? 'M ' : ' L ') + X.toFixed(1) + ' ' + Y.toFixed(1);
+      premier = false;
+    }
+    return d;
+  }
+
+  function maj() {
+    const x = parseFloat(range.value);
+    const c = Math.cos(x), s = Math.sin(x);
+    const mx = CX + R * c, my = CY - R * s;
+
+    M.setAttribute('cx', mx); M.setAttribute('cy', my);
+    rayon.setAttribute('x2', mx); rayon.setAttribute('y2', my);
+    segCos.setAttribute('x1', CX); segCos.setAttribute('y1', CY);
+    segCos.setAttribute('x2', mx); segCos.setAttribute('y2', CY);
+    segSin.setAttribute('x1', CX); segSin.setAttribute('y1', CY);
+    segSin.setAttribute('x2', CX); segSin.setAttribute('y2', my);
+    tx.setAttribute('x1', mx); tx.setAttribute('y1', my); tx.setAttribute('x2', mx); tx.setAttribute('y2', CY);
+    ty.setAttribute('x1', mx); ty.setAttribute('y1', my); ty.setAttribute('x2', CX); ty.setAttribute('y2', my);
+
+    // angle en O
+    const rAng = 40;
+    if (Math.abs(x) < 0.03) {
+      ang.setAttribute('d', '');
+    } else {
+      const p2x = CX + rAng * Math.cos(x), p2y = CY - rAng * Math.sin(x);
+      ang.setAttribute('d', 'M ' + (CX + rAng) + ' ' + CY + ' A ' + rAng + ' ' + rAng + ' 0 ' +
+        (Math.abs(x) > PI ? 1 : 0) + ' ' + (x >= 0 ? 0 : 1) + ' ' + p2x.toFixed(1) + ' ' + p2y.toFixed(1));
+    }
+    labAng.setAttribute('x', (CX + (rAng + 15) * Math.cos(x / 2)).toFixed(1));
+    labAng.setAttribute('y', (CY - (rAng + 15) * Math.sin(x / 2) + 5).toFixed(1));
+
+    labCos.setAttribute('x', (CX + mx) / 2);
+    labCos.setAttribute('y', CY + (s >= 0 ? 22 : -10));
+    labSin.setAttribute('x', CX + (c >= 0 ? -30 : 30));
+    labSin.setAttribute('y', (CY + my) / 2 + 5);
+
+    // courbes tracées jusqu'à x
+    const xTrace = Math.max(XMIN, Math.min(XMAX, x));
+    courbeCos.setAttribute('d', xTrace > XMIN + 0.01 ? chemin(Math.cos, COS_Y0, COS_Y1, xTrace) : '');
+    courbeSin.setAttribute('d', xTrace > XMIN + 0.01 ? chemin(Math.sin, SIN_Y0, SIN_Y1, xTrace) : '');
+
+    const X = pxX(x);
+    ptCos.setAttribute('cx', X); ptCos.setAttribute('cy', pxY(c, COS_Y0, COS_Y1));
+    ptSin.setAttribute('cx', X); ptSin.setAttribute('cy', pxY(s, SIN_Y0, SIN_Y1));
+    curCos.setAttribute('x1', X); curCos.setAttribute('y1', COS_Y0);
+    curCos.setAttribute('x2', X); curCos.setAttribute('y2', COS_Y1);
+    curSin.setAttribute('x1', X); curSin.setAttribute('y1', SIN_Y0);
+    curSin.setAttribute('x2', X); curSin.setAttribute('y2', SIN_Y1);
+
+    outX.textContent = dec(x);
+    outFrac.textContent = exact(x);
+    outCos.textContent = dec(c);
+    outSin.textContent = dec(s);
+
+    note.textContent = (x >= XMAX - 0.01)
+      ? 'x = 4π : les courbes sont entièrement tracées sur un tour et demi de part et d’autre de O.'
+      : 'La courbe du cosinus (en haut) et celle du sinus (en bas) se complètent au fil du déplacement du curseur.';
+  }
+
+  range.addEventListener('input', maj);
+  const btn = el('cc-play');
+  let anim = null;
+  btn.addEventListener('click', () => {
+    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Tracer les courbes'; return; }
+    btn.textContent = 'Arrêter';
+    let x = XMIN;
+    range.value = x; maj();
+    anim = setInterval(() => {
+      x = Math.min(XMAX, x + 0.12);
+      range.value = x; maj();
+      if (x >= XMAX) { clearInterval(anim); anim = null; btn.textContent = 'Tracer les courbes'; }
+    }, 45);
+  });
+
+  maj();
+})();
+</script>
+
+<h3 id="s1-1"><span class="num-section">I.1</span> Définition</h3>
+<p>Si l'on considère les fonctions définies sur $ℝ$ par :</p>
 <ul><li>$f(x)=\cos(x)$ : la fonction <strong>cosinus</strong> ;</li><li>$g(x)=\sin(x)$ : la fonction <strong>sinus</strong>.</li></ul>
-<figure class="figure-cours"><img src="img/terminale-spe-ch12-fig01.png" alt="figure 1 du cours"></figure>
+
 <p><strong>Représentation graphique de la fonction cosinus</strong></p>
 <figure class="figure-cours"><img src="img/terminale-spe-ch12-fig02.png" alt="figure 2 du cours"></figure>
 <p><strong>Représentation graphique de la fonction sinus</strong></p>
 <figure class="figure-cours"><img src="img/terminale-spe-ch12-fig03.png" alt="figure 3 du cours"></figure>
-<h3><span class="num-section">I.2</span> Périodicité</h3>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction périodique</span><div class="boite-corps"><p>Soit $f$ une fonction définie sur $\R$. S'il existe un nombre réel $T$ tel que, pour tout réel $t$, on ait $f(t+T)=f(t)$, on dira que $f$ est <strong>périodique de période</strong> $T$.</p></div></section>
+<h3 id="s1-2"><span class="num-section">I.2</span> Périodicité</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction périodique</span><div class="boite-corps"><p>Soit $f$ une fonction définie sur $ℝ$. S'il existe un nombre réel $T$ tel que, pour tout réel $t$, on ait $f(t+T)=f(t)$, on dira que $f$ est <strong>périodique de période</strong> $T$.</p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Période de $2\pi$</span><div class="boite-corps"><p>Pour tout réel $x$ :</p>
 <div class="maths">\[
 \cos(x+2k\pi)=\cos(x)
 \qquad\text{et}\qquad
 \sin(x+2k\pi)=\sin(x) .
 \]</div></div></section>
-<p>On dit alors que les fonctions sinus et cosinus sont périodiques de période $2\pi$, ou <strong>$2\pi$-périodiques</strong>. Il suffit donc d'étudier les fonctions cosinus et sinus non pas sur $\R$ mais sur l'intervalle $[-\pi\,;\pi]$, qui correspond à la période de la fonction.</p>
+<p>On dit alors que les fonctions sinus et cosinus sont périodiques de période $2\pi$, ou <strong>$2\pi$-périodiques</strong>. Il suffit donc d'étudier les fonctions cosinus et sinus non pas sur $ℝ$ mais sur l'intervalle $[-\pi\,;\pi]$, qui correspond à la période de la fonction.</p>
 <p><strong>Interprétation graphique :</strong> soit une fonction $f$ périodique de période $2\pi$ et $\mathcal{C}$ sa courbe représentative dans le repère orthogonal $(O\,;I\,,J)$.</p>
 <p>Comme $f(x)=f(x+2\pi)$, les points $M$ et $M'$ de la courbe $\mathcal{C}$ d'abscisses respectives $x$ et $x+2\pi$ ont même ordonnée : donc $M'$ est l'image de $M$ par la translation de vecteur $2\pi\times\OI$.</p>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Invariance par translation</span><div class="boite-corps"><p>Les courbes représentatives des fonctions sinus et cosinus sont invariantes par translation de vecteur $2\pi\times\OI$.</p></div></section>
-<h3><span class="num-section">I.3</span> Parité</h3>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction paire, fonction impaire</span><div class="boite-corps"><p>Soit $f$ une fonction définie sur $\R$ :</p>
+<h3 id="s1-3"><span class="num-section">I.3</span> Parité</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction paire, fonction impaire</span><div class="boite-corps"><p>Soit $f$ une fonction définie sur $ℝ$ :</p>
 <ul><li>si, pour tout réel $t$, $f(-t)=f(t)$, on dira que $f$ est <strong>paire</strong> ;</li><li>si, pour tout réel $t$, $f(-t)=-f(t)$, on dira que $f$ est <strong>impaire</strong>.</li></ul></div></section>
 <p>Pour tout réel $x$ : $\cos(-x)=\cos(x)$ — on dit alors que la <strong>fonction cosinus est paire</strong>. La courbe représentative de $\cos(x)$ est symétrique par rapport à l'axe des ordonnées $(OJ)$.</p>
 <p>En effet, les points $M$ et $M'$ d'abscisses respectives $x$ et $-x$ ont même ordonnée.</p>
 <p>Pour tout réel $x$ : $\sin(-x)=-\sin(x)$ — on dit alors que la <strong>fonction sinus est impaire</strong>. Les points $M$ et $M'$ d'abscisses respectives $x$ et $-x$ ont des ordonnées opposées. La courbe représentative de sinus présente donc une <strong>symétrie centrale</strong> par rapport à l'origine.</p>
 <p>En utilisant les propriétés de parité, on peut réduire l'étude de cosinus et sinus à $[0\,;\pi]$.</p>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Symétries des deux courbes</span><div class="boite-corps"><ol><li>La courbe représentative de la fonction cosinus est symétrique par rapport à l'axe des ordonnées du repère.</li><li>La courbe représentative de la fonction sinus est symétrique par rapport à l'origine du repère.</li></ol></div></section>
-<h3><span class="num-section">I.4</span> Sens de variation</h3>
+<h3 id="s1-4"><span class="num-section">I.4</span> Sens de variation</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Dérivées de cosinus et de sinus</span><div class="boite-corps"><ol><li>La fonction dérivée de $f(x)=\cos(x)$ est la fonction $f'(x)=-\sin(x)$.</li><li>La fonction dérivée de $f(x)=\sin(x)$ est la fonction $f'(x)=\cos(x)$.</li></ol></div></section>
 <figure class="figure-cours"><img src="img/terminale-spe-ch12-fig04.png" alt="figure 4 du cours"></figure>
 <figure class="figure-cours"><img src="img/terminale-spe-ch12-fig05.png" alt="figure 5 du cours"></figure>
-<h3><span class="num-section">I.5</span> Représentation graphique</h3>
-<p>Pour obtenir les représentations graphiques respectives des fonctions cosinus et sinus sur $\R$ :</p>
-<ul><li>on trace d'abord leurs représentations graphiques respectives sur $[0\,;\pi]$, en plaçant notamment les points d'intersection avec l'axe des abscisses, ceux correspondant aux extrema et ceux correspondant aux valeurs aux bornes $0$ et $\pi$ ;</li><li>on complète sur $[-\pi\,;0]$ par symétrie : une symétrie axiale d'axe $(OJ)$ pour la fonction cosinus, et une symétrie centrale de centre $O$ pour la fonction sinus ;</li><li>on complète enfin sur $\R$ en utilisant l'invariance des courbes par translation de vecteur $2\pi\times\OI$.</li></ul>
+<h3 id="s1-5"><span class="num-section">I.5</span> Représentation graphique</h3>
+<p>Pour obtenir les représentations graphiques respectives des fonctions cosinus et sinus sur $ℝ$ :</p>
+<ul><li>on trace d'abord leurs représentations graphiques respectives sur $[0\,;\pi]$, en plaçant notamment les points d'intersection avec l'axe des abscisses, ceux correspondant aux extrema et ceux correspondant aux valeurs aux bornes $0$ et $\pi$ ;</li><li>on complète sur $[-\pi\,;0]$ par symétrie : une symétrie axiale d'axe $(OJ)$ pour la fonction cosinus, et une symétrie centrale de centre $O$ pour la fonction sinus ;</li><li>on complète enfin sur $ℝ$ en utilisant l'invariance des courbes par translation de vecteur $2\pi\times\OI$.</li></ul>
 <h2 id="s2"><span class="num-section">II.</span> Étude de fonction trigonométrique</h2>
-<h3><span class="num-section">II.1</span> Limite en $0$</h3>
+<h3 id="s2-1"><span class="num-section">II.1</span> Limite en $0$</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Limites en $0$</span><div class="boite-corps"><div class="maths">\[
 \lim_{x\to 0}\frac{\sin(x)}{x}=1
 \qquad\qquad
@@ -130,14 +356,14 @@
 <div class="maths">\[
 \lim_{x\to 0}\frac{\cos(x)-1}{x}=\cos'(0)=-\sin(0)=0 .
 \]</div></div></section>
-<h3><span class="num-section">II.2</span> Dérivée de la composée</h3>
+<h3 id="s2-2"><span class="num-section">II.2</span> Dérivée de la composée</h3>
 <div class="maths">\[
 \cos'(u)=-u'\times\sin(u)
 \qquad\text{et}\qquad
 \sin'(u)=u'\cos(u) .
 \]</div>
-<h3><span class="num-section">II.3</span> Étude de fonction</h3>
-<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Étude de $f(x)=\dfrac{2}{3+\cos(x)}$</span><div class="boite-corps"><p>$f$ est la fonction définie sur $\R$ par</p>
+<h3 id="s2-3"><span class="num-section">II.3</span> Étude de fonction</h3>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Étude de $f(x)=\dfrac{2}{3+\cos(x)}$</span><div class="boite-corps"><p>$f$ est la fonction définie sur $ℝ$ par</p>
 <div class="maths">\[
 f(x)=\frac{2}{3+\cos(x)} .
 \]</div>
@@ -145,5 +371,25 @@ f(x)=\frac{2}{3+\cos(x)} .
   <p style="margin-top:2.5rem"><a href="../index.html#terminale-spe">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>

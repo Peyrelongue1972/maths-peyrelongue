@@ -11,7 +11,7 @@
     options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
   };
 </script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
 <style>
 .cours{max-width:900px;margin:0 auto;padding:1.2rem 1.3rem 3.5rem}
 .cours h1{font-size:1.75rem;margin:.4rem 0 .2rem}
@@ -107,7 +107,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 \]</div>
 <p><strong>Notation mathématique :</strong></p>
 <div class="maths">\[
-\forall M\in\R,\quad \exists A,\ \forall x&gt;A,\ f(x)&gt;M .
+\forall M\inℝ,\quad \exists A,\ \forall x&gt;A,\ f(x)&gt;M .
 \]</div></div></section>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Limite $-\infty$ en $+\infty$</span><div class="boite-corps"><p>On dit que la fonction $f$ admet pour <strong>limite $-\infty$ en $+\infty$</strong> si, pour tout nombre $M$ réel aussi négatif soit-il, il existe une valeur de $A$ telle que, pour $x$ supérieur à $A$, on aura $f(x)&lt;M$, et on note</p>
 <div class="maths">\[
@@ -115,7 +115,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 \]</div>
 <p><strong>Notation mathématique :</strong></p>
 <div class="maths">\[
-\forall M\in\R,\quad \exists A,\ \forall x&gt;A,\ f(x)&lt;M .
+\forall M\inℝ,\quad \exists A,\ \forall x&gt;A,\ f(x)&lt;M .
 \]</div></div></section>
 <figure class="figure-cours"><img src="img/terminale-spe-ch05-fig03.png" alt="figure 3 du cours"></figure>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Limite infinie en $+\infty$</span><div class="boite-corps"><p>La fonction définie par $f(x)=x^{2}$ a pour limite $+\infty$ lorsque $x$ tend vers $+\infty$.</p>
@@ -138,7 +138,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 \limx{A}f(x)=-\infty .
 \]</div></div></section>
 <p><strong>Remarque.</strong>  Certaines fonctions admettent des limites différentes en un réel $A$ selon que $x&gt;A$ ou $x&lt;A$.</p>
-<p>Considérons la fonction inverse définie sur $\R^{*}$ par $f(x)=\dfrac{1}{x}$.</p>
+<p>Considérons la fonction inverse définie sur $ℝ^{*}$ par $f(x)=\dfrac{1}{x}$.</p>
 <ul><li>Si $x&lt;0$ : lorsque $x$ tend vers $0$, $f(x)$ tend vers $-\infty$ et on note $\lim\limits_{\substack{x\to 0\\ x&lt;0}}f(x)=-\infty$ ou $\lim\limits_{x\to 0^{-}}f(x)=-\infty$.</li><li>Si $x&gt;0$ : lorsque $x$ tend vers $0$, $f(x)$ tend vers $+\infty$ et on note $\lim\limits_{\substack{x\to 0\\ x&gt;0}}f(x)=+\infty$ ou $\lim\limits_{x\to 0^{+}}f(x)=+\infty$.</li></ul>
 <p>On parle de <strong>limite à gauche de $0$</strong> et de <strong>limite à droite de $0$</strong>.</p>
 <figure class="figure-cours"><img src="img/terminale-spe-ch05-fig05.png" alt="figure 5 du cours"></figure>
@@ -154,7 +154,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 \]</div></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriétés (admises)</span><div class="boite-corps"><p>Soit $a$ un réel.</p>
 <ul><li>Si $a\geqslant 0$, $\limx{a}\sqrt{x}=\sqrt{a}$.</li><li>Si $P$ est un polynôme, alors $\limx{a}P(x)=P(a)$.</li><li>Si $F$ est une fonction rationnelle (quotient de deux polynômes) définie en $a$, alors $\limx{a}F(x)=F(a)$.</li><li>$\limx{a}\cos(x)=\cos(a)$ et $\limx{a}\sin(x)=\sin(a)$.</li><li>$\limx{a}\e^{x}=\e^{a}$.</li></ul></div></section>
-<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Lecture d'un tableau de variations</span><div class="boite-corps"><p>Soit $f$ une fonction définie et dérivable sur $\R\setminus\{-1\}$ dont on donne le tableau de variations ci-dessous.</p>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Lecture d'un tableau de variations</span><div class="boite-corps"><p>Soit $f$ une fonction définie et dérivable sur $ℝ\setminus\{-1\}$ dont on donne le tableau de variations ci-dessous.</p>
 <ol><li>Donner les limites de $f$ en $+\infty$, $-\infty$ et $-1$.</li><li>Préciser les asymptotes.</li><li>Tracer une allure de $\mathcal{C}_{f}$.</li></ol></div></section>
 <figure class="figure-cours"><img src="img/terminale-spe-ch05-fig06.png" alt="figure 6 du cours"></figure>
 <p><strong>Correction.</strong></p>
@@ -322,10 +322,10 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
         \forall M,\ \exists A,\ x\geqslant A,\ f(x)\leqslant M
         \iff \limx{+\infty}f(x)=-\infty .
         \]</div></li></ul></div></section>
-<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Inégalité de convexité</span><div class="boite-corps"><p>Pour tout $x\in\R$, $\e^{x}\geqslant x+1$ (inégalité de convexité).</p>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Inégalité de convexité</span><div class="boite-corps"><p>Pour tout $x\inℝ$, $\e^{x}\geqslant x+1$ (inégalité de convexité).</p>
 <p>En déduire la limite $\displaystyle\limx{+\infty}\e^{x}$.</p></div></section>
 <p><strong>Correction.</strong></p>
-<ul><li>$\limx{+\infty}x+1=+\infty$ ;</li><li>$\forall x\in\R$, $\e^{x}\geqslant x+1$ ;</li></ul>
+<ul><li>$\limx{+\infty}x+1=+\infty$ ;</li><li>$\forall x\inℝ$, $\e^{x}\geqslant x+1$ ;</li></ul>
 <p>d'après le théorème de comparaison,</p>
 <div class="maths">\[
 \limx{+\infty}\e^{x}=+\infty .
@@ -366,13 +366,13 @@ g(x)-\ell\leqslant f(x)-\ell\leqslant h(x)-\ell .
 \]</div></div></section>
 <section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Limite de $\dfrac{\sin x}{x}$</span><div class="boite-corps"><p>Calculer $\displaystyle\limx{+\infty}\frac{\sin(x)}{x}$.</p></div></section>
 <p><strong>Correction.</strong></p>
-<ul><li>Pour tout $x\in\R^{++}$, $-1\leqslant\sin(x)\leqslant 1$, donc $-\dfrac{1}{x}\leqslant\dfrac{\sin(x)}{x}\leqslant\dfrac{1}{x}$ (car $x&gt;0$).</li><li>$\limx{+\infty}-\dfrac{1}{x}=0$ et $\limx{+\infty}\dfrac{1}{x}=0$.</li></ul>
+<ul><li>Pour tout $x\inℝ^{++}$, $-1\leqslant\sin(x)\leqslant 1$, donc $-\dfrac{1}{x}\leqslant\dfrac{\sin(x)}{x}\leqslant\dfrac{1}{x}$ (car $x&gt;0$).</li><li>$\limx{+\infty}-\dfrac{1}{x}=0$ et $\limx{+\infty}\dfrac{1}{x}=0$.</li></ul>
 <p>D'après le théorème des gendarmes,</p>
 <div class="maths">\[
 \limx{+\infty}\frac{\sin(x)}{x}=0 .
 \]</div>
 <h3 id="s4-3"><span class="num-section">IV.3</span> Théorème de croissance comparée</h3>
-<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Croissance comparée</span><div class="boite-corps"><p>Pour tout $n\in\N$,</p>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Croissance comparée</span><div class="boite-corps"><p>Pour tout $n\inℕ$,</p>
 <div class="maths">\[
 \limx{+\infty}\frac{\e^{x}}{x^{n}}=+\infty
 \qquad\text{et}\qquad
@@ -395,7 +395,7 @@ g(x)-\ell\leqslant f(x)-\ell\leqslant h(x)-\ell .
 <ul><li>$f$ est <strong>continue en $a$</strong> lorsque $f$ admet une limite en $a$ et que cette limite est $f(a)$.</li><li>$f$ est <strong>continue sur un intervalle $I$</strong> lorsqu'elle est continue en $a$ pour tout $a\in I$.</li></ul></div></section>
 <section class="boite boite-meth"><span class="boite-titre">Méthode</span> <span class="boite-sous-titre">Méthode d'étude de limite de $f$ en $a$.</span><div class="boite-corps"><p>Pour étudier la continuité en $a$ d'une fonction $f$ :</p>
 <ol><li>on calcule la limite de $f$ en $a$ pour $x&lt;a$ ;</li><li>on calcule la limite de $f$ en $a$ pour $x&gt;a$ ;</li><li>on compare les valeurs obtenues à $f(a)$ : si $\lim\limits_{\substack{x\to a\\ x&lt;a}}f(x) =\lim\limits_{\substack{x\to a\\ x&gt;a}}f(x)=f(a)$, alors $f$ est continue en $a$.</li></ol></div></section>
-<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Fonction discontinue</span><div class="boite-corps"><p>La fonction $f$ définie sur $\R$ par</p>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Fonction discontinue</span><div class="boite-corps"><p>La fonction $f$ définie sur $ℝ$ par</p>
 <div class="maths">\[
 \begin{cases}
 x^{2} & \text{si } x&lt;2\\
@@ -410,7 +410,7 @@ x^{2} & \text{si } x&gt;2
 \quad\text{mais}\quad f(2)=3 .
 \]</div>
 <p>Donc $f$ n'est pas continue en $2$.</p></div></section>
-<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Fonction continue</span><div class="boite-corps"><p>La fonction $f$ définie sur $\R$ par</p>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Fonction continue</span><div class="boite-corps"><p>La fonction $f$ définie sur $ℝ$ par</p>
 <div class="maths">\[
 \begin{cases}
 x+6 & \text{si } x\leqslant 3\\
@@ -436,7 +436,7 @@ f(x)-f(a)=\frac{f(x)-f(a)}{x-a}\,(x-a).
 <p>Par produit, $\limx{a}\dfrac{f(x)-f(a)}{x-a}\,(x-a)=0$, donc $\limx{a}f(x)=f(a)$.</p>
 <p><strong>Conclusion.</strong>  Quel que soit $a\in I$, $f$ est continue en $a$, donc $f$ est continue sur $I$.</p></div></section>
 <p><strong>Remarque.</strong>  La réciproque est fausse : $f(x)=|x|$ est continue en $0$ mais n'est pas dérivable en $0$.</p>
-<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Opérations sur les fonctions continues</span><div class="boite-corps"><ol><li>Les fonctions de référence (polynômes, valeur absolue, exponentielle, racine carrée, fonction inverse, fonction logarithme et fonction trigonométrique) sont continues sur leur intervalle de définition.</li><li>La somme et le produit de fonctions continues sur un intervalle $I$ sont continus sur cet intervalle.</li><li>Si $f$ et $g$ sont continues sur $I$ et si $g$ ne s'annule pas sur $I$, alors le quotient $\dfrac{f}{g}$ est continu sur $I$.</li><li>Si $f:I\to J$ et $g:J\to\R$ sont continues, alors $g\circ f$ est continue sur $I$.</li></ol></div></section>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Opérations sur les fonctions continues</span><div class="boite-corps"><ol><li>Les fonctions de référence (polynômes, valeur absolue, exponentielle, racine carrée, fonction inverse, fonction logarithme et fonction trigonométrique) sont continues sur leur intervalle de définition.</li><li>La somme et le produit de fonctions continues sur un intervalle $I$ sont continus sur cet intervalle.</li><li>Si $f$ et $g$ sont continues sur $I$ et si $g$ ne s'annule pas sur $I$, alors le quotient $\dfrac{f}{g}$ est continu sur $I$.</li><li>Si $f:I\to J$ et $g:J\toℝ$ sont continues, alors $g\circ f$ est continue sur $I$.</li></ol></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>les limites.</p>
 <p>Soient $a\in I$ ; si $\limx{a}f(x)=f(a)$ et $\limx{a}g(x)=g(a)$, alors</p>
 <div class="maths">\[
@@ -452,10 +452,189 @@ f(x)-f(a)=\frac{f(x)-f(a)}{x-a}\,(x-a).
 <p><strong>Application.</strong>  Soit $f$ la fonction définie sur $[0\,;+\infty[$ par $f(x)=x^{3}+2x+\sqrt{x}$.</p>
 <p>$f$ est une somme de fonctions continues sur $[0\,;+\infty[$ : elle est donc continue sur $[0\,;+\infty[$.</p>
 <h2 id="s6"><span class="num-section">VI.</span> Théorème des valeurs intermédiaires</h2>
-<h3 id="s6-1"><span class="num-section">VI.1</span> Cas général</h3>
+<h3 id="s6-1"><span class="num-section">VI.1</span> Cas général</h3><section class="applet" id="applet-tvi">
+  <h3>Animation — le théorème des valeurs intermédiaires</h3>
+  <p class="applet-consigne">
+    On étudie $f(x)=(x+1)(x-1)(x-3)$, continue sur $\mathbb{R}$. Sur un intervalle donné, pour toute valeur $k$
+    comprise entre les valeurs de $f$ aux bornes, l'équation $f(x)=k$ a <strong>au moins une</strong> solution.
+    Faites varier $k$ et changez d'intervalle : le TVI garantit l'existence, pas le nombre de solutions.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="tv-svg" viewBox="0 0 560 380" role="img" aria-label="Théorème des valeurs intermédiaires">
+      <defs><clipPath id="tv-clip"><rect x="58" y="18" width="466" height="292"/></clipPath></defs>
+      <g id="tv-grid"></g>
+      <g clip-path="url(#tv-clip)">
+        <rect id="tv-domaine" x="0" y="18" width="0" height="292" fill="#f3f8fc"/>
+        <line id="tv-k" x1="58" y1="0" x2="524" y2="0" stroke="#1f8a4c" stroke-width="2" stroke-dasharray="8 5"/>
+        <polyline id="tv-courbe" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
+        <g id="tv-solutions"></g>
+      </g>
+      <g id="tv-axes"></g>
+      <g id="tv-labels"></g>
+      <text id="tv-lab-k" font-size="15" font-style="italic" font-weight="700" fill="#14663a" text-anchor="end">k</text>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="applet-choix">
+        <span>Intervalle :</span>
+        <button id="tv-mono" type="button" class="applet-btn petit actif">[0 ; 2]</button>
+        <button id="tv-nonmono" type="button" class="applet-btn petit">[−1,5 ; 3,5]</button>
+      </div>
+      <label>Valeur de k : <output id="tv-k-val">2,00</output>
+        <input id="tv-k-range" type="range" min="-4" max="4" step="0.02" value="2">
+      </label>
+      <button id="tv-play" type="button" class="applet-btn">Faire varier k</button>
+      <dl class="applet-lecture">
+        <dt>Nombre de solutions de f(x) = k</dt>
+        <dd id="tv-nb">1</dd>
+        <dt>Solution(s) approchée(s)</dt>
+        <dd id="tv-sol">2,00</dd>
+      </dl>
+      <p class="applet-note" id="tv-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#tv-svg{flex:0 0 470px;max-width:470px;width:470px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:215px;font-size:.9rem}
+.applet-choix{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:.7rem;color:#1b2733}
+.applet-btn.petit{font-size:.78rem;padding:.3rem .5rem;margin:0}
+.applet-btn.petit.actif{background:#0b5678;box-shadow:0 0 0 2px #9fc3d8 inset}
+@media (max-width:840px){
+  .applet-corps{flex-wrap:wrap}
+  #tv-svg{flex:1 1 auto;width:100%;max-width:100%}
+}
+</style>
+
+<script>
+(function () {
+  const L = 58, T = 18, W = 466, H = 292;
+  const X0 = -1.9, X1 = 3.9, Y0 = -4.4, Y1 = 4.4;   // fenêtre fixe couvrant les deux intervalles
+  const el = id => document.getElementById(id);
+  const dec = v => v.toFixed(2).replace('.', ',');
+
+  const f = x => (x + 1) * (x - 1) * (x - 3);
+  const px = x => L + (x - X0) / (X1 - X0) * W;
+  const py = y => T + H - (y - Y0) / (Y1 - Y0) * H;
+
+  let mono = true;                       // intervalle [0 ; 2] ou [-1,5 ; 3,5]
+  const borneA = () => (mono ? 0 : -1.5);
+  const borneB = () => (mono ? 2 : 3.5);
+
+  const range = el('tv-k-range');
+  const outK = el('tv-k-val'), outNb = el('tv-nb'), outSol = el('tv-sol'), note = el('tv-note');
+  const ligneK = el('tv-k'), courbe = el('tv-courbe'), gSol = el('tv-solutions'), labK = el('tv-lab-k'), dom = el('tv-domaine');
+
+  let g = '';
+  for (let x = -1.5; x <= 3.5; x += 0.5) g += '<line x1="' + px(x) + '" y1="' + T + '" x2="' + px(x) + '" y2="' + (T + H) + '" stroke="#f2f6fa"/>';
+  for (let y = -4; y <= 4; y += 1) g += '<line x1="' + L + '" y1="' + py(y) + '" x2="' + (L + W) + '" y2="' + py(y) + '" stroke="#f2f6fa"/>';
+  el('tv-grid').innerHTML = g;
+
+  el('tv-axes').innerHTML =
+    '<line x1="' + L + '" y1="' + py(0) + '" x2="' + (L + W) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<line x1="' + px(0) + '" y1="' + (T + H) + '" x2="' + px(0) + '" y2="' + (T - 6) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<text x="' + (L + W) + '" y="' + (py(0) - 10) + '" font-size="13" font-style="italic" fill="#33475b" text-anchor="end">x</text>' +
+    '<text x="' + (px(0) + 8) + '" y="' + (T - 2) + '" font-size="12" font-style="italic" fill="#33475b">y</text>';
+  let lab = '';
+  for (let x = -1; x <= 3; x++) lab += '<text x="' + px(x) + '" y="' + (py(0) + 17) + '" font-size="11" fill="#414f5c" text-anchor="middle">' + x + '</text>';
+  for (let y = -4; y <= 4; y += 2) lab += '<text x="' + (px(0) - 7) + '" y="' + (py(y) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + y + '</text>';
+  el('tv-labels').innerHTML = lab;
+
+  function trace() {
+    const pts = [];
+    for (let i = 0; i <= 300; i++) {
+      const x = X0 + (X1 - X0) * i / 300;
+      pts.push(px(x).toFixed(1) + ',' + Math.max(T - 10, Math.min(T + H + 10, py(f(x)))).toFixed(1));
+    }
+    courbe.setAttribute('points', pts.join(' '));
+  }
+
+  function solutions(k, a, b) {
+    const res = [], pas = 0.0002;
+    let prevX = a, prevD = f(a) - k;
+    for (let x = a + pas; x <= b + 1e-12; x += pas) {
+      const d = f(x) - k;
+      if (prevD === 0) { res.push(prevX); }
+      if (prevD * d < 0) {
+        // dichotomie de raffinement sur [prevX, x]
+        let lo = prevX, hi = x, dlo = prevD;
+        for (let i = 0; i < 60; i++) {
+          const mid = (lo + hi) / 2, dm = f(mid) - k;
+          if (dlo * dm < 0) { hi = mid; } else { lo = mid; dlo = dm; }
+        }
+        res.push((lo + hi) / 2);
+      }
+      prevX = x; prevD = d;
+    }
+    // fusion des doublons éventuels
+    const uniq = [];
+    res.forEach(r => { if (!uniq.some(u => Math.abs(u - r) < 1e-6)) uniq.push(r); });
+    return uniq.sort((p, q) => p - q);
+  }
+
+  function maj() {
+    const k = parseFloat(range.value);
+    const a = borneA(), b = borneB();
+    trace();
+
+    dom.setAttribute('x', px(a));
+    dom.setAttribute('width', Math.max(1, px(b) - px(a)));
+    ligneK.setAttribute('y1', py(k)); ligneK.setAttribute('y2', py(k));
+    labK.setAttribute('x', L - 8); labK.setAttribute('y', py(k) + 5);
+
+    const sols = solutions(k, a, b);
+    let html = '';
+    const noms = ['α₁', 'α₂', 'α₃', 'α₄'];
+    sols.forEach((x0, i) => {
+      html += '<line x1="' + px(x0) + '" y1="' + py(k) + '" x2="' + px(x0) + '" y2="' + py(0) + '" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="4 4"/>';
+      html += '<circle cx="' + px(x0) + '" cy="' + py(k) + '" r="6" fill="#c0392b"/>';
+      const dessus = f(x0) > 0;
+      html += '<text x="' + (px(x0) + 9) + '" y="' + (py(k) + (dessus ? -10 : 20)) + '" font-size="12" font-weight="700" fill="#a92e22">' +
+        (noms[i] || 'α' + (i + 1)) + '</text>';
+    });
+    gSol.innerHTML = html;
+
+    outK.textContent = dec(k);
+    outNb.textContent = sols.length;
+    outSol.textContent = sols.length ? sols.map(x0 => dec(x0)).join(' ; ') : 'aucune';
+    note.textContent = sols.length === 0
+      ? 'Aucune solution : k est hors des valeurs prises par f sur cet intervalle.'
+      : (sols.length === 1
+        ? 'Une seule solution : le TVI donne l’existence, et f est strictement monotone sur cet intervalle, d’où l’unicité.'
+        : sols.length + ' solutions : le TVI garantit seulement l’existence — f n’est pas monotone sur tout l’intervalle.');
+  }
+
+  el('tv-mono').addEventListener('click', () => {
+    mono = true; el('tv-mono').classList.add('actif'); el('tv-nonmono').classList.remove('actif'); maj();
+  });
+  el('tv-nonmono').addEventListener('click', () => {
+    mono = false; el('tv-nonmono').classList.add('actif'); el('tv-mono').classList.remove('actif'); maj();
+  });
+  range.addEventListener('input', maj);
+
+  const btn = el('tv-play');
+  let anim = null;
+  btn.addEventListener('click', () => {
+    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Faire varier k'; return; }
+    btn.textContent = 'Arrêter';
+    let k = -4, sens = 1; range.value = k; maj();
+    anim = setInterval(() => {
+      k += sens * 0.05;
+      if (k >= 4) { k = 4; sens = -1; }
+      if (k <= -4) { k = -4; sens = 1; }
+      range.value = k; maj();
+    }, 70);
+  });
+
+  maj();
+})();
+</script>
+
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Théorème des valeurs intermédiaires</span><div class="boite-corps"><p>Si $f$ est continue sur $[a\,;b]$, alors, pour tout réel $k$ compris entre $f(a)$ et $f(b)$, l'équation $f(x)=k$ admet <strong>au moins</strong> une solution dans $[a\,;b]$.</p>
 <p>Autrement dit, tout réel $k$ compris entre $f(a)$ et $f(b)$ admet <strong>au moins</strong> un antécédent par $f$ dans $[a\,;b]$.</p></div></section>
-<figure class="figure-cours"><img src="img/terminale-spe-ch05-fig08.png" alt="figure 8 du cours"></figure>
 <section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Solution de $\e^{x}=2$</span><div class="boite-corps"><p>Soit $f(x)=\e^{x}$ : montrer que $f(x)=2$ admet une solution dans $[0\,;1]$.</p></div></section>
 <p><strong>Correction.</strong></p>
 <ul><li>$f$ est continue ;</li><li>$f(0)=1$ et $f(1)=\e\approx 2{,}7$ : $2$ est une valeur intermédiaire.</li></ul>
@@ -463,15 +642,154 @@ f(x)-f(a)=\frac{f(x)-f(a)}{x-a}\,(x-a).
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Cas du changement de signe</span><div class="boite-corps"><p>Si $f$ est continue sur $[a\,;b]$ et $f(a)\times f(b)\leqslant 0$, l'équation $f(x)=0$ admet <strong>au moins</strong> une solution dans $[a\,;b]$.</p></div></section>
 <h3 id="s6-2"><span class="num-section">VI.2</span> Fonctions strictement monotones</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Corollaire du TVI</span><div class="boite-corps"><p>Si $f$ est continue et <strong>strictement monotone</strong> sur $[a\,;b]$, alors, pour tout réel $k$ compris entre $f(a)$ et $f(b)$, l'équation $f(x)=k$ admet <strong>une unique</strong> solution dans $[a\,;b]$.</p></div></section>
-<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Nombre de solutions de $f(x)=10$</span><div class="boite-corps"><p>Soit $f(x)=x^{3}-3x^{2}-1$ la fonction définie sur $\R$. Quel est le nombre de solutions de l'équation $f(x)=10$ sur $\R$ ?</p></div></section>
-<p><strong>Solution.</strong>  $f$ est une fonction polynôme : elle est donc définie, continue et dérivable sur $\R$.</p>
-<p>Pour tout $x\in\R$, $f'(x)=3x^{2}-6x=3x(x-2)$.</p>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Nombre de solutions de $f(x)=10$</span><div class="boite-corps"><p>Soit $f(x)=x^{3}-3x^{2}-1$ la fonction définie sur $ℝ$. Quel est le nombre de solutions de l'équation $f(x)=10$ sur $ℝ$ ?</p></div></section>
+<p><strong>Solution.</strong>  $f$ est une fonction polynôme : elle est donc définie, continue et dérivable sur $ℝ$.</p>
+<p>Pour tout $x\inℝ$, $f'(x)=3x^{2}-6x=3x(x-2)$.</p>
 <p>Dressons le tableau de variation de $f$ :</p>
 <figure class="figure-cours"><img src="img/terminale-spe-ch05-fig09.png" alt="figure 9 du cours"></figure>
 <p>Sur $]-\infty\,;2]$, le maximum de $f$ vaut $-1$, donc $f(x)=10$ n'a pas de solution sur cet intervalle.</p>
 <p>Sur $[2\,;+\infty[$, $f$ est <strong>continue et strictement croissante</strong> et $10$ est une valeur intermédiaire. D'après le corollaire du théorème des valeurs intermédiaires, il existe un unique $\alpha\in[2\,;+\infty[$ tel que $f(\alpha)=10$.</p>
-<p>Donc l'équation n'admet qu'une seule solution sur $\R$.</p>
-<h3 id="s6-3"><span class="num-section">VI.3</span> Dichotomie</h3>
+<p>Donc l'équation n'admet qu'une seule solution sur $ℝ$.</p>
+<h3 id="s6-3"><span class="num-section">VI.3</span> Dichotomie</h3><section class="applet" id="applet-dichotomie">
+  <h3>Animation — la méthode de dichotomie</h3>
+  <p class="applet-consigne">
+    On cherche l'unique solution de $f(x)=0$ sur $[0\,;1]$, avec $f(x)=x^3+x-1$ (continue et strictement croissante,
+    $f(0)<0$ et $f(1)>0$). À chaque étape, on coupe l'intervalle en deux et on garde la moitié où $f$ change de signe :
+    l'encadrement de $\alpha$ se resserre.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="di-svg" viewBox="0 0 560 360" role="img" aria-label="Méthode de dichotomie : encadrements successifs de la racine">
+      <defs><clipPath id="di-clip"><rect x="58" y="18" width="466" height="262"/></clipPath></defs>
+      <g id="di-grid"></g>
+      <g clip-path="url(#di-clip)">
+        <rect id="di-zone" x="0" y="18" width="0" height="262" fill="#fdeee1"/>
+        <line id="di-ak" x1="0" y1="18" x2="0" y2="280" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <line id="di-bk" x1="0" y1="18" x2="0" y2="280" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <line id="di-mk" x1="0" y1="18" x2="0" y2="280" stroke="#7d4bb3" stroke-width="1.4"/>
+        <polyline id="di-courbe" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
+        <circle id="di-alpha" r="5" fill="#1f8a4c"/>
+        <circle id="di-mpt" r="5.5" fill="#7d4bb3"/>
+      </g>
+      <g id="di-axes"></g>
+      <g id="di-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <label>Nombre d'étapes n : <output id="di-n-val">1</output>
+        <input id="di-n-range" type="range" min="0" max="12" step="1" value="1">
+      </label>
+      <button id="di-play" type="button" class="applet-btn">Enchaîner les étapes</button>
+      <dl class="applet-lecture">
+        <dt>Encadrement aₙ ≤ α ≤ bₙ</dt>
+        <dd id="di-enc">0,50 ≤ α ≤ 1,00</dd>
+        <dt>Amplitude bₙ − aₙ</dt>
+        <dd id="di-largeur">0,500</dd>
+        <dt>f(mₙ)</dt>
+        <dd id="di-fm">0,375</dd>
+      </dl>
+      <p class="applet-note" id="di-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#di-svg{flex:0 0 470px;max-width:470px;width:470px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:215px;font-size:.9rem}
+@media (max-width:840px){
+  .applet-corps{flex-wrap:wrap}
+  #di-svg{flex:1 1 auto;width:100%;max-width:100%}
+}
+</style>
+
+<script>
+(function () {
+  const L = 58, T = 18, W = 466, H = 262;
+  const X0 = -0.06, X1 = 1.06, Y0 = -1.35, Y1 = 1.35;
+  const el = id => document.getElementById(id);
+  const dec = v => v.toFixed(4).replace('.', ',');
+
+  const f = x => x * x * x + x - 1;
+  const px = x => L + (x - X0) / (X1 - X0) * W;
+  const py = y => T + H - (y - Y0) / (Y1 - Y0) * H;
+
+  const range = el('di-n-range');
+  const outN = el('di-n-val'), outEnc = el('di-enc'), outL = el('di-largeur'), outF = el('di-fm'), note = el('di-note');
+  const zone = el('di-zone'), ak = el('di-ak'), bk = el('di-bk'), mk = el('di-mk');
+  const courbe = el('di-courbe'), alpha = el('di-alpha'), mpt = el('di-mpt');
+
+  let g = '';
+  for (let x = 0; x <= 1.0001; x += 0.1) g += '<line x1="' + px(x) + '" y1="' + T + '" x2="' + px(x) + '" y2="' + (T + H) + '" stroke="#f2f6fa"/>';
+  for (let y = -1; y <= 1; y += 0.5) g += '<line x1="' + L + '" y1="' + py(y) + '" x2="' + (L + W) + '" y2="' + py(y) + '" stroke="#f2f6fa"/>';
+  el('di-grid').innerHTML = g;
+  el('di-axes').innerHTML =
+    '<line x1="' + L + '" y1="' + py(0) + '" x2="' + (L + W) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + L + '" y2="' + (T - 6) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<text x="' + (L + W) + '" y="' + (py(0) - 10) + '" font-size="13" font-style="italic" fill="#33475b" text-anchor="end">x</text>' +
+    '<text x="' + (L - 24) + '" y="' + (T + 10) + '" font-size="12" fill="#33475b">f(x)</text>';
+  let lab = '';
+  for (let x = 0; x <= 1.0001; x += 0.5) lab += '<text x="' + px(x) + '" y="' + (py(0) + 18) + '" font-size="11" fill="#414f5c" text-anchor="middle">' + x.toFixed(1).replace('.', ',') + '</text>';
+  el('di-labels').innerHTML = lab;
+
+  const pts = [];
+  for (let i = 0; i <= 240; i++) {
+    const x = 0 + 1 * i / 240;
+    pts.push(px(x).toFixed(1) + ',' + Math.max(T - 10, Math.min(T + H + 10, py(f(x)))).toFixed(1));
+  }
+  courbe.setAttribute('points', pts.join(' '));
+
+  // racine de référence (dichotomie poussée)
+  let ra = 0, rb = 1;
+  for (let i = 0; i < 60; i++) {
+    const m = (ra + rb) / 2;
+    if (f(ra) * f(m) <= 0) rb = m; else ra = m;
+  }
+  const ALPHA = (ra + rb) / 2;
+
+  function maj() {
+    const n = parseInt(range.value, 10);
+    let a = 0, b = 1, m = (a + b) / 2;
+    for (let i = 0; i < n; i++) {
+      m = (a + b) / 2;
+      if (f(a) * f(m) <= 0) b = m; else a = m;
+    }
+    m = (a + b) / 2;
+
+    zone.setAttribute('x', px(a));
+    zone.setAttribute('width', Math.max(1, px(b) - px(a)));
+    ak.setAttribute('x1', px(a)); ak.setAttribute('x2', px(a));
+    bk.setAttribute('x1', px(b)); bk.setAttribute('x2', px(b));
+    mk.setAttribute('x1', px(m)); mk.setAttribute('x2', px(m));
+    alpha.setAttribute('cx', px(ALPHA)); alpha.setAttribute('cy', py(0));
+    mpt.setAttribute('cx', px(m)); mpt.setAttribute('cy', py(f(m)));
+
+    outN.textContent = n;
+    outEnc.textContent = dec(a) + ' ≤ α ≤ ' + dec(b);
+    outL.textContent = dec(b - a);
+    outF.textContent = dec(f(m));
+    note.textContent = 'À l’étape ' + n + ', l’amplitude vaut ' + dec(b - a) +
+      ' = 1/2' + (n ? '^' + n : '') + ' : elle est divisée par 2 à chaque étape.';
+  }
+
+  range.addEventListener('input', maj);
+  const btn = el('di-play');
+  let anim = null;
+  btn.addEventListener('click', () => {
+    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Enchaîner les étapes'; return; }
+    btn.textContent = 'Arrêter';
+    let n = 0; range.value = n; maj();
+    anim = setInterval(() => {
+      n++;
+      if (n > 12) { clearInterval(anim); anim = null; btn.textContent = 'Enchaîner les étapes'; return; }
+      range.value = n; maj();
+    }, 500);
+  });
+
+  maj();
+})();
+</script>
+
 <p>Résolution algorithmique de $f(x)=0$.</p>
 <p>On identifie un intervalle où une solution existe grâce au TVI.</p>
 <p><strong>Le principe de dichotomie</strong> consiste à diviser l'intervalle en deux et à choisir la moitié de l'intervalle où la fonction change de signe, et à réitérer ce processus jusqu'à la précision demandée.</p>
@@ -488,5 +806,25 @@ f(x)-f(a)=\frac{f(x)-f(a)}{x-a}\,(x-a).
   <p style="margin-top:2.5rem"><a href="../index.html#terminale-spe">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>

@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
-    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "taua": "{\\tau_{f}}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\\mathbb{R}}", "N": "{\\\mathbb{N}}", "Z": "{\\\mathbb{Z}}", "Q": "{\\\mathbb{Q}}", "C": "{\\\mathbb{C}}", "D": "{\\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "taua": "{\\tau_{f}}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
     options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
   };
 </script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
 <style>
 .cours{max-width:900px;margin:0 auto;padding:1.2rem 1.3rem 3.5rem}
 .cours h1{font-size:1.75rem;margin:.4rem 0 .2rem}
@@ -48,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -57,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -73,12 +73,12 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#premiere-spe">← Retour au site</a></p>
   <h1>Chapitre 4 : Fonctions — nombre dérivé</h1>
-  <p class="sous-titre">Première spécialité · Chapitre 4 — Nombre dérivé · cours de Frederik de Peyrelongue</p>
-<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Nombre dérivé</span><a class="onglet" href="../pdf/premiere-spe/4-nombre-derive.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/premiere-spe/td01-nombre-derive.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/premiere-spe/td02-nombre-derive.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/premiere-spe/td03-nombre-derive.pdf" target="_blank" rel="noopener">TD n°3</a><a class="onglet" href="../pdf/premiere-spe/td01-nombre-derive-corrige.pdf" target="_blank" rel="noopener">TD n°1 · Nombre dérivé</a><a class="onglet" href="../quiz/premiere-spe-4.html" target="_blank" rel="noopener">Quiz</a></nav>
+  <p class="sous-titre">Première spécialité · Chapitre 4 - Nombre dérivé · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Nombre dérivé</span><a class="onglet" href="../pdf/premiere-spe/4-nombre-derive.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/premiere-spe/td01-nombre-derive.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/premiere-spe/td01-nombre-derive-corrige.pdf" target="_blank" rel="noopener">TD n°1 · Nombre dérivé</a><a class="onglet" href="../pdf/premiere-spe/td02-nombre-derive.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/premiere-spe/td03-nombre-derive.pdf" target="_blank" rel="noopener">TD n°3</a><a class="onglet" href="../quiz/premiere-spe-4.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Nombre dérivé</a></li><li><a href="#s2">II Tangente à une courbe en un point</a></li><li><a href="#s3">III Approximation affine</a></li><li><a href="#s4">IV Dérivation sur un intervalle – fonction dérivée</a></li><li><a href="#s5">V Opérations sur les fonctions dérivables</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Nombre dérivé</h2>
 <h3 id="s1-1">1.1  Taux d'accroissement</h3>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Taux d'accroissement</span><div class="boite-corps"><p>Soit $f$ une fonction définie sur un intervalle $I$ de $\R$, $a$ un point de $I$ et $h$ un réel non nul tel que $a+h$ soit dans $I$.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Taux d'accroissement</span><div class="boite-corps"><p>Soit $f$ une fonction définie sur un intervalle $I$ de $ℝ$, $a$ un point de $I$ et $h$ un réel non nul tel que $a+h$ soit dans $I$.</p>
 <p>On appelle <strong>taux d'accroissement</strong> de $f$ entre $a$ et $a+h$ le nombre réel</p>
 <div class="maths">\[
 \frac{f(a+h)-f(a)}{(a+h)-a}=\frac{f(a+h)-f(a)}{h} .
@@ -100,8 +100,172 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 \]</div>
 <p><strong>Conclusion :</strong> le taux d'accroissement de la fonction carré dépend de l'emplacement de l'intervalle. Plus $a$ est grand, plus l'accroissement est fort (logique : la courbe accélère).</p></div></section>
 <section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">$f(x)=x^{2}+2x+1$ sur $[1\,;1+h]$</span><div class="boite-corps"><p>Soit $f(x)=x^{2}+2x+1$. Calculer le taux d'accroissement sur l'intervalle $[1\,;1+h]$.</p></div></section>
-<h3 id="s1-2">1.2  Nombre dérivé en $a$</h3>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Nombre dérivé</span><div class="boite-corps"><p>Soit $f$ une fonction définie sur un intervalle $I$ de $\R$, $a$ un point de $I$ et $h$ un réel non nul tel que $a+h$ soit dans $I$.</p>
+<h3 id="s1-2">1.2  Nombre dérivé en $a$</h3><section class="applet" id="applet-taux">
+  <h3>Animation — du taux d'accroissement à la tangente</h3>
+  <p class="applet-consigne">
+    On étudie $f(x)=-(x-1)(x-2)$ (parabole « tournée vers le bas », de sommet $S\left(1{,}5\,;0{,}25\right)$).
+    Le point $A$ est fixé, d'abscisse $a$. Le point $B$ a pour abscisse $a+h$ : en faisant varier $h$,
+    la sécante $(AB)$ pivote jusqu'à devenir la tangente en $A$.
+    Le taux d'accroissement $\dfrac{f(a+h)-f(a)}{h}$ est le coefficient directeur de $(AB)$.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="ta-svg" viewBox="0 0 640 420" role="img" aria-label="Animation du taux d'accroissement">
+      <defs>
+        <clipPath id="ta-clip"><rect x="52" y="14" width="574" height="356"/></clipPath>
+      </defs>
+      <g id="ta-grid"></g>
+      <g clip-path="url(#ta-clip)">
+        <line id="ta-tangente" x1="0" y1="0" x2="0" y2="0" stroke="#9aa8b6" stroke-width="1.6" stroke-dasharray="6 5"/>
+        <polyline id="ta-courbe" fill="none" stroke="#0f6f9c" stroke-width="2.6"/>
+        <line id="ta-secante" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="2.2"/>
+        <circle id="ta-a" r="5.5" fill="#2e8b57"/>
+        <circle id="ta-b" r="5.5" fill="#c0392b"/>
+      </g>
+      <g id="ta-axes"></g>
+      <g id="ta-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <label>Abscisse du point A : <output id="ta-a-val">0,6</output>
+        <input id="ta-a-range" type="range" min="0.2" max="2.6" step="0.1" value="0.6">
+      </label>
+      <label>Écart h : <output id="ta-h-val">0,80</output>
+        <input id="ta-h-range" type="range" min="0.02" max="1" step="0.01" value="0.8">
+      </label>
+      <button id="ta-play" type="button" class="applet-btn">Animer h → 0</button>
+      <dl class="applet-lecture">
+        <dt>Taux d'accroissement</dt>
+        <dd id="ta-taux">—</dd>
+        <dt>Coefficient directeur de (AB)</dt>
+        <dd id="ta-pente">—</dd>
+        <dt>Nombre dérivé f'(a) = 3 − 2a</dt>
+        <dd id="ta-derivee">—</dd>
+      </dl>
+      <p class="applet-note" id="ta-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .applet{border:1px solid #cdd8e2;border-radius:14px;padding:1rem 1.1rem;margin:1.6rem 0;background:#fbfdff}
+  .applet h3{margin:.1rem 0 .5rem;color:#0f6f9c;font-size:1.05rem}
+  .applet-consigne{margin:.2rem 0 .9rem;color:#1b2733;font-size:.95rem}
+  .applet-corps{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start}
+  #ta-svg{flex:1 1 420px;min-width:320px;max-width:640px;width:100%;height:auto;background:#fff;border-radius:10px}
+  .applet-panneau{flex:0 1 240px;min-width:220px;font-size:.9rem}
+  .applet-panneau label{display:block;margin-bottom:.75rem;color:#1b2733}
+  .applet-panneau input[type=range]{width:100%;margin-top:.25rem}
+  .applet-panneau output{font-weight:700;color:#0f6f9c}
+  .applet-btn{margin:.2rem 0 .8rem;padding:.45rem .8rem;border:0;border-radius:9px;background:#0f6f9c;color:#fff;
+    font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
+  .applet-btn:hover{background:#0b5678}
+  .applet-lecture{margin:0;display:grid;grid-template-columns:1fr;gap:.15rem}
+  .applet-lecture dt{color:#414f5c;font-size:.8rem;text-transform:uppercase;letter-spacing:.02em}
+  .applet-lecture dd{margin:0 0 .5rem;font-weight:700;font-size:1.02rem;color:#141414}
+  .applet-note{color:#414f5c;font-size:.82rem;margin:.4rem 0 0}
+</style>
+
+<script>
+(function () {
+  // f(x) = -(x-1)(x-2) = -x² + 3x - 2 ; f'(x) = -2x + 3
+  const f = x => -(x - 1) * (x - 2);
+  const df = x => -2 * x + 3;
+  const X0 = -0.4, X1 = 3.4, Y0 = -2.6, Y1 = 1.1;
+  const L = 52, T = 14, W = 574, H = 356;
+  const px = x => L + (x - X0) / (X1 - X0) * W;
+  const py = y => T + H - (y - Y0) / (Y1 - Y0) * H;
+  const el = id => document.getElementById(id);
+
+  const grille = el('ta-grid'), axes = el('ta-axes'), labels = el('ta-labels');
+  const courbe = el('ta-courbe'), secante = el('ta-secante'), tangente = el('ta-tangente');
+  const ptA = el('ta-a'), ptB = el('ta-b');
+  const rangeA = el('ta-a-range'), rangeH = el('ta-h-range');
+  const outA = el('ta-a-val'), outH = el('ta-h-val');
+  const outTaux = el('ta-taux'), outPente = el('ta-pente'), outDer = el('ta-derivee'), note = el('ta-note');
+
+  const fmt = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(2).replace('.', ','));
+
+  let g = '';
+  for (let x = Math.ceil(X0); x <= Math.floor(X1); x++)
+    g += '<line x1="' + px(x) + '" y1="' + T + '" x2="' + px(x) + '" y2="' + (T + H) + '" stroke="#eef2f6" stroke-width="1"/>';
+  for (let y = Math.ceil(Y0); y <= Math.floor(Y1); y++)
+    g += '<line x1="' + L + '" y1="' + py(y) + '" x2="' + (L + W) + '" y2="' + py(y) + '" stroke="#eef2f6" stroke-width="1"/>';
+  grille.innerHTML = g;
+
+  axes.innerHTML =
+    '<line x1="' + L + '" y1="' + py(0) + '" x2="' + (L + W) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<line x1="' + px(0) + '" y1="' + (T + H) + '" x2="' + px(0) + '" y2="' + (T - 6) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<polygon points="' + (L + W) + ',' + py(0) + ' ' + (L + W - 9) + ',' + (py(0) - 4) + ' ' + (L + W - 9) + ',' + (py(0) + 4) + '" fill="#33475b"/>' +
+    '<polygon points="' + px(0) + ',' + (T - 6) + ' ' + (px(0) - 4) + ',' + (T + 3) + ' ' + (px(0) + 4) + ',' + (T + 3) + '" fill="#33475b"/>';
+
+  let lab = '';
+  for (let x = Math.ceil(X0); x <= Math.floor(X1); x++) {
+    if (x === 0) continue;
+    lab += '<text x="' + px(x) + '" y="' + (py(0) + 15) + '" font-size="11" fill="#414f5c" text-anchor="middle">' + x + '</text>';
+  }
+  for (let y = Math.ceil(Y0); y <= Math.floor(Y1); y++) {
+    if (y === 0) continue;
+    lab += '<text x="' + (px(0) - 7) + '" y="' + (py(y) + 4) + '" font-size="11" fill="#414f5c" text-anchor="end">' + y + '</text>';
+  }
+  lab += '<text x="' + (L - 8) + '" y="' + (py(0) + 4) + '" font-size="11" fill="#414f5c" text-anchor="end">O</text>';
+  labels.innerHTML = lab;
+
+  const pts = [];
+  for (let i = 0; i <= 240; i++) {
+    const x = X0 + (X1 - X0) * i / 240;
+    pts.push(px(x).toFixed(1) + ',' + py(f(x)).toFixed(1));
+  }
+  courbe.setAttribute('points', pts.join(' '));
+
+  function droite(ligne, xa, ya, pente) {
+    ligne.setAttribute('x1', px(X0)); ligne.setAttribute('y1', py(ya + pente * (X0 - xa)));
+    ligne.setAttribute('x2', px(X1)); ligne.setAttribute('y2', py(ya + pente * (X1 - xa)));
+  }
+
+  function maj() {
+    const a = parseFloat(rangeA.value), h = parseFloat(rangeH.value);
+    const fa = f(a), fb = f(a + h);
+    const taux = (fb - fa) / h;
+
+    outA.textContent = fmt(a);
+    outH.textContent = fmt(h);
+    outTaux.textContent = fmt(taux);
+    outPente.textContent = fmt(taux);
+    outDer.textContent = fmt(df(a));
+
+    ptA.setAttribute('cx', px(a)); ptA.setAttribute('cy', py(fa));
+    ptB.setAttribute('cx', px(a + h)); ptB.setAttribute('cy', py(fb));
+    droite(secante, a, fa, taux);
+    droite(tangente, a, fa, df(a));
+
+    note.textContent = h <= 0.06
+      ? "h est très petit : la sécante (rouge) est presque confondue avec la tangente (pointillés) — le taux tend vers f'(a) = 3 − 2a."
+      : "Quand h diminue, B se rapproche de A et la sécante (rouge) se rapproche de la tangente (pointillés). Le taux vaut 3 − 2a − h.";
+  }
+
+  rangeA.addEventListener('input', maj);
+  rangeH.addEventListener('input', maj);
+
+  const btn = el('ta-play');
+  let anim = null;
+  btn.addEventListener('click', () => {
+    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Animer h → 0'; return; }
+    btn.textContent = 'Arrêter';
+    let h = 1;
+    rangeH.value = h; maj();
+    anim = setInterval(() => {
+      h = Math.max(0.02, +(h - 0.03).toFixed(2));
+      rangeH.value = h; maj();
+      if (h <= 0.02) { clearInterval(anim); anim = null; btn.textContent = 'Animer h → 0'; }
+    }, 70);
+  });
+
+  maj();
+})();
+</script>
+
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Nombre dérivé</span><div class="boite-corps"><p>Soit $f$ une fonction définie sur un intervalle $I$ de $ℝ$, $a$ un point de $I$ et $h$ un réel non nul tel que $a+h$ soit dans $I$.</p>
 <p>On dit que $f$ est <strong>dérivable en $a$</strong> si le taux d'accroissement $\dfrac{f(a+h)-f(a)}{h}$ tend vers un nombre réel lorsque $h$ tend vers $0$. Ce nombre est appelé <strong>nombre dérivé</strong> de $f$ en $a$ et est noté $f'(a)$.</p>
 <p>On écrit alors</p>
 <div class="maths">\[
@@ -156,7 +320,7 @@ f(x)\approx f'(a)(x-a)+f(a) .
 <p><strong>Remarque :</strong></p>
 <ol><li>L'approximation n'est valable que <strong>localement</strong>, c'est-à-dire au voisinage de $a$ : l'écart entre la courbe et la tangente augmente lorsqu'on s'éloigne du point $A$.</li><li>Remplacer $f$ par $p$, c'est remplacer localement la courbe par sa tangente : c'est le principe des approximations utilisées en physique pour « linéariser » une grandeur au voisinage d'une valeur.</li></ol>
 <h3 id="s3-2">3.2  Exemple : $f(x)=x^{2}$ au voisinage de $a=1$</h3>
-<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Approximation affine de la fonction carré en $1$</span><div class="boite-corps"><p>Soit $f$ la fonction définie sur $\R$ par $f(x)=x^{2}$.</p>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Approximation affine de la fonction carré en $1$</span><div class="boite-corps"><p>Soit $f$ la fonction définie sur $ℝ$ par $f(x)=x^{2}$.</p>
 <p><strong>1)</strong> On calcule $f(1)$ et $f'(1)$ :</p>
 <div class="maths">\[
 f(1)=1^{2}=1
@@ -232,7 +396,7 @@ x^{2}=2x-1+(x-1)\times(x-1)=2x-1+(x-1)^{2} .
 \]</div></div></section>
 <h2 id="s4"><span class="num-section">IV.</span> Dérivation sur un intervalle – fonction dérivée</h2>
 <h3 id="s4-1">4.1  Définition</h3>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction dérivée</span><div class="boite-corps"><p>Soit $f$ une fonction définie sur un intervalle $I$ de $\R$. Si, pour tout $a$ de $I$, $f$ est dérivable en $a$, on dit que $f$ est <strong>dérivable sur $I$</strong>.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction dérivée</span><div class="boite-corps"><p>Soit $f$ une fonction définie sur un intervalle $I$ de $ℝ$. Si, pour tout $a$ de $I$, $f$ est dérivable en $a$, on dit que $f$ est <strong>dérivable sur $I$</strong>.</p>
 <p>La fonction qui, à tout $x$ de $I$, associe le nombre dérivé de $f$ sur $x$, est appelée <strong>fonction dérivée</strong> de $f$ et est notée $f'$.</p></div></section>
 <h3 id="s4-2">4.2  Exemples</h3>
 <h3 id="s4-3">a) Fonction dérivée de la fonction constante $f(x)=k$</h3>
@@ -253,7 +417,7 @@ x^{2}=2x-1+(x-1)\times(x-1)=2x-1+(x-1)^{2} .
 \]</div>
 <p>Le taux d'accroissement de la fonction affine entre $a$ et $a+h$ est égal au coefficient directeur $m$, quelle que soit la valeur de $h$, et donc notamment quand $h$ devient très petit, il reste constant égal à $m$.</p>
 <p>La limite du taux d'accroissement de la fonction affine en « $a$ » existe : le nombre dérivé est donc défini, et pour tout nombre réel $a$, $f'(a)=m$.</p>
-<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Dérivée d'une fonction affine</span><div class="boite-corps"><p>La fonction affine est dérivable sur $\R$ et sa fonction dérivée est $f'(x)=m$.</p></div></section>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Dérivée d'une fonction affine</span><div class="boite-corps"><p>La fonction affine est dérivable sur $ℝ$ et sa fonction dérivée est $f'(x)=m$.</p></div></section>
 <h3 id="s4-5">c) Fonction dérivée de la fonction carré $f(x)=x^{2}$</h3>
 <p>Soit $a$ un nombre réel quelconque et $h&gt;0$.</p>
 <p>Le taux d'accroissement entre $a$ et $a+h$ est :</p>
@@ -266,10 +430,10 @@ x^{2}=2x-1+(x-1)\times(x-1)=2x-1+(x-1)^{2} .
 \lim_{h\to 0}\frac{f(a+h)-f(a)}{h}=2a .
 \]</div>
 <p>La limite du taux d'accroissement de la fonction carré en « $a$ » existe : le nombre dérivé est donc défini, et pour tout nombre réel $a$, $f'(a)=2a$.</p>
-<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Dérivée de la fonction carré</span><div class="boite-corps"><p>La fonction carré est dérivable sur $\R$ et sa fonction dérivée est $f'(x)=2x$.</p></div></section>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Dérivée de la fonction carré</span><div class="boite-corps"><p>La fonction carré est dérivable sur $ℝ$ et sa fonction dérivée est $f'(x)=2x$.</p></div></section>
 <h3 id="s4-6">d) Fonction dérivée de la fonction inverse $f(x)=\dfrac{1}{x}$</h3>
-<p>La fonction inverse est définie sur $\R^{*}$.</p>
-<p>Soit $a\in\R^{*}$ et $h$ un nombre réel strictement positif.</p>
+<p>La fonction inverse est définie sur $ℝ^{*}$.</p>
+<p>Soit $a\inℝ^{*}$ et $h$ un nombre réel strictement positif.</p>
 <p>Le taux d'accroissement entre $a$ et $a+h$ est :</p>
 <div class="maths">\[
 \taua[a\,;a+h]=\frac{f(a+h)-f(a)}{h}
@@ -284,13 +448,13 @@ x^{2}=2x-1+(x-1)\times(x-1)=2x-1+(x-1)^{2} .
 <div class="maths">\[
 f'(a)=-\frac{1}{a^{2}} .
 \]</div>
-<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Dérivée de la fonction inverse</span><div class="boite-corps"><p>La fonction inverse est dérivable sur $\R^{*}$ et sa fonction dérivée est</p>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Dérivée de la fonction inverse</span><div class="boite-corps"><p>La fonction inverse est dérivable sur $ℝ^{*}$ et sa fonction dérivée est</p>
 <div class="maths">\[
 f'(x)=-\frac{1}{x^{2}} .
 \]</div></div></section>
 <h3 id="s4-7">e) Fonction dérivée de la fonction racine carrée $f(x)=\sqrt{x}$</h3>
-<p>La fonction racine carrée est définie sur $\R^{+}$.</p>
-<p>Soit $a\in\R^{+}$ et $h$ un nombre réel strictement positif.</p>
+<p>La fonction racine carrée est définie sur $ℝ^{+}$.</p>
+<p>Soit $a\inℝ^{+}$ et $h$ un nombre réel strictement positif.</p>
 <p>Le taux d'accroissement entre $a$ et $a+h$ est :</p>
 <div class="maths">\[\begin{aligned}
 \taua[a\,;a+h]&=\frac{f(a+h)-f(a)}{h}
@@ -320,16 +484,16 @@ f'(x)=-\frac{1}{x^{2}} .
 <div class="maths">\[
 f'(a)=\frac{1}{2\sqrt{a}} .
 \]</div>
-<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Dérivée de la fonction racine carrée</span><div class="boite-corps"><p>La fonction racine carrée est dérivable sur $\R^{+\,*}$ et sa fonction dérivée est</p>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Dérivée de la fonction racine carrée</span><div class="boite-corps"><p>La fonction racine carrée est dérivable sur $ℝ^{+\,*}$ et sa fonction dérivée est</p>
 <div class="maths">\[
 f'(x)=\frac{1}{2\sqrt{x}} .
 \]</div></div></section>
 <h3 id="s4-8">4.3  Fonctions dérivées des fonctions usuelles</h3>
-<table class="tableau"><tr><td></td><td>Fonction $f$ définie par :</td><td>Ensemble de définition $\mathcal{D}_{f}$</td><td>Fonction dérivée $f'$ définie par :</td><td>Ensemble de dérivabilité $\mathcal{D}_{f'}$</td></tr><tr><td><strong>1.</strong></td><td>$f(x)=k$, avec $k\in\R$</td><td>$\R$</td><td>$f'(x)=0$</td><td>$\R$</td></tr><tr><td><strong>2.</strong></td><td>$f(x)=mx+p$, avec $m$ et $p$ réels</td><td>$\R$</td><td>$f'(x)=m$</td><td>$\R$</td></tr><tr><td><strong>3.</strong></td><td>$f(x)=x^{2}$</td><td>$\R$</td><td>$f'(x)=2x$</td><td>$\R$</td></tr><tr><td><strong>4.</strong></td><td>$f(x)=x^{n}$, avec $n\in\N^{*}$</td><td>$\R$</td><td>$f'(x)=nx^{n-1}$</td><td>$\R$</td></tr><tr><td><strong>5.</strong></td><td>$f(x)=\dfrac{1}{x}$</td><td>$\R\setminus\{0\}$</td><td>$f'(x)=-\dfrac{1}{x^{2}}$</td><td>$\R\setminus\{0\}$</td></tr><tr><td><strong>6.</strong></td><td>$f(x)=\dfrac{1}{x^{n}}$ avec $n\in\N^{*}$</td><td>$\R\setminus\{0\}$</td><td>$f'(x)=-\dfrac{n}{x^{n+1}}$</td><td>$\R\setminus\{0\}$</td></tr><tr><td><strong>7.</strong></td><td>$f(x)=\sqrt{x}$</td><td>$[0\,;+\infty[$</td><td>$f'(x)=\dfrac{1}{2\sqrt{x}}$</td><td>$]0\,;+\infty[$</td></tr></table>
+<table class="tableau"><tr><td></td><td>Fonction $f$ définie par :</td><td>Ensemble de définition $\mathcal{D}_{f}$</td><td>Fonction dérivée $f'$ définie par :</td><td>Ensemble de dérivabilité $\mathcal{D}_{f'}$</td></tr><tr><td><strong>1.</strong></td><td>$f(x)=k$, avec $k\inℝ$</td><td>$ℝ$</td><td>$f'(x)=0$</td><td>$ℝ$</td></tr><tr><td><strong>2.</strong></td><td>$f(x)=mx+p$, avec $m$ et $p$ réels</td><td>$ℝ$</td><td>$f'(x)=m$</td><td>$ℝ$</td></tr><tr><td><strong>3.</strong></td><td>$f(x)=x^{2}$</td><td>$ℝ$</td><td>$f'(x)=2x$</td><td>$ℝ$</td></tr><tr><td><strong>4.</strong></td><td>$f(x)=x^{n}$, avec $n\inℕ^{*}$</td><td>$ℝ$</td><td>$f'(x)=nx^{n-1}$</td><td>$ℝ$</td></tr><tr><td><strong>5.</strong></td><td>$f(x)=\dfrac{1}{x}$</td><td>$ℝ\setminus\{0\}$</td><td>$f'(x)=-\dfrac{1}{x^{2}}$</td><td>$ℝ\setminus\{0\}$</td></tr><tr><td><strong>6.</strong></td><td>$f(x)=\dfrac{1}{x^{n}}$ avec $n\inℕ^{*}$</td><td>$ℝ\setminus\{0\}$</td><td>$f'(x)=-\dfrac{n}{x^{n+1}}$</td><td>$ℝ\setminus\{0\}$</td></tr><tr><td><strong>7.</strong></td><td>$f(x)=\sqrt{x}$</td><td>$[0\,;+\infty[$</td><td>$f'(x)=\dfrac{1}{2\sqrt{x}}$</td><td>$]0\,;+\infty[$</td></tr></table>
 <h2 id="s5"><span class="num-section">V.</span> Opérations sur les fonctions dérivables</h2>
 <table class="tableau"><tr><td></td><td>Type d'opération</td><td>Fonction à dériver</td><td>Fonction dérivée</td></tr><tr><td><strong>1.</strong></td><td>Dérivée d'une somme</td><td>$u+v$</td><td>$(u+v)'=u'+v'$</td></tr><tr><td><strong>2.</strong></td><td>Dérivée d'un produit par une constante</td><td>$k\times u$</td><td>$(k\times u)'=k\times u'$</td></tr><tr><td><strong>3.</strong></td><td>Dérivée d'un produit</td><td>$u\times v$</td><td>$(u\times v)'=u'\times v+u\times v'$</td></tr><tr><td><strong>4.</strong></td><td>Dérivée d'un inverse</td><td>$\dfrac{1}{v}$ avec $v(x)\neq 0$ pour tout $x\in I$</td><td>$\left(\dfrac{1}{v}\right)'=\dfrac{-v'}{v^{2}}$</td></tr><tr><td><strong>5.</strong></td><td>Dérivée d'un quotient</td><td>$\dfrac{u}{v}$ avec $v(x)\neq 0$ pour tout $x\in I$</td><td>$\left(\dfrac{u}{v}\right)'=\dfrac{u'\times v-u\times v'}{v^{2}}$</td></tr><tr><td><strong>6.</strong></td><td>Dérivée de $f(x)=g(ax+b)$, avec $a\neq 0$ : soit $I$ l'intervalle tel que, pour tout $x\in I$, $ax+b\in J$. La fonction $f$ est définie et dérivable sur $J$ et $f'(x)=a\times g'(ax+b)$.</td></tr></table>
 <h3 id="s5-1">5.1  Produit d'une fonction dérivable par une constante</h3>
-<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Produit par une constante</span><div class="boite-corps"><p>Si $u$ est une fonction dérivable sur un intervalle $I$ de $\R$, et $k$ une constante, alors $k\,u$ est dérivable sur $I$ et</p>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Produit par une constante</span><div class="boite-corps"><p>Si $u$ est une fonction dérivable sur un intervalle $I$ de $ℝ$, et $k$ une constante, alors $k\,u$ est dérivable sur $I$ et</p>
 <div class="maths">\[
 (k\,u)'=k\,u' .
 \]</div></div></section>
@@ -342,12 +506,12 @@ f'(x)=\frac{1}{2\sqrt{x}} .
 <div class="maths">\[
 f'(x)=\lim_{h\to 0}\taua[x\,;x+h]=\lim_{h\to 0}k\,\tau_{u}[x\,;x+h]=ku'(x) .
 \]</div>
-<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$f(x)=3x^{7}$</span><div class="boite-corps"><p>Soit $f$ la fonction définie sur $\R$ par $f(x)=3x^{7}$.</p>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$f(x)=3x^{7}$</span><div class="boite-corps"><p>Soit $f$ la fonction définie sur $ℝ$ par $f(x)=3x^{7}$.</p>
 <p>La fonction $f$ est sous la forme $k\,u$ avec $u(x)=x^{7}$ et $k=3$.</p>
-<p>La fonction $u$ est dérivable sur $\R$, avec $u'(x)=7x^{6}$.</p>
-<p>Donc $f$ est dérivable sur $\R$ et $f'(x)=21x^{6}$.</p></div></section>
+<p>La fonction $u$ est dérivable sur $ℝ$, avec $u'(x)=7x^{6}$.</p>
+<p>Donc $f$ est dérivable sur $ℝ$ et $f'(x)=21x^{6}$.</p></div></section>
 <h3 id="s5-2">5.2  Somme de deux fonctions dérivables</h3>
-<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Somme</span><div class="boite-corps"><p>Si $u$ et $v$ sont deux fonctions dérivables sur un même intervalle $I$ de $\R$, alors $f=u+v$ est dérivable sur $I$ et</p>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Somme</span><div class="boite-corps"><p>Si $u$ et $v$ sont deux fonctions dérivables sur un même intervalle $I$ de $ℝ$, alors $f=u+v$ est dérivable sur $I$ et</p>
 <div class="maths">\[
 f'=(u+v)'=u'+v' .
 \]</div></div></section>
@@ -363,14 +527,14 @@ f'(x)=\lim_{h\to 0}\taua[x\,;x+h]
 =\lim_{h\to 0}\tau_{u}[x\,;x+h]+\lim_{h\to 0}\tau_{v}[x\,;x+h]
 =u'(x)+v'(x) .
 \]</div>
-<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$f(x)=x^{2}+\dfrac{1}{x}$</span><div class="boite-corps"><p>Soit $f$ la fonction définie sur $\R^{*}$ par $f(x)=x^{2}+\dfrac{1}{x}$.</p>
-<p>La fonction $f$ est sous la forme $u+v$ avec $u=x^{2}$ et $v=\dfrac{1}{x}$. Les fonctions $u$ et $v$ sont dérivables sur $\R$ et $\R^{*}$, avec $u'=2x$ et $v'=-\dfrac{1}{x^{2}}$.</p>
-<p>Donc $f$ est dérivable sur $\R^{*}$ et</p>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$f(x)=x^{2}+\dfrac{1}{x}$</span><div class="boite-corps"><p>Soit $f$ la fonction définie sur $ℝ^{*}$ par $f(x)=x^{2}+\dfrac{1}{x}$.</p>
+<p>La fonction $f$ est sous la forme $u+v$ avec $u=x^{2}$ et $v=\dfrac{1}{x}$. Les fonctions $u$ et $v$ sont dérivables sur $ℝ$ et $ℝ^{*}$, avec $u'=2x$ et $v'=-\dfrac{1}{x^{2}}$.</p>
+<p>Donc $f$ est dérivable sur $ℝ^{*}$ et</p>
 <div class="maths">\[
 f'(x)=2x-\frac{1}{x^{2}} .
 \]</div></div></section>
 <h3 id="s5-3">5.3  Produit de deux fonctions dérivables</h3>
-<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Produit</span><div class="boite-corps"><p>Si $u$ et $v$ sont deux fonctions dérivables sur un même intervalle $I$ de $\R$, alors $u\,v$ est dérivable sur $I$ et</p>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Produit</span><div class="boite-corps"><p>Si $u$ et $v$ sont deux fonctions dérivables sur un même intervalle $I$ de $ℝ$, alors $u\,v$ est dérivable sur $I$ et</p>
 <div class="maths">\[
 (u\,v)'=u'\times v+u\times v' .
 \]</div></div></section>
@@ -387,15 +551,15 @@ f'(x)=\lim_{h\to 0}\taua[x\,;x+h]
 =\lim_{h\to 0}v(x+h)\,\tau_{u}[x\,;x+h]+\lim_{h\to 0}u(x)\,\tau_{v}[x\,;x+h]
 =v(x)u'(x)+u(x)v'(x).
 \]</div>
-<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$f(x)=x^{2}(x+5)$</span><div class="boite-corps"><p>Soit $f$ la fonction définie sur $\R$ par $f(x)=x^{2}(x+5)$.</p>
-<p>La fonction $f$ est sous la forme $u\,v$ avec $u=x^{2}$ et $v=x+5$. Les fonctions $u$ et $v$ sont dérivables sur $\R$, avec $u'=2x$ et $v'=1$.</p>
-<p>Donc $f$ est dérivable sur $\R$ et</p>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$f(x)=x^{2}(x+5)$</span><div class="boite-corps"><p>Soit $f$ la fonction définie sur $ℝ$ par $f(x)=x^{2}(x+5)$.</p>
+<p>La fonction $f$ est sous la forme $u\,v$ avec $u=x^{2}$ et $v=x+5$. Les fonctions $u$ et $v$ sont dérivables sur $ℝ$, avec $u'=2x$ et $v'=1$.</p>
+<p>Donc $f$ est dérivable sur $ℝ$ et</p>
 <div class="maths">\[
 f'(x)=2x(x+5)+x^{2} .
 \]</div></div></section>
 <p><strong>Remarque :</strong> attention, la dérivée d'un produit n'est jamais le produit des dérivées !</p>
 <h3 id="s5-4">5.4  Inverse d'une fonction dérivable</h3>
-<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Inverse</span><div class="boite-corps"><p>Si $u$ est une fonction dérivable sur un même intervalle $I$ de $\R$, et si, pour tout $x$ de $I$, $u(x)\neq 0$, alors $\dfrac{1}{u}$ est dérivable sur $I$ et</p>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Inverse</span><div class="boite-corps"><p>Si $u$ est une fonction dérivable sur un même intervalle $I$ de $ℝ$, et si, pour tout $x$ de $I$, $u(x)\neq 0$, alors $\dfrac{1}{u}$ est dérivable sur $I$ et</p>
 <div class="maths">\[
 \left(\frac{1}{u}\right)'=\frac{-u'}{u^{2}} .
 \]</div></div></section>
@@ -406,7 +570,7 @@ f'(x)=2x(x+5)+x^{2} .
 f'(x)=\frac{2x}{\left(1-x^{2}\right)^{2}} .
 \]</div></div></section>
 <h3 id="s5-5">5.5  Quotient de deux fonctions dérivables</h3>
-<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Quotient</span><div class="boite-corps"><p>Si $u$ et $v$ sont deux fonctions dérivables sur un même intervalle $I$ de $\R$, et si $v$ ne s'annule pas sur $I$, alors $\dfrac{u}{v}$ est dérivable sur $I$ et</p>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Quotient</span><div class="boite-corps"><p>Si $u$ et $v$ sont deux fonctions dérivables sur un même intervalle $I$ de $ℝ$, et si $v$ ne s'annule pas sur $I$, alors $\dfrac{u}{v}$ est dérivable sur $I$ et</p>
 <div class="maths">\[
 \left(\frac{u}{v}\right)'=\frac{u'\times v-v'\times u}{v^{2}} .
 \]</div></div></section>
@@ -428,9 +592,9 @@ f'(x)=\lim_{h\to 0}\taua[x\,;x+h]
 {\lim_{h\to 0}v(x)v(x+h)}
 =\frac{vu'-uv'}{v^{2}} .
 \]</div>
-<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$f(x)=\dfrac{2x+3}{1+x^{2}}$</span><div class="boite-corps"><p>Soit $f$ la fonction définie sur $\R$ par $f(x)=\dfrac{2x+3}{1+x^{2}}$.</p>
-<p>La fonction $f$ est sous la forme $\dfrac{u}{v}$ avec $u=2x+3$ et $v=1+x^{2}$. Les fonctions $u$ et $v$ sont dérivables sur $\R$, avec $u'=2$ et $v'=2x$.</p>
-<p>Donc $f$ est dérivable sur $\R$ et</p>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$f(x)=\dfrac{2x+3}{1+x^{2}}$</span><div class="boite-corps"><p>Soit $f$ la fonction définie sur $ℝ$ par $f(x)=\dfrac{2x+3}{1+x^{2}}$.</p>
+<p>La fonction $f$ est sous la forme $\dfrac{u}{v}$ avec $u=2x+3$ et $v=1+x^{2}$. Les fonctions $u$ et $v$ sont dérivables sur $ℝ$, avec $u'=2$ et $v'=2x$.</p>
+<p>Donc $f$ est dérivable sur $ℝ$ et</p>
 <div class="maths">\[
 f'(x)=\frac{2\left(1+x^{2}\right)-(2x+3)\times 2x}{\left(1+x^{2}\right)^{2}} .
 \]</div></div></section>

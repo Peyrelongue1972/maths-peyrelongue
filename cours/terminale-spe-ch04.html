@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
-    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "prob": "{\\mathbb{P}}"} },
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "prob": "{\\mathbb{P}}", "norme": ["{\\left\\|#1\\right\\|}", 1], "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
     options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
   };
 </script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
 <style>
 .cours{max-width:900px;margin:0 auto;padding:1.2rem 1.3rem 3.5rem}
 .cours h1{font-size:1.75rem;margin:.4rem 0 .2rem}
@@ -20,6 +20,9 @@
   border-bottom:2px solid var(--couleur,#2b6cb0)}
 .cours h2 .num-section{color:var(--couleur,#2b6cb0)}
 .cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
 .cours p{margin:.65rem 0;text-align:justify}
 .cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
 .cours li{margin:.28rem 0}
@@ -70,8 +73,8 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#terminale-spe">← Retour au site</a></p>
   <h1>Chapitre 4 : Probabilités conditionnelles et loi binomiale</h1>
-  <p class="sous-titre">Terminale spécialité · Chapitre 4 — Probabilités conditionnelles et loi binomiale · cours de Frederik de Peyrelongue</p>
-<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Probabilités conditionnelles et loi binomiale</span><a class="onglet" href="../pdf/terminale-spe/4-probabilites-conditionnelles-et-loi-binomiale.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-spe/td01-probabilites-conditionnelles.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-spe/td02-loi-binomiale.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/terminale-spe/fiche-ap-probas-binomiale.pdf" target="_blank" rel="noopener">Fiche</a><a class="onglet" href="../pdf/terminale-spe/td02-loi-binomiale-corrige.pdf" target="_blank" rel="noopener">TD n°2 · Loi binomiale</a><a class="onglet" href="../quiz/terminale-spe-4.html" target="_blank" rel="noopener">Quiz</a></nav>
+  <p class="sous-titre">Terminale spécialité · Chapitre 4 - Probabilités conditionnelles et loi binomiale · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Probabilités conditionnelles et loi binomiale</span><a class="onglet" href="../pdf/terminale-spe/4-probabilites-conditionnelles-et-loi-binomiale.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-spe/fiche-ap-probas-binomiale.pdf" target="_blank" rel="noopener">Fiche</a><a class="onglet" href="../pdf/terminale-spe/td01-probabilites-conditionnelles.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-spe/td02-loi-binomiale.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/terminale-spe/td02-loi-binomiale-corrige.pdf" target="_blank" rel="noopener">TD n°2 · Loi binomiale</a><a class="onglet" href="../quiz/terminale-spe-4.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Probabilité conditionnelle</a></li><li><a href="#s2">II Probabilité et indépendance</a></li><li><a href="#s3">III Variable aléatoire et loi de probabilité</a></li><li><a href="#s4">IV Loi uniforme et loi de Bernoulli</a></li><li><a href="#s5">V Schéma de Bernoulli et loi binomiale</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Probabilité conditionnelle</h2>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Probabilité conditionnelle</span><div class="boite-corps"><p>Soit $A$ et $B$ deux événements avec $\prob(A)\neq 0$.</p>
@@ -131,8 +134,8 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <p>La probabilité qu'un individu choisi au hasard ait au moins une des deux maladies est égale à $0{,}01495$.</p>
 <figure class="figure-cours"><img src="img/terminale-spe-ch04-fig01.png" alt="figure 1 du cours"></figure>
 <h2 id="s3"><span class="num-section">III.</span> Variable aléatoire et loi de probabilité</h2>
-<h3><span class="num-section">III.1</span> Variable aléatoire</h3>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Variable aléatoire</span><div class="boite-corps"><p>Une <strong>variable aléatoire</strong> $X$ est une <strong>fonction</strong> définie sur un univers $\Omega$ et à valeurs dans $\R$.</p>
+<h3 id="s3-1"><span class="num-section">III.1</span> Variable aléatoire</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Variable aléatoire</span><div class="boite-corps"><p>Une <strong>variable aléatoire</strong> $X$ est une <strong>fonction</strong> définie sur un univers $\Omega$ et à valeurs dans $ℝ$.</p>
 <p>Si $x_{1},x_{2},\dots,x_{r}$ désignent les valeurs prises par $X$, on note « $X=x_{i}$ » l'événement « $X$ prend la valeur $x_{i}$ ».</p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Un jeu de dés</span><div class="boite-corps"><p>On considère le jeu suivant : on lance un dé à six faces.</p>
 <ul><li>Si le résultat est pair, on gagne $2$&nbsp;euros.</li><li>Si le résultat est $1$, on gagne $3$&nbsp;euros.</li><li>Si le résultat est $3$ ou $5$, on perd $4$&nbsp;euros.</li></ul>
@@ -141,7 +144,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <div class="maths">\[
 X(1)=3,\quad X(2)=2,\quad X(3)=-4,\quad X(4)=2,\quad X(5)=-4,\quad X(6)=2 .
 \]</div></div></section>
-<h3>3.2  Loi de probabilité</h3>
+<h3 id="s3-2"><span class="num-section">III.2</span> Loi de probabilité</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Loi de probabilité</span><div class="boite-corps"><p>Soit une variable aléatoire $X$ définie sur un univers $\Omega$ et prenant les valeurs $x_{1},x_{2},\dots,x_{r}$.</p>
 <p>La <strong>loi de probabilité</strong> de $X$ associe à toute valeur $x_{i}$ la probabilité $\prob(X=x_{i})$.</p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Loi de probabilité du jeu</span><div class="boite-corps"><p>On considère la variable aléatoire $X$ définie dans l'exemple précédent.</p>
@@ -156,7 +159,7 @@ X(1)=3,\quad X(2)=2,\quad X(3)=-4,\quad X(4)=2,\quad X(5)=-4,\quad X(6)=2 .
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><div class="maths">\[
 \prob(X=x_{1})+\prob(X=x_{2})+\dots+\prob(X=x_{r})=\prob(\Omega)=1 .
 \]</div></div></section>
-<h3><span class="num-section">III.3</span> Espérance d'une variable aléatoire réelle</h3>
+<h3 id="s3-3"><span class="num-section">III.3</span> Espérance d'une variable aléatoire réelle</h3>
 <p>L'<strong>espérance</strong> de $X$ est le nombre réel, noté $E(X)$, défini par</p>
 <div class="maths">\[
 E(X)=\sum p_{i}x_{i}=p_{1}x_{1}+p_{2}x_{2}+\dots+p_{r}x_{r} .
@@ -186,7 +189,7 @@ E(aX+b)
 E(X)=-2\times 0{,}2+1\times 0{,}5+4\times 0{,}3=1{,}3 .
 \]</div>
 <p>Sur un très grand nombre de répétitions de cette expérience aléatoire, la valeur moyenne de $X$ est $1{,}3$.</p></div></section>
-<h3>3.4  Variance et écart-type</h3>
+<h3 id="s3-4"><span class="num-section">III.4</span> Variance et écart-type</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Variance et écart-type</span><div class="boite-corps"><p>Soit une variable aléatoire $X$ de loi de probabilité $(x_{i}\,;p_{i})$, $i$ allant de $1$ à $n$.</p>
 <p>La <strong>variance</strong> de la loi de probabilité de $X$ est</p>
 <div class="maths">\[
@@ -227,8 +230,8 @@ V(aX+b)=\sum p_{i}\bigl(ax_{i}+b-(aE(X)+b)\bigr)^{2}
 \sigma=\sqrt{V(X)} .
 \]</div></div></section>
 <h2 id="s4"><span class="num-section">IV.</span> Loi uniforme et loi de Bernoulli</h2>
-<h3><span class="num-section">IV.1</span> Loi uniforme discrète sur $\{1\,;2\,;\dots\,;n\}$</h3>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Loi uniforme discrète</span><div class="boite-corps"><p>$X$ est une variable aléatoire qui prend ses valeurs dans l'ensemble $\{1\,;2\,;\dots\,;n\}$ avec $n\in\N^{*}$.</p>
+<h3 id="s4-1"><span class="num-section">IV.1</span> Loi uniforme discrète sur $\{1\,;2\,;\dots\,;n\}$</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Loi uniforme discrète</span><div class="boite-corps"><p>$X$ est une variable aléatoire qui prend ses valeurs dans l'ensemble $\{1\,;2\,;\dots\,;n\}$ avec $n\inℕ^{*}$.</p>
 <p>Dire que la loi de probabilité de $X$ suit la loi uniforme sur $\{1\,;2\,;\dots\,;n\}$ signifie que toutes les valeurs prises par $X$ sont équiprobables. Ainsi, pour tout entier naturel $k$ de l'ensemble $\{1\,;2\,;\dots\,;n\}$,</p>
 <div class="maths">\[
 \prob(X=k)=\frac{1}{n}.
@@ -264,7 +267,7 @@ V(X)=E\bigl(X^{2}\bigr)-E(X)^{2}
 <div class="maths">\[
 E(X)=\frac{6+1}{2}=3{,}5 .
 \]</div></div></section>
-<h3>4.2  Épreuve et loi de Bernoulli</h3>
+<h3 id="s4-2"><span class="num-section">IV.2</span> Épreuve et loi de Bernoulli</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Épreuve de Bernoulli</span><div class="boite-corps"><p>Une <strong>épreuve de Bernoulli</strong> est une expérience aléatoire à deux issues. L'une est souvent appelée <strong>succès</strong> et notée $S$, l'autre est souvent appelée <strong>échec</strong> et notée $\overline{S}$.</p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Parité d'un dé</span><div class="boite-corps"><p>L'épreuve consiste à observer la parité d'un lancer de dé. Il y a deux issues : pair ou impair.</p></div></section>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Loi de Bernoulli</span><div class="boite-corps"><p>On considère une épreuve de Bernoulli où la probabilité de succès est $p$. $X$ est la variable aléatoire qui prend la valeur $1$ en cas de succès et $0$ en cas d'échec.</p>
@@ -285,7 +288,7 @@ V(X)
 \sigma(X)&=\sqrt{V(X)}=\sqrt{p(1-p)} .
 \end{aligned}\]</div></div></section>
 <h2 id="s5"><span class="num-section">V.</span> Schéma de Bernoulli et loi binomiale</h2>
-<h3><span class="num-section">V.1</span> Schéma de Bernoulli</h3>
+<h3 id="s5-1"><span class="num-section">V.1</span> Schéma de Bernoulli</h3>
 <p>On considère une expérience aléatoire qui consiste à <strong>répéter $n$ fois une même épreuve de Bernoulli</strong> (épreuve à deux issues : $S$ succès et $\overline{S}$ échec). On note $p=\prob(S)$ et $\prob(\overline{S})$.</p>
 <p>Lorsque cette épreuve est répétée de <strong>manière identique et indépendante</strong>, on obtient un <strong>schéma de Bernoulli de paramètre $n$ et $p$</strong>.</p>
 <p>À ce schéma de Bernoulli, on associe une variable aléatoire $X$ qui compte les succès.</p>
@@ -294,7 +297,7 @@ V(X)
 <p>La probabilité sur une branche avec uniquement $k$ succès est $p^{k}(1-p)^{n-k}$. Il faut ensuite dénombrer (compter) les branches avec uniquement $k$ succès.</p>
 <p>Avec $k$ succès parmi $n$ tirages, on a aussi $(n-k)$ échecs : il y a plusieurs chemins réalisant cet événement. Chaque chemin est déterminé par la donnée de ses $k$ succès ; le nombre de chemins menant à $k$ succès est égal au nombre de combinaisons de $k$ parmi $n$ : $\dbinom{n}{k}$.</p>
 <figure class="figure-cours"><img src="img/terminale-spe-ch04-fig03.png" alt="figure 3 du cours"></figure>
-<h3><span class="num-section">V.2</span> Coefficients binomiaux</h3>
+<h3 id="s5-2"><span class="num-section">V.2</span> Coefficients binomiaux</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Coefficient binomial</span><div class="boite-corps"><p>On représente à l'aide d'un arbre de probabilité un schéma de Bernoulli constitué de $n$ épreuves. Pour tout entier $k$ avec $0\leqslant k\leqslant n$, le nombre de chemins réalisant $k$ succès est noté $\dbinom{n}{k}$.</p>
 <p>La notation $\dbinom{n}{k}$ se lit « $k$ parmi $n$ ». Ces nombres sont appelés <strong>coefficients binomiaux</strong>.</p></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriétés des coefficients binomiaux</span><div class="boite-corps"><p>Pour tout entier $n\geqslant 1$ :</p>
@@ -308,7 +311,7 @@ V(X)
 <p><strong>Application : le triangle de Pascal.</strong></p>
 <p>$\dbinom{n}{k}$ est le coefficient binomial qui compte le nombre de chemins pour avoir $k$ succès. Le triangle de Pascal permet de calculer les coefficients binomiaux.</p>
 <table class="tableau"><tr><td>$n$</td><td>Triangle</td><td>$\binom{n}{0}$</td><td>$\binom{n}{1}$</td><td>$\binom{n}{2}$</td><td>$\binom{n}{3}$</td><td>$\binom{n}{4}$</td><td>$\binom{n}{5}$</td></tr><tr><td>$1$</td><td>$1\quad 1$</td><td>$1$</td><td>$1$</td><td></td><td></td><td></td><td></td></tr><tr><td>$2$</td><td>$1\quad 2\quad 1$</td><td>$1$</td><td>$2$</td><td>$1$</td><td></td><td></td><td></td></tr><tr><td>$3$</td><td>$1\quad 3\quad 3\quad 1$</td><td>$1$</td><td>$3$</td><td>$3$</td><td>$1$</td><td></td><td></td></tr><tr><td>$4$</td><td>$1\quad 4\quad 6\quad 4\quad 1$</td><td>$1$</td><td>$4$</td><td>$6$</td><td>$4$</td><td>$1$</td><td></td></tr><tr><td>$5$</td><td>$1\quad 5\quad 10\quad 10\quad 5\quad 1$</td><td>$1$</td><td>$5$</td><td>$10$</td><td>$10$</td><td>$5$</td><td>$1$</td></tr><tr><td class="vide"></td><td colspan="7" class="note-tableau"></td></tr></table>
-<h3>5.3  La loi binomiale</h3>
+<h3 id="s5-3"><span class="num-section">V.3</span> La loi binomiale</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Loi binomiale</span><div class="boite-corps"><p>La variable aléatoire $X$ qui compte les succès dans un schéma de Bernoulli de paramètres $n$ et $p$ suit la <strong>loi binomiale de paramètres $n$ et $p$</strong>, notée $\mathcal{B}(n\,;p)$.</p>
 <p>La variable aléatoire $X$ prend des valeurs entières entre $0$ et $n$, et</p>
 <div class="maths">\[
@@ -340,11 +343,137 @@ V(X)
 E(X)=10\times\frac{2}{3}=\frac{20}{3}.
 \]</div>
 <p> <strong>Attention :</strong> si le tirage est <strong>sans remise</strong>, la composition de l'urne change après chaque tirage : les épreuves ne sont alors <strong>ni identiques ni indépendantes</strong>, et $X$ <em>ne suit pas</em> une loi binomiale.</p></div></section>
-<h3><span class="num-section">V.4</span> Représentation graphique de la loi binomiale</h3>
+<h3 id="s5-4"><span class="num-section">V.4</span> Représentation graphique de la loi binomiale</h3><section class="applet" id="applet-binomiale">
+  <h3>Animation — représentation graphique de la loi binomiale $\mathcal{B}(10\,;p)$</h3>
+  <p class="applet-consigne">
+    On répète 10 fois, de façon indépendante, une épreuve de Bernoulli de paramètre $p$.
+    La variable $X$ compte les succès : $P(X=k)=\dbinom{10}{k}p^k(1-p)^{10-k}$.
+    Faites varier $p$ pour voir la distribution se déformer et se déplacer.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="bi-svg" viewBox="0 0 560 340" role="img" aria-label="Diagramme en bâtons de la loi binomiale de paramètres 10 et p">
+      <g id="bi-grid"></g>
+      <g id="bi-batonnets"></g>
+      <line id="bi-esperance" x1="0" y1="20" x2="0" y2="290" stroke="#e08a2e" stroke-width="2" stroke-dasharray="6 4"/>
+      <g id="bi-axes"></g>
+      <g id="bi-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <label>Probabilité du succès p : <output id="bi-p-val">0,50</output>
+        <input id="bi-p-range" type="range" min="0" max="1" step="0.01" value="0.5">
+      </label>
+      <button id="bi-play" type="button" class="applet-btn">Faire varier p</button>
+      <dl class="applet-lecture">
+        <dt>Espérance E(X) = np</dt>
+        <dd id="bi-esp">5,00</dd>
+        <dt>Mode (valeur la plus probable)</dt>
+        <dd id="bi-mode">5</dd>
+        <dt>P(X = 5)</dt>
+        <dd id="bi-p5">0,246</dd>
+      </dl>
+      <p class="applet-note" id="bi-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#bi-svg{flex:0 0 460px;max-width:460px;width:460px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:210px;font-size:.9rem}
+@media (max-width:830px){
+  .applet-corps{flex-wrap:wrap}
+  #bi-svg{flex:1 1 auto;width:100%;max-width:100%}
+}
+</style>
+
+<script>
+(function () {
+  const L = 52, T = 24, W = 480, H = 250, N = 10;
+  const el = id => document.getElementById(id);
+  const dec = v => v.toFixed(3).replace('.', ',');
+
+  const coef = [];
+  for (let k = 0; k <= N; k++) {
+    let c = 1;
+    for (let i = 1; i <= k; i++) c = c * (N - k + i) / i;
+    coef.push(Math.round(c));
+  }
+  const proba = (k, p) => coef[k] * Math.pow(p, k) * Math.pow(1 - p, N - k);
+
+  const valMax = 0.42;                    // échelle verticale (max atteint quand p ≈ 0,5)
+  const px = k => L + (k + 0.5) / (N + 1) * W;
+  const py = v => T + H - Math.min(v, valMax) / valMax * H;
+
+  const range = el('bi-p-range');
+  const outP = el('bi-p-val'), outE = el('bi-esp'), outM = el('bi-mode'), out5 = el('bi-p5'), note = el('bi-note');
+  const gBat = el('bi-batonnets'), esperance = el('bi-esperance');
+
+  let g = '';
+  for (let k = 0; k <= N; k++) g += '<line x1="' + px(k) + '" y1="' + T + '" x2="' + px(k) + '" y2="' + (T + H) + '" stroke="#f4f7fa"/>';
+  el('bi-grid').innerHTML = g;
+
+  el('bi-axes').innerHTML =
+    '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + (L + W) + '" y2="' + (T + H) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (T + H) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<text x="' + (L + W) + '" y="' + (T + H + 26) + '" font-size="13" font-style="italic" fill="#33475b" text-anchor="end">k</text>' +
+    '<text x="' + (L - 30) + '" y="' + (T + 4) + '" font-size="12" fill="#33475b">P(X = k)</text>';
+  let lab = '';
+  for (let k = 0; k <= N; k++) lab += '<text x="' + px(k) + '" y="' + (T + H + 18) + '" font-size="11" fill="#414f5c" text-anchor="middle">' + k + '</text>';
+  for (let i = 1; i <= 4; i++) {
+    const v = i * 0.1;
+    lab += '<text x="' + (L - 6) + '" y="' + (py(v) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + v.toFixed(1).replace('.', ',') + '</text>';
+  }
+  el('bi-labels').innerHTML = lab;
+
+  function maj() {
+    const p = parseFloat(range.value);
+    let html = '', mode = 0, best = -1, p5 = proba(5, p);
+    for (let k = 0; k <= N; k++) {
+      const v = proba(k, p);
+      if (v > best) { best = v; mode = k; }
+      const x = px(k), y = py(v);
+      html += '<line x1="' + x + '" y1="' + (T + H) + '" x2="' + x + '" y2="' + y + '" stroke="#0f6f9c" stroke-width="16" stroke-linecap="round"/>';
+      html += '<text x="' + x + '" y="' + (y - 8) + '" font-size="9.5" fill="#414f5c" text-anchor="middle">' + v.toFixed(3).replace('.', ',') + '</text>';
+    }
+    gBat.innerHTML = html;
+
+    const e = N * p;
+    esperance.setAttribute('x1', L + (e + 0.5) / (N + 1) * W);
+    esperance.setAttribute('x2', L + (e + 0.5) / (N + 1) * W);
+
+    outP.textContent = p.toFixed(2).replace('.', ',');
+    outE.textContent = e.toFixed(2).replace('.', ',');
+    outM.textContent = mode;
+    out5.textContent = dec(p5);
+    note.textContent = (p < 0.02 || p > 0.98)
+      ? 'Aux valeurs extrêmes de p, la distribution est très dissymétrique : un seul k concentre presque toute la probabilité.'
+      : 'Le maximum est en k = ' + mode + ' ; la ligne orange marque l’espérance E(X) = ' + e.toFixed(2).replace('.', ',') + '.';
+  }
+
+  range.addEventListener('input', maj);
+  const btn = el('bi-play');
+  let anim = null;
+  btn.addEventListener('click', () => {
+    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Faire varier p'; return; }
+    btn.textContent = 'Arrêter';
+    let p = 0, sens = 1; range.value = p; maj();
+    anim = setInterval(() => {
+      p += sens * 0.02;
+      if (p >= 1) { p = 1; sens = -1; }
+      if (p <= 0) { p = 0; sens = 1; }
+      range.value = p; maj();
+    }, 70);
+  });
+
+  maj();
+})();
+</script>
+
 <p>La représentation de la distribution correspondant à une loi binomiale dépend du paramètre $p$ : plus $p$ est proche de $0$, plus la probabilité d'obtenir un succès sera faible ; si $p$ devient proche de $1$, la probabilité d'obtenir un grand nombre de succès sera élevée.</p>
 <p>La hauteur de chaque bâton au niveau de l'abscisse $k$ correspond à $\prob(X=k)$.</p>
-<figure class="figure-cours"><img src="img/terminale-spe-ch04-fig04.png" alt="figure 4 du cours"></figure>
-<h3><span class="num-section">V.5</span> Espérance, variance et écart-type</h3>
+<h3 id="s5-5"><span class="num-section">V.5</span> Espérance, variance et écart-type</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Paramètres d'une loi binomiale</span><div class="boite-corps"><p>Soient $n$ un entier naturel strictement positif et $p$ un nombre réel de l'intervalle $[0\,;1]$. On note $X$ une variable aléatoire qui suit la loi binomiale de paramètres $n$ et $p$.</p>
 <ol><li>L'espérance de $X$ est $E(X)=np$.</li><li>La variance de $X$ est $V(X)=np(1-p)$.</li><li>L'écart-type de $X$ est $\sigma(X)=\sqrt{np(1-p)}$.</li></ol></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><div class="maths">\[\begin{aligned}
@@ -377,5 +506,25 @@ V(X)=np(1-p)=1{,}056
   <p style="margin-top:2.5rem"><a href="../index.html#terminale-spe">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>

@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
-    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}"} },
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\\mathbb{R}}", "N": "{\\\mathbb{N}}", "Z": "{\\\mathbb{Z}}", "Q": "{\\\mathbb{Q}}", "C": "{\\\mathbb{C}}", "D": "{\\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
     options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
   };
 </script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
 <style>
 .cours{max-width:900px;margin:0 auto;padding:1.2rem 1.3rem 3.5rem}
 .cours h1{font-size:1.75rem;margin:.4rem 0 .2rem}
@@ -20,6 +20,9 @@
   border-bottom:2px solid var(--couleur,#2b6cb0)}
 .cours h2 .num-section{color:var(--couleur,#2b6cb0)}
 .cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
 .cours p{margin:.65rem 0;text-align:justify}
 .cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
 .cours li{margin:.28rem 0}
@@ -70,11 +73,11 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#premiere-spe">← Retour au site</a></p>
   <h1>Chapitre 7 : Suites arithmétiques et géométriques</h1>
-  <p class="sous-titre">Première spécialité · Chapitre 7 — Suites arithmétiques et géométriques · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Première spécialité · Chapitre 7 - Suites arithmétiques et géométriques · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Suites arithmétiques et géométriques</span><a class="onglet" href="../pdf/premiere-spe/7-suites-arithmetiques-et-geometriques.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/premiere-spe/td01-suites-arithmetiques.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/premiere-spe/td02-suites-geometriques.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/premiere-spe/td03-suites-modelisation.pdf" target="_blank" rel="noopener">TD n°3</a><a class="onglet" href="../quiz/premiere-spe-7.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Suites arithmétiques</a></li><li><a href="#s2">II Suites géométriques</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Suites arithmétiques</h2>
-<h3><span class="num-section">I.1</span> Définition</h3>
+<h3 id="s1-1"><span class="num-section">I.1</span> Définition</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Suite arithmétique</span><div class="boite-corps"><p>La suite $(u_{n})$ est dite <strong>arithmétique</strong> lorsqu'il existe un nombre réel $r$ tel que, pour tout entier naturel $n$,</p>
 <div class="maths">\[
 u_{n+1}=u_{n}+r .
@@ -89,23 +92,23 @@ u_{n+1}=u_{n}+r .
 <ol><li>Calculer $u_{1}$, $u_{2}$, $u_{3}$.</li><li>La suite $u_{n}$ est-elle arithmétique ?</li></ol></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Terme général</span><div class="boite-corps"><p>$(u_{n})$ est une suite arithmétique de raison $r$ <strong>si et seulement si</strong></p>
 <div class="maths">\[
-\forall n\in\N,\ u_{n}=(n-p)r+u_{p}
+\forall n\inℕ,\ u_{n}=(n-p)r+u_{p}
 \]</div>
 <p>c'est-à-dire</p>
 <div class="maths">\[
-(u_{n}) \text{ arithmétique} \iff \forall n\in\N,\ u_{n}=(n-p)r+u_{p} .
+(u_{n}) \text{ arithmétique} \iff \forall n\inℕ,\ u_{n}=(n-p)r+u_{p} .
 \]</div></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Corollaire</span><div class="boite-corps"><p>Si $u_{n}$ est une suite arithmétique de raison $r$, alors</p>
 <div class="maths">\[
-\forall n\in\N,\ u_{n}=n\times r+u_{0} .
+\forall n\inℕ,\ u_{n}=n\times r+u_{0} .
 \]</div></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>Soit $(u_{n})$ une suite arithmétique.</p>
-<p><strong>Condition nécessaire :</strong> $(u_{n})$ une suite arithmétique $\Longrightarrow$ $\forall n\in\N$, $u_{n}=n\times r+u_{0}$.</p>
+<p><strong>Condition nécessaire :</strong> $(u_{n})$ une suite arithmétique $\Longrightarrow$ $\forall n\inℕ$, $u_{n}=n\times r+u_{0}$.</p>
 <p><strong>Cas $n\geqslant p$ :</strong> donc, pour passer de $u_{p}$ à $u_{n}$, il y a $(n-p)$ progressions ; on ajoute donc $(n-p)\times r$ à $u_{p}$, d'où $u_{n}=(n-p)r+u_{p}$. Et en particulier, pour $p=0$, on a $u_{n}=n\times r+u_{0}$.</p>
 <figure class="figure-cours"><img src="img/premiere-spe-ch07-fig01.png" alt="figure 1 du cours"></figure>
 <p><strong>Cas $n&lt;p$ :</strong> donc, pour passer de $u_{n}$ à $u_{p}$, je recule de $(p-n)$ progressions, donc $u_{p}=(p-n)r+u_{n}$, d'où $u_{n}=u_{p}-(p-n)r=u_{p}+(n-p)r$.</p>
-<p><strong>Condition suffisante :</strong> $\forall n\in\N$, $u_{n}=n\times r+u_{0}$ $\Longrightarrow$ $(u_{n})$ est une suite arithmétique.</p>
-<p>Soit la suite $(u_{n})$ telle que $\forall n\in\N$, $u_{n}=n\times r+u_{0}$ ; on a alors</p>
+<p><strong>Condition suffisante :</strong> $\forall n\inℕ$, $u_{n}=n\times r+u_{0}$ $\Longrightarrow$ $(u_{n})$ est une suite arithmétique.</p>
+<p>Soit la suite $(u_{n})$ telle que $\forall n\inℕ$, $u_{n}=n\times r+u_{0}$ ; on a alors</p>
 <div class="maths">\[
 u_{n+1}=(n+1)\times r+u_{0}=u_{n}+r :
 \]</div>
@@ -119,12 +122,12 @@ u_{45}=u_{10}+(45-10)r=2+35\times 3=107
 <div class="maths">\[
 u_{0}=u_{10}+(0-10)\times r=2-10\times 3=-28 .
 \]</div></div></section>
-<h3><span class="num-section">I.2</span> Représentation graphique</h3>
+<h3 id="s1-2"><span class="num-section">I.2</span> Représentation graphique</h3>
 <p>Soit $u_{n}$ une suite arithmétique de raison $r$ et de premier terme $u_{0}$.</p>
 <p>On a donc $u_{n}=n\times r+u_{0}$ : on reconnaît une fonction affine de la variable $n$, avec $f(x)=rx+u_{0}$, $u_{0}$ l'ordonnée à l'origine et $r$ le coefficient directeur. La courbe de cette fonction est donc une droite, et la suite est donc représentée par un nuage de points alignés. Réciproquement, si la suite forme un nuage de points alignés, on peut déterminer la raison en calculant le coefficient directeur de la droite.</p>
 <figure class="figure-cours"><img src="img/premiere-spe-ch07-fig02.png" alt="figure 2 du cours"></figure>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Représentation graphique d'une suite arithmétique</span><div class="boite-corps"><ul><li>Si une suite est arithmétique, elle est représentée par un nuage de points <strong>alignés</strong>.</li><li>Si une suite est représentée par un nuage de points <strong>alignés</strong>, alors la suite est arithmétique.</li></ul></div></section>
-<h3><span class="num-section">I.3</span> Sens de variation de la suite arithmétique</h3>
+<h3 id="s1-3"><span class="num-section">I.3</span> Sens de variation de la suite arithmétique</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Variations d'une suite arithmétique</span><div class="boite-corps"><p>Soit $(u_{n})$ une suite arithmétique de raison $r$.</p>
 <ul><li>Si $r&gt;0$, alors la suite est strictement croissante.</li><li>Si $r&lt;0$, alors la suite est strictement décroissante.</li><li>Si $r=0$, alors la suite est constante.</li></ul></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>Si $r&gt;0$, on a, pour tout indice $n$, $u_{n+1}-u_{n}=r&gt;0$, donc $u_{n+1}&gt;u_{n}$ pour tout $n$. Et, par définition, la suite est donc croissante.</p>
@@ -132,7 +135,7 @@ u_{0}=u_{10}+(0-10)\times r=2-10\times 3=-28 .
 <section class="boite boite-meth"><span class="boite-titre">Méthode</span><div class="boite-corps"><p>Pour prouver qu'une suite est arithmétique, on calcule la différence $u_{n+1}-u_{n}$.</p>
 <p>Si la différence est constante pour tout indice $n$, alors la suite est arithmétique.</p>
 <p>Inversement, si on peut montrer sur deux exemples que la différence n'est pas constante, alors la suite n'est pas arithmétique. (Un contre-exemple suffit !)</p></div></section>
-<h3><span class="num-section">I.4</span> Somme des termes d'une suite arithmétique</h3>
+<h3 id="s1-4"><span class="num-section">I.4</span> Somme des termes d'une suite arithmétique</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Somme des $n$ premiers entiers</span><div class="boite-corps"><p>La somme des $n$ premiers entiers est</p>
 <div class="maths">\[
 S=1+2+3+\dots+n=\frac{n(n+1)}{2} .
@@ -169,7 +172,7 @@ S=u_{0}(n+1)+\frac{rn(n+1)}{2}
 \]</div></div></section>
 <p><strong>Remarque :</strong> la somme est égale à la moyenne arithmétique entre le premier terme et le dernier terme, multipliée par le nombre de termes !</p>
 <h2 id="s2"><span class="num-section">II.</span> Suites géométriques</h2>
-<h3><span class="num-section">II.1</span> Définition</h3>
+<h3 id="s2-1"><span class="num-section">II.1</span> Définition</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Suite géométrique</span><div class="boite-corps"><p>Une suite $(u_{n})$ est dite <strong>géométrique</strong> lorsqu'il existe un nombre réel non nul $q$, qu'on appelle la <strong>raison</strong> de la suite, tel que, pour tout entier naturel $n$,</p>
 <div class="maths">\[
 u_{n+1}=q\times u_{n} .
@@ -198,11 +201,157 @@ u_{n}=\frac{u_{p}}{q^{p-n}}=u_{p}\times q^{n-p} .
 u_{n+1}=u_{p}\times q^{n+1-p}=q\times u_{p}\times q^{n-p}=q\times u_{n} :
 \]</div>
 <p>la suite est donc géométrique de raison $q$.</p></div></section>
-<h3><span class="num-section">II.2</span> Représentation graphique</h3>
+<h3 id="s2-2"><span class="num-section">II.2</span> Représentation graphique</h3>
 <ul><li>Si une suite est <strong>géométrique</strong>, elle est représentée par un nuage de points <strong>exponentiels</strong>.</li><li>Si une suite est représentée par un nuage de points <strong>exponentiels</strong>, alors la suite est <strong>géométrique</strong>.</li></ul>
 <figure class="figure-cours"><img src="img/premiere-spe-ch07-fig04.png" alt="figure 4 du cours"></figure>
 <p><strong>Remarque :</strong> contrairement à une droite, il est difficile de prouver que le nuage de points est exponentiel ; il faudra utiliser un outil de linéarisation, le logarithme (c'est pour plus tard).</p>
-<h3><span class="num-section">II.3</span> Sens de variation d'une suite géométrique</h3>
+<h3 id="s2-3"><span class="num-section">II.3</span> Sens de variation d'une suite géométrique</h3><section class="applet" id="applet-suite-geo">
+  <h3>Animation — sens de variation d'une suite géométrique</h3>
+  <p class="applet-consigne">
+    On étudie la suite définie par $u_{n+1}=q\,u_n$, c'est-à-dire $u_n=u_0\,q^n$.
+    Choisissez le signe de $u_0$, puis faites varier $q$ entre $0$ et $2$ : le sens de variation dépend
+    à la fois de <strong>$q$ comparé à 1</strong> et du <strong>signe de $u_0$</strong>.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="sg-svg" viewBox="0 0 640 440" role="img" aria-label="Sens de variation d'une suite géométrique">
+      <defs><clipPath id="sg-clip"><rect x="62" y="18" width="540" height="392"/></clipPath></defs>
+      <g id="sg-grid"></g>
+      <g clip-path="url(#sg-clip)">
+        <g id="sg-tiges" stroke="#9aa8b6" stroke-width="1.2"></g>
+        <polyline id="sg-ligne" fill="none" stroke="#0f6f9c" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <g id="sg-points"></g>
+      </g>
+      <g id="sg-axes"></g>
+      <g id="sg-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="applet-choix">
+        <span>Signe de u₀ :</span>
+        <button id="sg-pos" type="button" class="applet-btn petit actif">u₀ = 2</button>
+        <button id="sg-neg" type="button" class="applet-btn petit">u₀ = −2</button>
+      </div>
+      <label>Raison q : <output id="sg-q-val">1,20</output>
+        <input id="sg-q-range" type="range" min="0" max="2" step="0.05" value="1.2">
+      </label>
+      <button id="sg-play" type="button" class="applet-btn">Faire varier q</button>
+      <dl class="applet-lecture">
+        <dt>Suite</dt>
+        <dd id="sg-formule">uₙ = 2 × 1,2ⁿ</dd>
+        <dt>u₀ · u₁ · u₂</dt>
+        <dd id="sg-trois">2 · 2,4 · 2,88</dd>
+        <dt>Sens de variation</dt>
+        <dd id="sg-sens">croissante</dd>
+      </dl>
+      <p class="applet-note" id="sg-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  #sg-svg{flex:1 1 430px;min-width:320px;max-width:640px;width:100%;height:auto;background:#fff;border-radius:10px}
+  .applet-choix{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:.7rem;color:#1b2733}
+  .applet-btn.petit{font-size:.8rem;padding:.3rem .55rem;margin:0}
+  .applet-btn.petit.actif{background:#0b5678;box-shadow:0 0 0 2px #9fc3d8 inset}
+</style>
+
+<script>
+(function () {
+  const L = 62, T = 18, W = 540, H = 392, N = 10;
+  const el = id => document.getElementById(id);
+  const dec = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v))
+    : (Math.abs(v) < 0.01 ? v.toExponential(1).replace('.', ',') : v.toFixed(2).replace('.', ',')));
+
+  const range = el('sg-q-range'), outQ = el('sg-q-val');
+  const outF = el('sg-formule'), outT = el('sg-trois'), outS = el('sg-sens'), note = el('sg-note');
+  const btnPos = el('sg-pos'), btnNeg = el('sg-neg');
+  const gTiges = el('sg-tiges'), ligne = el('sg-ligne'), gPts = el('sg-points');
+
+  let signe = 1;                        // u0 = ±2
+  const U0 = 2;
+
+  function val(n, q) { return signe * U0 * Math.pow(q, n); }
+
+  function maj() {
+    const q = parseFloat(range.value);
+    const vals = [];
+    for (let n = 0; n <= N; n++) vals.push(val(n, q));
+    const maxi = Math.max(...vals.map(v => Math.abs(v)), 1e-9);
+    const px = n => L + n / N * W;
+    const py = v => T + H / 2 - v / maxi * (H / 2 - 18);
+
+    // grille
+    let g = '';
+    for (let n = 0; n <= N; n++) g += '<line x1="' + px(n) + '" y1="' + T + '" x2="' + px(n) + '" y2="' + (T + H) + '" stroke="#f2f6fa"/>';
+    el('sg-grid').innerHTML = g;
+
+    // axes
+    el('sg-axes').innerHTML =
+      '<line x1="' + L + '" y1="' + (T + H / 2) + '" x2="' + (L + W) + '" y2="' + (T + H / 2) + '" stroke="#33475b" stroke-width="1.5"/>' +
+      '<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (T + H) + '" stroke="#33475b" stroke-width="1.5"/>';
+
+    // graduations en n
+    let lab = '';
+    for (let n = 0; n <= N; n += 2) lab += '<text x="' + px(n) + '" y="' + (T + H / 2 + 18) + '" font-size="11" fill="#414f5c" text-anchor="middle">' + n + '</text>';
+    lab += '<text x="' + (L - 8) + '" y="' + (T + H / 2 + 4) + '" font-size="11" fill="#414f5c" text-anchor="end">0</text>';
+    lab += '<text x="' + (L + W) + '" y="' + (T + H - 6) + '" font-size="12" font-style="italic" fill="#33475b" text-anchor="end">n</text>';
+    el('sg-labels').innerHTML = lab;
+
+    // points + tiges
+    let tiges = '', pts = '', lignePts = [];
+    vals.forEach((v, n) => {
+      const X = px(n), Y = py(v);
+      tiges += '<line x1="' + X + '" y1="' + (T + H / 2) + '" x2="' + X + '" y2="' + Y + '"/>';
+      pts += '<circle cx="' + X + '" cy="' + Y + '" r="4.6" fill="' + (signe > 0 ? '#c0392b' : '#7d4bb3') + '"/>';
+      lignePts.push(X.toFixed(1) + ',' + Y.toFixed(1));
+      if (n <= 4) pts += '<text x="' + (X + 7) + '" y="' + (Y - 8) + '" font-size="10" fill="#414f5c">u' + n + '</text>';
+    });
+    gTiges.innerHTML = tiges;
+    gPts.innerHTML = pts;
+    ligne.setAttribute('points', lignePts.join(' '));
+
+    // lectures
+    outQ.textContent = dec(q);
+    outF.textContent = 'uₙ = ' + (signe > 0 ? '' : '−') + U0 + ' × ' + dec(q) + 'ⁿ';
+    outT.textContent = dec(vals[0]) + ' · ' + dec(vals[1]) + ' · ' + dec(vals[2]);
+
+    let sens;
+    if (Math.abs(q - 1) < 0.001) sens = 'constante';
+    else if (q === 0) sens = 'constante à partir de u₁';
+    else if (q > 1) sens = signe > 0 ? 'croissante' : 'décroissante';
+    else sens = signe > 0 ? 'décroissante' : 'croissante';
+    outS.textContent = sens;
+
+    note.textContent = (Math.abs(q - 1) < 0.001)
+      ? 'q = 1 : tous les termes sont égaux à u₀, la suite est constante.'
+      : (q > 1
+        ? 'q = ' + dec(q) + ' > 1 : les termes s’éloignent de 0 ; avec u₀ ' + (signe > 0 ? 'positif' : 'négatif') + ', la suite est ' + sens + '.'
+        : '0 < q = ' + dec(q) + ' < 1 : les termes se rapprochent de 0 ; avec u₀ ' + (signe > 0 ? 'positif' : 'négatif') + ', la suite est ' + sens + '.');
+  }
+
+  btnPos.addEventListener('click', () => { signe = 1; btnPos.classList.add('actif'); btnNeg.classList.remove('actif'); maj(); });
+  btnNeg.addEventListener('click', () => { signe = -1; btnNeg.classList.add('actif'); btnPos.classList.remove('actif'); maj(); });
+  range.addEventListener('input', maj);
+
+  const btn = el('sg-play');
+  let anim = null;
+  btn.addEventListener('click', () => {
+    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Faire varier q'; return; }
+    btn.textContent = 'Arrêter';
+    let q = 2, sens = -1; range.value = q; maj();
+    anim = setInterval(() => {
+      q += sens * 0.05;
+      if (q <= 0) { q = 0; sens = 1; }
+      if (q >= 2) { q = 2; sens = -1; }
+      range.value = q; maj();
+    }, 70);
+  });
+
+  maj();
+})();
+</script>
+
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Variations d'une suite géométrique</span><div class="boite-corps"><p>Soit $(u_{n})$ une suite géométrique de raison $q$ et de premier terme strictement positif.</p>
 <ul><li>Si $q&gt;1$, alors la suite est strictement croissante.</li><li>Si $0&lt;q&lt;1$, alors la suite est strictement décroissante.</li><li>Si $q=1$, alors la suite est constante.</li></ul></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>Soit $(u_{n})$ une suite géométrique de raison $q$, alors</p>
@@ -212,7 +361,7 @@ u_{n+1}=u_{p}\times q^{n+1-p}=q\times u_{p}\times q^{n-p}=q\times u_{n} :
 <p>Si $q&gt;1$, alors $\dfrac{u_{n+1}}{u_{n}}&gt;1$ et, comme $u_{n}&gt;0$, alors $u_{n+1}&gt;u_{n}$ : donc la suite est croissante.</p>
 <p>Si $q=1$, $\dfrac{u_{n+1}}{u_{n}}=1$, donc $u_{n+1}=u_{n}$ pour tout $n$ : la suite est constante.</p>
 <p>Si $q&lt;1$, $\dfrac{u_{n+1}}{u_{n}}&lt;1$ et, comme $u_{n}&gt;0$, alors $u_{n+1}&lt;u_{n}$ : donc la suite est décroissante.</p></div></section>
-<h3><span class="num-section">II.4</span> Somme des premiers termes d'une suite géométrique</h3>
+<h3 id="s2-4"><span class="num-section">II.4</span> Somme des premiers termes d'une suite géométrique</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Somme des puissances de $q$</span><div class="boite-corps"><p>Pour $q\neq 1$,</p>
 <div class="maths">\[
 S=1+q+q^{2}+\dots+q^{n}=\frac{1-q^{n+1}}{1-q} .
@@ -237,5 +386,25 @@ S&=u_{p}+\dots+u_{n}=u_{p}+qu_{p}+q^{2}u_{p}+\dots+q^{n-p}u_{p}\\
   <p style="margin-top:2.5rem"><a href="../index.html#premiere-spe">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>
