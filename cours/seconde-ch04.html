@@ -73,8 +73,8 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#seconde">← Retour au site</a></p>
   <h1>Chapitre 4 : Les vecteurs</h1>
-  <p class="sous-titre">Seconde · Chapitre 4 — Les vecteurs · cours de Frederik de Peyrelongue</p>
-<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Les vecteurs</span><a class="onglet" href="../pdf/seconde/4-les-vecteurs.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/seconde/td01-vecteurs-sans-coordonnees.pdf" target="_blank" rel="noopener">TD n°1 — Somme de vecteurs</a><a class="onglet" href="../pdf/seconde/td02-chasles.pdf" target="_blank" rel="noopener">TD n°2 — Relation de Chasles</a><a class="onglet" href="../pdf/seconde/td03-colineaires.pdf" target="_blank" rel="noopener">TD n°3 — Vecteurs colinéaires</a><a class="onglet" href="../quiz/seconde-4.html" target="_blank" rel="noopener">Quiz</a></nav>
+  <p class="sous-titre">Seconde · Chapitre 4 : Les vecteurs · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Chapitre 4 : Les vecteurs</span><a class="onglet" href="../pdf/seconde/4-les-vecteurs.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/seconde/td01-vecteurs-sans-coordonnees.pdf" target="_blank" rel="noopener">TD n°1 — Somme de vecteurs</a><a class="onglet" href="../pdf/seconde/td02-chasles.pdf" target="_blank" rel="noopener">TD n°2 — Relation de Chasles</a><a class="onglet" href="../pdf/seconde/td03-colineaires.pdf" target="_blank" rel="noopener">TD n°3 — Vecteurs colinéaires</a><a class="onglet" href="../quiz/seconde-4.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Translation et vecteur</a></li><li><a href="#s2">II Égalité de deux vecteurs</a></li><li><a href="#s3">III Représentant d'un vecteur</a></li><li><a href="#s4">IV Vecteurs particuliers</a></li><li><a href="#s5">V Sommes de vecteurs</a></li><li><a href="#s6">VI Vecteurs colinéaires et applications en géométrie</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Translation et vecteur</h2>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Vecteur du plan</span><div class="boite-corps"><p>Si l'on a choisi une unité de longueur dans le plan, un <strong>vecteur</strong> $\vec{u}$ du plan est caractérisé par trois propriétés :</p>
@@ -141,15 +141,141 @@ ABCD \text{ est un parallélogramme } \iff \AB=\CD .
 <p>Soit $\AB$ un représentant de $\vec{u}$ et $\overrightarrow{BC}$ un représentant de $\vec{v}$.</p>
 <p>Le vecteur $\AC$ est alors un représentant de $\vec{u}+\vec{v}$.</p>
 <figure class="figure-cours"><img src="img/seconde-ch04-fig07.png" alt="figure 7 du cours"></figure>
-<p><strong>Exercices :</strong></p>
-<figure class="figure-cours"><img src="img/seconde-ch04-fig08.png" alt="figure 8 du cours"></figure>
-<p>Construire les sommes suivantes :   $\vec{u}+\vec{v}$ \ ; \ $\vec{u}+\vec{w}$ \ ; \ $\vec{u}+\vec{v}+\vec{w}$.</p>
-<p>Construire les points $D$ et $E$ tels que :</p>
-<div class="maths">\[
-\overrightarrow{AD}=\overrightarrow{AB}+\AC
-\qquad ; \qquad
-\overrightarrow{BE}=\overrightarrow{BA}+\overrightarrow{CB} .
-\]</div>
+<section class="applet" id="applet-somme-vecteurs">
+  <h3>Animation — somme de deux vecteurs</h3>
+  <p class="applet-consigne">
+    À partir d'un point $A$, on trace le vecteur $\vec u$, puis on reporte le vecteur $\vec v$ à son extrémité :
+    le vecteur $\vec u+\vec v$ relie le point de départ à l'arrivée (<strong>relation de Chasles</strong>).
+    Le <strong>parallélogramme</strong> donne la même somme. Faites varier les coordonnées de $\vec u$ et de $\vec v$.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="sv-svg" viewBox="0 0 480 400" role="img" aria-label="Somme de deux vecteurs">
+      <defs>
+        <clipPath id="sv-clip"><rect x="44" y="16" width="412" height="356"/></clipPath>
+        <marker id="sv-fleche-u" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+          <path d="M0,0 L7,3.2 L0,6.4 z" fill="#0f6f9c"/>
+        </marker>
+        <marker id="sv-fleche-v" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+          <path d="M0,0 L7,3.2 L0,6.4 z" fill="#c0392b"/>
+        </marker>
+        <marker id="sv-fleche-s" markerWidth="10" markerHeight="10" refX="7.5" refY="3.4" orient="auto">
+          <path d="M0,0 L7.5,3.4 L0,6.8 z" fill="#1f8a4c"/>
+        </marker>
+      </defs>
+      <g id="sv-grid"></g>
+      <g clip-path="url(#sv-clip)">
+        <line id="sv-v2" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#sv-fleche-v)"/>
+        <line id="sv-par1" x1="0" y1="0" x2="0" y2="0" stroke="#9aa8b6" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <line id="sv-par2" x1="0" y1="0" x2="0" y2="0" stroke="#9aa8b6" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <polygon id="sv-poly" fill="rgba(31,138,76,0.06)" stroke="none"/>
+        <line id="sv-u" x1="0" y1="0" x2="0" y2="0" stroke="#0f6f9c" stroke-width="3" marker-end="url(#sv-fleche-u)"/>
+        <line id="sv-v" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="3" marker-end="url(#sv-fleche-v)"/>
+        <line id="sv-s" x1="0" y1="0" x2="0" y2="0" stroke="#1f8a4c" stroke-width="3.4" marker-end="url(#sv-fleche-s)"/>
+        <circle id="sv-A" r="6" fill="#33475b"/>
+      </g>
+      <g id="sv-axes"></g>
+      <g id="sv-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="ligne-var"><span class="lib">u<sub>x</sub></span>
+        <input id="sv-ux" type="range" min="-3" max="3" step="0.5" value="2"><output id="sv-uxv">2</output></div>
+      <div class="ligne-var"><span class="lib">u<sub>y</sub></span>
+        <input id="sv-uy" type="range" min="-3" max="3" step="0.5" value="1"><output id="sv-uyv">1</output></div>
+      <div class="ligne-var"><span class="lib">v<sub>x</sub></span>
+        <input id="sv-vx" type="range" min="-3" max="3" step="0.5" value="1"><output id="sv-vxv">1</output></div>
+      <div class="ligne-var"><span class="lib">v<sub>y</sub></span>
+        <input id="sv-vy" type="range" min="-3" max="3" step="0.5" value="2"><output id="sv-vyv">2</output></div>
+      <dl class="applet-lecture">
+        <dt>Vecteur u</dt>
+        <dd id="sv-uc" style="color:#0b5678">u(2 ; 1)</dd>
+        <dt>Vecteur v</dt>
+        <dd id="sv-vc" style="color:#a92e22">v(1 ; 2)</dd>
+        <dt>Somme u + v (en gras)</dt>
+        <dd id="sv-sc" style="font-weight:800;color:#14663a">u + v (3 ; 3)</dd>
+      </dl>
+      <p class="applet-note" id="sv-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#sv-svg{flex:0 0 420px;max-width:420px;width:420px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:240px;font-size:.9rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.45rem}
+.ligne-var .lib{flex:0 0 30%;font-size:.85rem;color:#1b2733}
+.ligne-var input[type=range]{flex:1 1 auto;min-width:70px;margin:0}
+.ligne-var output{flex:0 0 34px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:830px){.applet-corps{flex-wrap:wrap}#sv-svg{flex:1 1 auto;width:100%;max-width:100%}}
+</style>
+
+<script>
+(function () {
+  const AX = 116, AY = 330, U = 34;      // position en pixels du point (0;0) et unite
+  const AX_A = 4, AY_A = 4;              // le point A est place au centre, en (4 ; 4)
+  const el = id => document.getElementById(id);
+  const dec = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(1).replace('.', ','));
+  const px = x => AX + x * U, py = y => AY - y * U;
+
+  let g = '';
+  for (let i = 0; i <= 8; i++) g += '<line x1="' + px(i) + '" y1="' + py(0) + '" x2="' + px(i) + '" y2="' + py(8) + '" stroke="#f0f4f8"/>';
+  for (let j = 0; j <= 8; j++) g += '<line x1="' + px(0) + '" y1="' + py(j) + '" x2="' + px(8) + '" y2="' + py(j) + '" stroke="#f0f4f8"/>';
+  el('sv-grid').innerHTML = g;
+  el('sv-axes').innerHTML =
+    '<line x1="' + px(0) + '" y1="' + py(0) + '" x2="' + px(8.4) + '" y2="' + py(0) + '" stroke="#c9d3dd"/>' +
+    '<line x1="' + px(0) + '" y1="' + py(0) + '" x2="' + px(0) + '" y2="' + py(8.4) + '" stroke="#c9d3dd"/>' +
+    '<text x="' + (px(8.4) + 4) + '" y="' + (py(0) + 12) + '" font-size="12" font-style="italic" fill="#5b6770">x</text>' +
+    '<text x="' + (px(0) + 8) + '" y="' + py(8.4) + '" font-size="12" font-style="italic" fill="#5b6770">y</text>';
+  el('sv-labels').innerHTML =
+    '<text x="' + (px(AX_A) - 10) + '" y="' + (py(AY_A) - 10) + '" font-size="14" font-style="italic" font-weight="700" fill="#33475b" text-anchor="end">A</text>';
+
+  const ids = ['sv-ux', 'sv-uy', 'sv-vx', 'sv-vy'];
+  const out = { 'sv-ux': 'sv-uxv', 'sv-uy': 'sv-uyv', 'sv-vx': 'sv-vxv', 'sv-vy': 'sv-vyv' };
+  const uc = el('sv-uc'), vc = el('sv-vc'), sc = el('sv-sc'), note = el('sv-note');
+
+  function maj() {
+    const ux = parseFloat(el('sv-ux').value), uy = parseFloat(el('sv-uy').value);
+    const vx = parseFloat(el('sv-vx').value), vy = parseFloat(el('sv-vy').value);
+    ids.forEach(id => el(out[id]).textContent = dec(parseFloat(el(id).value)));
+
+    // A -> B (u), B -> C (v), A -> C (u+v)
+    const B = [AX_A + ux, AY_A + uy], C = [AX_A + ux + vx, AY_A + uy + vy];
+    const U1 = el('sv-u'), V1 = el('sv-v'), S1 = el('sv-s');
+    U1.setAttribute('x1', px(AX_A)); U1.setAttribute('y1', py(AY_A));
+    U1.setAttribute('x2', px(B[0])); U1.setAttribute('y2', py(B[1]));
+    V1.setAttribute('x1', px(B[0])); V1.setAttribute('y1', py(B[1]));
+    V1.setAttribute('x2', px(C[0])); V1.setAttribute('y2', py(C[1]));
+    S1.setAttribute('x1', px(AX_A)); S1.setAttribute('y1', py(AY_A));
+    S1.setAttribute('x2', px(C[0])); S1.setAttribute('y2', py(C[1]));
+
+    // parallélogramme : v depuis A (pointillé), et les deux côtés
+    const V2 = el('sv-v2');
+    V2.setAttribute('x1', px(AX_A)); V2.setAttribute('y1', py(AY_A));
+    V2.setAttribute('x2', px(AX_A + vx)); V2.setAttribute('y2', py(AY_A + vy));
+    const P1 = el('sv-par1'), P2 = el('sv-par2');
+    P1.setAttribute('x1', px(AX_A + vx)); P1.setAttribute('y1', py(AY_A + vy));
+    P1.setAttribute('x2', px(C[0])); P1.setAttribute('y2', py(C[1]));
+    P2.setAttribute('x1', px(B[0])); P2.setAttribute('y1', py(B[1]));
+    P2.setAttribute('x2', px(C[0])); P2.setAttribute('y2', py(C[1]));
+    el('sv-poly').setAttribute('points',
+      [px(AX_A), py(AY_A), px(B[0]), py(B[1]), px(C[0]), py(C[1]), px(AX_A + vx), py(AY_A + vy)]
+        .reduce((acc, v, i, arr) => (i % 2 === 0 ? acc.push(v + ',' + arr[i + 1]) : null, acc), []).join(' '));
+    el('sv-A').setAttribute('cx', px(AX_A)); el('sv-A').setAttribute('cy', py(AY_A));
+
+    uc.textContent = 'u(' + dec(ux) + ' ; ' + dec(uy) + ')';
+    vc.textContent = 'v(' + dec(vx) + ' ; ' + dec(vy) + ')';
+    sc.textContent = 'u + v (' + dec(ux + vx) + ' ; ' + dec(uy + vy) + ')';
+    note.textContent = 'On ajoute les coordonnées : (' + dec(ux) + ' ; ' + dec(uy) + ') + (' + dec(vx) + ' ; ' + dec(vy) +
+      ') = (' + dec(ux + vx) + ' ; ' + dec(uy + vy) + '). Le vecteur vert relie A au point d’arrivée après les deux déplacements.';
+  }
+
+  ids.forEach(id => el(id).addEventListener('input', maj));
+  maj();
+})();
+</script>
+
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Relation de Chasles</span><div class="boite-corps"><p>Pour tous points $A$, $B$ et $C$ :</p>
 <div class="maths">\[
 \AB+\overrightarrow{BC}=\AC .
@@ -169,7 +295,7 @@ ABCD \text{ est un parallélogramme } \iff \AB=\CD .
 <div class="maths">\[
 \vec{u}=k\,\vec{v} .
 \]</div></div></section>
-<figure class="figure-cours"><img src="img/-fig10.png" alt="figure 10 du cours"></figure>
+<figure class="figure-cours"><img src="img/seconde-ch04-fig10.png" alt="figure 10 du cours"></figure>
 <section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Vecteurs colinéaires</span><div class="boite-corps"><p>Citer les vecteurs colinéaires de la figure ci-dessus.</p>
 <p>Trouver une relation vectorielle reliant les vecteurs colinéaires à chaque fois que cela est possible.</p></div></section>
 <section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Point défini par une relation</span><div class="boite-corps"><ol><li><p>$A$ et $B$ sont deux points distincts, $M$ est le point tel que</p>
@@ -191,5 +317,25 @@ ABCD \text{ est un parallélogramme } \iff \AB=\CD .
   <p style="margin-top:2.5rem"><a href="../index.html#seconde">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>

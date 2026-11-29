@@ -73,8 +73,8 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#seconde">← Retour au site</a></p>
   <h1>Chapitre 2 : Repérage</h1>
-  <p class="sous-titre">Seconde · Chapitre 2 — Repérage · cours de Frederik de Peyrelongue</p>
-<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Repérage</span><a class="onglet" href="../pdf/seconde/2-reperage.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/seconde/td01-reperage.pdf" target="_blank" rel="noopener">TD n°1 — Repérage</a><a class="onglet" href="../pdf/seconde/td02-triangles.pdf" target="_blank" rel="noopener">TD n°2 — Les triangles</a><a class="onglet" href="../quiz/seconde-2.html" target="_blank" rel="noopener">Quiz</a></nav>
+  <p class="sous-titre">Seconde · Chapitre 2 : Repérage · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Chapitre 2 : Repérage</span><a class="onglet" href="../pdf/seconde/2-reperage.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/seconde/td01-reperage.pdf" target="_blank" rel="noopener">TD n°1 — Repérage</a><a class="onglet" href="../pdf/seconde/td02-triangles.pdf" target="_blank" rel="noopener">TD n°2 — Les triangles</a><a class="onglet" href="../quiz/seconde-2.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Repères et coordonnées</a></li><li><a href="#s2">II Coordonnées du milieu d'un segment $[AB]$</a></li><li><a href="#s3">III Calculs de distances dans un repère orthonormé</a></li><li><a href="#s4">IV Équations de droites élémentaires</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Repères et coordonnées</h2>
 <h3 id="s1-1">1.1  Se repérer sur une droite</h3>
@@ -88,13 +88,154 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Repère du plan</span><div class="boite-corps"><p>Un repère du plan est défini par trois points $(O\,;I\,,J)$ non alignés. $O$ est appelé <strong>origine</strong> du repère, la droite $(OI)$ <strong>axe des abscisses</strong> et la droite $(OJ)$ <strong>axe des ordonnées</strong>. On pose $OI=OJ=1$ unité.</p>
 <ul><li>Si le triangle $OIJ$ n'est pas rectangle en $O$, le repère est dit <strong>quelconque</strong>.</li><li>Si le triangle $OIJ$ est rectangle en $O$ et non isocèle en $O$, le repère est dit <strong>orthogonal</strong>.</li><li>Si le triangle $OIJ$ est rectangle et isocèle en $O$, le repère est dit <strong>orthonormé</strong>.</li></ul></div></section>
 <p>Dans un plan, on considère trois points non alignés $O$, $I$, $J$. On distingue les trois cas suivants :</p>
-<p><img class="img-cours" src="img/seconde-ch02-table-triangle-oij.png" alt=""></p>
+<p></p>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Coordonnées d'un point</span><div class="boite-corps"><p>Dans un repère $(O\,;I\,,J)$, tout point $M$ du plan est repéré par un unique couple de nombres réels $\left(x_{M}\,;y_{M}\right)$, appelé <strong>coordonnées</strong> du point $M$ :</p>
 <ul><li>$x_{M}$ est l'<strong>abscisse</strong> du point $M$ et $y_{M}$ son <strong>ordonnée</strong>.</li></ul></div></section>
+<section class="applet" id="applet-repere-plan">
+  <h3>Animation — lire et placer un point dans un repère</h3>
+  <p class="applet-consigne">
+    Dans un repère orthonormé $(O\,;I\,,J)$, un point $M$ est repéré par un couple $(x\,;y)$ :
+    $x$ est son <strong>abscisse</strong> (lue sur l'axe horizontal), $y$ son <strong>ordonnée</strong>
+    (lue sur l'axe vertical). Déplacez les curseurs : les pointillés montrent les deux lectures.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="rp-svg" viewBox="0 0 460 380" role="img" aria-label="Repérage d'un point dans un repère orthonormé">
+      <g id="rp-grid"></g>
+      <line id="rp-x" x1="0" y1="0" x2="0" y2="0" stroke="#1f8a4c" stroke-width="2" stroke-dasharray="5 4"/>
+      <line id="rp-y" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/>
+      <g id="rp-axes"></g>
+      <circle id="rp-M" r="7" fill="#0f6f9c"/>
+      <g id="rp-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <button id="rp-play" type="button" class="applet-btn">Déplacer le point</button>
+      <div class="ligne-var">
+        <span class="lib">Déplacement horizontal</span>
+        <input id="rp-xr" type="range" min="-4" max="4" step="0.5" value="2">
+        <output id="rp-xv">2,0</output>
+      </div>
+      <div class="ligne-var">
+        <span class="lib">Déplacement vertical</span>
+        <input id="rp-yr" type="range" min="-3" max="3" step="0.5" value="1.5">
+        <output id="rp-yv">1,5</output>
+      </div>
+      <dl class="applet-lecture">
+        <dt>Coordonnées du point M</dt>
+        <dd id="rp-coord" style="font-weight:800;font-size:1.12rem">M(2 ; 1,5)</dd>
+        <dt>Abscisse <span style="color:#14663a">(x)</span></dt>
+        <dd id="rp-xd" style="color:#14663a">2</dd>
+        <dt>Ordonnée <span style="color:#a92e22">(y)</span></dt>
+        <dd id="rp-yd" style="color:#a92e22">1,5</dd>
+      </dl>
+      <p class="applet-note" id="rp-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#rp-svg{flex:0 0 400px;max-width:400px;width:400px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:250px;font-size:.9rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem}
+.ligne-var .lib{flex:0 0 44%;font-size:.85rem;color:#1b2733;line-height:1.15}
+.ligne-var input[type=range]{flex:1 1 auto;min-width:70px;margin:0}
+.ligne-var output{flex:0 0 34px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:820px){
+  .applet-corps{flex-wrap:wrap}
+  #rp-svg{flex:1 1 auto;width:100%;max-width:100%}
+}
+</style>
+
+<script>
+(function () {
+  const CX = 230, CY = 195, U = 38;        // unité : 38 px
+  const el = id => document.getElementById(id);
+  const dec = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(1).replace('.', ','));
+  const px = x => CX + x * U;
+  const py = y => CY - y * U;
+
+  const xr = el('rp-xr'), yr = el('rp-yr');
+  const xv = el('rp-xv'), yv = el('rp-yv');
+  const coord = el('rp-coord'), xd = el('rp-xd'), yd = el('rp-yd'), note = el('rp-note');
+  const M = el('rp-M'), dx = el('rp-x'), dy = el('rp-y');
+
+  // grille
+  let g = '';
+  for (let i = -5; i <= 5; i++) g += '<line x1="' + px(i) + '" y1="' + py(-3.6) + '" x2="' + px(i) + '" y2="' + py(3.6) + '" stroke="#f0f4f8"/>';
+  for (let j = -3; j <= 3; j++) g += '<line x1="' + px(-4.6) + '" y1="' + py(j) + '" x2="' + px(4.6) + '" y2="' + py(j) + '" stroke="#f0f4f8"/>';
+  el('rp-grid').innerHTML = g;
+
+  // axes et graduations
+  let lab = '';
+  for (let i = -4; i <= 4; i++) {
+    if (i === 0) continue;
+    lab += '<line x1="' + px(i) + '" y1="' + (py(0) - 4) + '" x2="' + px(i) + '" y2="' + (py(0) + 4) + '" stroke="#33475b"/>';
+    lab += '<text x="' + px(i) + '" y="' + (py(0) + 18) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + i + '</text>';
+  }
+  for (let j = -3; j <= 3; j++) {
+    if (j === 0) continue;
+    lab += '<line x1="' + (px(0) - 4) + '" y1="' + py(j) + '" x2="' + (px(0) + 4) + '" y2="' + py(j) + '" stroke="#33475b"/>';
+    lab += '<text x="' + (px(0) - 8) + '" y="' + (py(j) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + j + '</text>';
+  }
+  lab += '<text x="' + px(0) + '" y="' + (py(0) + 18) + '" font-size="11" fill="#414f5c" text-anchor="middle">O</text>';
+  el('rp-labels').innerHTML = lab;
+  el('rp-axes').innerHTML =
+    '<line x1="' + px(-4.6) + '" y1="' + py(0) + '" x2="' + px(4.9) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.8"/>' +
+    '<line x1="' + px(0) + '" y1="' + py(-3.6) + '" x2="' + px(0) + '" y2="' + py(3.9) + '" stroke="#33475b" stroke-width="1.8"/>' +
+    '<polygon points="' + px(4.9) + ',' + py(0) + ' ' + (px(4.9) - 9) + ',' + (py(0) - 4) + ' ' + (px(4.9) - 9) + ',' + (py(0) + 4) + '" fill="#33475b"/>' +
+    '<polygon points="' + px(0) + ',' + py(3.9) + ' ' + (px(0) - 4) + ',' + (py(3.9) + 9) + ' ' + (px(0) + 4) + ',' + (py(3.9) + 9) + '" fill="#33475b"/>' +
+    '<text x="' + (px(4.9) + 4) + '" y="' + (py(0) - 8) + '" font-size="15" font-style="italic" font-weight="700" fill="#14663a">x</text>' +
+    '<text x="' + (px(0) + 8) + '" y="' + (py(3.9)) + '" font-size="15" font-style="italic" font-weight="700" fill="#a92e22">y</text>';
+
+  function maj() {
+    const x = parseFloat(xr.value), y = parseFloat(yr.value);
+    M.setAttribute('cx', px(x)); M.setAttribute('cy', py(y));
+    // pointillés vers les axes
+    dx.setAttribute('x1', px(x)); dx.setAttribute('y1', py(y));
+    dx.setAttribute('x2', px(x)); dx.setAttribute('y2', py(0));
+    dy.setAttribute('x1', px(x)); dy.setAttribute('y1', py(y));
+    dy.setAttribute('x2', px(0)); dy.setAttribute('y2', py(y));
+
+    xv.textContent = dec(x); yv.textContent = dec(y);
+    xd.textContent = dec(x); yd.textContent = dec(y);
+    coord.textContent = 'M(' + dec(x) + ' ; ' + dec(y) + ')';
+
+    let cas;
+    if (x > 0 && y > 0) cas = 'premier quadrant (x > 0 et y > 0)';
+    else if (x < 0 && y > 0) cas = 'deuxième quadrant (x < 0 et y > 0)';
+    else if (x < 0 && y < 0) cas = 'troisième quadrant (x < 0 et y < 0)';
+    else if (x > 0 && y < 0) cas = 'quatrième quadrant (x > 0 et y < 0)';
+    else if (x === 0 && y === 0) cas = 'à l’origine O';
+    else if (x === 0) cas = 'sur l’axe des ordonnées';
+    else cas = 'sur l’axe des abscisses';
+    note.textContent = 'Le point M est ' + cas + '. La verticale en pointillé donne x = ' + dec(x) +
+      ' et l’horizontale donne y = ' + dec(y) + '.';
+  }
+
+  [xr, yr].forEach(r => r.addEventListener('input', maj));
+  const btn = el('rp-play');
+  let anim = null;
+  btn.addEventListener('click', () => {
+    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Déplacer le point'; return; }
+    btn.textContent = 'Arrêter';
+    let x = -4, y = -3, sx = 1, sy = 1;
+    anim = setInterval(() => {
+      x += sx * 0.5; y += sy * 0.5;
+      if (x >= 4) { x = 4; sx = -1; }
+      if (x <= -4) { x = -4; sx = 1; }
+      if (y >= 3) { y = 3; sy = -1; }
+      if (y <= -3) { y = -3; sy = 1; }
+      xr.value = x; yr.value = y; maj();
+    }, 120);
+  });
+
+  maj();
+})();
+</script>
+
 <p>La réciproque est vraie : à tout couple de réels $(x\,;y)$, on associe un unique point $M$ du plan de coordonnées $x$ et $y$.</p>
-<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Lire et placer des points</span><div class="boite-corps"><p>On considère le repère $(O\,;I\,,J)$ ci-dessous.</p>
-<ol><li>Lire les coordonnées de tous les points apparaissant sur la figure.</li><li>Placer les points $A(-3\,;1)$, $B(2\,;3)$ et $C(4\,;2)$.</li></ol></div></section>
-<figure class="figure-cours"><img src="img/seconde-ch02-fig02.png" alt="figure 2 du cours"></figure>
 <h2 id="s2"><span class="num-section">II.</span> Coordonnées du milieu d'un segment $[AB]$</h2>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Milieu d'un segment</span><div class="boite-corps"><p>Soient deux points $A\left(x_{A}\,;y_{A}\right)$ et $B\left(x_{B}\,;y_{B}\right)$ ; on note $I$ le milieu du segment $[AB]$. Le milieu $I$ du segment $[AB]$ a pour coordonnées</p>
 <div class="maths">\[
@@ -175,21 +316,345 @@ AB=\sqrt{\left(y_{A}-y_{B}\right)^{2}+\left(x_{B}-x_{A}\right)^{2}} .
 <section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Encore un quadrilatère</span><div class="boite-corps"><p>Soient $A(2\,;1)$, $B(-2\,;-1)$, $C(-4\,;3)$ et $D(0\,;5)$. Quelle est la nature du quadrilatère $ABCD$ ?</p></div></section>
 <p>Idée : étudier la longueur des côtés du quadrilatère et la longueur de ses diagonales.</p>
 <h2 id="s4"><span class="num-section">IV.</span> Équations de droites élémentaires</h2>
-<h3 id="s4-1">4.1  Droite horizontale</h3>
+<h3 id="s4-1">4.1  Droite horizontale</h3><section class="applet" id="applet-droite-horizontale">
+  <h3>Animation — droite horizontale $y=p$</h3>
+  <p class="applet-consigne">
+    Une droite <strong>horizontale</strong> a une équation de la forme $y=p$ : tous ses points ont la
+    <strong>même ordonnée</strong> $p$, quelle que soit leur abscisse. Son coefficient directeur est $m=0$
+    (elle ne monte ni ne descend).
+  </p>
+
+  <div class="applet-corps">
+    <svg id="dh-svg" viewBox="0 0 460 360" role="img" aria-label="Droite horizontale d'équation y = p">
+      <defs><clipPath id="dh-clip"><rect x="46" y="18" width="392" height="312"/></clipPath></defs>
+      <g id="dh-grid"></g>
+      <g clip-path="url(#dh-clip)">
+        <line id="dh-droite" x1="0" y1="0" x2="0" y2="0" stroke="#0f6f9c" stroke-width="2.8"/>
+        <circle id="dh-P" r="6.5" fill="#c0392b"/>
+        <circle id="dh-A" r="5" fill="#1f8a4c"/>
+        <circle id="dh-B" r="5" fill="#1f8a4c"/>
+      </g>
+      <g id="dh-axes"></g>
+      <g id="dh-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="ligne-var">
+        <span class="lib">Ordonnée p</span>
+        <input id="dh-pr" type="range" min="-4" max="4" step="0.5" value="2">
+        <output id="dh-pv">2,0</output>
+      </div>
+      <dl class="applet-lecture">
+        <dt>Équation de la droite</dt>
+        <dd id="dh-eq" style="font-weight:800">y = 2</dd>
+        <dt>Ordonnée (commune à tous les points)</dt>
+        <dd id="dh-p" style="color:#a92e22">2</dd>
+        <dt>Coefficient directeur</dt>
+        <dd id="dh-m" style="color:#14663a">m = 0</dd>
+      </dl>
+      <p class="applet-note" id="dh-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#dh-svg{flex:0 0 400px;max-width:400px;width:400px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:240px;font-size:.9rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem}
+.ligne-var .lib{flex:0 0 40%;font-size:.85rem;color:#1b2733}
+.ligne-var input[type=range]{flex:1 1 auto;min-width:70px;margin:0}
+.ligne-var output{flex:0 0 38px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:820px){.applet-corps{flex-wrap:wrap}#dh-svg{flex:1 1 auto;width:100%;max-width:100%}}
+</style>
+
+<script>
+(function () {
+  const CX = 241, CY = 174, U = 36;
+  const el = id => document.getElementById(id);
+  const dec = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(1).replace('.', ','));
+  const px = x => CX + x * U, py = y => CY - y * U;
+
+  let g = '';
+  for (let i = -5; i <= 5; i++) g += '<line x1="' + px(i) + '" y1="' + py(-4) + '" x2="' + px(i) + '" y2="' + py(4) + '" stroke="#f0f4f8"/>';
+  for (let j = -4; j <= 4; j++) g += '<line x1="' + px(-5) + '" y1="' + py(j) + '" x2="' + px(5) + '" y2="' + py(j) + '" stroke="#f0f4f8"/>';
+  el('dh-grid').innerHTML = g;
+  el('dh-axes').innerHTML =
+    '<line x1="' + px(-5) + '" y1="' + py(0) + '" x2="' + px(5.4) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<line x1="' + px(0) + '" y1="' + py(-4) + '" x2="' + px(0) + '" y2="' + py(4.2) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<text x="' + (px(5.4) + 4) + '" y="' + (py(0) - 8) + '" font-size="13" font-style="italic" fill="#33475b">x</text>' +
+    '<text x="' + (px(0) + 8) + '" y="' + py(4.2) + '" font-size="13" font-style="italic" fill="#33475b">y</text>' +
+    '<text x="' + (px(0) - 8) + '" y="' + (py(0) + 18) + '" font-size="12" font-style="italic" fill="#33475b" text-anchor="end">O</text>';
+  let lab = '';
+  for (let i = -4; i <= 4; i++) if (i) lab += '<text x="' + px(i) + '" y="' + (py(0) + 17) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + i + '</text>';
+  for (let j = -4; j <= 4; j++) if (j) lab += '<text x="' + (px(0) - 6) + '" y="' + (py(j) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + j + '</text>';
+  el('dh-labels').innerHTML = lab;
+
+  const pr = el('dh-pr'), pv = el('dh-pv');
+  const eq = el('dh-eq'), pl = el('dh-p'), ml = el('dh-m'), note = el('dh-note');
+
+  function maj() {
+    const p = parseFloat(pr.value);
+    const L = el('dh-droite');
+    L.setAttribute('x1', px(-5)); L.setAttribute('y1', py(p));
+    L.setAttribute('x2', px(5)); L.setAttribute('y2', py(p));
+    const P = el('dh-P');
+    P.setAttribute('cx', px(0)); P.setAttribute('cy', py(p));
+    const A = el('dh-A'), B = el('dh-B');
+    A.setAttribute('cx', px(-3)); A.setAttribute('cy', py(p));
+    B.setAttribute('cx', px(3.5)); B.setAttribute('cy', py(p));
+
+    pv.textContent = dec(p);
+    eq.textContent = 'y = ' + dec(p);
+    pl.textContent = dec(p);
+    ml.textContent = 'm = 0';
+    note.textContent = 'Les points A(−3 ; ' + dec(p) + ') et B(3,5 ; ' + dec(p) + ') sont sur la droite : ils ont la même ordonnée. ' +
+      'En avançant de 1 en abscisse, l’ordonnée ne change pas : le coefficient directeur est nul.';
+  }
+
+  pr.addEventListener('input', maj);
+  maj();
+})();
+</script>
+
 <p>L'équation $y=k$ représente l'ensemble des points $M(x\,;y)$ du plan d'<strong>ordonnée</strong> $k$.</p>
 <p>Ce sont tous des points alignés sur une droite horizontale qui passe par l'axe des ordonnées au niveau $k$.</p>
 <div class="maths">\[
 y=k \text{ est une équation cartésienne d'une droite horizontale.}
 \]</div>
 <p>Exemple : $y=4$.</p>
-<h3 id="s4-2">4.2  Droite verticale</h3>
+<h3 id="s4-2">4.2  Droite verticale</h3><section class="applet" id="applet-droite-verticale">
+  <h3>Animation — droite verticale $x=k$</h3>
+  <p class="applet-consigne">
+    Une droite <strong>verticale</strong> a une équation de la forme $x=k$ : tous ses points ont la
+    <strong>même abscisse</strong> $k$, quelle que soit leur ordonnée. Elle n'a <strong>pas</strong> d'équation
+    réduite $y=mx+p$ : on ne peut pas l'écrire comme la représentation d'une fonction.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="dv-svg" viewBox="0 0 460 360" role="img" aria-label="Droite verticale d'équation x = k">
+      <defs><clipPath id="dv-clip"><rect x="46" y="18" width="392" height="312"/></clipPath></defs>
+      <g id="dv-grid"></g>
+      <g clip-path="url(#dv-clip)">
+        <line id="dv-droite" x1="0" y1="0" x2="0" y2="0" stroke="#7d4bb3" stroke-width="2.8"/>
+        <circle id="dv-P" r="6.5" fill="#c0392b"/>
+        <circle id="dv-A" r="5" fill="#1f8a4c"/>
+        <circle id="dv-B" r="5" fill="#1f8a4c"/>
+      </g>
+      <g id="dv-axes"></g>
+      <g id="dv-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="ligne-var">
+        <span class="lib">Abscisse k</span>
+        <input id="dv-kr" type="range" min="-4" max="4" step="0.5" value="2">
+        <output id="dv-kv">2,0</output>
+      </div>
+      <dl class="applet-lecture">
+        <dt>Équation de la droite</dt>
+        <dd id="dv-eq" style="font-weight:800">x = 2</dd>
+        <dt>Abscisse (commune à tous les points)</dt>
+        <dd id="dv-k" style="color:#4b2a86">2</dd>
+      </dl>
+      <p class="applet-note" id="dv-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#dv-svg{flex:0 0 400px;max-width:400px;width:400px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:240px;font-size:.9rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem}
+.ligne-var .lib{flex:0 0 40%;font-size:.85rem;color:#1b2733}
+.ligne-var input[type=range]{flex:1 1 auto;min-width:70px;margin:0}
+.ligne-var output{flex:0 0 38px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:820px){.applet-corps{flex-wrap:wrap}#dv-svg{flex:1 1 auto;width:100%;max-width:100%}}
+</style>
+
+<script>
+(function () {
+  const CX = 241, CY = 174, U = 36;
+  const el = id => document.getElementById(id);
+  const dec = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(1).replace('.', ','));
+  const px = x => CX + x * U, py = y => CY - y * U;
+
+  let g = '';
+  for (let i = -5; i <= 5; i++) g += '<line x1="' + px(i) + '" y1="' + py(-4) + '" x2="' + px(i) + '" y2="' + py(4) + '" stroke="#f0f4f8"/>';
+  for (let j = -4; j <= 4; j++) g += '<line x1="' + px(-5) + '" y1="' + py(j) + '" x2="' + px(5) + '" y2="' + py(j) + '" stroke="#f0f4f8"/>';
+  el('dv-grid').innerHTML = g;
+  el('dv-axes').innerHTML =
+    '<line x1="' + px(-5) + '" y1="' + py(0) + '" x2="' + px(5.4) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<line x1="' + px(0) + '" y1="' + py(-4) + '" x2="' + px(0) + '" y2="' + py(4.2) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<text x="' + (px(5.4) + 4) + '" y="' + (py(0) - 8) + '" font-size="13" font-style="italic" fill="#33475b">x</text>' +
+    '<text x="' + (px(0) + 8) + '" y="' + py(4.2) + '" font-size="13" font-style="italic" fill="#33475b">y</text>' +
+    '<text x="' + (px(0) - 8) + '" y="' + (py(0) + 18) + '" font-size="12" font-style="italic" fill="#33475b" text-anchor="end">O</text>';
+  let lab = '';
+  for (let i = -4; i <= 4; i++) if (i) lab += '<text x="' + px(i) + '" y="' + (py(0) + 17) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + i + '</text>';
+  for (let j = -4; j <= 4; j++) if (j) lab += '<text x="' + (px(0) - 6) + '" y="' + (py(j) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + j + '</text>';
+  el('dv-labels').innerHTML = lab;
+
+  const kr = el('dv-kr'), kv = el('dv-kv');
+  const eq = el('dv-eq'), kl = el('dv-k'), note = el('dv-note');
+
+  function maj() {
+    const k = parseFloat(kr.value);
+    const L = el('dv-droite');
+    L.setAttribute('x1', px(k)); L.setAttribute('y1', py(-4));
+    L.setAttribute('x2', px(k)); L.setAttribute('y2', py(4));
+    const P = el('dv-P');
+    P.setAttribute('cx', px(k)); P.setAttribute('cy', py(0));
+    const A = el('dv-A'), B = el('dv-B');
+    A.setAttribute('cx', px(k)); A.setAttribute('cy', py(2.5));
+    B.setAttribute('cx', px(k)); B.setAttribute('cy', py(-2.5));
+
+    kv.textContent = dec(k);
+    eq.textContent = 'x = ' + dec(k);
+    kl.textContent = dec(k);
+    note.textContent = 'Les points A(' + dec(k) + ' ; 2,5) et B(' + dec(k) + ' ; −2,5) sont sur la droite : ils ont la même abscisse. ' +
+      'Une même abscisse correspond à une infinité d’ordonnées : ce n’est pas la courbe d’une fonction.';
+  }
+
+  kr.addEventListener('input', maj);
+  maj();
+})();
+</script>
+
 <p>L'équation $x=k$ représente l'ensemble des points $M(x\,;y)$ du plan d'<strong>abscisse</strong> $k$.</p>
 <p>Ce sont tous des points alignés sur une droite verticale qui passe par l'axe des abscisses au niveau $k$.</p>
 <div class="maths">\[
 x=k \text{ est une équation cartésienne d'une droite verticale.}
 \]</div>
 <p>Exemple : $x=4$.</p>
-<h3 id="s4-3">4.3  Droite oblique</h3>
+<h3 id="s4-3">4.3  Droite oblique</h3><section class="applet" id="applet-equation-droite">
+  <h3>Animation — équation réduite d'une droite $y=mx+p$</h3>
+  <p class="applet-consigne">
+    Une droite non verticale a une équation réduite de la forme $y=mx+p$ : $m$ est le
+    <strong>coefficient directeur</strong> (la pente), $p$ l'<strong>ordonnée à l'origine</strong>
+    (l'ordonnée du point d'intersection avec l'axe $(Oy)$). Faites varier $m$ et $p$.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="ed-svg" viewBox="0 0 460 400" role="img" aria-label="Droite d'équation réduite y = m x + p">
+      <defs><clipPath id="ed-clip"><rect x="46" y="18" width="392" height="352"/></clipPath></defs>
+      <g id="ed-grid"></g>
+      <g clip-path="url(#ed-clip)">
+        <line id="ed-droite" x1="0" y1="0" x2="0" y2="0" stroke="#0f6f9c" stroke-width="2.8"/>
+        <line id="ed-dx" x1="0" y1="0" x2="0" y2="0" stroke="#1f8a4c" stroke-width="2.4"/>
+        <line id="ed-dy" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="2.4"/>
+        <circle id="ed-P" r="6.5" fill="#c0392b"/>
+        <circle id="ed-Q" r="6.5" fill="#0f6f9c"/>
+      </g>
+      <g id="ed-axes"></g>
+      <g id="ed-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="ligne-var">
+        <span class="lib">Coefficient directeur m</span>
+        <input id="ed-mr" type="range" min="-3" max="3" step="0.1" value="1">
+        <output id="ed-mv">1,0</output>
+      </div>
+      <div class="ligne-var">
+        <span class="lib">Ordonnée à l'origine p</span>
+        <input id="ed-pr" type="range" min="-4" max="4" step="0.5" value="-1">
+        <output id="ed-pv">−1,0</output>
+      </div>
+      <dl class="applet-lecture">
+        <dt>Équation de la droite</dt>
+        <dd id="ed-eq" style="font-weight:800">y = x − 1</dd>
+        <dt>Coefficient directeur <span style="color:#14663a">(m)</span></dt>
+        <dd id="ed-ml" style="color:#14663a">1</dd>
+        <dt>Ordonnée à l'origine <span style="color:#a92e22">(p)</span></dt>
+        <dd id="ed-pl" style="color:#a92e22">−1</dd>
+      </dl>
+      <p class="applet-note" id="ed-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#ed-svg{flex:0 0 400px;max-width:400px;width:400px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:250px;font-size:.9rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem}
+.ligne-var .lib{flex:0 0 44%;font-size:.85rem;color:#1b2733;line-height:1.15}
+.ligne-var input[type=range]{flex:1 1 auto;min-width:70px;margin:0}
+.ligne-var output{flex:0 0 38px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:820px){
+  .applet-corps{flex-wrap:wrap}
+  #ed-svg{flex:1 1 auto;width:100%;max-width:100%}
+}
+</style>
+
+<script>
+(function () {
+  const CX = 242, CY = 194, U = 38;
+  const el = id => document.getElementById(id);
+  const dec = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(1).replace('.', ','));
+
+  const mr = el('ed-mr'), pr = el('ed-pr');
+  const mv = el('ed-mv'), pv = el('ed-pv');
+  const eq = el('ed-eq'), ml = el('ed-ml'), pl = el('ed-pl'), note = el('ed-note');
+  const px = x => CX + x * U;
+  const py = y => CY - y * U;
+
+  let g = '';
+  for (let i = -5; i <= 5; i++) g += '<line x1="' + px(i) + '" y1="' + py(-4.6) + '" x2="' + px(i) + '" y2="' + py(4.6) + '" stroke="#f0f4f8"/>';
+  for (let j = -4; j <= 4; j++) g += '<line x1="' + px(-5.1) + '" y1="' + py(j) + '" x2="' + px(5.1) + '" y2="' + py(j) + '" stroke="#f0f4f8"/>';
+  el('ed-grid').innerHTML = g;
+  el('ed-axes').innerHTML =
+    '<line x1="' + px(-5.1) + '" y1="' + py(0) + '" x2="' + px(5.3) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<line x1="' + px(0) + '" y1="' + py(-4.6) + '" x2="' + px(0) + '" y2="' + py(4.7) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<polygon points="' + px(5.3) + ',' + py(0) + ' ' + (px(5.3) - 9) + ',' + (py(0) - 4) + ' ' + (px(5.3) - 9) + ',' + (py(0) + 4) + '" fill="#33475b"/>' +
+    '<polygon points="' + px(0) + ',' + py(4.7) + ' ' + (px(0) - 4) + ',' + (py(4.7) + 9) + ' ' + (px(0) + 4) + ',' + (py(4.7) + 9) + '" fill="#33475b"/>' +
+    '<text x="' + (px(5.3) + 4) + '" y="' + (py(0) - 8) + '" font-size="13" font-style="italic" fill="#33475b">x</text>' +
+    '<text x="' + (px(0) + 8) + '" y="' + py(4.7) + '" font-size="13" font-style="italic" fill="#33475b">y</text>' +
+    '<text x="' + (px(0) - 8) + '" y="' + (py(0) + 18) + '" font-size="12" font-style="italic" fill="#33475b" text-anchor="end">O</text>';
+  let lab = '';
+  for (let i = -4; i <= 4; i++) if (i) lab += '<text x="' + px(i) + '" y="' + (py(0) + 17) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + i + '</text>';
+  el('ed-labels').innerHTML = lab;
+
+  function maj() {
+    const m = parseFloat(mr.value), p = parseFloat(pr.value);
+
+    // droite tracée sur toute la largeur visible
+    const xA = -5.1, xB = 5.1;
+    const A = el('ed-droite');
+    A.setAttribute('x1', px(xA)); A.setAttribute('y1', py(m * xA + p));
+    A.setAttribute('x2', px(xB)); A.setAttribute('y2', py(m * xB + p));
+
+    // point d'intersection avec (Oy) : P(0 ; p)
+    const P = el('ed-P');
+    P.setAttribute('cx', px(0)); P.setAttribute('cy', py(p));
+
+    // "escalier" : +1 en abscisse, +m en ordonnée, depuis x = 1
+    const x0 = 1;
+    const Q = el('ed-Q');
+    Q.setAttribute('cx', px(x0)); Q.setAttribute('cy', py(m * x0 + p));
+    const dxL = el('ed-dx'), dyL = el('ed-dy');
+    dxL.setAttribute('x1', px(x0)); dxL.setAttribute('y1', py(m * x0 + p));
+    dxL.setAttribute('x2', px(x0 + 1)); dxL.setAttribute('y2', py(m * x0 + p));
+    dyL.setAttribute('x1', px(x0 + 1)); dyL.setAttribute('y1', py(m * x0 + p));
+    dyL.setAttribute('x2', px(x0 + 1)); dyL.setAttribute('y2', py(m * (x0 + 1) + p));
+
+    mv.textContent = dec(m); pv.textContent = dec(p);
+    eq.textContent = 'y = ' + (Math.abs(m) === 1 ? (m < 0 ? '−' : '') + 'x' : dec(m) + 'x') + (p >= 0 ? ' + ' + dec(p) : ' − ' + dec(-p));
+    ml.textContent = dec(m);
+    pl.textContent = dec(p);
+
+    note.textContent = (m === 0)
+      ? 'm = 0 : la droite est horizontale, d’équation y = ' + dec(p) + '.'
+      : 'En avançant de 1 en abscisse, l’ordonnée varie de m = ' + dec(m) + ' (segment vert et rouge). ' +
+        (m > 0 ? 'La droite monte : elle est croissante.' : 'La droite descend : elle est décroissante.');
+  }
+
+  [mr, pr].forEach(r => r.addEventListener('input', maj));
+  maj();
+})();
+</script>
+
 <p>L'équation $y=mx+p$ représente l'ensemble des points $M(x\,;y)$ du plan dont l'ordonnée est liée à l'abscisse par la même équation.</p>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Équation réduite d'une droite (admise)</span><div class="boite-corps"><p>Les équations du type $y=mx+p$ sont des équations de droite.</p>
 <p>Cette droite passe par le point $(0\,;p)$.</p>
@@ -198,5 +663,25 @@ x=k \text{ est une équation cartésienne d'une droite verticale.}
   <p style="margin-top:2.5rem"><a href="../index.html#seconde">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>
