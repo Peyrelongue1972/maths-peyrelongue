@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
-    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}"} },
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
     options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
   };
 </script>
@@ -20,6 +20,9 @@
   border-bottom:2px solid var(--couleur,#2b6cb0)}
 .cours h2 .num-section{color:var(--couleur,#2b6cb0)}
 .cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
 .cours p{margin:.65rem 0;text-align:justify}
 .cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
 .cours li{margin:.28rem 0}
@@ -70,25 +73,25 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#terminale-stmg">← Retour au site</a></p>
   <h1>Chapitre IV : Fonction exponentielle de base $a$</h1>
-  <p class="sous-titre">Terminale STMG · Chapitre 4 — Exponentielle de base a · cours de Frederik de Peyrelongue</p>
-<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Exponentielle de base a</span><a class="onglet" href="../pdf/terminale-stmg/iv-exponentielle-de-base-a.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-stmg/vbis-exponentielle-suite.pdf" target="_blank" rel="noopener">Cours — suite</a><a class="onglet" href="../pdf/terminale-stmg/td01-exponentielle-base-a.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-stmg/td02-exponentielle-base-a.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../quiz/terminale-stmg-4.html" target="_blank" rel="noopener">Quiz</a></nav>
+  <p class="sous-titre">Terminale STMG · Chapitre IV - Exponentielle de base a · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Chapitre IV - Exponentielle de base a</span><a class="onglet" href="../pdf/terminale-stmg/iv-exponentielle-de-base-a.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-stmg/vbis-exponentielle-suite.pdf" target="_blank" rel="noopener">Cours — suite</a><a class="onglet" href="../pdf/terminale-stmg/fiche-ap-exponentielle-base-a.pdf" target="_blank" rel="noopener">Fiche d&#x27;AP</a><a class="onglet" href="../pdf/terminale-stmg/td01-exponentielle-base-a.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-stmg/td02-exponentielle-base-a.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/terminale-stmg/correction-ap-exponentielle-base-a.pdf" target="_blank" rel="noopener">Correction AP</a><a class="onglet" href="../quiz/terminale-stmg-4.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Définition de la fonction exponentielle de base $a$</a></li><li><a href="#s2">II Étude de la fonction exponentielle</a></li><li><a href="#s3">III Application : le taux d'évolution moyen</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Définition de la fonction exponentielle de base $a$</h2>
-<h3>1.1  Définition</h3>
+<h3 id="s1-1">1.1  Définition</h3>
 <p>Soit $a&gt;0$ : la suite géométrique de premier terme $u_{0}=1$ et de raison $a$ admet comme forme générale</p>
 <div class="maths">\[
 u_{n}=a^{n}.
 \]</div>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction exponentielle de base $a$</span><div class="boite-corps"><p>Soit $a$ un nombre réel strictement positif. On appelle <strong>fonction exponentielle de base $a$</strong> la fonction $f$ définie sur $\R$ par</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction exponentielle de base $a$</span><div class="boite-corps"><p>Soit $a$ un nombre réel strictement positif. On appelle <strong>fonction exponentielle de base $a$</strong> la fonction $f$ définie sur $ℝ$ par</p>
 <div class="maths">\[
 f(x)=a^{x}.
 \]</div></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Deux fonctions exponentielles</span><div class="boite-corps"><ul><li>La fonction $f(x)=1{,}5^{x}$ est appelée fonction exponentielle de base $1{,}5$.</li><li>La fonction $f(x)=0{,}75^{x}$ est appelée fonction exponentielle de base $0{,}75$.</li></ul></div></section>
 <p><strong>Remarque.</strong>  Comme $a&gt;0$, pour tout réel $x$ on a $a^{x}&gt;0$.</p>
 <figure class="figure-cours"><img src="img/terminale-stmg-ch04-fig01.png" alt="figure 1 du cours"></figure>
-<h3>1.2  Propriétés algébriques</h3>
+<h3 id="s1-2">1.2  Propriétés algébriques</h3>
 <p>Les règles de calcul sur les exponentielles de base $a$ sont les mêmes que pour les puissances entières.</p>
-<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriétés algébriques</span><div class="boite-corps"><p>Pour tout $a&gt;0$, $b&gt;0$, $x\in\R$ et $y\in\R$ :</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriétés algébriques</span><div class="boite-corps"><p>Pour tout $a&gt;0$, $b&gt;0$, $x\inℝ$ et $y\inℝ$ :</p>
 <div class="maths">\[
 a^{x+y}=a^{x}\times a^{y}
 \qquad
@@ -117,21 +120,21 @@ a^{x-y}=\frac{a^{x}}{a^{y}}
 =3^{2{,}1}\times 5^{7{,}1}
 \]</div></div></section>
 <h2 id="s2"><span class="num-section">II.</span> Étude de la fonction exponentielle</h2>
-<h3>2.1  Rappel : sens de variation d'une suite géométrique</h3>
+<h3 id="s2-1">2.1  Rappel : sens de variation d'une suite géométrique</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Suite géométrique</span><div class="boite-corps"><p>Soit $(u_{n})$ une suite de raison $a$ et de premier terme $u_{0}$ strictement positif.</p>
 <ul><li>Si $a&gt;1$, alors la suite $(u_{n})$ est strictement croissante.</li><li>Si $0&lt;a&lt;1$, alors la suite $(u_{n})$ est strictement décroissante.</li><li>Si $a=1$, alors la suite $(u_{n})$ est constante.</li></ul></div></section>
-<h3>2.2  Sens de variation de la fonction $f:x\mapsto a^{x}$</h3>
+<h3 id="s2-2">2.2  Sens de variation de la fonction $f:x\mapsto a^{x}$</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Variations de $x\mapsto a^{x}$</span><div class="boite-corps"><p>Soit $a$ un nombre réel strictement positif.</p>
 <ul><li>Si $a&gt;1$, alors la fonction $f:x\mapsto a^{x}$ est strictement croissante.</li><li>Si $0&lt;a&lt;1$, alors la fonction $f:x\mapsto a^{x}$ est strictement décroissante.</li><li>Si $a=1$, alors la fonction $f:x\mapsto a^{x}$ est constante.</li></ul></div></section>
 <figure class="figure-cours"><img src="img/terminale-stmg-ch04-fig02.png" alt="figure 2 du cours"></figure>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Sens de variation</span><div class="boite-corps"><ul><li>$f(x)=2{,}5^{x}$ est une fonction strictement croissante car $2{,}5&gt;1$.</li><li>$f(x)=0{,}5^{x}$ est une fonction strictement décroissante car $0&lt;0{,}5&lt;1$.</li></ul></div></section>
 <p><strong>Remarque.</strong>  Toutes les fonctions exponentielles de base $a$ passent par le point de coordonnées $J(0\,;1)$.</p>
-<h3>2.3  Sens de variation des fonctions $f:x\mapsto k\times a^{x}$</h3>
+<h3 id="s2-3">2.3  Sens de variation des fonctions $f:x\mapsto k\times a^{x}$</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Facteur multiplicatif</span><div class="boite-corps"><p>Soit $a$ un nombre réel strictement positif et $k$ un nombre réel non nul.</p>
 <ul><li>Si $k&gt;0$, alors la fonction $f:x\mapsto k\times a^{x}$ a le même sens de variation que la fonction $x\mapsto a^{x}$.</li><li>Si $k&lt;0$, alors la fonction $f:x\mapsto k\times a^{x}$ a un sens contraire de variation à celui de la fonction $x\mapsto a^{x}$.</li></ul></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Facteur négatif</span><div class="boite-corps"><p>$f(x)=-3\times 2{,}5^{x}$ est une fonction strictement décroissante : car $2{,}5&gt;1$ donc $x\mapsto 2{,}5^{x}$ est strictement croissante, mais $-3&lt;0$, donc la fonction $f$ a un sens contraire de variation.</p></div></section>
 <h2 id="s3"><span class="num-section">III.</span> Application : le taux d'évolution moyen</h2>
-<h3>3.1  Rappel : taux d'évolution globale</h3>
+<h3 id="s3-1">3.1  Rappel : taux d'évolution globale</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Coefficients multiplicateurs</span><div class="boite-corps"><p>Lors d'évolutions successives, les coefficients multiplicateurs se multiplient.</p></div></section>
 <figure class="figure-cours"><img src="img/terminale-stmg-ch04-fig03.png" alt="figure 3 du cours"></figure>
 <p>On a</p>
@@ -158,7 +161,7 @@ T=1{,}045-1=0{,}045=4{,}5\,\%.
 <div class="maths">\[
 1+T=(1+t_{1})\times(1+t_{2})\times\dots\times(1+t_{n}).
 \]</div></div></section>
-<h3>3.2  Taux d'évolution moyen</h3>
+<h3 id="s3-2">3.2  Taux d'évolution moyen</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Taux moyen pour deux évolutions</span><div class="boite-corps"><p>Le taux d'évolution moyen $t$ correspondant à deux évolutions successives de taux d'évolution respectifs $t_{1}$ et $t_{2}$ est le taux qui, répété $2$ fois, donnerait le même taux global.</p>
 <p>Pour l'obtenir, on doit donc résoudre l'équation :</p>
 <div class="maths">\[
@@ -205,5 +208,25 @@ T=(1+t_{1})(1+t_{2})-1=1{,}05\times1{,}11-1=0{,}26=26\,\%.
   <p style="margin-top:2.5rem"><a href="../index.html#terminale-stmg">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>
