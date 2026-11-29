@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
-    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "prob": "{\\mathbb{P}}"} },
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "prob": "{\\mathbb{P}}", "norme": ["{\\left\\|#1\\right\\|}", 1], "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
     options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
   };
 </script>
@@ -20,6 +20,9 @@
   border-bottom:2px solid var(--couleur,#2b6cb0)}
 .cours h2 .num-section{color:var(--couleur,#2b6cb0)}
 .cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
 .cours p{margin:.65rem 0;text-align:justify}
 .cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
 .cours li{margin:.28rem 0}
@@ -70,15 +73,15 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#terminale-stmg">← Retour au site</a></p>
   <h1>Chapitre VIII : Schéma de Bernoulli et loi binomiale</h1>
-  <p class="sous-titre">Terminale STMG · Chapitre 8 — Loi binomiale · cours de Frederik de Peyrelongue</p>
-<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Loi binomiale</span><a class="onglet" href="../pdf/terminale-stmg/ix-loi-binomiale.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-stmg/td01-coefficients-binomialx.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-stmg/td01-loi-binomiale.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/terminale-stmg/td03-loi-binomiale.pdf" target="_blank" rel="noopener">TD n°3</a><a class="onglet" href="../quiz/terminale-stmg-8.html" target="_blank" rel="noopener">Quiz</a></nav>
+  <p class="sous-titre">Terminale STMG · Chapitre VIII : Schéma de Bernoulli et loi binomiale · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Chapitre VIII : Schéma de Bernoulli et loi binomiale</span><a class="onglet" href="../pdf/terminale-stmg/ix-loi-binomiale.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-stmg/td01-coefficients-binomialx.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-stmg/td01-loi-binomiale.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/terminale-stmg/td03-loi-binomiale.pdf" target="_blank" rel="noopener">TD n°3</a><a class="onglet" href="../quiz/terminale-stmg-8.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Définition du schéma de Bernoulli</a></li><li><a href="#s2">II Coefficients binomiaux</a></li><li><a href="#s3">III La loi binomiale</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Définition du schéma de Bernoulli</h2>
 <p>On considère une expérience aléatoire qui consiste à <strong>répéter $n$ fois une même épreuve</strong> à deux issues (deux issues : $S$ succès et $\overline{S}$ échec). On note $p=\prob(S)$ et $\prob(\overline{S})$.</p>
 <p>Lorsque cette épreuve est répétée de <strong>manière identique et indépendante</strong>, on obtient un <strong>schéma de Bernoulli de paramètre $n$ et $p$</strong>.</p>
 <p>À ce schéma de Bernoulli, on associe une variable aléatoire $X$ qui compte les succès.</p>
 <figure class="figure-cours"><img src="img/terminale-stmg-ch08-fig01.png" alt="figure 1 du cours"></figure>
-<h3><span class="num-section">I.1</span> Formule de calcul de $\prob(X=k)$</h3>
+<h3 id="s1-1"><span class="num-section">I.1</span> Formule de calcul de $\prob(X=k)$</h3>
 <p>Avec pour $k$ succès parmi $n$ tirages, on a aussi $(n-k)$ échecs : il y a plusieurs chemins réalisant cet événement.</p>
 <p>La probabilité sur une branche avec uniquement $k$ succès est de $p^{k}(1-p)^{n-k}$. Il faut ensuite dénombrer (compter) les branches avec uniquement $k$ succès.</p>
 <figure class="figure-cours"><img src="img/terminale-stmg-ch08-fig02.png" alt="figure 2 du cours"></figure>
@@ -107,11 +110,150 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 \prob(X=k)=\binom{10}{k}\left(\frac{2}{3}\right)^{k}
 \left(\frac{1}{3}\right)^{10-k}.
 \]</div></div></section>
-<h3><span class="num-section">III.1</span> Représentation graphique de la loi binomiale</h3>
+<h3 id="s3-1"><span class="num-section">III.1</span> Représentation graphique de la loi binomiale</h3>
+<section class="applet" id="applet-binomiale-stmg">
+  <h3>Animation — loi binomiale $\mathcal{B}(n\,;p)$</h3>
+  <p class="applet-consigne">
+    Si $X$ suit la loi binomiale de paramètres $n$ et $p$, alors
+    $\prob(X=k)=\dbinom{n}{k}p^{k}(1-p)^{n-k}$ pour $k=0,1,\dots,n$.
+    Faites varier $n$ (de 2 à 20) et $p$ (de 0 à 1) : les probabilités se répartissent en « cloche »
+    autour de l'espérance $E(X)=np$.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="bn-svg" viewBox="0 0 520 400" role="img" aria-label="Diagramme en bâtons de la loi binomiale">
+      <g id="bn-axes"></g>
+      <g id="bn-bars"></g>
+      <g id="bn-labels"></g>
+      <line id="bn-moyenne" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>
+      <text id="bn-moyenne-txt" x="0" y="0" font-size="12" fill="#a92e22" text-anchor="middle"></text>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="ligne-var">
+        <span class="lib">Nombre d'épreuves n</span>
+        <input id="bn-nr" type="range" min="2" max="20" step="1" value="10">
+        <output id="bn-nv">10</output>
+      </div>
+      <div class="ligne-var">
+        <span class="lib">Probabilité p</span>
+        <input id="bn-pr" type="range" min="0" max="1" step="0.02" value="0.12">
+        <output id="bn-pv">0,12</output>
+      </div>
+      <button id="bn-exemple" type="button" class="applet-btn petit">Revenir à l'exemple (n = 10 ; p = 0,12)</button>
+      <dl class="applet-lecture">
+        <dt>Espérance $E(X)=np$</dt>
+        <dd id="bn-esperance" style="color:#a92e22">E(X) = 1,20</dd>
+        <dt>Écart type $\sigma(X)$</dt>
+        <dd id="bn-ecart" style="color:#0f6f9c">σ(X) ≈ 1,03</dd>
+        <dt>Probabilité maximale</dt>
+        <dd id="bn-max" style="font-weight:800">P(X = 1) ≈ 0,38</dd>
+      </dl>
+      <p class="applet-note" id="bn-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#bn-svg{flex:0 0 470px;max-width:470px;width:470px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:235px;font-size:.9rem}
+.applet-btn.petit{font-size:.78rem;padding:.3rem .5rem;margin:.1rem 0 .6rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.ligne-var .lib{flex:0 0 46%;font-size:.85rem;color:#1b2733}
+.ligne-var input[type=range]{flex:1 1 auto;min-width:70px;margin:0}
+.ligne-var output{flex:0 0 40px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:860px){.applet-corps{flex-wrap:wrap}#bn-svg{flex:1 1 auto;width:100%;max-width:100%}}
+</style>
+
+<script>
+(function () {
+  const L = 52, T = 22, W = 430, H = 320;
+  const el = id => document.getElementById(id);
+  const dec = v => (v < 0.001 ? v.toFixed(4).replace('.', ',') : v.toFixed(3).replace('.', ','));
+  const cnpk = (n, k) => {
+    let c = 1;
+    for (let i = 0; i < k; i++) c = c * (n - i) / (i + 1);
+    return c;
+  };
+  const binom = (n, k, p) => cnpk(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k);
+
+  function maj() {
+    const n = parseInt(el('bn-nr').value, 10);
+    const p = parseFloat(el('bn-pr').value);
+    el('bn-nv').textContent = n;
+    el('bn-pv').textContent = p.toFixed(2).replace('.', ',');
+
+    const probs = [];
+    for (let k = 0; k <= n; k++) probs.push(binom(n, k, p));
+    const pmax = Math.max.apply(null, probs) || 1e-6;
+
+    const px = k => L + (n === 1 ? W / 2 : (k / n) * W);
+    const py = v => T + H - (v / pmax) * H;
+
+    // axes
+    el('bn-axes').innerHTML =
+      '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + (L + W + 12) + '" y2="' + (T + H) + '" stroke="#33475b" stroke-width="1.6"/>' +
+      '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + L + '" y2="' + (T - 8) + '" stroke="#33475b" stroke-width="1.6"/>' +
+      '<text x="' + (L + W + 14) + '" y="' + (T + H + 18) + '" font-size="13" font-style="italic" fill="#33475b">k</text>' +
+      '<text x="' + (L - 10) + '" y="' + (T + 10) + '" font-size="12" fill="#33475b" text-anchor="end">P(X=k)</text>';
+
+    // bâtons
+    let bars = '', labels = '';
+    const largeur = Math.max(4, Math.min(28, W / (n + 1) - 4));
+    for (let k = 0; k <= n; k++) {
+      const x = px(k) - largeur / 2;
+      const h = (probs[k] / pmax) * H;
+      bars += '<rect x="' + x + '" y="' + (T + H - h) + '" width="' + largeur + '" height="' + Math.max(0.8, h) +
+        '" fill="' + (Math.abs(probs[k] - pmax) < 1e-12 ? '#c0392b' : 'rgba(15,111,156,0.55)') + '" rx="2"/>';
+      if (n <= 12 || k % 2 === 0) {
+        labels += '<text x="' + px(k) + '" y="' + (T + H + 16) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + k + '</text>';
+      }
+    }
+    el('bn-bars').innerHTML = bars;
+
+    // espérance
+    const ex = n * p, ecart = Math.sqrt(n * p * (1 - p));
+    const xm = px(ex);
+    el('bn-moyenne').setAttribute('x1', xm); el('bn-moyenne').setAttribute('y1', T);
+    el('bn-moyenne').setAttribute('x2', xm); el('bn-moyenne').setAttribute('y2', T + H);
+    const mt = el('bn-moyenne-txt');
+    mt.setAttribute('x', xm); mt.setAttribute('y', T - 6);
+    mt.textContent = 'E(X) = ' + ex.toFixed(2).replace('.', ',');
+    el('bn-labels').innerHTML = labels;
+
+    // probabilité maximale
+    let kmax = 0;
+    for (let k = 1; k <= n; k++) if (probs[k] > probs[kmax]) kmax = k;
+    el('bn-esperance').textContent = 'E(X) = ' + ex.toFixed(2).replace('.', ',');
+    el('bn-ecart').textContent = 'σ(X) ≈ ' + ecart.toFixed(2).replace('.', ',');
+    el('bn-max').textContent = 'P(X = ' + kmax + ') ≈ ' + dec(probs[kmax]);
+
+    let commentaire;
+    if (p === 0) commentaire = 'p = 0 : aucun succès possible, X = 0 avec une probabilité 1.';
+    else if (p === 1) commentaire = 'p = 1 : tous les essais réussissent, X = n avec une probabilité 1.';
+    else if (Math.abs(p - 0.5) < 1e-9) commentaire = 'p = 0,5 : la loi est symétrique, le maximum est au centre.';
+    else if (p < 0.5) commentaire = 'p < 0,5 : la distribution est concentrée vers la gauche (peu de succès en moyenne).';
+    else commentaire = 'p > 0,5 : la distribution est concentrée vers la droite (beaucoup de succès en moyenne).';
+    el('bn-note').textContent = commentaire + ' L’espérance E(X) = np = ' + ex.toFixed(2).replace('.', ',') +
+      ' est le « centre » de la distribution ; l’écart type mesure son étalement.';
+  }
+
+  el('bn-nr').addEventListener('input', maj);
+  el('bn-pr').addEventListener('input', maj);
+  el('bn-exemple').addEventListener('click', () => {
+    el('bn-nr').value = 10;
+    el('bn-pr').value = 0.12;
+    maj();
+  });
+  maj();
+})();
+</script>
+
 <p>La représentation de la distribution correspondant à une loi binomiale dépend du paramètre $p$ : plus $p$ est proche de $0$, plus la probabilité d'obtenir un succès sera faible ; si $p$ devient proche de $1$, la probabilité d'obtenir un grand nombre de succès sera élevée.</p>
 <p>La hauteur de chaque bâton au niveau de l'abscisse $k$ correspond à $\prob(X=k)$.</p>
 <figure class="figure-cours"><img src="img/terminale-stmg-ch08-fig03.png" alt="figure 3 du cours"></figure>
-<h3><span class="num-section">III.2</span> Espérance, variance et écart-type</h3>
+<h3 id="s3-2"><span class="num-section">III.2</span> Espérance, variance et écart-type</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Paramètres d'une loi binomiale</span><div class="boite-corps"><p>Soient $n$ un entier naturel strictement positif et $p$ un nombre réel de l'intervalle $[0\,;1]$. On note $X$ une variable aléatoire qui suit la loi binomiale de paramètres $n$ et $p$.</p>
 <ol><li>L'espérance de $X$ est $E(X)=np$.</li><li>La variance de $X$ est $V(X)=np(1-p)$.</li><li>L'écart-type de $X$ est $\sigma(X)=\sqrt{np(1-p)}$.</li></ol></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><div class="maths">\[\begin{aligned}
@@ -122,7 +264,7 @@ E(X)&=\sum_{k=0}^{n}k\,\prob(X=k)
  =np\bigl(p+(1-p)\bigr)^{n-1}=np .
 \end{aligned}\]</div>
 <p>On a utilisé la formule du binôme de Newton pour la dernière somme, et l'égalité $k\dbinom{n}{k}=n\dbinom{n-1}{k-1}$.</p></div></section>
-<h3><span class="num-section">III.3</span> Correction type</h3>
+<h3 id="s3-3"><span class="num-section">III.3</span> Correction type</h3>
 <section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Entretiens d'embauche</span><div class="boite-corps"><p>On considère une situation où la probabilité de réussir un entretien d'embauche est égale à $0{,}12$. On interroge dix candidats et on suppose leur embauche indépendante de celle des autres candidats. On note $X$ la variable aléatoire égale au nombre de candidats qui ont réussi leur entretien parmi les dix.</p>
 <ol><li>Calculer $E(X)$ et donner une interprétation dans le contexte de l'exercice.</li><li>Calculer $V(X)$ et $\sigma(X)$.</li></ol></div></section>
 <p><strong>Correction.</strong></p>
@@ -145,5 +287,25 @@ V(X)=np(1-p)=1{,}056
   <p style="margin-top:2.5rem"><a href="../index.html#terminale-stmg">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>
