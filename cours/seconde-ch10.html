@@ -73,11 +73,11 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#seconde">← Retour au site</a></p>
   <h1>Chapitre 10 : Étude de la fonction carré</h1>
-  <p class="sous-titre">Seconde · Chapitre 10 — Étude de la fonction carré · cours de Frederik de Peyrelongue</p>
-<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Étude de la fonction carré</span><a class="onglet" href="../pdf/seconde/10-etude-de-la-fonction-carre.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/seconde/activite1-fonction-carre.pdf" target="_blank" rel="noopener">Activité 1 — La fonction carré</a><a class="onglet" href="../pdf/seconde/td01-fonction-carre.pdf" target="_blank" rel="noopener">TD n°1 — Fonction carré</a><a class="onglet" href="../pdf/seconde/td02-fonction-carre.pdf" target="_blank" rel="noopener">TD n°2 — Fonction carré</a><a class="onglet" href="../pdf/seconde/td03-calcul-algebrique.pdf" target="_blank" rel="noopener">TD n°3 — Calcul algébrique</a><a class="onglet" href="../pdf/seconde/probleme-fonction-geometrie.pdf" target="_blank" rel="noopener">Problème — fonction et géométrie</a><a class="onglet" href="../quiz/seconde-10.html" target="_blank" rel="noopener">Quiz</a></nav>
+  <p class="sous-titre">Seconde · Chapitre 10 : Étude de la fonction carré · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Chapitre 10 : Étude de la fonction carré</span><a class="onglet" href="../pdf/seconde/10-etude-de-la-fonction-carre.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/seconde/activite1-fonction-carre.pdf" target="_blank" rel="noopener">Activité 1 — La fonction carré</a><a class="onglet" href="../pdf/seconde/td01-fonction-carre.pdf" target="_blank" rel="noopener">TD n°1 — Fonction carré</a><a class="onglet" href="../pdf/seconde/td02-fonction-carre.pdf" target="_blank" rel="noopener">TD n°2 — Fonction carré</a><a class="onglet" href="../pdf/seconde/td03-calcul-algebrique.pdf" target="_blank" rel="noopener">TD n°3 — Calcul algébrique</a><a class="onglet" href="../pdf/seconde/probleme-fonction-geometrie.pdf" target="_blank" rel="noopener">Problème — fonction et géométrie</a><a class="onglet" href="../quiz/seconde-10.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Définition et propriétés</a></li><li><a href="#s2">II Représentation graphique et parité</a></li><li><a href="#s3">III Comparer les carrés de deux nombres</a></li><li><a href="#s4">IV Résoudre l'équation $x^{2}=k$</a></li><li><a href="#s5">V Résoudre une inéquation</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Définition et propriétés</h2>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction carré</span><div class="boite-corps"><p>La <strong>fonction carré</strong> est la fonction $f$ définie sur $\R$ par</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction carré</span><div class="boite-corps"><p>La <strong>fonction carré</strong> est la fonction $f$ définie sur $ℝ$ par</p>
 <div class="maths">\[
 f(x)=x^{2} .
 \]</div></div></section>
@@ -93,7 +93,7 @@ f(a)-f(b)=a^{2}-b^{2}=(a-b)(a+b) .
 <p>Par hypothèse : $a$ et $b$ sont positifs, donc $a+b&gt;0$ ; et $a&lt;b$, donc $a-b&lt;0$.</p>
 <p>Donc, d'après la règle des signes d'un produit : $f(a)-f(b)&lt;0$, ou encore $f(a)&lt;f(b)$.</p>
 <div class="maths">\[
-\forall a,\ b\in\R^{+},\quad 0&lt;a&lt;b\ \Longrightarrow\ f(a)&lt;f(b) :
+\forall a,\ b\inℝ^{+},\quad 0&lt;a&lt;b\ \Longrightarrow\ f(a)&lt;f(b) :
 \]</div>
 <p>$f$ est donc strictement croissante sur $\left[0\,;+\infty\right[$.</p>
 <p><strong>Démonstration (suite) :</strong></p>
@@ -105,17 +105,17 @@ f(a)-f(b)=a^{2}-b^{2}=(a-b)(a+b) .
 <p>Par hypothèse : $a$ et $b$ sont négatifs, donc $a+b&lt;0$ ; et $a&lt;b$, donc $a-b&lt;0$.</p>
 <p>Donc, d'après la règle des signes d'un produit : $f(a)-f(b)&gt;0$, ou $f(a)&gt;f(b)$.</p>
 <div class="maths">\[
-\forall a,\ b\in\R^{-},\quad a&lt;b&lt;0\ \Longrightarrow\ f(a)&gt;f(b) :
+\forall a,\ b\inℝ^{-},\quad a&lt;b&lt;0\ \Longrightarrow\ f(a)&gt;f(b) :
 \]</div>
 <p>$f$ est donc strictement décroissante sur $\left]-\infty\,;0\right]$.</p>
 <h2 id="s2"><span class="num-section">II.</span> Représentation graphique et parité</h2>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction paire</span><div class="boite-corps"><p>Une fonction qui vérifie la propriété $f(-x)=f(x)$ pour tout $x\in\R$ est une fonction <strong>paire</strong>.</p></div></section>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction paire</span><div class="boite-corps"><p>Une fonction qui vérifie la propriété $f(-x)=f(x)$ pour tout $x\inℝ$ est une fonction <strong>paire</strong>.</p></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Symétrie de la courbe d'une fonction paire</span><div class="boite-corps"><p>La courbe représentative d'une fonction paire est symétrique par rapport à l'axe des ordonnées.</p></div></section>
 <p><strong>Preuve :</strong> soit $M(x\,;y)\in\mathcal{C}_{f}$, donc $y=f(x)$ ; soit $M'$ l'image de $M$ par rapport à l'axe $(Oy)$.</p>
 <p>Les coordonnées de $M'$ sont $M'(-x\,;y)=(-x\,;f(x))$.</p>
-<p>Si $f$ est paire, alors $f(-x)=f(x)$, donc $M'(-x\,;f(-x))$. L'ordonnée de $M'$ est l'image de l'abscisse, donc $M'\in\mathcal{C}_{f}$. Si l'on a tracé la fonction sur $\R^{+}$, on obtient le complément par <strong>symétrie d'axe $(Oy)$</strong>.</p>
+<p>Si $f$ est paire, alors $f(-x)=f(x)$, donc $M'(-x\,;f(-x))$. L'ordonnée de $M'$ est l'image de l'abscisse, donc $M'\in\mathcal{C}_{f}$. Si l'on a tracé la fonction sur $ℝ^{+}$, on obtient le complément par <strong>symétrie d'axe $(Oy)$</strong>.</p>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">La fonction carré est paire</span><div class="boite-corps"><p>La fonction carré est une fonction <strong>paire</strong>.</p>
-<p>En effet : $f(-x)=(-x)^{2}=x^{2}=f(x)$ pour tout $x\in\R$.</p></div></section>
+<p>En effet : $f(-x)=(-x)^{2}=x^{2}=f(x)$ pour tout $x\inℝ$.</p></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">La parabole $\mathcal{P}$ (admise)</span><div class="boite-corps"><p>Dans un repère orthogonal $(O\,;I\,,J)$, la courbe représentative de la fonction carré est une <strong>parabole</strong> $\mathcal{P}$ de <em>sommet</em> $O$ et d'axe de symétrie $(Oy)$.</p>
 <ul><li>La parabole $\mathcal{P}$ est entièrement située au-dessus de l'axe des abscisses : en effet, pour tout réel $x$, $x^{2}\geqslant 0$.</li><li>Dans un repère orthonormé $(O\,;I\,,J)$, l'axe des ordonnées est un axe de symétrie de la parabole.</li></ul></div></section>
 <figure class="figure-cours"><img src="img/seconde-ch10-fig02.png" alt="figure 2 du cours"></figure>
@@ -149,7 +149,7 @@ x^{2}=k\iff x-\sqrt{k}=0 \ \text{ou}\ x+\sqrt{k}=0
 <h2 id="s5"><span class="num-section">V.</span> Résoudre une inéquation</h2>
 <h3 id="s5-1">5.1  Résoudre graphiquement une inéquation</h3>
 <ul><li>Soit $x$ un réel : déterminer les solutions de l'inéquation $x^{2}\leqslant a$ en utilisant la représentation graphique de la fonction carré.</li><li>Les solutions de l'inéquation $x^{2}\leqslant a$ sont les abscisses des points de la courbe de la fonction carré qui ont une ordonnée inférieure ou égale à $a$.</li><li>On trace la droite d'équation $y=a$, on repasse en couleur les points de la courbe qui sont situés en dessous de la droite, puis on lit les abscisses de ces points.</li></ul>
-<figure class="figure-cours"><img src="img/-fig05.png" alt="figure 5 du cours"></figure>
+<figure class="figure-cours"><img src="img/seconde-ch10-fig05.png" alt="figure 5 du cours"></figure>
 <h3 id="s5-2">5.2  Résoudre algébriquement une inéquation</h3>
 <p><strong>Résoudre $f(x)&lt;k$ :</strong></p>
 <ol><li>On se ramène à une comparaison à zéro : $f(x)&lt;k\iff f(x)-k&lt;0$.</li><li>On factorise l'expression obtenue.</li><li>On dresse un tableau de signes et, par lecture du tableau, on peut conclure.</li></ol>
@@ -166,5 +166,25 @@ S=\left]-2\,;2\right[ .
   <p style="margin-top:2.5rem"><a href="../index.html#seconde">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>
