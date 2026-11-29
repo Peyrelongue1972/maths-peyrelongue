@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
-    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "prob": "{\\mathbb{P}}"} },
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "prob": "{\\mathbb{P}}", "norme": ["{\\left\\|#1\\right\\|}", 1], "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
     options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
   };
 </script>
@@ -20,6 +20,9 @@
   border-bottom:2px solid var(--couleur,#2b6cb0)}
 .cours h2 .num-section{color:var(--couleur,#2b6cb0)}
 .cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
 .cours p{margin:.65rem 0;text-align:justify}
 .cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
 .cours li{margin:.28rem 0}
@@ -70,18 +73,18 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#terminale-complementaire">← Retour au site</a></p>
   <h1>Chapitre 11 : Lois discrètes</h1>
-  <p class="sous-titre">Terminale complémentaire · Chapitre 8 — Lois discrètes · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Terminale complémentaire · Chapitre 8 - Lois discrètes · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Lois discrètes</span><a class="onglet" href="../pdf/terminale-complementaire/8-lois-discretes.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-complementaire/td01-loi-binomiale.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../quiz/terminale-complementaire-8.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Variable aléatoire et loi de probabilité</a></li><li><a href="#s2">II Loi uniforme et loi de Bernoulli</a></li><li><a href="#s3">III Schéma de Bernoulli et loi binomiale</a></li><li><a href="#s4">IV Loi géométrique</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Variable aléatoire et loi de probabilité</h2>
-<h3><span class="num-section">I.1</span> Variable aléatoire</h3>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Variable aléatoire</span><div class="boite-corps"><p>Une <strong>variable aléatoire</strong> $X$ est une <strong>fonction</strong> définie sur un univers $\Omega$ et à valeurs dans $\R$.</p>
+<h3 id="s1-1"><span class="num-section">I.1</span> Variable aléatoire</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Variable aléatoire</span><div class="boite-corps"><p>Une <strong>variable aléatoire</strong> $X$ est une <strong>fonction</strong> définie sur un univers $\Omega$ et à valeurs dans $ℝ$.</p>
 <p>Si $x_{1},x_{2},\dots,x_{r}$ désignent les valeurs prises par $X$, on note « $X=x_{i}$ » l'événement « $X$ prend la valeur $x_{i}$ ».</p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Le jeu du dé</span><div class="boite-corps"><p>On considère le jeu suivant : on lance un dé à six faces.</p>
 <ul><li>si le résultat est pair, on gagne $2$&nbsp;euros ;</li><li>si le résultat est $1$, on gagne $3$&nbsp;euros ;</li><li>si le résultat est $3$ ou $5$, on perd $4$&nbsp;euros.</li></ul>
 <p>On a défini une variable aléatoire $X$ sur $\Omega=\{1\,;2\,;3\,;4\,;5\,;6\}$ qui peut prendre les valeurs $2$, $3$ ou $-4$.</p>
 <p>On a donc : $X(1)=3$, $X(2)=2$, $X(3)=-4$, $X(4)=2$, $X(5)=-4$, $X(6)=2$.</p></div></section>
-<h3><span class="num-section">I.2</span> Loi de probabilité</h3>
+<h3 id="s1-2"><span class="num-section">I.2</span> Loi de probabilité</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Loi de probabilité</span><div class="boite-corps"><p>Soit une variable aléatoire $X$ définie sur un univers $\Omega$ et prenant les valeurs $x_{1},x_{2},\dots,x_{r}$.</p>
 <p>La <strong>loi de probabilité</strong> de $X$ associe à toute valeur $x_{i}$ la probabilité $\prob(X=x_{i})$.</p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Loi de probabilité du jeu</span><div class="boite-corps"><p>On considère la variable aléatoire $X$ définie dans l'exemple précédent.</p>
@@ -101,8 +104,8 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 p_{1}+p_{2}+p_{3}=\frac{1}{3}+\frac{1}{2}+\frac{1}{6}=1 .
 \]</div></div></section>
 <h2 id="s2"><span class="num-section">II.</span> Loi uniforme et loi de Bernoulli</h2>
-<h3><span class="num-section">II.1</span> Loi uniforme discrète sur $\{1\,;2\,;\dots\,;n\}$</h3>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Loi uniforme discrète</span><div class="boite-corps"><p>$X$ est une variable aléatoire qui prend ses valeurs dans l'ensemble $\{1\,;2\,;\dots\,;n\}$ avec $n\in\N^{*}$.</p>
+<h3 id="s2-1"><span class="num-section">II.1</span> Loi uniforme discrète sur $\{1\,;2\,;\dots\,;n\}$</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Loi uniforme discrète</span><div class="boite-corps"><p>$X$ est une variable aléatoire qui prend ses valeurs dans l'ensemble $\{1\,;2\,;\dots\,;n\}$ avec $n\inℕ^{*}$.</p>
 <p>Dire que la loi de probabilité de $X$ suit la <strong>loi uniforme</strong> sur $\{1\,;2\,;\dots\,;n\}$ signifie que toutes les valeurs prises par $X$ sont équiprobables. Ainsi, pour tout entier naturel $k$ de l'ensemble $\{1\,;2\,;\dots\,;n\}$ :</p>
 <div class="maths">\[
 \prob(X=k)=\frac{1}{n}.
@@ -121,7 +124,7 @@ E(X)&=x_{1}\times\prob(X=x_{1})+\dots+x_{n}\times\prob(X=x_{n})\\
 <div class="maths">\[
 E(X)=\frac{6+1}{2}=3{,}5 .
 \]</div></div></section>
-<h3><span class="num-section">II.2</span> Épreuve et loi de Bernoulli</h3>
+<h3 id="s2-2"><span class="num-section">II.2</span> Épreuve et loi de Bernoulli</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Épreuve de Bernoulli</span><div class="boite-corps"><p>Une <strong>épreuve de Bernoulli</strong> est une expérience aléatoire à deux issues. L'une est souvent appelée succès et notée $S$, l'autre est souvent appelée échec et notée $\overline{S}$.</p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Parité d'un dé</span><div class="boite-corps"><p>L'épreuve consiste à observer la parité d'un lancer de dé : il y a deux issues, pair ou impair.</p></div></section>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Loi de Bernoulli</span><div class="boite-corps"><p>On considère une épreuve de Bernoulli où la probabilité de succès est $p$. $X$ est la variable aléatoire qui prend la valeur $1$ en cas de succès et $0$ en cas d'échec.</p>
@@ -150,7 +153,7 @@ V(X)=p(1-p)\bigl[p+1-p\bigr]=p(1-p) .
 \sigma(X)=\sqrt{V(X)}=\sqrt{p(1-p)} .
 \]</div></div></section>
 <h2 id="s3"><span class="num-section">III.</span> Schéma de Bernoulli et loi binomiale</h2>
-<h3><span class="num-section">III.1</span> Schéma de Bernoulli</h3>
+<h3 id="s3-1"><span class="num-section">III.1</span> Schéma de Bernoulli</h3>
 <p>On considère une expérience aléatoire qui consiste à <strong>répéter $n$ fois une même épreuve de Bernoulli</strong> (épreuve à deux issues : $S$ succès et $\overline{S}$ échec). On note $p=\prob(S)$ et $\prob(\overline{S})$.</p>
 <p>Lorsque cette épreuve est répétée de <strong>manière identique et indépendante</strong>, on obtient un <strong>schéma de Bernoulli de paramètre $n$ et $p$</strong>.</p>
 <p>À ce schéma de Bernoulli, on associe une variable aléatoire $X$ qui compte les succès.</p>
@@ -158,7 +161,7 @@ V(X)=p(1-p)\bigl[p+1-p\bigr]=p(1-p) .
 <p><strong>Formule de calcul de $\prob(X=k)$</strong></p>
 <p>Avec pour $k$ succès parmi $n$ tirages, on a aussi $(n-k)$ échecs : il y a plusieurs chemins réalisant cet événement. La probabilité sur une branche avec uniquement $k$ succès est de $p^{k}(1-p)^{n-k}$. Il faut ensuite dénombrer (compter) les branches avec uniquement $k$ succès.</p>
 <figure class="figure-cours"><img src="img/terminale-complementaire-ch08-fig02.png" alt="figure 2 du cours"></figure>
-<h3><span class="num-section">III.2</span> Coefficients binomiaux</h3>
+<h3 id="s3-2"><span class="num-section">III.2</span> Coefficients binomiaux</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Coefficient binomial</span><div class="boite-corps"><p>On représente à l'aide d'un arbre de probabilité un schéma de Bernoulli constitué de $n$ épreuves. Pour tout entier $k$ avec $0\leqslant k\leqslant n$, le nombre de chemins réalisant $k$ succès est noté $\dbinom{n}{k}$.</p>
 <p>La notation $\dbinom{n}{k}$ se lit « $k$ parmi $n$ ». Ces nombres sont appelés <strong>coefficients binomiaux</strong>. La formule de calcul n'est pas au programme.</p></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriétés</span><div class="boite-corps"><p>Pour tout entier $n\geqslant 1$ :</p>
@@ -173,7 +176,7 @@ V(X)=p(1-p)\bigl[p+1-p\bigr]=p(1-p) .
 <section class="boite boite-info"><p>$\dbinom{n}{k}$ est le coefficient binomial qui compte le nombre de chemins pour avoir $k$ succès.</p>
 <p>Le triangle de Pascal permet de calculer les coefficients binomiaux.</p>
 <table class="tableau"><tr><td>$n$</td><td>Triangle</td><td>$\binom{n}{0}$</td><td>$\binom{n}{1}$</td><td>$\binom{n}{2}$</td><td>$\binom{n}{3}$</td><td>$\binom{n}{4}$</td><td>$\binom{n}{5}$</td></tr><tr><td>$1$</td><td>$1\quad 1$</td><td>$1$</td><td>$1$</td><td></td><td></td><td></td><td></td></tr><tr><td>$2$</td><td>$1\quad 2\quad 1$</td><td>$1$</td><td>$2$</td><td>$1$</td><td></td><td></td><td></td></tr><tr><td>$3$</td><td>$1\quad 3\quad 3\quad 1$</td><td>$1$</td><td>$3$</td><td>$3$</td><td>$1$</td><td></td><td></td></tr><tr><td>$4$</td><td>$1\quad 4\quad 6\quad 4\quad 1$</td><td>$1$</td><td>$4$</td><td>$6$</td><td>$4$</td><td>$1$</td><td></td></tr><tr><td>$5$</td><td>$1\quad 5\quad 10\quad 10\quad 5\quad 1$</td><td>$1$</td><td>$5$</td><td>$10$</td><td>$10$</td><td>$5$</td><td>$1$</td></tr><tr><td class="vide"></td><td colspan="7" class="note-tableau"></td></tr></table></section>
-<h3><span class="num-section">III.3</span> La loi binomiale</h3>
+<h3 id="s3-3"><span class="num-section">III.3</span> La loi binomiale</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Loi binomiale</span><div class="boite-corps"><p>La variable aléatoire $X$ qui compte les succès dans un schéma de Bernoulli de paramètre $n$ et $p$ suit la <strong>loi binomiale de paramètres $n$ et $p$</strong>, notée $\mathcal{B}(n\,;p)$.</p>
 <p>La variable aléatoire $X$ prend des valeurs entières entre $0$ et $n$ et</p>
 <div class="maths">\[
@@ -192,14 +195,264 @@ V(X)=np(1-p),
 \qquad
 \sigma(X)=\sqrt{np(1-p)} .
 \]</div></div></section>
+
+<section class="applet" id="applet-binomiale-stmg">
+  <h3>Animation — loi binomiale $\mathcal{B}(n\,;p)$</h3>
+  <p class="applet-consigne">
+    Si $X$ suit la loi binomiale de paramètres $n$ et $p$, alors
+    $\prob(X=k)=\dbinom{n}{k}p^{k}(1-p)^{n-k}$ pour $k=0,1,\dots,n$.
+    Faites varier $n$ (de 2 à 20) et $p$ (de 0 à 1) : les probabilités se répartissent en « cloche »
+    autour de l'espérance $E(X)=np$.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="bn-svg" viewBox="0 0 520 400" role="img" aria-label="Diagramme en bâtons de la loi binomiale">
+      <g id="bn-axes"></g>
+      <g id="bn-bars"></g>
+      <g id="bn-labels"></g>
+      <line id="bn-moyenne" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>
+      <text id="bn-moyenne-txt" x="0" y="0" font-size="12" fill="#a92e22" text-anchor="middle"></text>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="ligne-var">
+        <span class="lib">Nombre d'épreuves n</span>
+        <input id="bn-nr" type="range" min="2" max="20" step="1" value="10">
+        <output id="bn-nv">10</output>
+      </div>
+      <div class="ligne-var">
+        <span class="lib">Probabilité p</span>
+        <input id="bn-pr" type="range" min="0" max="1" step="0.02" value="0.12">
+        <output id="bn-pv">0,12</output>
+      </div>
+      <button id="bn-exemple" type="button" class="applet-btn petit">Revenir à l'exemple (n = 10 ; p = 0,12)</button>
+      <dl class="applet-lecture">
+        <dt>Espérance $E(X)=np$</dt>
+        <dd id="bn-esperance" style="color:#a92e22">E(X) = 1,20</dd>
+        <dt>Écart type $\sigma(X)$</dt>
+        <dd id="bn-ecart" style="color:#0f6f9c">σ(X) ≈ 1,03</dd>
+        <dt>Probabilité maximale</dt>
+        <dd id="bn-max" style="font-weight:800">P(X = 1) ≈ 0,38</dd>
+      </dl>
+      <p class="applet-note" id="bn-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#bn-svg{flex:0 0 470px;max-width:470px;width:470px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:235px;font-size:.9rem}
+.applet-btn.petit{font-size:.78rem;padding:.3rem .5rem;margin:.1rem 0 .6rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.ligne-var .lib{flex:0 0 46%;font-size:.85rem;color:#1b2733}
+.ligne-var input[type=range]{flex:1 1 auto;min-width:70px;margin:0}
+.ligne-var output{flex:0 0 40px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:860px){.applet-corps{flex-wrap:wrap}#bn-svg{flex:1 1 auto;width:100%;max-width:100%}}
+</style>
+
+<script>
+(function () {
+  const L = 52, T = 22, W = 430, H = 320;
+  const el = id => document.getElementById(id);
+  const dec = v => (v < 0.001 ? v.toFixed(4).replace('.', ',') : v.toFixed(3).replace('.', ','));
+  const cnpk = (n, k) => {
+    let c = 1;
+    for (let i = 0; i < k; i++) c = c * (n - i) / (i + 1);
+    return c;
+  };
+  const binom = (n, k, p) => cnpk(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k);
+
+  function maj() {
+    const n = parseInt(el('bn-nr').value, 10);
+    const p = parseFloat(el('bn-pr').value);
+    el('bn-nv').textContent = n;
+    el('bn-pv').textContent = p.toFixed(2).replace('.', ',');
+
+    const probs = [];
+    for (let k = 0; k <= n; k++) probs.push(binom(n, k, p));
+    const pmax = Math.max.apply(null, probs) || 1e-6;
+
+    const px = k => L + (n === 1 ? W / 2 : (k / n) * W);
+    const py = v => T + H - (v / pmax) * H;
+
+    // axes
+    el('bn-axes').innerHTML =
+      '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + (L + W + 12) + '" y2="' + (T + H) + '" stroke="#33475b" stroke-width="1.6"/>' +
+      '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + L + '" y2="' + (T - 8) + '" stroke="#33475b" stroke-width="1.6"/>' +
+      '<text x="' + (L + W + 14) + '" y="' + (T + H + 18) + '" font-size="13" font-style="italic" fill="#33475b">k</text>' +
+      '<text x="' + (L - 10) + '" y="' + (T + 10) + '" font-size="12" fill="#33475b" text-anchor="end">P(X=k)</text>';
+
+    // bâtons
+    let bars = '', labels = '';
+    const largeur = Math.max(4, Math.min(28, W / (n + 1) - 4));
+    for (let k = 0; k <= n; k++) {
+      const x = px(k) - largeur / 2;
+      const h = (probs[k] / pmax) * H;
+      bars += '<rect x="' + x + '" y="' + (T + H - h) + '" width="' + largeur + '" height="' + Math.max(0.8, h) +
+        '" fill="' + (Math.abs(probs[k] - pmax) < 1e-12 ? '#c0392b' : 'rgba(15,111,156,0.55)') + '" rx="2"/>';
+      if (n <= 12 || k % 2 === 0) {
+        labels += '<text x="' + px(k) + '" y="' + (T + H + 16) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + k + '</text>';
+      }
+    }
+    el('bn-bars').innerHTML = bars;
+
+    // espérance
+    const ex = n * p, ecart = Math.sqrt(n * p * (1 - p));
+    const xm = px(ex);
+    el('bn-moyenne').setAttribute('x1', xm); el('bn-moyenne').setAttribute('y1', T);
+    el('bn-moyenne').setAttribute('x2', xm); el('bn-moyenne').setAttribute('y2', T + H);
+    const mt = el('bn-moyenne-txt');
+    mt.setAttribute('x', xm); mt.setAttribute('y', T - 6);
+    mt.textContent = 'E(X) = ' + ex.toFixed(2).replace('.', ',');
+    el('bn-labels').innerHTML = labels;
+
+    // probabilité maximale
+    let kmax = 0;
+    for (let k = 1; k <= n; k++) if (probs[k] > probs[kmax]) kmax = k;
+    el('bn-esperance').textContent = 'E(X) = ' + ex.toFixed(2).replace('.', ',');
+    el('bn-ecart').textContent = 'σ(X) ≈ ' + ecart.toFixed(2).replace('.', ',');
+    el('bn-max').textContent = 'P(X = ' + kmax + ') ≈ ' + dec(probs[kmax]);
+
+    let commentaire;
+    if (p === 0) commentaire = 'p = 0 : aucun succès possible, X = 0 avec une probabilité 1.';
+    else if (p === 1) commentaire = 'p = 1 : tous les essais réussissent, X = n avec une probabilité 1.';
+    else if (Math.abs(p - 0.5) < 1e-9) commentaire = 'p = 0,5 : la loi est symétrique, le maximum est au centre.';
+    else if (p < 0.5) commentaire = 'p < 0,5 : la distribution est concentrée vers la gauche (peu de succès en moyenne).';
+    else commentaire = 'p > 0,5 : la distribution est concentrée vers la droite (beaucoup de succès en moyenne).';
+    el('bn-note').textContent = commentaire + ' L’espérance E(X) = np = ' + ex.toFixed(2).replace('.', ',') +
+      ' est le « centre » de la distribution ; l’écart type mesure son étalement.';
+  }
+
+  el('bn-nr').addEventListener('input', maj);
+  el('bn-pr').addEventListener('input', maj);
+  el('bn-exemple').addEventListener('click', () => {
+    el('bn-nr').value = 10;
+    el('bn-pr').value = 0.12;
+    maj();
+  });
+  maj();
+})();
+</script>
 <h2 id="s4"><span class="num-section">IV.</span> Loi géométrique</h2>
-<h3><span class="num-section">IV.1</span> Définition</h3>
+<h3 id="s4-1"><span class="num-section">IV.1</span> Définition</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Loi géométrique</span><div class="boite-corps"><p>On répète une épreuve de Bernoulli dont la probabilité de succès est $p$. $X$ est la variable aléatoire qui compte le nombre d'épreuves nécessaires pour avoir le premier succès.</p>
 <p>La loi de probabilité de la variable aléatoire $X$ est appelée <strong>loi géométrique de paramètre $p$</strong>.</p></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Loi de probabilité</span><div class="boite-corps"><p>$X$ est une variable aléatoire qui suit la loi géométrique de paramètre $p$. Pour tout entier naturel $k\geqslant 1$ :</p>
 <div class="maths">\[
 \prob(X=k)=p(1-p)^{k-1}.
 \]</div></div></section>
+<section class="applet" id="applet-geometrique">
+  <h3>Animation — loi géométrique de paramètre $p$</h3>
+  <p class="applet-consigne">
+    On répète une épreuve de Bernoulli de probabilité de succès $p$ jusqu'au premier succès.
+    Si $X$ est le rang de ce premier succès, alors $\prob(X=k)=p(1-p)^{k-1}$ pour $k\geqslant 1$.
+    Faites varier $p$ : plus $p$ est petit, plus l'attente est longue en moyenne.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="lg-svg" viewBox="0 0 520 400" role="img" aria-label="Diagramme en bâtons de la loi géométrique">
+      <g id="lg-axes"></g>
+      <g id="lg-bars"></g>
+      <g id="lg-labels"></g>
+      <line id="lg-moyenne" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>
+      <text id="lg-moyenne-txt" x="0" y="0" font-size="12" fill="#a92e22" text-anchor="middle"></text>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="ligne-var">
+        <span class="lib">Probabilité p</span>
+        <input id="lg-pr" type="range" min="0.05" max="0.95" step="0.05" value="0.3">
+        <output id="lg-pv">0,30</output>
+      </div>
+      <dl class="applet-lecture">
+        <dt>Espérance $E(X)=\dfrac{1}{p}$</dt>
+        <dd id="lg-esperance" style="color:#a92e22">E(X) ≈ 3,33</dd>
+        <dt>Écart type $\sigma(X)=\dfrac{\sqrt{1-p}}{p}$</dt>
+        <dd id="lg-ecart" style="color:#0f6f9c">σ(X) ≈ 2,79</dd>
+        <dt>Probabilité d'attendre plus de 5 essais</dt>
+        <dd id="lg-queue" style="font-weight:800">P(X &gt; 5) ≈ 0,17</dd>
+      </dl>
+      <p class="applet-note" id="lg-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#lg-svg{flex:0 0 470px;max-width:470px;width:470px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:235px;font-size:.9rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem}
+.ligne-var .lib{flex:0 0 44%;font-size:.85rem;color:#1b2733}
+.ligne-var input[type=range]{flex:1 1 auto;min-width:70px;margin:0}
+.ligne-var output{flex:0 0 44px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:860px){.applet-corps{flex-wrap:wrap}#lg-svg{flex:1 1 auto;width:100%;max-width:100%}}
+</style>
+
+<script>
+(function () {
+  const L = 52, T = 26, W = 430, H = 310, KMAX = 15;
+  const el = id => document.getElementById(id);
+  const dec = v => (v < 0.001 ? v.toFixed(4).replace('.', ',') : v.toFixed(3).replace('.', ','));
+
+  function maj() {
+    const p = parseFloat(el('lg-pr').value);
+    el('lg-pv').textContent = p.toFixed(2).replace('.', ',');
+
+    const probs = [];
+    for (let k = 1; k <= KMAX; k++) probs.push(p * Math.pow(1 - p, k - 1));
+    const pmax = probs[0];
+
+    const px = k => L + ((k - 0.5) / KMAX) * W;
+    const py = v => T + H - (v / pmax) * H;
+
+    el('lg-axes').innerHTML =
+      '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + (L + W + 12) + '" y2="' + (T + H) + '" stroke="#33475b" stroke-width="1.6"/>' +
+      '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + L + '" y2="' + (T - 8) + '" stroke="#33475b" stroke-width="1.6"/>' +
+      '<text x="' + (L + W + 14) + '" y="' + (T + H + 18) + '" font-size="13" font-style="italic" fill="#33475b">k</text>' +
+      '<text x="' + (L - 10) + '" y="' + (T + 10) + '" font-size="12" fill="#33475b" text-anchor="end">P(X=k)</text>';
+
+    let bars = '', labels = '';
+    const largeur = Math.max(12, Math.min(26, W / KMAX - 4));
+    for (let k = 1; k <= KMAX; k++) {
+      const v = probs[k - 1];
+      const h = (v / pmax) * H;
+      bars += '<rect x="' + (px(k) - largeur / 2) + '" y="' + (T + H - h) + '" width="' + largeur + '" height="' + Math.max(0.8, h) +
+        '" fill="' + (k === 1 ? '#c0392b' : 'rgba(15,111,156,0.55)') + '" rx="2"/>';
+      if (k <= 10 || k % 2 === 0) {
+        labels += '<text x="' + px(k) + '" y="' + (T + H + 16) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + k + '</text>';
+      }
+    }
+    el('lg-bars').innerHTML = bars;
+    el('lg-labels').innerHTML = labels;
+
+    const ex = 1 / p, sigma = Math.sqrt(1 - p) / p;
+    const queue = Math.pow(1 - p, 5);
+    const xm = px(ex);
+    const moy = el('lg-moyenne');
+    moy.setAttribute('x1', xm); moy.setAttribute('y1', T);
+    moy.setAttribute('x2', xm); moy.setAttribute('y2', T + H);
+    const mt = el('lg-moyenne-txt');
+    mt.setAttribute('x', Math.min(L + W - 4, Math.max(L + 4, xm))); mt.setAttribute('y', T - 8);
+    mt.textContent = 'E(X) = ' + ex.toFixed(2).replace('.', ',');
+
+    el('lg-esperance').textContent = 'E(X) ≈ ' + ex.toFixed(2).replace('.', ',');
+    el('lg-ecart').textContent = 'σ(X) ≈ ' + sigma.toFixed(2).replace('.', ',');
+    el('lg-queue').textContent = 'P(X > 5) ≈ ' + dec(queue);
+
+    let commentaire;
+    if (p >= 0.6) commentaire = 'p grand : le succès arrive vite, la distribution est très concentrée sur les premières valeurs.';
+    else if (p <= 0.15) commentaire = 'p petit : il faut attendre longtemps en moyenne, la décroissance est lente.';
+    else commentaire = 'la probabilité décroît géométriquement : chaque nouveau bâton vaut (1 − p) fois le précédent.';
+    el('lg-note').textContent = commentaire + ' L’espérance E(X) = 1/p = ' + ex.toFixed(2).replace('.', ',') +
+      ' est le rang moyen du premier succès.';
+  }
+
+  el('lg-pr').addEventListener('input', maj);
+  maj();
+})();
+</script>
+
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>L'événement $\{X=k\}$ est réalisé lorsque l'on obtient $k-1$ échecs suivis d'un succès.</p>
 <p>Donc</p>
 <div class="maths">\[
@@ -209,7 +462,7 @@ V(X)=np(1-p),
 <div class="maths">\[
 E(X)=\frac{1}{p}.
 \]</div></div></section>
-<h3><span class="num-section">IV.2</span> Loi géométrique : une loi sans mémoire</h3>
+<h3 id="s4-2"><span class="num-section">IV.2</span> Loi géométrique : une loi sans mémoire</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Queue de la loi</span><div class="boite-corps"><p>$X$ est une variable aléatoire qui suit une loi géométrique de paramètre $p$.</p>
 <div class="maths">\[
 \prob(X&gt;n)=(1-p)^{n}.
@@ -223,5 +476,25 @@ E(X)=\frac{1}{p}.
   <p style="margin-top:2.5rem"><a href="../index.html#terminale-complementaire">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>
