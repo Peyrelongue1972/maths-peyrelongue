@@ -73,11 +73,11 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#seconde">← Retour au site</a></p>
   <h1>Chapitre 5 : La fonction affine et ses applications</h1>
-  <p class="sous-titre">Seconde · Chapitre 5 — La fonction affine · cours de Frederik de Peyrelongue</p>
-<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">La fonction affine</span><a class="onglet" href="../pdf/seconde/5-la-fonction-affine.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/seconde/activite1-equations-de-droites.pdf" target="_blank" rel="noopener">Activité 1 — Équations de droites</a><a class="onglet" href="../pdf/seconde/td01-fonctions-affines.pdf" target="_blank" rel="noopener">TD n°1 — Fonctions affines</a><a class="onglet" href="../pdf/seconde/td02-fonction-affine.pdf" target="_blank" rel="noopener">TD n°2 — Fonction affine</a><a class="onglet" href="../quiz/seconde-5.html" target="_blank" rel="noopener">Quiz</a></nav>
+  <p class="sous-titre">Seconde · Chapitre 5 : La fonction affine et ses applications · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Chapitre 5 : La fonction affine et ses applications</span><a class="onglet" href="../pdf/seconde/5-la-fonction-affine.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/seconde/activite1-equations-de-droites.pdf" target="_blank" rel="noopener">Activité 1 — Équations de droites</a><a class="onglet" href="../pdf/seconde/td01-fonctions-affines.pdf" target="_blank" rel="noopener">TD n°1 — Fonctions affines</a><a class="onglet" href="../pdf/seconde/td02-fonction-affine.pdf" target="_blank" rel="noopener">TD n°2 — Fonction affine</a><a class="onglet" href="../quiz/seconde-5.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Définition</a></li><li><a href="#s2">II Sens de variation d'une fonction affine</a></li><li><a href="#s3">III Signe d'une fonction affine</a></li><li><a href="#s4">IV Application aux signes de produits</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Définition</h2>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction affine</span><div class="boite-corps"><p>Les fonctions affines sont les fonctions définies sur l'ensemble $\R$ par</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction affine</span><div class="boite-corps"><p>Les fonctions affines sont les fonctions définies sur l'ensemble $ℝ$ par</p>
 <div class="maths">\[
 f(x)=mx+p,
 \]</div>
@@ -123,8 +123,8 @@ m=\frac{f(x_{B})-f(x_{A})}{x_{B}-x_{A}} .
 <p>$f$ est <strong>strictement décroissante</strong> sur $I$ si, pour tous $x$ et $y$ de $I$ tels que $x&lt;y$, on a $f(x)&gt;f(y)$.</p></div></section>
 <p><strong>Graphiquement :</strong> une fonction strictement croissante monte constamment, et une fonction strictement décroissante descend constamment.</p>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction monotone</span><div class="boite-corps"><p>Une fonction est <strong>monotone</strong> sur un intervalle $I$ si elle est uniquement croissante sur $I$, ou uniquement décroissante sur $I$, ou uniquement constante sur $I$.</p></div></section>
-<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Sens de variation d'une fonction affine</span><div class="boite-corps"><p>Soit $f$ une fonction affine définie sur $\R$ par $f(x)=mx+p$.</p>
-<ul><li>si $m&gt;0$, alors $f$ est strictement croissante sur $\R$ ;</li><li>si $m&lt;0$, alors $f$ est strictement décroissante sur $\R$ ;</li><li>si $m=0$, alors $f$ est constante sur $\R$.</li></ul></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Sens de variation d'une fonction affine</span><div class="boite-corps"><p>Soit $f$ une fonction affine définie sur $ℝ$ par $f(x)=mx+p$.</p>
+<ul><li>si $m&gt;0$, alors $f$ est strictement croissante sur $ℝ$ ;</li><li>si $m&lt;0$, alors $f$ est strictement décroissante sur $ℝ$ ;</li><li>si $m=0$, alors $f$ est constante sur $ℝ$.</li></ul></div></section>
 <p><strong>Démonstration :</strong> soient $x_{1}$ et $x_{2}$ deux nombres réels quelconques tels que $x_{1}&lt;x_{2}$.</p>
 <p><strong>A. Premier cas : soit $m&gt;0$.</strong></p>
 <div class="maths">\[
@@ -144,30 +144,28 @@ x_{1}&lt;x_{2}\ \Rightarrow\ m\,x_{1}&gt;m\,x_{2}\ \text{car } m&lt;0
 <p>Les images varient en sens inverse des antécédents : la fonction est donc strictement décroissante.</p>
 <p><strong>C. Troisième cas : $m=0$.</strong></p>
 <div class="maths">\[
-\forall x\in\R,\quad f(x)=p .
+\forall x\inℝ,\quad f(x)=p .
 \]</div>
 <p>La fonction est constante.</p>
-<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$f(x)=-3x+5$</span><div class="boite-corps"><p>Soit $f$ une fonction définie sur $\R$ par $f(x)=-3x+5$.</p>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$f(x)=-3x+5$</span><div class="boite-corps"><p>Soit $f$ une fonction définie sur $ℝ$ par $f(x)=-3x+5$.</p>
 <p>La fonction $f$ est une fonction affine et son coefficient directeur est négatif : la fonction est donc strictement décroissante.</p>
 <figure class="figure-cours"><img src="img/seconde-ch05-fig02.png" alt="figure 2 du cours"></figure></div></section>
 <h2 id="s3"><span class="num-section">III.</span> Signe d'une fonction affine</h2>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Signe d'une fonction</span><div class="boite-corps"><p>Si $f(x)\leqslant 0$ sur un intervalle $I$, la fonction $f$ est de signe <strong>négatif</strong> sur $I$.</p>
 <p>Si $f(x)\geqslant 0$ sur un intervalle $I$, la fonction $f$ est de signe <strong>positif</strong> sur $I$.</p></div></section>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Tableau de signe</span><div class="boite-corps"><p>Un <strong>tableau de signe</strong> fait la synthèse du signe de la fonction sur son domaine de définition.</p></div></section>
-<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Représentation graphique</span><div class="boite-corps"><p>Soit la fonction $f$ dont la représentation graphique $\mathcal{C}_{f}$ est donnée ci-dessous. On lit sur cette courbe le signe de $f(x)$.</p>
-<figure class="figure-cours"><img src="img/seconde-ch05-fig03.png" alt="figure 3 du cours"></figure></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Signe de $mx+p$</span><div class="boite-corps"><p>Soient $m$ et $p$ deux réels, avec $m$ non nul. Les tableaux suivants résument le signe de l'expression $m\,x+p$ :</p>
 <div class="maths">\[
 m\,x+p=0\iff m\,x=-p\iff x=-\frac{p}{m} .
 \]</div>
 <p><strong>Lorsque $m&gt;0$</strong>, la fonction affine $f(x)=m\,x+p$ est croissante et s'annule pour $x=-\dfrac{p}{m}$ :</p>
-<figure class="figure-cours"><img src="img/seconde-ch05-fig04.png" alt="figure 4 du cours"></figure>
+<figure class="figure-cours"><img src="img/seconde-ch05-fig03.png" alt="figure 3 du cours"></figure>
 <p><strong>Lorsque $m&lt;0$</strong>, la fonction affine $f(x)=m\,x+p$ est décroissante et s'annule pour $x=-\dfrac{p}{m}$ :</p>
-<figure class="figure-cours"><img src="img/seconde-ch05-fig05.png" alt="figure 5 du cours"></figure></div></section>
+<figure class="figure-cours"><img src="img/seconde-ch05-fig04.png" alt="figure 4 du cours"></figure></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$f(x)=5x+3$</span><div class="boite-corps"><p>Soit $f(x)=5x+3$ : $f$ est une fonction affine, elle s'annule pour $x=-\dfrac{3}{5}$ et son tableau de signe est :</p>
-<figure class="figure-cours"><img src="img/seconde-ch05-fig06.png" alt="figure 6 du cours"></figure></div></section>
+<figure class="figure-cours"><img src="img/seconde-ch05-fig05.png" alt="figure 5 du cours"></figure></div></section>
 <h2 id="s4"><span class="num-section">IV.</span> Application aux signes de produits</h2>
-<p><strong>Règle des signes dans $\R$ :</strong> soient $a$ et $b$ deux nombres réels.</p>
+<p><strong>Règle des signes dans $ℝ$ :</strong> soient $a$ et $b$ deux nombres réels.</p>
 <div class="maths">\[
 \begin{array}{ll}
 a&lt;0 \text{ et } b&lt;0 \ \Rightarrow\ ab&gt;0
@@ -182,7 +180,7 @@ a&gt;0 \text{ et } b&lt;0 \ \Rightarrow\ ab&lt;0
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$A(x)=(3x+5)(2x-7)$</span><div class="boite-corps"><p>Étudions $A(x)=(3x+5)(2x-7)$.</p>
 <p>$a(x)=3x+5$ est une fonction affine croissante, car $m=3$, qui s'annule pour $x=-\dfrac{5}{3}$.</p>
 <p>$b(x)=2x-7$ est une fonction affine croissante, car $m=2$, qui s'annule pour $x=\dfrac{7}{2}$.</p>
-<figure class="figure-cours"><img src="img/seconde-ch05-fig07.png" alt="figure 7 du cours"></figure>
+<figure class="figure-cours"><img src="img/seconde-ch05-fig06.png" alt="figure 6 du cours"></figure>
 <p>On vient lire dans le tableau le signe du produit :</p>
 <div class="maths">\[
 A(x)\geqslant 0 \text{ sur } \left]-\infty\,;-\frac{5}{3}\right]\cup
@@ -191,7 +189,7 @@ A(x)\geqslant 0 \text{ sur } \left]-\infty\,;-\frac{5}{3}\right]\cup
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$B(x)=(-3x+5)(4+2x)$</span><div class="boite-corps"><p>Étudions $B(x)=(-3x+5)(4+2x)$.</p>
 <p>$a(x)=-3x+5$ est une fonction affine décroissante, car $m=-3$, qui s'annule pour $x=\dfrac{5}{3}$.</p>
 <p>$b(x)=4+2x$ est une fonction affine croissante, car $m=2$, qui s'annule pour $x=-2$.</p>
-<figure class="figure-cours"><img src="img/seconde-ch05-fig08.png" alt="figure 8 du cours"></figure>
+<figure class="figure-cours"><img src="img/seconde-ch05-fig07.png" alt="figure 7 du cours"></figure>
 <p>On vient lire dans le tableau le signe du produit :</p>
 <div class="maths">\[
 B(x)\geqslant 0 \text{ sur } \left[-2\,;\frac{5}{3}\right] .
@@ -201,10 +199,30 @@ B(x)\geqslant 0 \text{ sur } \left[-2\,;\frac{5}{3}\right] .
 <p>On rappelle que $4$ est donc une valeur interdite !</p>
 <p>$N(x)=-2x+5$ est une fonction affine décroissante, car $m=-2$, qui s'annule en $x=\dfrac{5}{2}$.</p>
 <p>$D(x)=x-4$ est une fonction affine croissante, car $m=1$, qui s'annule en $4$.</p>
-<figure class="figure-cours"><img src="img/seconde-ch05-fig09.png" alt="figure 9 du cours"></figure>
+<figure class="figure-cours"><img src="img/seconde-ch05-fig08.png" alt="figure 8 du cours"></figure>
 <p>La <strong>double barre</strong> en $x=4$ signale la valeur interdite : le quotient n'est pas défini pour $x=4$, ce qui sépare les deux intervalles $\left]-\infty\,;4\right[$ et $\left]4\,;+\infty\right[$.</p></div></section>
   <p style="margin-top:2.5rem"><a href="../index.html#seconde">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>

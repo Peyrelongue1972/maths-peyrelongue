@@ -73,8 +73,8 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#seconde">← Retour au site</a></p>
   <h1>Chapitre 7 : Information chiffrée</h1>
-  <p class="sous-titre">Seconde · Chapitre 7 — Information chiffrée · cours de Frederik de Peyrelongue</p>
-<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Information chiffrée</span><a class="onglet" href="../pdf/seconde/7-information-chiffree.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/seconde/td01-information-chiffree.pdf" target="_blank" rel="noopener">TD n°1 — Information chiffrée</a><a class="onglet" href="../quiz/seconde-7.html" target="_blank" rel="noopener">Quiz</a></nav>
+  <p class="sous-titre">Seconde · Chapitre 7 : Information chiffrée · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Chapitre 7 : Information chiffrée</span><a class="onglet" href="../pdf/seconde/7-information-chiffree.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/seconde/td01-information-chiffree.pdf" target="_blank" rel="noopener">TD n°1 — Information chiffrée</a><a class="onglet" href="../quiz/seconde-7.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Proportions</a></li><li><a href="#s2">II Évolutions</a></li><li><a href="#s3">III Indices</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Proportions</h2>
 <p>Soit un ensemble $A$ ayant $n_{A}$ éléments, inclus dans un ensemble plus grand $E$ ayant $n_{E}$ éléments.</p>
@@ -157,13 +157,13 @@ C_{M}=\frac{V_{a}}{V_{d}}
 =\frac{V_{a}-V_{d}}{V_{d}}+\frac{V_{d}}{V_{d}}
 =t+1 .
 \]</div>
-<figure class="figure-cours"><img src="img/-fig02.png" alt="figure 2 du cours"></figure>
+<figure class="figure-cours"><img src="img/seconde-ch07-fig02.png" alt="figure 2 du cours"></figure>
 <p><strong>Exemple :</strong></p>
 <ul><li>pour une augmentation de $12\,\%$, le taux $t=12\,\%$ et le coefficient multiplicateur $C_{M}=1{,}12$ ;</li><li>pour une baisse de $12\,\%$, le taux $t=-12\,\%$ et le coefficient multiplicateur $C_{M}=0{,}88$.</li></ul>
 <ul><li>Pour trouver $V_{a}$, on multiplie $V_{d}$ par $(1+t)$ : $V_{a}=(1+t)\times V_{d}$.</li><li>Pour trouver $V_{d}$, on multiplie $V_{a}$ par $\dfrac{1}{1+t}$ : $V_{a}\times\dfrac{1}{1+t}=V_{d}$.</li><li><p>Pour trouver le taux d'évolution :</p>
 <ul><li><strong>Méthode 1 :</strong> $t=\dfrac{V_{a}-V_{d}}{V_{d}}$ ;</li><li><strong>Méthode 2 :</strong> on calcule le coefficient multiplicateur $C_{M}=\dfrac{V_{a}}{V_{d}}$, puis $t=C_{M}-1$.</li></ul></li></ul>
 <h3 id="s2-4">2.4  Taux global correspondant à plusieurs évolutions successives</h3>
-<figure class="figure-cours"><img src="img/-fig03.png" alt="figure 3 du cours"></figure>
+<figure class="figure-cours"><img src="img/seconde-ch07-fig03.png" alt="figure 3 du cours"></figure>
 <ul><li><p>Il faut multiplier les coefficients multiplicateurs entre eux :</p>
 <div class="maths">        \[
         C_{M\text{global}}=C_{M_{1}}\times C_{M_{2}}\times\dots\times C_{M_{n}}
@@ -179,7 +179,7 @@ C_{M}=\frac{V_{a}}{V_{d}}
 t_{g}=(1+0{,}2)\times(1+0{,}2)-1=0{,}44=44\,\% .
 \]</div></div></section>
 <h3 id="s2-5">2.5  Calculer un taux moyen correspondant à $n$ évolutions successives, connaissant le taux global</h3>
-<figure class="figure-cours"><img src="img/-fig04.png" alt="figure 4 du cours"></figure>
+<figure class="figure-cours"><img src="img/seconde-ch07-fig04.png" alt="figure 4 du cours"></figure>
 <p>On écrit :</p>
 <div class="maths">\[
 \left(1+t_{m}\right)^{n}=1+t_{g}
@@ -224,5 +224,25 @@ t=\frac{40}{32}-1=0{,}25=25\,\% .
   <p style="margin-top:2.5rem"><a href="../index.html#seconde">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>
