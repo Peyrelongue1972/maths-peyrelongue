@@ -48,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -57,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -73,8 +73,8 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#terminale-stmg">← Retour au site</a></p>
   <h1>Chapitre IV : Fonction exponentielle de base $a$</h1>
-  <p class="sous-titre">Terminale STMG · Exponentielle de base a · cours de Frederik de Peyrelongue</p>
-<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Exponentielle de base a</span><a class="onglet" href="../pdf/terminale-stmg/iv-exponentielle-de-base-a.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-stmg/vbis-exponentielle-suite.pdf" target="_blank" rel="noopener">Cours — suite</a><a class="onglet" href="../pdf/terminale-stmg/fiche-ap-exponentielle-base-a.pdf" target="_blank" rel="noopener">Fiche d&#x27;AP</a><a class="onglet" href="../pdf/terminale-stmg/td01-exponentielle-base-a.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-stmg/td02-exponentielle-base-a.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/terminale-stmg/correction-ap-exponentielle-base-a.pdf" target="_blank" rel="noopener">Correction AP</a><a class="onglet" href="../quiz/terminale-stmg-4.html" target="_blank" rel="noopener">Quiz</a></nav>
+  <p class="sous-titre">Terminale STMG · Chapitre IV - Exponentielle de base a · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Chapitre IV - Exponentielle de base a</span><a class="onglet" href="../pdf/terminale-stmg/iv-exponentielle-de-base-a.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-stmg/vbis-exponentielle-suite.pdf" target="_blank" rel="noopener">Cours — suite</a><a class="onglet" href="../pdf/terminale-stmg/fiche-ap-exponentielle-base-a.pdf" target="_blank" rel="noopener">Fiche d&#x27;AP</a><a class="onglet" href="../pdf/terminale-stmg/td01-exponentielle-base-a.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-stmg/td02-exponentielle-base-a.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/terminale-stmg/correction-ap-exponentielle-base-a.pdf" target="_blank" rel="noopener">Correction AP</a><a class="onglet" href="../quiz/terminale-stmg-4.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Définition de la fonction exponentielle de base $a$</a></li><li><a href="#s2">II Étude de la fonction exponentielle</a></li><li><a href="#s3">III Application : le taux d'évolution moyen</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Définition de la fonction exponentielle de base $a$</h2>
 <h3 id="s1-1">1.1  Définition</h3>
@@ -120,16 +120,167 @@ a^{x-y}=\frac{a^{x}}{a^{y}}
 =3^{2{,}1}\times 5^{7{,}1}
 \]</div></div></section>
 <h2 id="s2"><span class="num-section">II.</span> Étude de la fonction exponentielle</h2>
-<h3 id="s2-1">2.1  Rappel : sens de variation d'une suite géométrique</h3>
+<h3 id="s2-1"><span class="num-section">II.1</span> Rappel : sens de variation d'une suite géométrique</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Suite géométrique</span><div class="boite-corps"><p>Soit $(u_{n})$ une suite de raison $a$ et de premier terme $u_{0}$ strictement positif.</p>
 <ul><li>Si $a&gt;1$, alors la suite $(u_{n})$ est strictement croissante.</li><li>Si $0&lt;a&lt;1$, alors la suite $(u_{n})$ est strictement décroissante.</li><li>Si $a=1$, alors la suite $(u_{n})$ est constante.</li></ul></div></section>
-<h3 id="s2-2">2.2  Sens de variation de la fonction $f:x\mapsto a^{x}$</h3>
+<h3 id="s2-2"><span class="num-section">II.2</span> Sens de variation de la fonction $f:x\mapsto a^{x}$</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Variations de $x\mapsto a^{x}$</span><div class="boite-corps"><p>Soit $a$ un nombre réel strictement positif.</p>
 <ul><li>Si $a&gt;1$, alors la fonction $f:x\mapsto a^{x}$ est strictement croissante.</li><li>Si $0&lt;a&lt;1$, alors la fonction $f:x\mapsto a^{x}$ est strictement décroissante.</li><li>Si $a=1$, alors la fonction $f:x\mapsto a^{x}$ est constante.</li></ul></div></section>
 <figure class="figure-cours"><img src="img/terminale-stmg-ch04-fig02.png" alt="figure 2 du cours"></figure>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Sens de variation</span><div class="boite-corps"><ul><li>$f(x)=2{,}5^{x}$ est une fonction strictement croissante car $2{,}5&gt;1$.</li><li>$f(x)=0{,}5^{x}$ est une fonction strictement décroissante car $0&lt;0{,}5&lt;1$.</li></ul></div></section>
 <p><strong>Remarque.</strong>  Toutes les fonctions exponentielles de base $a$ passent par le point de coordonnées $J(0\,;1)$.</p>
 <h3 id="s2-3">2.3  Sens de variation des fonctions $f:x\mapsto k\times a^{x}$</h3>
+<section class="applet" id="applet-k-fois-a">
+  <h3>Animation — sens de variation de $x\mapsto k\times a^{x}$</h3>
+  <p class="applet-consigne">
+    La fonction $x\mapsto a^{x}$ est définie pour $a>0$. Son sens de variation dépend de la position de
+    $a$ par rapport à $1$ : <strong>croissante</strong> si $a>1$, <strong>décroissante</strong> si
+    $0<a<1$. Le facteur $k$ ne change pas la courbe « en bloc » : il <strong>multiplie les ordonnées</strong>
+    et <strong>renverse le sens</strong> lorsque $k<0$.
+    Faites varier $a$ (de $0$ à $4$) et $k$ (de $-2$ à $2$).
+  </p>
+
+  <div class="applet-corps">
+    <svg id="ka-svg" viewBox="0 0 480 380" role="img" aria-label="Courbes de la fonction x associe k fois a puissance x">
+      <defs><clipPath id="ka-clip"><rect x="44" y="16" width="400" height="330"/></clipPath></defs>
+      <g id="ka-grid"></g>
+      <g clip-path="url(#ka-clip)">
+        <line id="ka-asymptote" x1="44" y1="0" x2="444" y2="0" stroke="#9aa8b6" stroke-width="1.6" stroke-dasharray="6 5"/>
+        <polyline id="ka-courbe" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
+        <circle id="ka-P" cx="0" cy="0" r="6" fill="#c0392b"/>
+      </g>
+      <g id="ka-axes"></g>
+      <g id="ka-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="ligne-var">
+        <span class="lib">Base a (0 à 4)</span>
+        <input id="ka-ar" type="range" min="0.1" max="4" step="0.05" value="2">
+        <output id="ka-av">2,00</output>
+      </div>
+      <div class="ligne-var">
+        <span class="lib">Coefficient k (−2 à 2)</span>
+        <input id="ka-kr" type="range" min="-2" max="2" step="0.1" value="1">
+        <output id="ka-kv">1,0</output>
+      </div>
+      <dl class="applet-lecture">
+        <dt>Fonction étudiée</dt>
+        <dd id="ka-f" style="font-weight:800">f(x) = 1 × 2,00^x</dd>
+        <dt>Sens de variation</dt>
+        <dd id="ka-sens" style="color:#14663a;font-weight:700">croissante sur ℝ</dd>
+        <dt>Ordonnée à l'origine</dt>
+        <dd id="ka-orig" style="color:#a92e22">f(0) = 1,0</dd>
+      </dl>
+      <p class="applet-note" id="ka-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#ka-svg{flex:0 0 420px;max-width:420px;width:420px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:245px;font-size:.9rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.ligne-var .lib{flex:0 0 44%;min-width:0;font-size:.82rem;color:#1b2733}
+.ligne-var input[type=range]{flex:0 0 40%;width:40%;min-width:0;margin:0}
+.ligne-var output{flex:0 0 42px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:850px){.applet-corps{flex-wrap:wrap}#ka-svg{flex:1 1 auto;width:100%;max-width:100%}}
+</style>
+
+<script>
+(function () {
+  const L = 44, T = 16, W = 400, H = 330;
+  const XMIN = -3, XMAX = 3, YMIN = -5, YMAX = 9;
+  const el = id => document.getElementById(id);
+  const dec = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(2).replace('.', ','));
+
+  const px = x => L + ((x - XMIN) / (XMAX - XMIN)) * W;
+  const py = y => T + H - ((y - YMIN) / (YMAX - YMIN)) * H;
+
+  // grille et axes
+  let g = '';
+  for (let i = XMIN; i <= XMAX; i++) g += '<line x1="' + px(i) + '" y1="' + T + '" x2="' + px(i) + '" y2="' + (T + H) + '" stroke="#f2f6fa"/>';
+  for (let j = YMIN; j <= YMAX; j++) g += '<line x1="' + L + '" y1="' + py(j) + '" x2="' + (L + W) + '" y2="' + py(j) + '" stroke="#f2f6fa"/>';
+  el('ka-grid').innerHTML = g;
+
+  el('ka-axes').innerHTML =
+    '<line x1="' + L + '" y1="' + py(0) + '" x2="' + (L + W + 12) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.6"/>' +
+    '<line x1="' + px(0) + '" y1="' + (T + H) + '" x2="' + px(0) + '" y2="' + (T - 8) + '" stroke="#33475b" stroke-width="1.6"/>' +
+    '<text x="' + (L + W + 14) + '" y="' + (py(0) - 8) + '" font-size="12" font-style="italic" fill="#33475b">x</text>' +
+    '<text x="' + (px(0) + 8) + '" y="' + (T + 4) + '" font-size="12" font-style="italic" fill="#33475b">y</text>' +
+    '<text x="' + (px(0) - 8) + '" y="' + (py(0) + 16) + '" font-size="11" font-style="italic" fill="#33475b" text-anchor="end">O</text>';
+
+  let lab = '';
+  for (let i = XMIN; i <= XMAX; i++) if (i) lab += '<text x="' + px(i) + '" y="' + (py(0) + 15) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + i + '</text>';
+  for (let j = -4; j <= 8; j += 2) if (j) lab += '<text x="' + (px(0) - 6) + '" y="' + (py(j) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + j + '</text>';
+  el('ka-labels').innerHTML = lab;
+  el('ka-asymptote').setAttribute('y1', py(0));
+  el('ka-asymptote').setAttribute('y2', py(0));
+
+  const ar = el('ka-ar'), kr = el('ka-kr');
+  const av = el('ka-av'), kv = el('ka-kv');
+  const ff = el('ka-f'), sens = el('ka-sens'), orig = el('ka-orig'), note = el('ka-note');
+
+  function maj() {
+    const a = parseFloat(ar.value), k = parseFloat(kr.value);
+    av.textContent = a.toFixed(2).replace('.', ',');
+    kv.textContent = dec(k);
+    ff.textContent = 'f(x) = ' + dec(k) + ' × ' + dec(a) + '^x';
+    orig.textContent = 'f(0) = ' + dec(k);
+
+    // courbe
+    const pts = [];
+    for (let i = 0; i <= 240; i++) {
+      const x = XMIN + (XMAX - XMIN) * i / 240;
+      const y = k * Math.pow(a, x);
+      pts.push(px(x).toFixed(1) + ',' + py(y).toFixed(1));
+    }
+    el('ka-courbe').setAttribute('points', pts.join(' '));
+    el('ka-P').setAttribute('cx', px(0));
+    el('ka-P').setAttribute('cy', py(k));
+
+    const baseCroissante = a > 1;
+    let sensTxt, noteTxt;
+    if (Math.abs(a - 1) < 1e-9) {
+      sensTxt = 'constante : f(x) = ' + dec(k);
+      noteTxt = 'a = 1 : on a a^x = 1 pour tout réel x, donc f(x) = k. La fonction est constante ' +
+        '(sa courbe est une droite horizontale). Une base a = 1 est donc exclue de l’étude des fonctions exponentielles.';
+      el('ka-courbe').setAttribute('stroke', '#9aa8b6');
+      sens.textContent = sensTxt;
+      note.textContent = noteTxt;
+      return;
+    }
+    if (Math.abs(k) < 1e-9) {
+      sensTxt = 'constante : f(x) = 0';
+      noteTxt = 'k = 0 : la fonction est nulle sur ℝ, sa courbe est l’axe des abscisses.';
+      el('ka-courbe').setAttribute('stroke', '#9aa8b6');
+    } else if (baseCroissante && k > 0) {
+      sensTxt = 'croissante sur ℝ';
+      noteTxt = 'a > 1 (la base fait croître a^x) et k > 0 : la fonction est croissante.';
+      el('ka-courbe').setAttribute('stroke', '#0f6f9c');
+    } else if (baseCroissante && k < 0) {
+      sensTxt = 'décroissante sur ℝ';
+      noteTxt = 'a > 1 mais k < 0 : la multiplication par un nombre négatif renverse le sens.';
+      el('ka-courbe').setAttribute('stroke', '#7d4bb3');
+    } else if (!baseCroissante && k > 0) {
+      sensTxt = 'décroissante sur ℝ';
+      noteTxt = '0 < a < 1 : la base fait décroître a^x, et k > 0 conserve ce sens.';
+      el('ka-courbe').setAttribute('stroke', '#0f6f9c');
+    } else {
+      sensTxt = 'croissante sur ℝ';
+      noteTxt = '0 < a < 1 et k < 0 : les deux effets se compensent, la fonction est croissante.';
+      el('ka-courbe').setAttribute('stroke', '#7d4bb3');
+    }
+    sens.textContent = sensTxt + (Math.abs(k) < 1e-9 ? '' : ' (k ' + (k > 0 ? '> 0' : '< 0') + ', a ' + (a > 1 ? '> 1' : '< 1') + ')');
+    note.textContent = noteTxt + ' La droite y = 0 est une asymptote horizontale ; la courbe passe par le point (0 ; k).';
+  }
+
+  [ar, kr].forEach(r => r.addEventListener('input', maj));
+  maj();
+})();
+</script>
+
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Facteur multiplicatif</span><div class="boite-corps"><p>Soit $a$ un nombre réel strictement positif et $k$ un nombre réel non nul.</p>
 <ul><li>Si $k&gt;0$, alors la fonction $f:x\mapsto k\times a^{x}$ a le même sens de variation que la fonction $x\mapsto a^{x}$.</li><li>Si $k&lt;0$, alors la fonction $f:x\mapsto k\times a^{x}$ a un sens contraire de variation à celui de la fonction $x\mapsto a^{x}$.</li></ul></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Facteur négatif</span><div class="boite-corps"><p>$f(x)=-3\times 2{,}5^{x}$ est une fonction strictement décroissante : car $2{,}5&gt;1$ donc $x\mapsto 2{,}5^{x}$ est strictement croissante, mais $-3&lt;0$, donc la fonction $f$ a un sens contraire de variation.</p></div></section>
