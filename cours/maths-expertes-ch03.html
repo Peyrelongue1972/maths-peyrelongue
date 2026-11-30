@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapitre 3 : Nombres complexes 
-{\large Applications} — Maths expertes</title>
+<title>Chapitre 3 : Nombres complexes Applications</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
-    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "ii": "{\\mathrm{i}}", "argz": "{\\mathrm{arg}}"} },
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "ii": "{\\mathrm{i}}", "argz": "{\\mathrm{arg}}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
     options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
   };
 </script>
@@ -21,6 +20,9 @@
   border-bottom:2px solid var(--couleur,#2b6cb0)}
 .cours h2 .num-section{color:var(--couleur,#2b6cb0)}
 .cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
 .cours p{margin:.65rem 0;text-align:justify}
 .cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
 .cours li{margin:.28rem 0}
@@ -46,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -55,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -70,13 +72,12 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <body style="--couleur:#2b6cb0">
 <main class="cours">
   <p><a href="../index.html#maths-expertes">← Retour au site</a></p>
-  <h1>Chapitre 3 : Nombres complexes 
-{\large Applications}</h1>
-  <p class="sous-titre">Maths expertes · Chapitre 3 — Nombres complexes applications · cours de Frederik de Peyrelongue</p>
-<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Nombres complexes applications</span><a class="onglet" href="../pdf/maths-expertes/Chapitre_III_Nombre_complexe_II.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/maths-expertes/td01-polynomes-complexes.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/maths-expertes/fiche-methode-racines.pdf" target="_blank" rel="noopener">Fiche méthode</a><a class="onglet" href="../quiz/maths-expertes-3.html" target="_blank" rel="noopener">Quiz</a></nav>
-<nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Équations polynomiales de degré supérieur à 2</a></li><li><a href="#s2">II Polynômes dans $\C$</a></li><li><a href="#s3">III Géométrie</a></li></ol></nav>
+  <h1>Chapitre 3 : Nombres complexes Applications</h1>
+  <p class="sous-titre">Maths expertes · Nombres complexes applications · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Nombres complexes applications</span><a class="onglet" href="../pdf/maths-expertes/Chapitre_III_Nombre_complexe_II.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/maths-expertes/fiche-methode-racines.pdf" target="_blank" rel="noopener">Fiche méthode</a><a class="onglet" href="../pdf/maths-expertes/td01-polynomes-complexes.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../quiz/maths-expertes-3.html" target="_blank" rel="noopener">Quiz</a></nav>
+<nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Équations polynomiales de degré supérieur à 2</a></li><li><a href="#s2">II Polynômes dans $ℂ$</a></li><li><a href="#s3">III Géométrie</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Équations polynomiales de degré supérieur à 2</h2>
-<p>Dans cette partie, $a$, $b$ et $c$ désignent trois nombres réels avec $a\neq 0$, et $z$ est un nombre complexe. On cherche à résoudre dans $\C$ l'équation</p>
+<p>Dans cette partie, $a$, $b$ et $c$ désignent trois nombres réels avec $a\neq 0$, et $z$ est un nombre complexe. On cherche à résoudre dans $ℂ$ l'équation</p>
 <div class="maths">\[
 az^{2}+bz+c=0 .
 \]</div>
@@ -84,7 +85,7 @@ az^{2}+bz+c=0 .
 <div class="maths">\[
 \Delta=b^{2}-4ac .
 \]</div></div></section>
-<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Résolution dans $\C$</span><div class="boite-corps"><p>Soit $(E) : az^{2}+bz+c=0$ une équation du second degré d'inconnue $z\in\C$.</p>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Résolution dans $ℂ$</span><div class="boite-corps"><p>Soit $(E) : az^{2}+bz+c=0$ une équation du second degré d'inconnue $z\inℂ$.</p>
 <ol><li><p>Si $\Delta&gt;0$, alors $(E)$ admet deux solutions réelles distinctes :</p>
 <div class="maths">        \[
         z_{1}=\frac{-b-\sqrt{\Delta}}{2a}
@@ -134,21 +135,21 @@ z_{1}=\frac{1}{2}+i\frac{\sqrt{3}}{2}
 \qquad\text{et}\qquad
 z_{2}=\overline{z_{1}}=\frac{1}{2}-i\frac{\sqrt{3}}{2} .
 \]</div></div></section>
-<h2 id="s2"><span class="num-section">II.</span> Polynômes dans $\C$</h2>
+<h2 id="s2"><span class="num-section">II.</span> Polynômes dans $ℂ$</h2>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction polynôme</span><div class="boite-corps"><p>Soit $n$ un entier naturel et soient $a_{0},a_{1},\dots,a_{n}$ des nombres réels avec $a_{n}\neq 0$.</p>
-<p>On appelle <strong>fonction polynôme de degré $n$ à coefficients réels</strong> (ou plus simplement <strong>polynôme de degré $n$</strong>) la fonction $P$ définie sur $\C$ par</p>
+<p>On appelle <strong>fonction polynôme de degré $n$ à coefficients réels</strong> (ou plus simplement <strong>polynôme de degré $n$</strong>) la fonction $P$ définie sur $ℂ$ par</p>
 <div class="maths">\[
 P(z)=\sum_{k=0}^{k=n}a_{k}z^{k} .
 \]</div>
 <p>L'équation $P(z)=0$ est appelée <strong>équation polynomiale de degré $n$</strong>.</p></div></section>
-<h3><span class="num-section">II.1</span> Identification d'un polynôme</h3>
-<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Polynôme nul</span><div class="boite-corps"><p>Soit $p_{n}$ un polynôme à coefficients complexes de degré $n\in\N$.</p>
+<h3 id="s2-1"><span class="num-section">II.1</span> Identification d'un polynôme</h3>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Polynôme nul</span><div class="boite-corps"><p>Soit $p_{n}$ un polynôme à coefficients complexes de degré $n\inℕ$.</p>
 <p>Si, pour tout complexe $z$, $p_{n}(z)=0$, alors ses $n+1$ coefficients sont nuls.</p>
 <p><strong>Un polynôme est nul si, et seulement si, tous ses coefficients sont nuls.</strong></p></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>Pour $n=1$, $p_{1}(z)=a_{1}z+a_{0}=0$ pour tout $z$, donc en particulier pour $z=0$ : $p_{1}(0)=a_{0}=0$ ; et pour $z=1$ : $p_{1}(1)=a_{1}\times 1+a_{0}=a_{1}=0$.</p>
-<p><strong>Cas général :</strong> soit $H_{n}$ : soit $n\in\N$ ; si, pour tout complexe $z$, $p_{n}(z)=0$, alors ses $n+1$ coefficients sont nuls.</p>
+<p><strong>Cas général :</strong> soit $H_{n}$ : soit $n\inℕ$ ; si, pour tout complexe $z$, $p_{n}(z)=0$, alors ses $n+1$ coefficients sont nuls.</p>
 <p><strong>Initialisation :</strong> la proposition $H_{0}$ est vraie.</p>
-<p><strong>Hérédité :</strong> on suppose $H_{n}$ vraie ; soit $p_{n+1}$ un polynôme de degré $n+1$ tel que $\forall z\in\C$, $p_{n+1}(z)=0$ :</p>
+<p><strong>Hérédité :</strong> on suppose $H_{n}$ vraie ; soit $p_{n+1}$ un polynôme de degré $n+1$ tel que $\forall z\inℂ$, $p_{n+1}(z)=0$ :</p>
 <div class="maths">\[
 p_{n+1}(z)=a_{n+1}z^{n+1}+a_{n}z^{n}+\dots+a_{1}z+a_{0}=0 .
 \]</div>
@@ -165,7 +166,7 @@ a_{k}\left(2^{n+1}-2^{k}\right)=0 \quad\text{pour } 0\leqslant k\leqslant n
 <p><strong>Conclusion :</strong> de l'initialisation et de l'hérédité, on peut conclure que la propriété est vraie quel que soit le rang $n$.</p></div></section>
 <p><strong>Corollaire :</strong> deux polynômes à coefficients complexes de même degré sont égaux si, et seulement si, tous leurs coefficients des termes de même degré sont égaux.</p>
 <p><strong>Notation :</strong> on note $\deg(P)$ le degré du polynôme $P$.</p>
-<h3><span class="num-section">II.2</span> Factorisation de $z^{n}-a^{n}$</h3>
+<h3 id="s2-2"><span class="num-section">II.2</span> Factorisation de $z^{n}-a^{n}$</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Lemme</span><div class="boite-corps"><p>Soient $n\geqslant 1$ un entier et $z$ un complexe. Alors</p>
 <div class="maths">\[
 z^{n}-1=(z-1)\sum_{k=0}^{k=n-1}z^{k} .
@@ -189,7 +190,7 @@ z^{n}-a^{n}&=a^{n}\left(\left(\frac{z}{a}\right)^{n}-1\right)
 \end{aligned}\]</div></div></section>
 <p><strong>Pour $n=2$ :</strong> $z^{2}-a^{2}=(z-a)(z+a)$.</p>
 <p><strong>Pour $n=3$ :</strong> $z^{3}-a^{3}=(z-a)\left(z^{2}+az+a^{2}\right)$.</p>
-<h3><span class="num-section">II.3</span> Racine d'un polynôme</h3>
+<h3 id="s2-3"><span class="num-section">II.3</span> Racine d'un polynôme</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Racine et factorisation</span><div class="boite-corps"><p>Soit $P$ un polynôme à coefficients complexes, de degré l'entier $n\geqslant 1$. Les deux propositions sont équivalentes :</p>
 <ol><li>il existe un complexe $a$ tel que $P(a)=0$ ;</li><li>il existe un polynôme $Q$ de degré $n-1$ tel que, pour tout complexe $z$, $P(z)=(z-a)Q(z)$.</li></ol></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>$P(z)=a_{n}z^{n}+\dots+a_{1}z+a_{0}$.</p>
@@ -211,8 +212,8 @@ Q(z)=\sum_{k=1}^{k=n}a_{k}\sum_{j=0}^{j=k-1}z^{k-j-1}a^{j}
 =\sum_{k=1}^{k=n}a_{k}\left(z^{k-1}+az^{k-2}+\dots+a^{k-1}\right)
 \]</div>
 <p>de degré $n-1$.</p>
-<p>(ii) $\Longrightarrow$ (i) : s'il existe $a$ tel que, pour tout $z\in\C$, $P(z)=(z-a)Q(z)$, alors $P(a)=0$.</p></div></section>
-<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Racine réelle et factorisation</span><div class="boite-corps"><p>Nous considérons le polynôme $P$ défini sur $\C$ par :</p>
+<p>(ii) $\Longrightarrow$ (i) : s'il existe $a$ tel que, pour tout $z\inℂ$, $P(z)=(z-a)Q(z)$, alors $P(a)=0$.</p></div></section>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Racine réelle et factorisation</span><div class="boite-corps"><p>Nous considérons le polynôme $P$ défini sur $ℂ$ par :</p>
 <div class="maths">\[
 P(z)=z^{3}+(1+i)z^{2}+(4-i)z+12-6i .
 \]</div>
@@ -231,8 +232,8 @@ a^{2}-a-6=0
 <p>Par conséquent, $-2$ est l'unique racine réelle de $P$.</p>
 <p>D'après la proposition précédente, on peut factoriser $P$ sous la forme $P(z)=(z+2)Q(z)$, avec $Q$ de degré $2$ :</p>
 <div class="maths">\[
-\forall z\in\C,\ P(z)=(z+2)\left(az^{2}+bz+c\right)
-\quad\text{avec } a\in\C^{*},\ b\in\C \text{ et } c\in\C .
+\forall z\inℂ,\ P(z)=(z+2)\left(az^{2}+bz+c\right)
+\quad\text{avec } a\inℂ^{*},\ b\inℂ \text{ et } c\inℂ .
 \]</div>
 <p>En observant le coefficient de plus haut degré et de la constante, on constate que $a=1$ et $2c=12-6i$.</p>
 <p>Donc $Q(z)=z^{2}+bz+6-3i$.</p>
@@ -262,9 +263,9 @@ P(z)=0\iff (z-a)Q(z)=0\iff z-a=0 \text{ ou } Q(z)=0 .
 <p>On applique l'hypothèse de récurrence : $Q$ est de degré $n$, donc admet au plus $n$ racines.</p>
 <p>Il en résulte que $P$, de degré $n+1$, admet au plus $n+1$ racines.</p>
 <p>De l'initialisation et de l'hérédité, nous pouvons conclure qu'un polynôme de degré $n$ admet au plus $n$ racines.</p></div></section>
-<h3><span class="num-section">II.4</span> Racines $n$-ièmes</h3>
-<h3><span class="num-section">II.5</span> Racines $n$-ièmes de l'unité</h3>
-<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Racines $n$-ièmes de l'unité</span><div class="boite-corps"><p>Soit $n$ un entier naturel non nul. Dans $\C$, l'équation $(E) : z^{n}=1$ admet $n$ solutions distinctes, qui sont les nombres complexes $u_{k}$ définis par</p>
+<h3 id="s2-4"><span class="num-section">II.4</span> Racines $n$-ièmes</h3>
+<h3 id="s2-5"><span class="num-section">II.5</span> Racines $n$-ièmes de l'unité</h3>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Racines $n$-ièmes de l'unité</span><div class="boite-corps"><p>Soit $n$ un entier naturel non nul. Dans $ℂ$, l'équation $(E) : z^{n}=1$ admet $n$ solutions distinctes, qui sont les nombres complexes $u_{k}$ définis par</p>
 <div class="maths">\[
 u_{k}=\e^{i\frac{2k\pi}{n}}
 \quad\text{avec } k \text{ entier tel que } 0\leqslant k\leqslant n-1 .
@@ -274,17 +275,17 @@ u_{k}=\e^{i\frac{2k\pi}{n}}
 <p>L'équation $(E)$ devient</p>
 <div class="maths">\[
 \e^{in\theta}=1=\e^{i0}\iff n\theta=2k\pi
-\iff \theta=\frac{2k\pi}{n} \quad\text{avec } k\in\Z .
+\iff \theta=\frac{2k\pi}{n} \quad\text{avec } k\inℤ .
 \]</div>
 <p><strong>Réciproquement</strong>, nous vérifions que</p>
 <div class="maths">\[
 \left(\e^{i\frac{2k\pi}{n}}\right)^{n}=\e^{i2k\pi}
 =\left(\e^{i2\pi}\right)^{k}=1 .
 \]</div>
-<p>L'ensemble des solutions de $(E)$ est $U_{n}=\left\{\e^{i\frac{2k\pi}{n}},\ k\in\Z\right\}$.</p>
+<p>L'ensemble des solutions de $(E)$ est $U_{n}=\left\{\e^{i\frac{2k\pi}{n}},\ k\inℤ\right\}$.</p>
 <p>Il nous reste à prouver que $(E)$ admet $n$ racines distinctes. On effectue la division euclidienne de $k$ par $n$ :</p>
 <div class="maths">\[
-k=nq+r \quad\text{avec } q\in\Z \text{ et } r \text{ entier tel que }
+k=nq+r \quad\text{avec } q\inℤ \text{ et } r \text{ entier tel que }
 0\leqslant r\leqslant n-1 .
 \]</div>
 <div class="maths">\[
@@ -297,23 +298,23 @@ k=nq+r \quad\text{avec } q\in\Z \text{ et } r \text{ entier tel que }
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Racines $n$-ièmes de l'unité</span><div class="boite-corps"><p>Les $n$ nombres complexes $u_{k}=\e^{i\frac{2k\pi}{n}}$ avec $k$ entier tel que $0\leqslant k\leqslant n-1$ sont les <strong>racines $n$-ièmes de l'unité</strong>.</p>
 <p>L'ensemble $U_{n}$ des racines de l'unité est défini par</p>
 <div class="maths">\[
-U_{n}=\left\{\e^{i\frac{2k\pi}{n}},\ k\in\Z \text{ et } 0\leqslant k\leqslant n-1
+U_{n}=\left\{\e^{i\frac{2k\pi}{n}},\ k\inℤ \text{ et } 0\leqslant k\leqslant n-1
 \right\} .
 \]</div></div></section>
 <p><strong>Remarque :</strong> les éléments de $U_{n}$ sont de module $1$ ; ainsi, un point du plan d'affixe $u_{k}$ est situé sur le cercle unité centré à l'origine du repère.</p>
 <h2 id="s3"><span class="num-section">III.</span> Géométrie</h2>
 <p>Le plan est muni d'un repère orthonormé direct $(O,\vec{u},\vec{v})$, nommé <strong>plan complexe</strong>.</p>
 <p>Remarque : sens direct $(\vec{u},\vec{v})=\dfrac{\pi}{2}+2k\pi$.</p>
-<h3><span class="num-section">III.1</span> Affixe d'un point et affixe d'un vecteur</h3>
+<h3 id="s3-1"><span class="num-section">III.1</span> Affixe d'un point et affixe d'un vecteur</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Affixe</span><div class="boite-corps"><p>Soit $M$ le point du plan de coordonnées $(x\,;y)$.</p>
 <ol><li>On appelle <strong>affixe de $M$</strong> le nombre complexe $z$ défini par $z=x+iy$.</li><li>On appelle <strong>affixe du vecteur</strong> $\overrightarrow{OM}$ le nombre complexe $z$.</li><li>Un vecteur $\vec{w}$ a pour affixe $z$ lorsque $\vec{w}=\overrightarrow{OM}$, où $M$ est le point d'affixe $z$.</li></ol></div></section>
 <figure class="figure-cours"><img src="img/maths-expertes-ch03-fig01.png" alt="figure 1 du cours"></figure>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Trois affixes</span><div class="boite-corps"><p>Les points $U$, $V$ et $A$ ont pour affixes respectives $z_{U}=1$, $z_{V}=i$ et $z_{A}=-2+i$.</p></div></section>
 <p><strong>Remarque :</strong> un nombre complexe $z=x+iy$ peut représenter indifféremment un point $M(x\,;y)$ ou un vecteur $\vec{w}(x\,;y)$.</p>
 <p>L'axe des abscisses est appelé axe des réels et l'axe des ordonnées est appelé axe des imaginaires purs.</p>
-<h3><span class="num-section">III.2</span> Propriétés</h3>
+<h3 id="s3-2"><span class="num-section">III.2</span> Propriétés</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Affixes de somme et de produit par un réel</span><div class="boite-corps"><p>Soient $\vec{v_{1}}$ et $\vec{v_{2}}$ deux vecteurs du plan complexe d'affixes respectives $z_{1}$ et $z_{2}$.</p>
-<ol><li>Le vecteur $\vec{v_{1}}+\vec{v_{2}}$ a pour affixe $z_{1}+z_{2}$.</li><li>Soit $\lambda\in\R$ : alors le vecteur $\lambda\vec{v_{1}}$ a pour affixe $\lambda z_{1}$.</li></ol></div></section>
+<ol><li>Le vecteur $\vec{v_{1}}+\vec{v_{2}}$ a pour affixe $z_{1}+z_{2}$.</li><li>Soit $\lambda\inℝ$ : alors le vecteur $\lambda\vec{v_{1}}$ a pour affixe $\lambda z_{1}$.</li></ol></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>formes algébriques sont données par $z_{1}=x_{1}+iy_{1}$ et $z_{2}=x_{2}+iy_{2}$. Ainsi</p>
 <div class="maths">\[
 \vec{v_{1}}\begin{pmatrix}x_{1}\\y_{1}\end{pmatrix}
@@ -324,7 +325,7 @@ U_{n}=\left\{\e^{i\frac{2k\pi}{n}},\ k\in\Z \text{ et } 0\leqslant k\leqslant n-
 <div class="maths">\[
 z_{\vec{v_{1}}+\vec{v_{2}}}=x_{1}+x_{2}+i(y_{1}+y_{2})=z_{1}+z_{2} .
 \]</div>
-<p>Soit $\lambda\in\R$ : alors le vecteur $\lambda\vec{v_{1}}$ a pour coordonnées $\begin{pmatrix}\lambda x_{1}\\\lambda y_{1}\end{pmatrix}$, donc pour affixe $z_{\lambda\vec{v_{1}}}=\lambda x_{1}+i\lambda y_{1}=\lambda z_{1}$.</p></div></section>
+<p>Soit $\lambda\inℝ$ : alors le vecteur $\lambda\vec{v_{1}}$ a pour coordonnées $\begin{pmatrix}\lambda x_{1}\\\lambda y_{1}\end{pmatrix}$, donc pour affixe $z_{\lambda\vec{v_{1}}}=\lambda x_{1}+i\lambda y_{1}=\lambda z_{1}$.</p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$5\vec{v_{1}}-\vec{v_{2}}$</span><div class="boite-corps"><p>Soient $\vec{v_{1}}$ et $\vec{v_{2}}$ deux vecteurs du plan complexe d'affixe respective $z_{1}=i+5$ et $z_{2}=1-i$.</p>
 <p>Le vecteur $5\vec{v_{1}}-\vec{v_{2}}$ a pour affixe $5z_{1}-z_{2}=24+6i$.</p></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Vecteur $\overrightarrow{AB}$ et milieu</span><div class="boite-corps"><p>Soient $A$ et $B$ deux points du plan complexe d'affixe respective $z_{A}$ et $z_{B}$.</p>
@@ -349,10 +350,10 @@ AB=|z_{B}-z_{A}| .
 &=\sqrt{(x_{B}-x_{A})^{2}+(y_{B}-y_{A})^{2}}=AB .
 \end{aligned}\]</div></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Médiatrice et cercle</span><div class="boite-corps"><p>Soient $A$ et $B$ deux points du plan complexe d'affixe respective $z_{A}$ et $z_{B}$.</p>
-<ol><li>L'ensemble $(E_{1})$ des points $M$ du plan d'affixe $z$ vérifiant $|z-z_{A}|=|z-z_{B}|$ est la médiatrice de $[AB]$.</li><li>Soit $R\in\R^{+}$ : alors l'ensemble $(E_{2})$ des points $M$ du plan d'affixe $z$ vérifiant $|z-z_{A}|=R$ est le cercle de centre $A$ et de rayon $R$.</li></ol></div></section>
+<ol><li>L'ensemble $(E_{1})$ des points $M$ du plan d'affixe $z$ vérifiant $|z-z_{A}|=|z-z_{B}|$ est la médiatrice de $[AB]$.</li><li>Soit $R\inℝ^{+}$ : alors l'ensemble $(E_{2})$ des points $M$ du plan d'affixe $z$ vérifiant $|z-z_{A}|=R$ est le cercle de centre $A$ et de rayon $R$.</li></ol></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><ol><li>$M\in E_{1}\iff |z-z_{A}|=|z-z_{B}|\iff AM=MB\iff M$ appartient à la médiatrice de $[AB]$.</li><li>$M\in E_{2}\iff |z-z_{A}|=R\iff AM=R\iff M$ appartient au cercle de centre $A$ et de rayon $R$.</li></ol></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Angles</span><div class="boite-corps"><p>Soient $A$, $B$ et $C$ trois points deux à deux distincts d'affixe respective $z_{A}$, $z_{B}$ et $z_{C}$.</p>
-<ol><li>$\left(\vec{u}\,;\overrightarrow{AB}\right) =\argz(z_{B}-z_{A})+2k\pi$ avec $k\in\Z$ ;</li><li>$\left(\overrightarrow{AB}\,;\overrightarrow{AC}\right) =\argz\left(\dfrac{z_{C}-z_{A}}{z_{B}-z_{A}}\right)+2k\pi$.</li></ol></div></section>
+<ol><li>$\left(\vec{u}\,;\overrightarrow{AB}\right) =\argz(z_{B}-z_{A})+2k\pi$ avec $k\inℤ$ ;</li><li>$\left(\overrightarrow{AB}\,;\overrightarrow{AC}\right) =\argz\left(\dfrac{z_{C}-z_{A}}{z_{B}-z_{A}}\right)+2k\pi$.</li></ol></div></section>
 <p><strong>Rappel :</strong> soit $z$ un nombre complexe non nul de point image $M$ dans le plan complexe $(O,\vec{u},\vec{v})$ ; l'argument de $z$, noté $\argz(z)$, correspond à l'angle orienté $\left(\vec{u}\,;\overrightarrow{OM}\right)$ :</p>
 <ol><li>$\argz(-z)=\argz(z)+\pi$ \ $[2\pi]$ et $\argz(\overline{z})=-\argz(z)$ \ $[2\pi]$ ;</li><li>$z$ est un nombre réel si, et seulement si, $\argz(z)\equiv 0$ \ $[2\pi]$ ou $\pi$ \ $[2\pi]$ ;</li><li>$z$ est imaginaire pur si, et seulement si, $\argz(z)\equiv\dfrac{\pi}{2}$ \ $[2\pi]$ ou $-\dfrac{\pi}{2}$ \ $[2\pi]$ ;</li><li>$\argz\left(\dfrac{z}{z'}\right)\equiv\argz(z)-\argz(z')$ \ $[2\pi]$.</li></ol>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><ol><li><p>$\overrightarrow{AB}$ a pour affixe $z_{B}-z_{A}$. On considère le point $M$ d'affixe $z_{B}-z_{A}$.</p>
@@ -372,5 +373,25 @@ AB=|z_{B}-z_{A}| .
   <p style="margin-top:2.5rem"><a href="../index.html#maths-expertes">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapitre 8 : Calcul numérique — Seconde</title>
+<title>Chapitre 8 : Calcul numérique</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
-    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}"} },
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
     options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
   };
 </script>
@@ -20,6 +20,9 @@
   border-bottom:2px solid var(--couleur,#2b6cb0)}
 .cours h2 .num-section{color:var(--couleur,#2b6cb0)}
 .cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
 .cours p{margin:.65rem 0;text-align:justify}
 .cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
 .cours li{margin:.28rem 0}
@@ -45,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -54,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -70,14 +73,14 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#seconde">← Retour au site</a></p>
   <h1>Chapitre 8 : Calcul numérique</h1>
-  <p class="sous-titre">Seconde · Chapitre 8 — Calcul numérique · cours de Frederik de Peyrelongue</p>
-<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Calcul numérique</span><a class="onglet" href="../pdf/seconde/8-calcul-numerique.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/seconde/td01-calcul-de-puissances.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/seconde/td02-racine-carree.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/seconde/td03-calcul-fractionnaire.pdf" target="_blank" rel="noopener">TD n°3</a><a class="onglet" href="../pdf/seconde/bilan-calcul-numerique.pdf" target="_blank" rel="noopener">Bilan</a><a class="onglet" href="../quiz/seconde-8.html" target="_blank" rel="noopener">Quiz</a></nav>
-<nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Ordre des opérations dans $\R$</a></li><li><a href="#s2">II Nombres premiers</a></li><li><a href="#s3">III Opérations sur les fractions</a></li><li><a href="#s4">IV Puissances entières</a></li><li><a href="#s5">V Notation scientifique</a></li><li><a href="#s6">VI Racines carrées</a></li></ol></nav>
-<h2 id="s1"><span class="num-section">I.</span> Ordre des opérations dans $\R$</h2>
+  <p class="sous-titre">Seconde · Calcul numérique · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Calcul numérique</span><a class="onglet" href="../pdf/seconde/8-calcul-numerique.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/seconde/bilan-calcul-numerique.pdf" target="_blank" rel="noopener">Bilan</a><a class="onglet" href="../pdf/seconde/td01-calcul-de-puissances.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/seconde/td02-racine-carree.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/seconde/td03-calcul-fractionnaire.pdf" target="_blank" rel="noopener">TD n°3</a><a class="onglet" href="../quiz/seconde-8.html" target="_blank" rel="noopener">Quiz</a></nav>
+<nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Ordre des opérations dans $ℝ$</a></li><li><a href="#s2">II Nombres premiers</a></li><li><a href="#s3">III Opérations sur les fractions</a></li><li><a href="#s4">IV Puissances entières</a></li><li><a href="#s5">V Notation scientifique</a></li><li><a href="#s6">VI Racines carrées</a></li></ol></nav>
+<h2 id="s1"><span class="num-section">I.</span> Ordre des opérations dans $ℝ$</h2>
 <p>Pour déterminer la valeur d'une expression arithmétique, on effectue les différentes opérations suivant l'<strong>ordre</strong> indiqué par les règles suivantes.</p>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Priorités opératoires</span><div class="boite-corps"><ol><li>Les opérations à l'intérieur d'une paire de parenthèses qui ne contient pas de parenthèses ;</li><li>les puissances ;</li><li>les multiplications et les divisions, de gauche à droite ;</li><li>les additions et les soustractions, de gauche à droite.</li></ol></div></section>
 <h2 id="s2"><span class="num-section">II.</span> Nombres premiers</h2>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Nombre premier</span><div class="boite-corps"><p>Un nombre $n\in\N^{*}$ est un <strong>nombre premier</strong> s'il a exactement deux diviseurs distincts dans $\N^{*}$ : $1$ et $n$.</p></div></section>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Nombre premier</span><div class="boite-corps"><p>Un nombre $n\inℕ^{*}$ est un <strong>nombre premier</strong> s'il a exactement deux diviseurs distincts dans $ℕ^{*}$ : $1$ et $n$.</p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span><div class="boite-corps"><p>$17=17\times1=1\times17$ : il n'y a pas d'autre décomposition possible, donc $17$ est premier.</p>
 <p>$6=6\times1=1\times6$, mais aussi $6=2\times3$ : donc $6$ n'est pas premier.</p></div></section>
 <section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><ol><li><strong>Euclide</strong> : « Il existe une infinité de nombres premiers. »</li><li>Si un nombre n'est pas premier, on dit qu'il est <strong>composé</strong>. Exemples : $4\,;6\,;8\ldots$ sont composés.</li><li>Le nombre $1$ n'est pas premier, car il n'a qu'un seul diviseur : lui-même.</li></ol></div></section>
@@ -91,7 +94,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 100=2^{2}\times5^{2} .
 \]</div></div></section>
 <h2 id="s3"><span class="num-section">III.</span> Opérations sur les fractions</h2>
-<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Les quatre opérations</span><div class="boite-corps"><p>Pour tous $a$, $c\in\Z$ et $b$, $d\in\N^{*}$ :</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Les quatre opérations</span><div class="boite-corps"><p>Pour tous $a$, $c\inℤ$ et $b$, $d\inℕ^{*}$ :</p>
 <table class="tableau"><tr><td><strong>L'addition</strong></td><td>$\dfrac{a}{b}+\dfrac{c}{d}=\dfrac{ad+bc}{bd}$</td></tr><tr><td><strong>La soustraction</strong></td><td>$\dfrac{a}{b}-\dfrac{c}{d}=\dfrac{ad-bc}{bd}$</td></tr><tr><td><strong>La multiplication</strong></td><td>$\dfrac{a}{b}\times\dfrac{c}{d}=\dfrac{a\times c}{b\times d}$</td></tr><tr><td><strong>La division</strong></td><td>$\dfrac{a}{b}\div\dfrac{c}{d}=\dfrac{a}{b}\times\dfrac{d}{c}$</td></tr></table>
 <p><em>On réduit au même dénominateur pour additionner ou soustraire ; diviser revient à multiplier par l'inverse.</em></p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span><div class="boite-corps"><div class="maths">\[
@@ -139,7 +142,7 @@ x=a\times10^{n}
 \qquad\text{avec}\qquad
 1\leqslant a&lt;10
 \qquad\text{et}\qquad
-n\in\Z .
+n\inℤ .
 \]</div></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span><div class="boite-corps"><div class="maths">\[
 0{,}000\,087\,84=8{,}784\times10^{-5}
@@ -153,7 +156,7 @@ n\in\Z .
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Illustrations</span><div class="boite-corps"><p>La distance de la Terre à Saturne est d'environ $1\,270\,000\,000$ km ; elle peut aussi s'écrire en notation scientifique : $1{,}27\times10^{9}$ km.</p>
 <p>La masse d'un atome d'oxygène est de $0{,}000\,000\,000\,000\,000\,000\,000\,026$ gramme, ce qui s'écrit en notation scientifique : $2{,}6\times10^{-23}$ g.</p></div></section>
 <h2 id="s6"><span class="num-section">VI.</span> Racines carrées</h2>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Racine carrée</span><div class="boite-corps"><p>Soit $a$ un nombre réel positif ou nul ($a\in\R^{+}$). La <strong>racine carrée</strong> de $a$, notée $\sqrt{a}$, est l'unique nombre réel <strong>positif</strong> dont le carré est égal à $a$ :</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Racine carrée</span><div class="boite-corps"><p>Soit $a$ un nombre réel positif ou nul ($a\inℝ^{+}$). La <strong>racine carrée</strong> de $a$, notée $\sqrt{a}$, est l'unique nombre réel <strong>positif</strong> dont le carré est égal à $a$ :</p>
 <div class="maths">\[
 \left(\sqrt{a}\right)^{2}=a
 \qquad\text{et}\qquad
@@ -161,10 +164,10 @@ n\in\Z .
 \]</div></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span><div class="boite-corps"><p>$\sqrt{4}=2$ car $4=2^{2}$   (la racine carrée de $4$ vaut $2$) ;</p>
 <p>$\sqrt{9}=3$ car $9=3^{2}$   (la racine carrée de $9$ vaut $3$).</p></div></section>
-<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><ol><li>Le symbole $\sqrt{\phantom{x}}$ s'appelle le <strong>radical</strong> ; l'expression sous ce symbole s'appelle le <strong>radicande</strong>.</li><li>Insistons sur le fait qu'une racine carrée est, par définition, <strong>un nombre réel positif</strong>.</li><li>La racine carrée d'un nombre réel négatif n'est pas définie dans $\R$ ($\sqrt{-4}$ n'existe pas).</li><li>En général : $\sqrt{a+b}\neq\sqrt{a}+\sqrt{b}$.</li></ol></div></section>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><ol><li>Le symbole $\sqrt{\phantom{x}}$ s'appelle le <strong>radical</strong> ; l'expression sous ce symbole s'appelle le <strong>radicande</strong>.</li><li>Insistons sur le fait qu'une racine carrée est, par définition, <strong>un nombre réel positif</strong>.</li><li>La racine carrée d'un nombre réel négatif n'est pas définie dans $ℝ$ ($\sqrt{-4}$ n'existe pas).</li><li>En général : $\sqrt{a+b}\neq\sqrt{a}+\sqrt{b}$.</li></ol></div></section>
 <p>\newpage</p>
-<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriétés de la racine carrée</span><div class="boite-corps"><p>Soient $a$, $b\in\R^{+}$ et $n\in\N$ :</p>
-<table class="tableau"><tr><td><strong>1.</strong></td><td>$\sqrt{a\times b}=\sqrt{a}\times\sqrt{b}$</td><td>$\sqrt{4\times9}=\sqrt{4}\times\sqrt{9}$</td></tr><tr><td><strong>2.</strong></td><td>$\sqrt{\dfrac{1}{b}}=\dfrac{1}{\sqrt{b}}$ avec $b&gt;0$</td><td>$\sqrt{\dfrac{1}{3}}=\dfrac{1}{\sqrt{3}}$</td></tr><tr><td><strong>3.</strong></td><td>$\sqrt{\dfrac{a}{b}}=\dfrac{\sqrt{a}}{\sqrt{b}}$ avec $b&gt;0$</td><td>$\sqrt{\dfrac{2}{3}}=\dfrac{\sqrt{2}}{\sqrt{3}}$</td></tr><tr><td><strong>4.</strong></td><td>$\sqrt{a^{n}}=\left(\sqrt{a}\right)^{n}$</td><td>$\sqrt{2^{3}}=\sqrt{2}^{\,3}$</td></tr><tr><td><strong>5.</strong></td><td>$\sqrt{a^{2}}=\abs{a}$ pour tout $a\in\R$</td><td>$\sqrt{(-5)^{2}}=\abs{-5}=5$ ; $\sqrt{\left(1-\sqrt{5}\right)^{2}}=\abs{1-\sqrt{5}}=\sqrt{5}-1$</td></tr></table></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriétés de la racine carrée</span><div class="boite-corps"><p>Soient $a$, $b\inℝ^{+}$ et $n\inℕ$ :</p>
+<table class="tableau"><tr><td><strong>1.</strong></td><td>$\sqrt{a\times b}=\sqrt{a}\times\sqrt{b}$</td><td>$\sqrt{4\times9}=\sqrt{4}\times\sqrt{9}$</td></tr><tr><td><strong>2.</strong></td><td>$\sqrt{\dfrac{1}{b}}=\dfrac{1}{\sqrt{b}}$ avec $b&gt;0$</td><td>$\sqrt{\dfrac{1}{3}}=\dfrac{1}{\sqrt{3}}$</td></tr><tr><td><strong>3.</strong></td><td>$\sqrt{\dfrac{a}{b}}=\dfrac{\sqrt{a}}{\sqrt{b}}$ avec $b&gt;0$</td><td>$\sqrt{\dfrac{2}{3}}=\dfrac{\sqrt{2}}{\sqrt{3}}$</td></tr><tr><td><strong>4.</strong></td><td>$\sqrt{a^{n}}=\left(\sqrt{a}\right)^{n}$</td><td>$\sqrt{2^{3}}=\sqrt{2}^{\,3}$</td></tr><tr><td><strong>5.</strong></td><td>$\sqrt{a^{2}}=\abs{a}$ pour tout $a\inℝ$</td><td>$\sqrt{(-5)^{2}}=\abs{-5}=5$ ; $\sqrt{\left(1-\sqrt{5}\right)^{2}}=\abs{1-\sqrt{5}}=\sqrt{5}-1$</td></tr></table></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Rendre rationnel un dénominateur</span><div class="boite-corps"><p>Par convention, on ne laisse pas de radicaux au dénominateur.</p>
 <div class="maths">\[
 \frac{1}{\sqrt{3}}=\frac{\sqrt{3}}{\sqrt{3}\times\sqrt{3}}=\frac{\sqrt{3}}{3}
@@ -191,5 +194,25 @@ BC^{2}=AB^{2}+AC^{2}
   <p style="margin-top:2.5rem"><a href="../index.html#seconde">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>

@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapitre 16 : Concentration et loi des grands nombres 
-\large Terminale spécialité — Terminale spécialité</title>
+<title>Chapitre 16 : Concentration et loi des grands nombres</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
-    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "prob": ["{p\\left(#1\\right)}", 1]} },
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "prob": ["{p\\left(#1\\right)}", 1], "norme": ["{\\left\\|#1\\right\\|}", 1], "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
     options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
   };
 </script>
@@ -21,6 +20,9 @@
   border-bottom:2px solid var(--couleur,#2b6cb0)}
 .cours h2 .num-section{color:var(--couleur,#2b6cb0)}
 .cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
 .cours p{margin:.65rem 0;text-align:justify}
 .cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
 .cours li{margin:.28rem 0}
@@ -46,14 +48,16 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
 .mini-fig{max-height:1.44rem;vertical-align:middle}
 .minipage{margin:.8rem 0}
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
-.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
+a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -68,13 +72,12 @@
 <body style="--couleur:#2b6cb0">
 <main class="cours">
   <p><a href="../index.html#terminale-spe">← Retour au site</a></p>
-  <h1>Chapitre 16 : Concentration et loi des grands nombres 
-\large Terminale spécialité</h1>
-  <p class="sous-titre">Terminale spécialité · Chapitre 16 — Concentration et loi des grands nombres · cours de Frederik de Peyrelongue</p>
+  <h1>Chapitre 16 : Concentration et loi des grands nombres</h1>
+  <p class="sous-titre">Terminale spécialité · Concentration et loi des grands nombres · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Concentration et loi des grands nombres</span><a class="onglet" href="../pdf/terminale-spe/16-concentration-et-loi-des-grands-nombres.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-spe/td01-loi-grands-nombres.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../quiz/terminale-spe-16.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Concentration</a></li><li><a href="#s2">II Loi des grands nombres</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Concentration</h2>
-<h3><span class="num-section">I.1</span> Inégalité de Bienaymé-Tchebychev</h3>
+<h3 id="s1-1"><span class="num-section">I.1</span> Inégalité de Bienaymé-Tchebychev</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Inégalité de Bienaymé-Tchebychev</span><div class="boite-corps"><p>Soit $X$ une variable aléatoire d'espérance $\mu$ et de variance $V$.</p>
 <div class="maths">\[
 \forall\delta\in\left[0\,;+\infty\right[,\qquad
@@ -95,13 +98,13 @@
 \prob{\left|T_{F}-1{,}65\right|\geqslant0{,}1}\leqslant0{,}25 .
 \]</div>
 <p>Il y a au plus un quart des femmes françaises dont la taille est inférieure ou égale à $1{,}55$ ou supérieure ou égale à $1{,}75$.</p></div></section>
-<h3>1.2  Application à un intervalle de rayon de $k$ fois l'écart-type</h3>
+<h3 id="s1-2"><span class="num-section">I.2</span> Application à un intervalle de rayon de $k$ fois l'écart-type</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Intervalle de rayon $k\sigma$</span><div class="boite-corps"><p>Soit $X$ une variable aléatoire d'espérance $\mu$ et d'écart-type $\sigma$.</p>
 <div class="maths">\[
-\forall k\in\N^{*},\qquad
+\forall k\inℕ^{*},\qquad
 \prob{\left|X-\mu\right|\geqslant k\sigma}\leqslant\frac{1}{k^{2}} .
 \]</div></div></section>
-<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>On prend, avec $k\in\N^{*}$, $\delta=k\sigma$, d'où :</p>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>On prend, avec $k\inℕ^{*}$, $\delta=k\sigma$, d'où :</p>
 <div class="maths">\[
 \delta^{2}=k^{2}\sigma^{2}=k^{2}V .
 \]</div>
@@ -130,14 +133,14 @@
 <p>$2\sigma\approx4{,}4$, à l'aide de la calculatrice, on trouve :</p>
 <div class="maths">\[\begin{aligned}
 \prob{\left|X-8\right|\geqslant4{,}4}
-&\overset{X\in\N}{=}\prob{\left|X-8\right|\geqslant4}\\
+&\overset{X\inℕ}{=}\prob{\left|X-8\right|\geqslant4}\\
 &=\prob{X\leqslant4}+\prob{X\geqslant12}\\
 &=\prob{X\leqslant4}+1-\prob{X\leqslant11}\\
 &\approx0{,}11 .
 \end{aligned}\]</div>
 <p>L'inégalité de Bienaymé-Tchebychev donne une majoration de $0{,}25$ qui est loin d'être optimale comme le calcul sur la calculatrice le montre.</p></div></section>
 <h2 id="s2"><span class="num-section">II.</span> Loi des grands nombres</h2>
-<h3><span class="num-section">II.1</span> Inégalité de concentration</h3>
+<h3 id="s2-1"><span class="num-section">II.1</span> Inégalité de concentration</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Inégalité de concentration</span><div class="boite-corps"><p>Soit $\left(X_{1},X_{2},\dots,X_{n}\right)$ un échantillon de variables aléatoires d'espérance $\mu$ et de variance $V$, et $M_{n}$ la variable aléatoire moyenne de cet échantillon.</p>
 <div class="maths">\[
 \forall\delta\in\left[0\,;+\infty\right[,\qquad
@@ -178,7 +181,7 @@ P\left(\left|M_{n}-0{,}4\right|\geqslant0{,}1\right)\leqslant\frac{24}{n} .
 <ul><li>Pour $n=1\,000$, $P\left(\left|M_{n}-0{,}4\right|\geqslant0{,}1\right)\leqslant0{,}024$.</li></ul>
 <p>On dit que l'on obtient pour $M_{n}$ une <strong>précision</strong> de $0{,}1$ avec un <strong>risque</strong> de $0{,}024$.</p>
 <p>Lorsqu'on appelle $1\,000$ personnes, la probabilité que le nombre de personnes qui répondent soit en dehors de l'intervalle $\left]300\,;500\right[$ est inférieure à $0{,}024$.</p></div></section>
-<h3>2.2  Loi des grands nombres</h3>
+<h3 id="s2-2"><span class="num-section">II.2</span> Loi des grands nombres</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Loi des grands nombres</span><div class="boite-corps"><p>Soit $\left(X_{1},X_{2},\dots,X_{n}\right)$ un échantillon de variables aléatoires d'espérance $\mu$ et $M_{n}$ la variable aléatoire moyenne de cet échantillon.</p>
 <div class="maths">\[
 \forall\delta\in\left[0\,;+\infty\right[,\qquad
@@ -194,5 +197,25 @@ P\left(\left|M_{n}-0{,}4\right|\geqslant0{,}1\right)\leqslant\frac{24}{n} .
   <p style="margin-top:2.5rem"><a href="../index.html#terminale-spe">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>

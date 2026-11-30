@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapitre 5 : Fonction logarithme népérien — Terminale complémentaire</title>
+<title>Chapitre 5 : Fonction logarithme népérien</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
-    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}"} },
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
     options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
   };
 </script>
@@ -20,6 +20,9 @@
   border-bottom:2px solid var(--couleur,#2b6cb0)}
 .cours h2 .num-section{color:var(--couleur,#2b6cb0)}
 .cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
 .cours p{margin:.65rem 0;text-align:justify}
 .cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
 .cours li{margin:.28rem 0}
@@ -45,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -54,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -70,18 +73,18 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#terminale-complementaire">← Retour au site</a></p>
   <h1>Chapitre 5 : Fonction logarithme népérien</h1>
-  <p class="sous-titre">Terminale complémentaire · Chapitre 5 — Logarithme népérien · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Terminale complémentaire · Logarithme népérien · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Logarithme népérien</span><a class="onglet" href="../pdf/terminale-complementaire/5-logarithme-neperien.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-complementaire/td01-logarithme-neperien.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-complementaire/td02-exp-ln.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../quiz/terminale-complementaire-5.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Définition</a></li><li><a href="#s2">II Propriétés de la fonction logarithme népérien</a></li><li><a href="#s3">III Étude de la fonction logarithme népérien</a></li><li><a href="#s4">IV Études de fonctions contenant des logarithmes</a></li><li><a href="#s5">V Fonctions composées de la forme $\ln u$</a></li><li><a href="#s6">VI La fonction logarithme décimal</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Définition</h2>
-<p>Pour tout réel $a$ de $]0\,;+\infty[$, l'équation $\e^{x}=a$ admet une unique solution dans $\R$.</p>
+<p>Pour tout réel $a$ de $]0\,;+\infty[$, l'équation $\e^{x}=a$ admet une unique solution dans $ℝ$.</p>
 <p><strong>Preuve.</strong></p>
-<p><strong>Existence :</strong> la fonction $\e^{x}$ est continue et strictement croissante sur $\R$, à valeurs dans $]0\,;+\infty[$ ; donc, pour tout $a&gt;0$, d'après le théorème des valeurs intermédiaires, il existe une solution de $\e^{x}=a$.</p>
+<p><strong>Existence :</strong> la fonction $\e^{x}$ est continue et strictement croissante sur $ℝ$, à valeurs dans $]0\,;+\infty[$ ; donc, pour tout $a&gt;0$, d'après le théorème des valeurs intermédiaires, il existe une solution de $\e^{x}=a$.</p>
 <p><strong>Unicité :</strong> supposons qu'il existe deux solutions différentes $x$ et $y$ ; on a donc soit $x&gt;y$, et comme $f$ est strictement croissante, $f(x)&gt;f(y)=a$, donc $f(x)&gt;a$, c'est impossible. La solution est donc unique.</p>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Logarithme népérien</span><div class="boite-corps"><p>On appelle <strong>logarithme népérien</strong> d'un réel strictement positif $a$ l'unique solution de l'équation $\e^{x}=a$. On la note $\ln a$.</p>
 <p>La <strong>fonction logarithme népérien</strong>, notée $\ln$, est la fonction :</p>
 <div class="maths">\[
-\ln : \left]0\,;+\infty\right[\longrightarrow\R,\qquad x\longmapsto \ln x .
+\ln : \left]0\,;+\infty\right[\longrightarrowℝ,\qquad x\longmapsto \ln x .
 \]</div></div></section>
 <figure class="figure-cours"><img src="img/terminale-complementaire-ch05-fig01.png" alt="figure 1 du cours"></figure>
 <p><strong>Remarques.</strong></p>
@@ -95,7 +98,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <p><strong>Conséquences :</strong></p>
 <ol><li>Pour $x&gt;0$ : $y=\ln x\iff x=\e^{y}$.</li><li>$\ln 1=0$ ; $\ln e=1$ ; $\ln\dfrac{1}{e}=-1$.</li><li>$\ln \e^{x}=x$.</li><li>Pour $x&gt;0$ : $\e^{\ln x}=x$.</li></ol>
 <h2 id="s2"><span class="num-section">II.</span> Propriétés de la fonction logarithme népérien</h2>
-<h3><span class="num-section">II.1</span> Relation fonctionnelle</h3>
+<h3 id="s2-1"><span class="num-section">II.1</span> Relation fonctionnelle</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Logarithme d'un produit</span><div class="boite-corps"><p>Pour tous réels $a$ et $b$ strictement positifs, on a :</p>
 <div class="maths">\[
 \ln(a\times b)=\ln a+\ln b .
@@ -123,7 +126,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 36\times 62=2232 .
 \]</div>
 <table class="tableau"><tr><td>$x$</td><td>$\log(x)$</td></tr><tr><td>$1$</td><td>$0$</td></tr><tr><td>$2$</td><td>$0{,}3010$</td></tr><tr><td>$3$</td><td>$0{,}4771$</td></tr><tr><td>$\dots$</td><td></td></tr><tr><td>$34$</td><td>$1{,}5315$</td></tr><tr><td>$35$</td><td>$1{,}5441$</td></tr><tr><td>$\dots$</td><td></td></tr><tr><td>$62$</td><td>$1{,}7924$</td></tr><tr><td>$\dots$</td><td></td></tr><tr><td>$2231$</td><td>$3{,}3485$</td></tr><tr><td>$2232$</td><td>$3{,}3487$</td></tr><tr><td>$\dots$</td><td></td></tr></table>
-<h3><span class="num-section">II.2</span> Conséquences</h3>
+<h3 id="s2-2"><span class="num-section">II.2</span> Conséquences</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriétés algébriques</span><div class="boite-corps"><p>Pour tous réels $a$ et $b$ strictement positifs, on a :</p>
 <ol><li>$\ln\dfrac{1}{a}=-\ln a$ ;</li><li>$\ln\dfrac{a}{b}=\ln a-\ln b$ ;</li><li>$\ln\sqrt{a}=\dfrac{1}{2}\ln a$ ;</li><li>$\ln a^{n}=n\ln a$ avec $n$ entier relatif ;</li><li>$\ln a^{x}=x\ln a$ avec $x$ réel.</li></ol></div></section>
 <section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Simplifier une expression contenant des logarithmes</span><div class="boite-corps"><div class="maths">\[
@@ -145,10 +148,10 @@ C&=\ln \e^{2}-\ln\frac{2}{\e}
 =2\ln \e-\ln 2+\ln \e
 =2-\ln 2+1=3-\ln 2 .
 \end{aligned}\]</div>
-<h3><span class="num-section">II.3</span> Équations et inéquations</h3>
+<h3 id="s2-3"><span class="num-section">II.3</span> Équations et inéquations</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Égalités et inégalités</span><div class="boite-corps"><p>Pour tous réels $a$ et $b$ strictement positifs, on a :</p>
 <ol><li>$\ln a=\ln b\iff a=b$ ;</li><li>$\ln a&lt;\ln b\iff a&lt;b$.</li></ol></div></section>
-<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Résoudre une équation ou une inéquation</span><div class="boite-corps"><ol><li>$\ln x=7$, \ $I=]0\,;+\infty[$</li><li>$\e^{x+5}=10$, \ $I=\R$</li><li>$3\ln x-4=8$, \ $I=]0\,;+\infty[$</li><li>$\ln(6x-1)\geqslant 2$, \ $I=\left[\frac{1}{6}\,;+\infty\right[$</li><li>$\e^{x}+5&gt;4\,\e^{x}$, \ $I=\R$</li></ol></div></section>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Résoudre une équation ou une inéquation</span><div class="boite-corps"><ol><li>$\ln x=7$, \ $I=]0\,;+\infty[$</li><li>$\e^{x+5}=10$, \ $I=ℝ$</li><li>$3\ln x-4=8$, \ $I=]0\,;+\infty[$</li><li>$\ln(6x-1)\geqslant 2$, \ $I=\left[\frac{1}{6}\,;+\infty\right[$</li><li>$\e^{x}+5&gt;4\,\e^{x}$, \ $I=ℝ$</li></ol></div></section>
 <p><strong>Correction.</strong></p>
 <p><strong>a)</strong>  $\ln x=7\iff \ln x=\ln \e^{7}\iff x=\e^{7}$. L'ensemble solution est donc $S=\{\e^{7}\}$.</p>
 <p><strong>b)</strong>  $\e^{x+5}=10\iff \e^{x+5}=\e^{\ln 10}\iff x+5=\ln 10$.</p>
@@ -165,7 +168,7 @@ x\geqslant\frac{\e^{2}+1}{6} .
 <p><strong>e)</strong>  $\e^{x}+5&gt;4\e^{x}\iff \e^{x}-4\e^{x}&gt;-5\iff -3\e^{x}&gt;-5$ $\iff \e^{x}&lt;\dfrac{-5}{-3}$ (inverse le sens) $\iff \e^{x}&lt;\dfrac{5}{3}\iff \e^{x}&lt;\e^{\ln\frac{5}{3}}$ $\iff x&lt;\ln\dfrac{5}{3}$.</p>
 <p>L'ensemble solution est donc $S=\left]-\infty\,;\ln\dfrac{5}{3}\right[$.</p>
 <h2 id="s3"><span class="num-section">III.</span> Étude de la fonction logarithme népérien</h2>
-<h3><span class="num-section">III.1</span> Dérivabilité</h3>
+<h3 id="s3-1"><span class="num-section">III.1</span> Dérivabilité</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Dérivée</span><div class="boite-corps"><p>La fonction logarithme népérien est dérivable sur $\left]0\,;+\infty\right[$ et</p>
 <div class="maths">\[
 (\ln x)'=\frac{1}{x}.
@@ -175,25 +178,164 @@ x\geqslant\frac{\e^{2}+1}{6} .
 f'(x)=\frac{\frac{1}{x}\times x-\ln x\times 1}{x^{2}}
 =\frac{1-\ln x}{x^{2}} .
 \]</div></div></section>
-<h3><span class="num-section">III.2</span> Variations</h3>
+<h3 id="s3-2"><span class="num-section">III.2</span> Variations</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Croissance</span><div class="boite-corps"><p>La fonction logarithme népérien est strictement croissante sur $\left]0\,;+\infty\right[$.</p></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>$(\ln x)'=\dfrac{1}{x}&gt;0$.</p></div></section>
 <p>On dresse le tableau de variations de la fonction logarithme népérien :</p>
 <figure class="figure-cours"><img src="img/terminale-complementaire-ch05-fig03.png" alt="figure 3 du cours"></figure>
-<h3><span class="num-section">III.3</span> Limites aux bornes</h3>
+<h3 id="s3-3"><span class="num-section">III.3</span> Limites aux bornes</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Limites</span><div class="boite-corps"><div class="maths">\[
 \lim_{x\to+\infty}\ln x=+\infty
 \qquad\text{et}\qquad
 \lim_{x\to 0}\ln x=-\infty .
 \]</div></div></section>
-<h3><span class="num-section">III.4</span> Courbe représentative</h3>
+
+<section class="applet" id="applet-binomiale-stmg">
+  <h3>Animation — loi binomiale $\mathcal{B}(n\,;p)$</h3>
+  <p class="applet-consigne">
+    Si $X$ suit la loi binomiale de paramètres $n$ et $p$, alors
+    $\prob(X=k)=\dbinom{n}{k}p^{k}(1-p)^{n-k}$ pour $k=0,1,\dots,n$.
+    Faites varier $n$ (de 2 à 20) et $p$ (de 0 à 1) : les probabilités se répartissent en « cloche »
+    autour de l'espérance $E(X)=np$.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="bn-svg" viewBox="0 0 520 400" role="img" aria-label="Diagramme en bâtons de la loi binomiale">
+      <g id="bn-axes"></g>
+      <g id="bn-bars"></g>
+      <g id="bn-labels"></g>
+      <line id="bn-moyenne" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>
+      <text id="bn-moyenne-txt" x="0" y="0" font-size="12" fill="#a92e22" text-anchor="middle"></text>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="ligne-var">
+        <span class="lib">Nombre d'épreuves n</span>
+        <input id="bn-nr" type="range" min="2" max="20" step="1" value="10">
+        <output id="bn-nv">10</output>
+      </div>
+      <div class="ligne-var">
+        <span class="lib">Probabilité p</span>
+        <input id="bn-pr" type="range" min="0" max="1" step="0.02" value="0.12">
+        <output id="bn-pv">0,12</output>
+      </div>
+      <button id="bn-exemple" type="button" class="applet-btn petit">Revenir à l'exemple (n = 10 ; p = 0,12)</button>
+      <dl class="applet-lecture">
+        <dt>Espérance $E(X)=np$</dt>
+        <dd id="bn-esperance" style="color:#a92e22">E(X) = 1,20</dd>
+        <dt>Écart type $\sigma(X)$</dt>
+        <dd id="bn-ecart" style="color:#0f6f9c">σ(X) ≈ 1,03</dd>
+        <dt>Probabilité maximale</dt>
+        <dd id="bn-max" style="font-weight:800">P(X = 1) ≈ 0,38</dd>
+      </dl>
+      <p class="applet-note" id="bn-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#bn-svg{flex:0 0 470px;max-width:470px;width:470px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:235px;font-size:.9rem}
+.applet-btn.petit{font-size:.78rem;padding:.3rem .5rem;margin:.1rem 0 .6rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.ligne-var .lib{flex:0 0 46%;font-size:.85rem;color:#1b2733}
+.ligne-var input[type=range]{flex:1 1 auto;min-width:70px;margin:0}
+.ligne-var output{flex:0 0 40px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:860px){.applet-corps{flex-wrap:wrap}#bn-svg{flex:1 1 auto;width:100%;max-width:100%}}
+</style>
+
+<script>
+(function () {
+  const L = 52, T = 22, W = 430, H = 320;
+  const el = id => document.getElementById(id);
+  const dec = v => (v < 0.001 ? v.toFixed(4).replace('.', ',') : v.toFixed(3).replace('.', ','));
+  const cnpk = (n, k) => {
+    let c = 1;
+    for (let i = 0; i < k; i++) c = c * (n - i) / (i + 1);
+    return c;
+  };
+  const binom = (n, k, p) => cnpk(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k);
+
+  function maj() {
+    const n = parseInt(el('bn-nr').value, 10);
+    const p = parseFloat(el('bn-pr').value);
+    el('bn-nv').textContent = n;
+    el('bn-pv').textContent = p.toFixed(2).replace('.', ',');
+
+    const probs = [];
+    for (let k = 0; k <= n; k++) probs.push(binom(n, k, p));
+    const pmax = Math.max.apply(null, probs) || 1e-6;
+
+    const px = k => L + (n === 1 ? W / 2 : (k / n) * W);
+    const py = v => T + H - (v / pmax) * H;
+
+    // axes
+    el('bn-axes').innerHTML =
+      '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + (L + W + 12) + '" y2="' + (T + H) + '" stroke="#33475b" stroke-width="1.6"/>' +
+      '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + L + '" y2="' + (T - 8) + '" stroke="#33475b" stroke-width="1.6"/>' +
+      '<text x="' + (L + W + 14) + '" y="' + (T + H + 18) + '" font-size="13" font-style="italic" fill="#33475b">k</text>' +
+      '<text x="' + (L - 10) + '" y="' + (T + 10) + '" font-size="12" fill="#33475b" text-anchor="end">P(X=k)</text>';
+
+    // bâtons
+    let bars = '', labels = '';
+    const largeur = Math.max(4, Math.min(28, W / (n + 1) - 4));
+    for (let k = 0; k <= n; k++) {
+      const x = px(k) - largeur / 2;
+      const h = (probs[k] / pmax) * H;
+      bars += '<rect x="' + x + '" y="' + (T + H - h) + '" width="' + largeur + '" height="' + Math.max(0.8, h) +
+        '" fill="' + (Math.abs(probs[k] - pmax) < 1e-12 ? '#c0392b' : 'rgba(15,111,156,0.55)') + '" rx="2"/>';
+      if (n <= 12 || k % 2 === 0) {
+        labels += '<text x="' + px(k) + '" y="' + (T + H + 16) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + k + '</text>';
+      }
+    }
+    el('bn-bars').innerHTML = bars;
+
+    // espérance
+    const ex = n * p, ecart = Math.sqrt(n * p * (1 - p));
+    const xm = px(ex);
+    el('bn-moyenne').setAttribute('x1', xm); el('bn-moyenne').setAttribute('y1', T);
+    el('bn-moyenne').setAttribute('x2', xm); el('bn-moyenne').setAttribute('y2', T + H);
+    const mt = el('bn-moyenne-txt');
+    mt.setAttribute('x', xm); mt.setAttribute('y', T - 6);
+    mt.textContent = 'E(X) = ' + ex.toFixed(2).replace('.', ',');
+    el('bn-labels').innerHTML = labels;
+
+    // probabilité maximale
+    let kmax = 0;
+    for (let k = 1; k <= n; k++) if (probs[k] > probs[kmax]) kmax = k;
+    el('bn-esperance').textContent = 'E(X) = ' + ex.toFixed(2).replace('.', ',');
+    el('bn-ecart').textContent = 'σ(X) ≈ ' + ecart.toFixed(2).replace('.', ',');
+    el('bn-max').textContent = 'P(X = ' + kmax + ') ≈ ' + dec(probs[kmax]);
+
+    let commentaire;
+    if (p === 0) commentaire = 'p = 0 : aucun succès possible, X = 0 avec une probabilité 1.';
+    else if (p === 1) commentaire = 'p = 1 : tous les essais réussissent, X = n avec une probabilité 1.';
+    else if (Math.abs(p - 0.5) < 1e-9) commentaire = 'p = 0,5 : la loi est symétrique, le maximum est au centre.';
+    else if (p < 0.5) commentaire = 'p < 0,5 : la distribution est concentrée vers la gauche (peu de succès en moyenne).';
+    else commentaire = 'p > 0,5 : la distribution est concentrée vers la droite (beaucoup de succès en moyenne).';
+    el('bn-note').textContent = commentaire + ' L’espérance E(X) = np = ' + ex.toFixed(2).replace('.', ',') +
+      ' est le « centre » de la distribution ; l’écart type mesure son étalement.';
+  }
+
+  el('bn-nr').addEventListener('input', maj);
+  el('bn-pr').addEventListener('input', maj);
+  el('bn-exemple').addEventListener('click', () => {
+    el('bn-nr').value = 10;
+    el('bn-pr').value = 0.12;
+    maj();
+  });
+  maj();
+})();
+</script>
+<h3 id="s3-4"><span class="num-section">III.4</span> Courbe représentative</h3>
 <p><strong>Valeurs particulières :</strong></p>
 <div class="maths">\[
 \ln 1=0, \qquad \ln e=1 .
 \]</div>
 <figure class="figure-cours"><img src="img/terminale-complementaire-ch05-fig04.png" alt="figure 4 du cours"></figure>
 <h2 id="s4"><span class="num-section">IV.</span> Études de fonctions contenant des logarithmes</h2>
-<h3><span class="num-section">IV.1</span> Étudier les variations d'une fonction</h3>
+<h3 id="s4-1"><span class="num-section">IV.1</span> Étudier les variations d'une fonction</h3>
 <p>Déterminer les variations de la fonction $f$ définie sur $\left]0\,;+\infty\right[$ par</p>
 <div class="maths">\[
 f(x)=3-x+2\ln x .
@@ -209,7 +351,7 @@ f'(x)=-1+\frac{2}{x}=\frac{2-x}{x}.
 <div class="maths">\[
 f(2)=3-2+2\ln 2=1+2\ln 2 .
 \]</div>
-<h3><span class="num-section">IV.2</span> Étudier la position relative de la courbe de la fonction logarithme et de la droite d'équation $y=x$</h3>
+<h3 id="s4-2"><span class="num-section">IV.2</span> Étudier la position relative de la courbe de la fonction logarithme et de la droite d'équation $y=x$</h3>
 <p>Étudier la position relative de la courbe de la fonction logarithme et de la droite d'équation $y=x$.</p>
 <p>On considère la fonction $g$ définie sur $\left]0\,;+\infty\right[$ par</p>
 <div class="maths">\[
@@ -227,8 +369,8 @@ g(1)=1-\ln 1=1 .
 <figure class="figure-cours"><img src="img/terminale-complementaire-ch05-fig06.png" alt="figure 6 du cours"></figure>
 <p>On en déduit que, pour tout $x$ de $\left]0\,;+\infty\right[$, on a $g(x)=x-\ln x\geqslant 1&gt;0$, soit $x&gt;\ln x$.</p>
 <h2 id="s5"><span class="num-section">V.</span> Fonctions composées de la forme $\ln u$</h2>
-<h3><span class="num-section">V.1</span> Dérivée de $\ln u$</h3>
-<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Dérivée de $\ln u$ (admise)</span><div class="boite-corps"><p>Soit $u$ une fonction dérivable et strictement positive ($u&gt;0$) sur un intervalle $I$ de $\R$.</p>
+<h3 id="s5-1"><span class="num-section">V.1</span> Dérivée de $\ln u$</h3>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Dérivée de $\ln u$ (admise)</span><div class="boite-corps"><p>Soit $u$ une fonction dérivable et strictement positive ($u&gt;0$) sur un intervalle $I$ de $ℝ$.</p>
 <p>La fonction $f:x\longmapsto \ln(u(x))$ est dérivable sur $I$ et on a</p>
 <div class="maths">\[
 f'(x)=\frac{u'(x)}{u(x)}.
@@ -239,8 +381,8 @@ f'(x)=\frac{u'(x)}{u(x)}.
 <div class="maths">\[
 f'(x)=\frac{2x}{x^{2}+1}.
 \]</div></div></section>
-<h3><span class="num-section">V.2</span> Primitive des fonctions de la forme $u'/u$</h3>
-<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Primitives de $\dfrac{u'}{u}$</span><div class="boite-corps"><p>Soit $u$ une fonction dérivable et strictement positive ($u&gt;0$) sur un intervalle $I$ de $\R$.</p>
+<h3 id="s5-2"><span class="num-section">V.2</span> Primitive des fonctions de la forme $u'/u$</h3>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Primitives de $\dfrac{u'}{u}$</span><div class="boite-corps"><p>Soit $u$ une fonction dérivable et strictement positive ($u&gt;0$) sur un intervalle $I$ de $ℝ$.</p>
 <p>Les primitives de la fonction $g:x\longmapsto \dfrac{u'(x)}{u(x)}$ sont les fonctions</p>
 <div class="maths">\[
 G:x\longmapsto \ln\bigl(u(x)\bigr)+k .
@@ -259,7 +401,187 @@ F:x\longmapsto \ln\left(x^{4}+5\right)+k .
 \int_{0}^{1}\frac{4x^{3}}{x^{4}+5}\dx=F(1)-F(0)=\ln(6)-\ln(5)=\ln\frac{6}{5}.
 \]</div></div></section>
 <h2 id="s6"><span class="num-section">VI.</span> La fonction logarithme décimal</h2>
-<h3><span class="num-section">VI.1</span> Définition et propriétés algébriques</h3>
+<h3 id="s6-1"><span class="num-section">VI.1</span> Définition et propriétés algébriques</h3><section class="applet" id="applet-tvi">
+  <h3>Animation — le théorème des valeurs intermédiaires</h3>
+  <p class="applet-consigne">
+    On étudie $f(x)=(x+1)(x-1)(x-3)$, continue sur $\mathbb{R}$. Sur un intervalle donné, pour toute valeur $k$
+    comprise entre les valeurs de $f$ aux bornes, l'équation $f(x)=k$ a <strong>au moins une</strong> solution.
+    Faites varier $k$ et changez d'intervalle : le TVI garantit l'existence, pas le nombre de solutions.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="tv-svg" viewBox="0 0 560 380" role="img" aria-label="Théorème des valeurs intermédiaires">
+      <defs><clipPath id="tv-clip"><rect x="58" y="18" width="466" height="292"/></clipPath></defs>
+      <g id="tv-grid"></g>
+      <g clip-path="url(#tv-clip)">
+        <rect id="tv-domaine" x="0" y="18" width="0" height="292" fill="#f3f8fc"/>
+        <line id="tv-k" x1="58" y1="0" x2="524" y2="0" stroke="#1f8a4c" stroke-width="2" stroke-dasharray="8 5"/>
+        <polyline id="tv-courbe" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
+        <g id="tv-solutions"></g>
+      </g>
+      <g id="tv-axes"></g>
+      <g id="tv-labels"></g>
+      <text id="tv-lab-k" font-size="15" font-style="italic" font-weight="700" fill="#14663a" text-anchor="end">k</text>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="applet-choix">
+        <span>Intervalle :</span>
+        <button id="tv-mono" type="button" class="applet-btn petit actif">[0 ; 2]</button>
+        <button id="tv-nonmono" type="button" class="applet-btn petit">[−1,5 ; 3,5]</button>
+      </div>
+      <label>Valeur de k : <output id="tv-k-val">2,00</output>
+        <input id="tv-k-range" type="range" min="-4" max="4" step="0.02" value="2">
+      </label>
+      <button id="tv-play" type="button" class="applet-btn">Faire varier k</button>
+      <dl class="applet-lecture">
+        <dt>Nombre de solutions de f(x) = k</dt>
+        <dd id="tv-nb">1</dd>
+        <dt>Solution(s) approchée(s)</dt>
+        <dd id="tv-sol">2,00</dd>
+      </dl>
+      <p class="applet-note" id="tv-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#tv-svg{flex:0 0 470px;max-width:470px;width:470px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:215px;font-size:.9rem}
+.applet-choix{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:.7rem;color:#1b2733}
+.applet-btn.petit{font-size:.78rem;padding:.3rem .5rem;margin:0}
+.applet-btn.petit.actif{background:#0b5678;box-shadow:0 0 0 2px #9fc3d8 inset}
+@media (max-width:840px){
+  .applet-corps{flex-wrap:wrap}
+  #tv-svg{flex:1 1 auto;width:100%;max-width:100%}
+}
+</style>
+
+<script>
+(function () {
+  const L = 58, T = 18, W = 466, H = 292;
+  const X0 = -1.9, X1 = 3.9, Y0 = -4.4, Y1 = 4.4;   // fenêtre fixe couvrant les deux intervalles
+  const el = id => document.getElementById(id);
+  const dec = v => v.toFixed(2).replace('.', ',');
+
+  const f = x => (x + 1) * (x - 1) * (x - 3);
+  const px = x => L + (x - X0) / (X1 - X0) * W;
+  const py = y => T + H - (y - Y0) / (Y1 - Y0) * H;
+
+  let mono = true;                       // intervalle [0 ; 2] ou [-1,5 ; 3,5]
+  const borneA = () => (mono ? 0 : -1.5);
+  const borneB = () => (mono ? 2 : 3.5);
+
+  const range = el('tv-k-range');
+  const outK = el('tv-k-val'), outNb = el('tv-nb'), outSol = el('tv-sol'), note = el('tv-note');
+  const ligneK = el('tv-k'), courbe = el('tv-courbe'), gSol = el('tv-solutions'), labK = el('tv-lab-k'), dom = el('tv-domaine');
+
+  let g = '';
+  for (let x = -1.5; x <= 3.5; x += 0.5) g += '<line x1="' + px(x) + '" y1="' + T + '" x2="' + px(x) + '" y2="' + (T + H) + '" stroke="#f2f6fa"/>';
+  for (let y = -4; y <= 4; y += 1) g += '<line x1="' + L + '" y1="' + py(y) + '" x2="' + (L + W) + '" y2="' + py(y) + '" stroke="#f2f6fa"/>';
+  el('tv-grid').innerHTML = g;
+
+  el('tv-axes').innerHTML =
+    '<line x1="' + L + '" y1="' + py(0) + '" x2="' + (L + W) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<line x1="' + px(0) + '" y1="' + (T + H) + '" x2="' + px(0) + '" y2="' + (T - 6) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<text x="' + (L + W) + '" y="' + (py(0) - 10) + '" font-size="13" font-style="italic" fill="#33475b" text-anchor="end">x</text>' +
+    '<text x="' + (px(0) + 8) + '" y="' + (T - 2) + '" font-size="12" font-style="italic" fill="#33475b">y</text>';
+  let lab = '';
+  for (let x = -1; x <= 3; x++) lab += '<text x="' + px(x) + '" y="' + (py(0) + 17) + '" font-size="11" fill="#414f5c" text-anchor="middle">' + x + '</text>';
+  for (let y = -4; y <= 4; y += 2) lab += '<text x="' + (px(0) - 7) + '" y="' + (py(y) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + y + '</text>';
+  el('tv-labels').innerHTML = lab;
+
+  function trace() {
+    const pts = [];
+    for (let i = 0; i <= 300; i++) {
+      const x = X0 + (X1 - X0) * i / 300;
+      pts.push(px(x).toFixed(1) + ',' + Math.max(T - 10, Math.min(T + H + 10, py(f(x)))).toFixed(1));
+    }
+    courbe.setAttribute('points', pts.join(' '));
+  }
+
+  function solutions(k, a, b) {
+    const res = [], pas = 0.0002;
+    let prevX = a, prevD = f(a) - k;
+    for (let x = a + pas; x <= b + 1e-12; x += pas) {
+      const d = f(x) - k;
+      if (prevD === 0) { res.push(prevX); }
+      if (prevD * d < 0) {
+        // dichotomie de raffinement sur [prevX, x]
+        let lo = prevX, hi = x, dlo = prevD;
+        for (let i = 0; i < 60; i++) {
+          const mid = (lo + hi) / 2, dm = f(mid) - k;
+          if (dlo * dm < 0) { hi = mid; } else { lo = mid; dlo = dm; }
+        }
+        res.push((lo + hi) / 2);
+      }
+      prevX = x; prevD = d;
+    }
+    // fusion des doublons éventuels
+    const uniq = [];
+    res.forEach(r => { if (!uniq.some(u => Math.abs(u - r) < 1e-6)) uniq.push(r); });
+    return uniq.sort((p, q) => p - q);
+  }
+
+  function maj() {
+    const k = parseFloat(range.value);
+    const a = borneA(), b = borneB();
+    trace();
+
+    dom.setAttribute('x', px(a));
+    dom.setAttribute('width', Math.max(1, px(b) - px(a)));
+    ligneK.setAttribute('y1', py(k)); ligneK.setAttribute('y2', py(k));
+    labK.setAttribute('x', L - 8); labK.setAttribute('y', py(k) + 5);
+
+    const sols = solutions(k, a, b);
+    let html = '';
+    const noms = ['α₁', 'α₂', 'α₃', 'α₄'];
+    sols.forEach((x0, i) => {
+      html += '<line x1="' + px(x0) + '" y1="' + py(k) + '" x2="' + px(x0) + '" y2="' + py(0) + '" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="4 4"/>';
+      html += '<circle cx="' + px(x0) + '" cy="' + py(k) + '" r="6" fill="#c0392b"/>';
+      const dessus = f(x0) > 0;
+      html += '<text x="' + (px(x0) + 9) + '" y="' + (py(k) + (dessus ? -10 : 20)) + '" font-size="12" font-weight="700" fill="#a92e22">' +
+        (noms[i] || 'α' + (i + 1)) + '</text>';
+    });
+    gSol.innerHTML = html;
+
+    outK.textContent = dec(k);
+    outNb.textContent = sols.length;
+    outSol.textContent = sols.length ? sols.map(x0 => dec(x0)).join(' ; ') : 'aucune';
+    note.textContent = sols.length === 0
+      ? 'Aucune solution : k est hors des valeurs prises par f sur cet intervalle.'
+      : (sols.length === 1
+        ? 'Une seule solution : le TVI donne l’existence, et f est strictement monotone sur cet intervalle, d’où l’unicité.'
+        : sols.length + ' solutions : le TVI garantit seulement l’existence — f n’est pas monotone sur tout l’intervalle.');
+  }
+
+  el('tv-mono').addEventListener('click', () => {
+    mono = true; el('tv-mono').classList.add('actif'); el('tv-nonmono').classList.remove('actif'); maj();
+  });
+  el('tv-nonmono').addEventListener('click', () => {
+    mono = false; el('tv-nonmono').classList.add('actif'); el('tv-mono').classList.remove('actif'); maj();
+  });
+  range.addEventListener('input', maj);
+
+  const btn = el('tv-play');
+  let anim = null;
+  btn.addEventListener('click', () => {
+    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Faire varier k'; return; }
+    btn.textContent = 'Arrêter';
+    let k = -4, sens = 1; range.value = k; maj();
+    anim = setInterval(() => {
+      k += sens * 0.05;
+      if (k >= 4) { k = 4; sens = -1; }
+      if (k <= -4) { k = -4; sens = 1; }
+      range.value = k; maj();
+    }, 70);
+  });
+
+  maj();
+})();
+</script>
+
 <p>On appelle fonction logarithme décimal la fonction, notée $\log$, définie sur $\left]0\,;+\infty\right[$ par :</p>
 <div class="maths">\[
 f:x\longmapsto \log x=\frac{\ln(x)}{\ln(10)} .
@@ -287,5 +609,25 @@ f:x\longmapsto \log x=\frac{\ln(x)}{\ln(10)} .
   <p style="margin-top:2.5rem"><a href="../index.html#terminale-complementaire">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>

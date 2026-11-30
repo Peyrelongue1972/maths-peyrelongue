@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapitre 6 : Nombres premiers — Maths expertes</title>
+<title>Chapitre 6 : Nombres premiers</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
-    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "PGCD": "{\\mathrm{PGCD}}", "PPCM": "{\\mathrm{PPCM}}", "pgcd": "{\\mathrm{pgcd}}"} },
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "PGCD": "{\\mathrm{PGCD}}", "PPCM": "{\\mathrm{PPCM}}", "pgcd": "{\\mathrm{pgcd}}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
     options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
   };
 </script>
@@ -20,6 +20,9 @@
   border-bottom:2px solid var(--couleur,#2b6cb0)}
 .cours h2 .num-section{color:var(--couleur,#2b6cb0)}
 .cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
 .cours p{margin:.65rem 0;text-align:justify}
 .cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
 .cours li{margin:.28rem 0}
@@ -45,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -54,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -70,7 +73,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#maths-expertes">← Retour au site</a></p>
   <h1>Chapitre 6 : Nombres premiers</h1>
-  <p class="sous-titre">Maths expertes · Chapitre 6 — Nombres premiers · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Maths expertes · Nombres premiers · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Nombres premiers</span><a class="onglet" href="../pdf/maths-expertes/Chapitre_VI_Nombre_Premier.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/maths-expertes/td01-nombres-premiers.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/maths-expertes/td02-nombres-premiers.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../quiz/maths-expertes-6.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Définition</a></li><li><a href="#s2">II Décomposition en produit de facteurs premiers</a></li><li><a href="#s3">III Le petit théorème de Fermat</a></li><li><a href="#s4">IV Théorème des restes chinois</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Définition</h2>
@@ -78,7 +81,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <p><strong>Remarque :</strong> $1$ n'est pas un nombre premier, car il n'admet qu'un seul diviseur positif, lui-même.</p>
 <p>$0$ n'est pas non plus un nombre premier, car il admet une infinité de diviseurs.</p>
 <p><strong>Exemple :</strong> la liste des nombres premiers inférieurs à $100$ est la suivante : $2, 3, 5, 7, 11, 13, 17, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97$.</p>
-<h3><span class="num-section">I.1</span> Test de primalité</h3>
+<h3 id="s1-1"><span class="num-section">I.1</span> Test de primalité</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Diviseur premier</span><div class="boite-corps"><p>Tout entier naturel supérieur ou égal à $2$ est divisible par un nombre premier.</p></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>On note $P_{n}$ la proposition : « Tout entier naturel compris entre $2$ et $n$ admet un diviseur premier » (récurrence forte).</p>
 <p><strong>Initialisation :</strong> pour $n=2$ : $2$ est divisible par $2$, qui est premier, donc on en déduit que $P_{2}$ est vraie.</p>
@@ -93,7 +96,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <p>Comme $7&lt;\sqrt{53}&lt;8$, on doit tester tous les nombres premiers strictement inférieurs à $8$, à savoir $2$ ; $3$ ; $5$ et $7$.</p>
 <ul><li>D'après les critères de divisibilité, il est clair que $53$ n'est ni divisible par $2$, ni par $3$, ni par $5$.</li><li>$7$ ne divise pas $53$, car le reste de la division euclidienne de $53$ par $7$ est $4$.</li></ul>
 <p>Finalement, aucun de ces nombres ne divise $53$, donc $53$ est premier.</p>
-<h3><span class="num-section">I.2</span> Une infinité de nombres premiers</h3>
+<h3 id="s1-2"><span class="num-section">I.2</span> Une infinité de nombres premiers</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Infinité des nombres premiers</span><div class="boite-corps"><p>Il existe une infinité de nombres premiers.</p></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>nombre premier, et ainsi qu'il y a « $n$ » nombres premiers $N_{1},N_{2},\dots,N_{n}$.</p>
 <p>On pose</p>
@@ -104,7 +107,7 @@ P_{n}=N_{1}\times N_{2}\times\dots\times N_{n}+1 .
 <p>Donc $P_{n}$ a uniquement $1$ et $P_{n}$ comme diviseurs : c'est un nombre premier, ce qui est absurde, car $N_{n}$ est le plus grand.</p>
 <p><strong>Conclusion :</strong> il existe une infinité de nombres premiers.</p></div></section>
 <h2 id="s2"><span class="num-section">II.</span> Décomposition en produit de facteurs premiers</h2>
-<h3><span class="num-section">II.1</span> Existence et unicité de la décomposition</h3>
+<h3 id="s2-1"><span class="num-section">II.1</span> Existence et unicité de la décomposition</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Décomposition</span><div class="boite-corps"><p>Tout entier $n$ supérieur ou égal à $2$ se décompose en produit de facteurs premiers.</p>
 <p>Plus précisément, si $n\geqslant 2$, il existe des nombres premiers $p_{1},p_{2},\dots,p_{k}$ et des entiers naturels non nuls $\alpha_{1},\alpha_{2},\dots,\alpha_{k}$ tels que</p>
 <div class="maths">\[
@@ -117,10 +120,10 @@ n=p_{1}^{\alpha_{1}}\times p_{2}^{\alpha_{2}}\times\dots\times p_{k}^{\alpha_{k}
 <div class="maths">\[
 1086=2^{1}\times 3^{1}\times 181 .
 \]</div></div></section>
-<h3><span class="num-section">II.2</span> Application à la détermination des diviseurs d'un entier</h3>
+<h3 id="s2-2"><span class="num-section">II.2</span> Application à la détermination des diviseurs d'un entier</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Diviseurs</span><div class="boite-corps"><p>Soit $n$ un entier naturel supérieur ou égal à $2$, dont la décomposition en produit de facteurs premiers est la suivante : $n=p_{1}^{\alpha_{1}}\times p_{2}^{\alpha_{2}}\times\dots\times p_{k}^{\alpha_{k}}$. Alors :</p>
 <ul><li>les diviseurs de $n$ sont exactement les nombres de la forme $p_{1}^{\beta_{1}}\times p_{2}^{\beta_{2}}\times\dots\times p_{k}^{\beta_{k}}$, avec $0\leqslant\beta_{i}\leqslant\alpha_{i}$ ;</li><li>le nombre de diviseurs de $n$ est égal à $(\alpha_{1}+1)\times(\alpha_{2}+1)\times\dots\times(\alpha_{k}+1)$.</li></ul></div></section>
-<h3><span class="num-section">II.3</span> Application à la détermination du PGCD et du PPCM</h3>
+<h3 id="s2-3"><span class="num-section">II.3</span> Application à la détermination du PGCD et du PPCM</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">PGCD et PPCM</span><div class="boite-corps"><p>Soient $m$ et $n$ deux entiers naturels supérieurs ou égaux à $2$. On suppose, quitte à utiliser des exposants nuls, que $m$ et $n$ peuvent s'écrire sous forme de produit de facteurs premiers de la manière suivante :</p>
 <div class="maths">\[
 n=p_{1}^{\alpha_{1}}\times p_{2}^{\alpha_{2}}\times\dots\times p_{k}^{\alpha_{k}}
@@ -150,7 +153,7 @@ p_{k}^{\max(\alpha_{k};\beta_{k})}
 \PPCM(12600\,;36750)=2^{3}\times 3^{2}\times 5^{3}\times 7^{2}=441000
 \]</div></div></section>
 <h2 id="s3"><span class="num-section">III.</span> Le petit théorème de Fermat</h2>
-<h3><span class="num-section">III.1</span> Première démonstration</h3>
+<h3 id="s3-1"><span class="num-section">III.1</span> Première démonstration</h3>
 <p>Montrer que, si $p$ est premier, alors</p>
 <div class="maths">\[
 (a+b)^{p}=\sum_{k=0}^{k=p}\binom{p}{k}a^{k}b^{n-k}\equiv a^{p}+b^{p}\ [p] .
@@ -177,11 +180,11 @@ a^{p}\equiv a\ [p] .
 \]</div>
 <p>On applique l'hypothèse de récurrence : $(k+1)^{p}\equiv k+1\ [p]$.</p>
 <p>On obtient que $H_{k}$ vraie entraîne $H_{k+1}$ vraie.</p>
-<p><strong>Conclusion :</strong> $H_{0}$ est vraie et $H_{k}$ vraie entraîne $H_{k+1}$, donc $\forall n\in\N$, $n^{p}\equiv n\ [p]$, avec $p$ un nombre premier.</p>
+<p><strong>Conclusion :</strong> $H_{0}$ est vraie et $H_{k}$ vraie entraîne $H_{k+1}$, donc $\forall n\inℕ$, $n^{p}\equiv n\ [p]$, avec $p$ un nombre premier.</p>
 <p>On suppose que $n$ est un entier négatif : donc $-n$ est un entier naturel.</p>
 <p>Donc, pour $p$ premier, on a $(-n)^{p}\equiv-n\ [p]$.</p>
 <p>Comme $p$ est premier impair, $(-n)^{p}=-n^{p}\equiv-n\ [p]$, d'où $n^{p}\equiv n\ [p]$.</p>
-<p><strong>Conclusion :</strong> donc $\forall n\in\Z$, $n^{p}\equiv n\ [p]$, avec $p$ un nombre premier.</p></div></section>
+<p><strong>Conclusion :</strong> donc $\forall n\inℤ$, $n^{p}\equiv n\ [p]$, avec $p$ un nombre premier.</p></div></section>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Corollaire</span><div class="boite-corps"><p>Soient $p$ un nombre premier et $n$ un entier relatif :</p>
 <div class="maths">\[
 \text{si } p \text{ ne divise pas } n \text{ alors, } n^{p-1}\equiv 1\ [p] .
@@ -204,7 +207,7 @@ n^{17}=n^{15}\times n^{2}\equiv n^{5}\times n^{2}=(n^{3})^{2}\times n
 \]</div>
 <p>Donc $3\mid n^{17}-n$.</p>
 <p>Les entiers $3$ et $17$ sont premiers entre eux et divisent $n^{17}-n$ : en appliquant le corollaire du théorème de Gauss, on conclut que $51$ divise $n^{17}-n$.</p>
-<h3><span class="num-section">III.2</span> Autre démonstration</h3>
+<h3 id="s3-2"><span class="num-section">III.2</span> Autre démonstration</h3>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><div class="maths">\[
 N=(1\times a)\times(2\times a)\times\dots\times\bigl((p-2)\times a\bigr)
 \times\bigl((p-1)\times a\bigr)
@@ -243,7 +246,7 @@ y-x_{0}\equiv 0 \quad (n)
 <p>donc $y-x_{0}=k\times m\times n$, avec $k$ un entier.</p>
 <p>C'est contradictoire, donc toute solution est de la forme $x_{0}+k\times m\times n$.</p></div></section>
 <p><strong>Application :</strong> on cherche un entier $x$ tel que le reste de la division euclidienne de $x$ par $365$ soit égal à $6$, et tel que le reste de la division euclidienne de $x$ par $28$ soit égal à $3$.</p>
-<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Théorème (cas général)</span><div class="boite-corps"><p>Soient $n_{1},n_{2},\dots,n_{k}$ des nombres premiers entre eux deux à deux, et soient $a_{1},a_{2},\dots,a_{k}\in\Z$, tels que</p>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Théorème (cas général)</span><div class="boite-corps"><p>Soient $n_{1},n_{2},\dots,n_{k}$ des nombres premiers entre eux deux à deux, et soient $a_{1},a_{2},\dots,a_{k}\inℤ$, tels que</p>
 <div class="maths">\[
 (S)
 \begin{cases}
@@ -274,7 +277,7 @@ x-x'\equiv 0\ [n_{k}]
 x-x'=K\times n_{1}\times\dots\times n_{k}=k\times M
 \]</div>
 <p>d'où $x=x'$ modulo $M$.</p></div></section>
-<p><strong>Application :</strong> résoudre le système dans $\Z$</p>
+<p><strong>Application :</strong> résoudre le système dans $ℤ$</p>
 <div class="maths">\[
 (S)
 \begin{cases}
@@ -286,5 +289,25 @@ x\equiv 3\ [7]
   <p style="margin-top:2.5rem"><a href="../index.html#maths-expertes">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>

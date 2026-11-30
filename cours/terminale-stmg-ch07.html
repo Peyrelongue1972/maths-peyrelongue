@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapitre V : Variables aléatoires — Terminale STMG</title>
+<title>Chapitre V : Variables aléatoires</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
-    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "prob": "{\\mathbb{P}}"} },
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "prob": "{\\mathbb{P}}", "norme": ["{\\left\\|#1\\right\\|}", 1], "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
     options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
   };
 </script>
@@ -20,6 +20,9 @@
   border-bottom:2px solid var(--couleur,#2b6cb0)}
 .cours h2 .num-section{color:var(--couleur,#2b6cb0)}
 .cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
 .cours p{margin:.65rem 0;text-align:justify}
 .cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
 .cours li{margin:.28rem 0}
@@ -45,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -54,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -70,23 +73,23 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#terminale-stmg">← Retour au site</a></p>
   <h1>Chapitre V : Variables aléatoires</h1>
-  <p class="sous-titre">Terminale STMG · Chapitre 7 — Variables aléatoires · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Terminale STMG · Variables aléatoires · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Variables aléatoires</span><a class="onglet" href="../pdf/terminale-stmg/viii-variable-aléatoire.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-stmg/td01-variable-aleatoire.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-stmg/td02-variable-aleatoire.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/terminale-stmg/td03-variable-aleatoire.pdf" target="_blank" rel="noopener">TD n°3</a><a class="onglet" href="../quiz/terminale-stmg-7.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Variable aléatoire et loi de probabilité</a></li><li><a href="#s2">II Répétitions d'expériences identiques et indépendantes</a></li><li><a href="#s3">III Espérance, variance, écart-type</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Variable aléatoire et loi de probabilité</h2>
-<h3>1.1  Variable aléatoire</h3>
+<h3 id="s1-1">1.1  Variable aléatoire</h3>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Lancer d'un dé</span><div class="boite-corps"><p>Soit l'expérience aléatoire : « On lance un dé à six faces et on regarde le résultat. »</p>
 <p>L'ensemble de toutes les issues possibles $\Omega=\{1\,;2\,;3\,;4\,;5\,;6\}$ s'appelle l'<strong>univers des possibles</strong>.</p>
 <p>On considère l'événement $A$ : « On obtient un résultat pair. » On a donc $A=\{2\,;4\,;6\}$.</p>
 <p>On considère l'événement élémentaire $E$ : « On obtient un 3 ». On a donc $E=\{3\}$.</p></div></section>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Vocabulaire</span><div class="boite-corps"><ul><li>Chaque résultat d'une expérience aléatoire s'appelle une <strong>issue</strong>.</li><li>L'<strong>univers des possibles</strong> est l'ensemble des issues d'une expérience aléatoire.</li><li>Un <strong>événement</strong> est un sous-ensemble de l'univers des possibles.</li><li>Un <strong>événement élémentaire</strong> est un événement contenant une seule issue.</li></ul></div></section>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Variable aléatoire</span><div class="boite-corps"><p>Une <strong>variable aléatoire</strong> $X$ est une <strong>fonction</strong> définie sur un univers $\Omega$ et à valeurs dans $\R$.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Variable aléatoire</span><div class="boite-corps"><p>Une <strong>variable aléatoire</strong> $X$ est une <strong>fonction</strong> définie sur un univers $\Omega$ et à valeurs dans $ℝ$.</p>
 <p>Si $x_{1},x_{2},\dots,x_{r}$ désignent les valeurs prises par $X$, on note « $X=x_{i}$ » l'événement « $X$ prend la valeur $x_{i}$ ».</p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Un jeu</span><div class="boite-corps"><p>Dans l'expérience précédente, on considère le jeu suivant :</p>
 <ul><li>si le résultat est pair, on gagne $2$&nbsp;euros ;</li><li>si le résultat est $1$, on gagne $3$&nbsp;euros ;</li><li>si le résultat est $3$ ou $5$, on perd $4$&nbsp;euros.</li></ul>
 <p>On a défini une variable aléatoire $X$ sur $\Omega=\{1\,;2\,;3\,;4\,;5\,;6\}$ qui peut prendre les valeurs $2$, $3$ ou $-4$.</p>
 <p>On a donc : $X(1)=3$, $X(2)=2$, $X(3)=-4$, $X(4)=2$, $X(5)=-4$, $X(6)=2$.</p></div></section>
-<h3>1.2  Loi de probabilité</h3>
+<h3 id="s1-2">1.2  Loi de probabilité</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Loi de probabilité</span><div class="boite-corps"><p>Soit une variable aléatoire $X$ définie sur un univers $\Omega$ et prenant les valeurs $x_{1},x_{2},\dots,x_{n}$.</p>
 <p>La <strong>loi de probabilité</strong> de $X$ associe à toute valeur $x_{i}$ la probabilité $\prob(X=x_{i})$.</p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Loi de probabilité du jeu</span><div class="boite-corps"><p>On considère la variable aléatoire $X$ définie dans l'exemple précédent.</p>
@@ -121,14 +124,14 @@ p_{1}+p_{2}+p_{3}=\frac{1}{3}+\frac{1}{2}+\frac{1}{6}=1 .
 \qquad
 \prob(N)=\frac{1}{5}.
 \]</div>
-<h3>2.1  Construction d'un arbre pondéré</h3>
+<h3 id="s2-1">2.1  Construction d'un arbre pondéré</h3>
 <p>On dessine les branches qui représentent les résultats obtenus lors de la répétition des deux épreuves.</p>
 <p>On inscrit sur chaque branche la probabilité de l'événement correspondant <strong>lors d'une épreuve</strong>.</p>
 <figure class="figure-cours"><img src="img/terminale-stmg-ch07-fig01.png" alt="figure 1 du cours"></figure>
-<h3>2.2  Vocabulaire</h3>
+<h3 id="s2-2">2.2  Vocabulaire</h3>
 <ul><li>Chaque segment de l'arbre est <strong>une branche</strong>.</li><li>Un point à l'intersection de $2$ branches est <strong>un nœud</strong> : il correspond à une étape de l'expérience.</li><li>Une <strong>issue</strong> est une liste ordonnée de résultats, représentée par <strong>un chemin</strong>.</li></ul>
 <p>Ainsi, le chemin $\to R\to N$ représente l'issue $(R\,;N)$.</p>
-<h3>2.3  Règles d'utilisation d'un arbre pondéré</h3>
+<h3 id="s2-3">2.3  Règles d'utilisation d'un arbre pondéré</h3>
 <section class="boite boite-info"><ul><li><strong>Loi des chemins :</strong> la probabilité d'une issue est le produit des probabilités inscrites sur le chemin représentant cette issue.</li><li><strong>Loi des nœuds :</strong> la somme des probabilités inscrites sur les branches issues d'un même nœud vaut $1$.</li><li><strong>La probabilité d'un événement $A$</strong> est la somme des probabilités des issues associées aux chemins qui réalisent $A$.</li></ul></section>
 <p><strong>Par exemple :</strong></p>
 <div class="maths">\[
@@ -160,7 +163,7 @@ E(Z)=0+1\times\frac{12}{25}+2\times\frac{4}{25}
 \]</div>
 <table class="tableau"><tr><td>Valeurs $z_{i}$</td><td>$0$</td><td>$1$</td><td>$2$</td><td>total</td></tr><tr><td>$\prob(Z=z_{i})$</td><td>$\dfrac{9}{25}$</td><td>$\dfrac{12}{25}$</td><td>$\dfrac{4}{25}$</td><td>$1$</td></tr></table>
 <h2 id="s3"><span class="num-section">III.</span> Espérance, variance, écart-type</h2>
-<h3>3.1  Espérance</h3>
+<h3 id="s3-1">3.1  Espérance</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Espérance mathématique</span><div class="boite-corps"><p>Soit une variable aléatoire $X$ définie sur un univers $\Omega$ et prenant les valeurs $x_{1},x_{2},\dots,x_{n}$. La loi de probabilité de $X$ associe à toute valeur $x_{i}$ la probabilité $p_{i}=\prob(X=x_{i})$.</p>
 <p>L'<strong>espérance mathématique</strong> de la loi de probabilité de $X$ est :</p>
 <div class="maths">\[
@@ -181,7 +184,7 @@ E(X)=p_{1}x_{1}+p_{2}x_{2}+\dots+p_{n}x_{n}
 \]</div>
 <p>En répétant un grand nombre de fois l'expérience, la loi des grands nombres nous permet d'affirmer que les fréquences se rapprochent des probabilités théoriques. La moyenne des résultats se rapproche donc de l'espérance de la loi de probabilité.</p>
 <p><strong>L'espérance est donc la moyenne que l'on peut espérer si l'on répète l'expérience un grand nombre de fois.</strong></p>
-<h3>3.2  Variance, écart-type</h3>
+<h3 id="s3-2">3.2  Variance, écart-type</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Variance et écart-type</span><div class="boite-corps"><p>Soit une variable aléatoire $X$ de loi de probabilité $(x_{i}\,;p_{i})$, $i$ allant de $1$ à $n$.</p>
 <p>La <strong>variance</strong> de la loi de probabilité de $X$ est :</p>
 <div class="maths">\[
@@ -244,5 +247,25 @@ V(aX+b)&=\sum_{i=1}^{n}p_{i}\Bigl(ax_{i}+b-\bigl(aE(X)+b\bigr)\Bigr)^{2}\\
   <p style="margin-top:2.5rem"><a href="../index.html#terminale-stmg">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>

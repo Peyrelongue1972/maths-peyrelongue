@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapitre 2 : Complément sur la dérivation — Terminale spécialité</title>
+<title>Chapitre 2 : Complément sur la dérivation</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
@@ -48,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -57,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -73,10 +73,160 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#terminale-spe">← Retour au site</a></p>
   <h1>Chapitre 2 : Complément sur la dérivation</h1>
-  <p class="sous-titre">Terminale spécialité · Chapitre 2 - Complément sur la dérivation · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Terminale spécialité · Complément sur la dérivation · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Complément sur la dérivation</span><a class="onglet" href="../pdf/terminale-spe/2-complement-sur-la-derivation.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-spe/fiche-ap-complement-derivation.pdf" target="_blank" rel="noopener">Fiche</a><a class="onglet" href="../pdf/terminale-spe/td01-derivation-et-convexite.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-spe/td02-convexite.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../quiz/terminale-spe-2.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Rappels sur la dérivation</a></li><li><a href="#s2">II Composée de deux fonctions</a></li><li><a href="#s3">III Formules de dérivation d'une fonction composée</a></li><li><a href="#s4">IV Convexité</a></li></ol></nav>
-<h2 id="s1"><span class="num-section">I.</span> Rappels sur la dérivation</h2>
+<h2 id="s1"><span class="num-section">I.</span> Rappels sur la dérivation</h2><section class="applet" id="applet-tangente-stmg">
+  <h3>Animation — de la sécante à la tangente</h3>
+  <p class="applet-consigne">
+    On reprend $f(x)=\dfrac{x^3}{2}-\dfrac{3x}{2}$. Le <strong>taux d'accroissement</strong> entre $a$ et $a+h$
+    est la pente de la <strong>sécante</strong> $(AB)$. Quand $h$ tend vers $0$, la sécante tend vers la
+    <strong>tangente</strong> en $A$ : sa pente est le <strong>nombre dérivé</strong> $f'(a)$.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="tg-svg" viewBox="0 0 520 400" role="img" aria-label="De la sécante à la tangente">
+      <defs><clipPath id="tg-clip"><rect x="52" y="18" width="440" height="354"/></clipPath></defs>
+      <g id="tg-grid"></g>
+      <g clip-path="url(#tg-clip)">
+        <line id="tg-tan" x1="0" y1="0" x2="0" y2="0" stroke="#7d4bb3" stroke-width="2.2" stroke-dasharray="8 5"/>
+        <polyline id="tg-courbe" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
+        <line id="tg-sec" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="2.2"/>
+        <line id="tg-h" x1="0" y1="0" x2="0" y2="0" stroke="#e08a2e" stroke-width="2"/>
+        <line id="tg-dy" x1="0" y1="0" x2="0" y2="0" stroke="#e08a2e" stroke-width="2"/>
+        <circle id="tg-A" r="6" fill="#2e8b57"/>
+        <circle id="tg-B" r="6" fill="#c0392b"/>
+      </g>
+      <g id="tg-axes"></g>
+      <g id="tg-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <label>Abscisse du point A : <output id="tg-a">0,80</output>
+        <input id="tg-a-range" type="range" min="-1.8" max="1.8" step="0.05" value="0.8">
+      </label>
+      <label>Écart h : <output id="tg-h-val">1,00</output>
+        <input id="tg-h-range" type="range" min="0" max="3" step="0.05" value="1">
+      </label>
+      <button id="tg-play" type="button" class="applet-btn">Faire tendre h vers 0</button>
+      <dl class="applet-lecture">
+        <dt>Taux d'accroissement</dt>
+        <dd id="tg-taux">—</dd>
+        <dt>Pente de la tangente f′(a)</dt>
+        <dd id="tg-der">—</dd>
+        <dt>Écart sécante − tangente</dt>
+        <dd id="tg-ecart">—</dd>
+      </dl>
+      <p class="applet-note" id="tg-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#tg-svg{flex:0 0 430px;max-width:430px;width:430px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:215px;font-size:.9rem}
+@media (max-width:840px){
+  .applet-corps{flex-wrap:wrap}
+  #tg-svg{flex:1 1 auto;width:100%;max-width:100%}
+}
+</style>
+
+<script>
+(function () {
+  const L = 52, T = 18, W = 440, H = 354;
+  const X0 = -2.6, X1 = 2.6, Y0 = -2.6, Y1 = 2.6;
+  const el = id => document.getElementById(id);
+  const dec = v => (Math.abs(v) < 0.005 ? '0' : v.toFixed(2).replace('.', ','));
+
+  const f = x => x * x * x / 2 - 3 * x / 2;
+  const df = x => 3 * x * x / 2 - 1.5;
+  const px = x => L + (x - X0) / (X1 - X0) * W;
+  const py = y => T + H - (y - Y0) / (Y1 - Y0) * H;
+
+  let g = '';
+  for (let x = -2; x <= 2; x++) g += '<line x1="' + px(x) + '" y1="' + T + '" x2="' + px(x) + '" y2="' + (T + H) + '" stroke="#f4f7fa"/>';
+  for (let y = -2; y <= 2; y++) g += '<line x1="' + L + '" y1="' + py(y) + '" x2="' + (L + W) + '" y2="' + py(y) + '" stroke="#f4f7fa"/>';
+  el('tg-grid').innerHTML = g;
+  el('tg-axes').innerHTML =
+    '<line x1="' + L + '" y1="' + py(0) + '" x2="' + (L + W) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<line x1="' + px(0) + '" y1="' + (T + H) + '" x2="' + px(0) + '" y2="' + (T - 6) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<text x="' + (L + W) + '" y="' + (py(0) - 8) + '" font-size="13" font-style="italic" fill="#33475b" text-anchor="end">x</text>' +
+    '<text x="' + (px(0) + 8) + '" y="' + (T) + '" font-size="13" font-style="italic" fill="#33475b">y</text>' +
+    '<text x="' + (px(0) - 8) + '" y="' + (py(0) + 18) + '" font-size="12" font-style="italic" fill="#33475b" text-anchor="end">O</text>';
+  let lab = '';
+  for (let x = -2; x <= 2; x++) if (x !== 0) lab += '<text x="' + px(x) + '" y="' + (py(0) + 17) + '" font-size="11" fill="#414f5c" text-anchor="middle">' + x + '</text>';
+  for (let y = -2; y <= 2; y++) if (y !== 0) lab += '<text x="' + (px(0) - 6) + '" y="' + (py(y) + 4) + '" font-size="11" fill="#414f5c" text-anchor="end">' + y + '</text>';
+  el('tg-labels').innerHTML = lab;
+
+  const pts = [];
+  for (let i = 0; i <= 240; i++) {
+    const x = X0 + (X1 - X0) * i / 240;
+    pts.push(px(x).toFixed(1) + ',' + py(f(x)).toFixed(1));
+  }
+  el('tg-courbe').setAttribute('points', pts.join(' '));
+
+  const rangeA = el('tg-a-range'), rangeH = el('tg-h-range');
+  const outA = el('tg-a'), outH = el('tg-h-val');
+  const outT = el('tg-taux'), outD = el('tg-der'), outE = el('tg-ecart'), note = el('tg-note');
+  const sec = el('tg-sec'), tan = el('tg-tan'), segH = el('tg-h'), segDy = el('tg-dy');
+  const pA = el('tg-A'), pB = el('tg-B');
+
+  function maj() {
+    const a = parseFloat(rangeA.value);
+    const hChoisi = parseFloat(rangeH.value);
+    const h = Math.max(hChoisi, 0.01);
+    const fa = f(a), fb = f(a + h);
+    const taux = (fb - fa) / h, penteT = df(a);
+
+    pA.setAttribute('cx', px(a)); pA.setAttribute('cy', py(fa));
+    pB.setAttribute('cx', px(a + h)); pB.setAttribute('cy', py(fb));
+
+    const s1 = taux * (X0 - a) + fa, s2 = taux * (X1 - a) + fa;
+    sec.setAttribute('x1', px(X0)); sec.setAttribute('y1', py(s1));
+    sec.setAttribute('x2', px(X1)); sec.setAttribute('y2', py(s2));
+
+    const t1 = penteT * (X0 - a) + fa, t2 = penteT * (X1 - a) + fa;
+    tan.setAttribute('x1', px(X0)); tan.setAttribute('y1', py(t1));
+    tan.setAttribute('x2', px(X1)); tan.setAttribute('y2', py(t2));
+
+    segH.setAttribute('x1', px(a)); segH.setAttribute('y1', py(fa));
+    segH.setAttribute('x2', px(a + h)); segH.setAttribute('y2', py(fa));
+    segDy.setAttribute('x1', px(a + h)); segDy.setAttribute('y1', py(fa));
+    segDy.setAttribute('x2', px(a + h)); segDy.setAttribute('y2', py(fb));
+
+    outA.textContent = dec(a);
+    outH.textContent = dec(hChoisi);
+    outT.textContent = dec(taux);
+    outD.textContent = dec(penteT);
+    outE.textContent = dec(Math.abs(taux - penteT));
+
+    note.textContent = (hChoisi === 0)
+      ? 'h = 0 : B est confondu avec A, le taux n’est pas défini — mais la tangente, elle, existe en A.'
+      : (hChoisi <= 0.05
+        ? 'h très petit : la sécante (rouge) est presque confondue avec la tangente (violet pointillé). Le taux tend vers f′(a) = ' + dec(penteT) + '.'
+        : 'La sécante (rouge) et la tangente (violet pointillé) sont d’autant plus proches que h est petit : leur écart de pente vaut |taux − f′(a)|.');
+  }
+
+  [rangeA, rangeH].forEach(r => r.addEventListener('input', maj));
+
+  const btn = el('tg-play');
+  let anim = null;
+  btn.addEventListener('click', () => {
+    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Faire tendre h vers 0'; return; }
+    btn.textContent = 'Arrêter';
+    let h = 3; rangeH.value = h; maj();
+    anim = setInterval(() => {
+      h = Math.max(0, +(h - 0.05).toFixed(2));
+      rangeH.value = h; maj();
+      if (h <= 0) { clearInterval(anim); anim = null; btn.textContent = 'Faire tendre h vers 0'; }
+    }, 80);
+  });
+
+  maj();
+})();
+</script>
+
 <h3 id="s1-1"><span class="num-section">I.1</span> Nombre dérivé</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Nombre dérivé</span><div class="boite-corps"><p>Soit $f$ une fonction définie sur un intervalle $I$ et $a\inℝ$.</p>
 <p>On appelle <strong>nombre dérivé</strong> en $a$,</p>
@@ -234,7 +384,7 @@ f''(x)=18x .
 <h3 id="s4-2"><span class="num-section">IV.2</span> Fonctions convexes</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction convexe, fonction concave</span><div class="boite-corps"><p>Soit $f$ une fonction définie sur un intervalle $I$ et $\mathcal{C}_{f}$ la représentation graphique de la fonction $f$ dans un repère orthogonal.</p>
 <ul><li>Dire que $f$ est <strong>convexe</strong> sur $I$ signifie que, pour tout point $A$ et $B$ distincts de $\mathcal{C}_{f}$, le segment $[AB]$ est <em>au-dessus</em> de la courbe $\mathcal{C}_{f}$ entre les points $A$ et $B$.</li><li>Dire que $f$ est <strong>concave</strong> sur $I$ signifie que, pour tout point $A$ et $B$ distincts de $\mathcal{C}_{f}$, le segment $[AB]$ est <em>en dessous</em> de la courbe $\mathcal{C}_{f}$ entre les points $A$ et $B$.</li></ul></div></section>
-<figure class="figure-cours"><img src="img/terminale-spe-ch02-fig01.png" alt="figure 1 du cours"></figure>
+<figure class="figure-cours"><img src="img/terminale-spe-ch02-fig01.png" alt="figure 1 du cours" style="width:15%;max-width:15%;height:auto"></figure>
 <p><strong>Exemple.</strong>  La fonction carré est une fonction convexe sur $ℝ$. La fonction racine $x\longmapsto\sqrt{x}$ est concave sur $ℝ^{+}$.</p>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Caractérisation par les cordes</span><div class="boite-corps"><p>Soit $f$ une fonction définie sur un intervalle $I$ contenant $a$ et $b$ ($a&lt;b$), et $t\in]0\,;1[$.</p>
 <ul><li>Si $f$ est convexe, alors $f\bigl[ta+(1-t)b\bigr]\leqslant t\,f(a)+(1-t)f(b)$.</li><li>Si $f$ est concave, alors $f\bigl[ta+(1-t)b\bigr]\geqslant t\,f(a)+(1-t)f(b)$.</li></ul></div></section><section class="applet" id="applet-cordes">

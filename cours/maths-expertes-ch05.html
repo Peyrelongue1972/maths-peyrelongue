@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapitre 5 : Nombres complexes et géométrie — Maths expertes</title>
+<title>Chapitre 5 : Nombres complexes et géométrie</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
-    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "ii": "{\\mathrm{i}}", "argz": "{\\mathrm{arg}}"} },
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "ii": "{\\mathrm{i}}", "argz": "{\\mathrm{arg}}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
     options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
   };
 </script>
@@ -20,6 +20,9 @@
   border-bottom:2px solid var(--couleur,#2b6cb0)}
 .cours h2 .num-section{color:var(--couleur,#2b6cb0)}
 .cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
 .cours p{margin:.65rem 0;text-align:justify}
 .cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
 .cours li{margin:.28rem 0}
@@ -45,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -54,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -70,13 +73,13 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#maths-expertes">← Retour au site</a></p>
   <h1>Chapitre 5 : Nombres complexes et géométrie</h1>
-  <p class="sous-titre">Maths expertes · Chapitre 5 — Nombres complexes et géométrie · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Maths expertes · Nombres complexes et géométrie · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Nombres complexes et géométrie</span><a class="onglet" href="../pdf/maths-expertes/Chapitre_V_Nombre_Complexe_Géométrie.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/maths-expertes/bac-s-complexes-1999-2012.pdf" target="_blank" rel="noopener">Bac S</a><a class="onglet" href="../quiz/maths-expertes-5.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Affixe d'un point et affixe d'un vecteur</a></li><li><a href="#s2">II Racines $n$-ièmes de l'unité</a></li></ol></nav>
 <p>Le plan est muni d'un repère orthonormé direct $(O,\vec{u},\vec{v})$, nommé <strong>plan complexe</strong>.</p>
 <p><strong>Remarque :</strong> un repère orthonormé $(O,\vec{u},\vec{v})$ est <strong>direct</strong> lorsque</p>
 <div class="maths">\[
-(\vec{u},\vec{v})\equiv\frac{\pi}{2}+2k\pi \quad\text{avec } k\in\Z .
+(\vec{u},\vec{v})\equiv\frac{\pi}{2}+2k\pi \quad\text{avec } k\inℤ .
 \]</div>
 <h2 id="s1"><span class="num-section">I.</span> Affixe d'un point et affixe d'un vecteur</h2>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Affixe</span><div class="boite-corps"><p>Soit $M$ le point du plan de coordonnées $(x\,;y)$.</p>
@@ -121,7 +124,7 @@ z_{I}=\frac{a+a'}{2}+i\frac{b+b'}{2}
 =\frac{a+ib+a'+ib'}{2}=\frac{z_{A}+z_{B}}{2} .
 \]</div></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Angles</span><div class="boite-corps"><p>Soient $A$, $B$ et $C$ trois points deux à deux distincts d'affixe respective $z_{A}$, $z_{B}$ et $z_{C}$.</p>
-<ol><li>$\left(\vec{u}\,;\overrightarrow{AB}\right) =\argz(z_{B}-z_{A})+k\times 2\pi$ \ ($k\in\Z$) ;</li><li>$\left(\overrightarrow{AB}\,;\overrightarrow{AC}\right) =\argz\left(\dfrac{z_{C}-z_{A}}{z_{B}-z_{A}}\right)+k\times 2\pi$ \ ($k\in\Z$).</li></ol></div></section>
+<ol><li>$\left(\vec{u}\,;\overrightarrow{AB}\right) =\argz(z_{B}-z_{A})+k\times 2\pi$ \ ($k\inℤ$) ;</li><li>$\left(\overrightarrow{AB}\,;\overrightarrow{AC}\right) =\argz\left(\dfrac{z_{C}-z_{A}}{z_{B}-z_{A}}\right)+k\times 2\pi$ \ ($k\inℤ$).</li></ol></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>$(z_{B}-z_{A})$. Soit $M$ le point d'affixe $z_{B}-z_{A}$.</p>
 <p>Alors $\overrightarrow{OM}=\overrightarrow{AB}$, d'où</p>
 <div class="maths">\[
@@ -138,7 +141,7 @@ z_{I}=\frac{a+a'}{2}+i\frac{b+b'}{2}
 +\left(\vec{u}\,;\overrightarrow{AC}\right)\\
 &=-\argz(z_{B}-z_{A})+\argz(z_{C}-z_{A})+k\times 2\pi \\
 &=\argz\left(\frac{z_{C}-z_{A}}{z_{B}-z_{A}}\right)+k\times 2\pi
-\quad (k\in\Z).
+\quad (k\inℤ).
 \end{aligned}\]</div></div></section>
 <section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Nature du triangle $ABC$</span><div class="boite-corps"><p>Soient $A$, $B$ et $C$ trois points d'affixe respective $a=-1-i$, $b=3$ et $c=-2+3i$. Déterminer la nature du triangle $ABC$.</p></div></section>
 <p><strong>Méthode :</strong> on calcule le nombre complexe $\dfrac{b-a}{c-a}$, puis son module et son argument ;</p>
@@ -160,18 +163,18 @@ z_{I}=\frac{a+a'}{2}+i\frac{b+b'}{2}
 <h2 id="s2"><span class="num-section">II.</span> Racines $n$-ièmes de l'unité</h2>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Cercle unité</span><div class="boite-corps"><p>On appelle <strong>cercle unité</strong>, et on note $U$, l'ensemble des nombres complexes de module $1$. On a donc</p>
 <div class="maths">\[
-U=\{z\in\C\ /\ |z|=1\} .
+U=\{z\inℂ\ /\ |z|=1\} .
 \]</div></div></section>
 <p><strong>Remarque :</strong> $z\in U$ signifie que le point $M(z)$ appartient au cercle trigonométrique</p>
 <div class="maths">\[
-z\in U\iff \exists\theta\in\R \text{ tq } z=\e^{i\theta} .
+z\in U\iff \exists\theta\inℝ \text{ tq } z=\e^{i\theta} .
 \]</div>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Stabilité</span><div class="boite-corps"><p>Pour tout $z\in U$ et pour tout $z'\in U$, alors $zz'\in U$ et $z/z'\in U$.</p></div></section>
 <p>$U$ est un ensemble stable.</p>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Racines $n$-ièmes de l'unité</span><div class="boite-corps"><p>Pour $n\in\N^{*}$, on appelle <strong>racines $n$-ièmes de l'unité</strong> les solutions de l'équation complexe $z^{n}=1$.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Racines $n$-ièmes de l'unité</span><div class="boite-corps"><p>Pour $n\inℕ^{*}$, on appelle <strong>racines $n$-ièmes de l'unité</strong> les solutions de l'équation complexe $z^{n}=1$.</p>
 <p>On note $U_{n}$ l'ensemble des solutions de $z^{n}=1$.</p></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Description de $U_{n}$</span><div class="boite-corps"><div class="maths">\[
-U_{n}=\left\{\e^{\frac{2ik\pi}{n}},\ k\in\N,\ 0\leqslant k\leqslant n-1\right\} .
+U_{n}=\left\{\e^{\frac{2ik\pi}{n}},\ k\inℕ,\ 0\leqslant k\leqslant n-1\right\} .
 \]</div>
 <p>$U_{n}$ est composé d'exactement $n$ éléments.</p>
 <p>Si $n\geqslant 3$, alors les points dont les affixes sont les racines $n$-ièmes de l'unité forment un polygone régulier à $n$ côtés.</p></div></section>
@@ -191,5 +194,25 @@ U_{4}=\{-1\,;-i\,;1\,;i\} .
   <p style="margin-top:2.5rem"><a href="../index.html#maths-expertes">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>

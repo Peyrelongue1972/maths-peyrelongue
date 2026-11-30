@@ -3,139 +3,269 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grand Oral — Terminale spécialité</title>
+<title>Grand Oral — Le nombre d&#x27;or et la spirale de Fibonacci Terminale spécialité mathématiques Spirale d&#x27;or et spirale de Fibonacci : une seule et même proportion ?</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
 <style>
-  :root { --go: #6b46c1; }
-  header { background: var(--go); }
-  .bloc { background:#fff; border:1px solid var(--bord); border-radius:14px; padding:1rem 1.2rem; margin:0 0 1.1rem; }
-  .bloc h2 { margin:.1rem 0 .6rem; font-size:1.05rem; color:var(--go); }
-  .bloc h3 { margin:.9rem 0 .3rem; font-size:.95rem; }
-  .bloc ul { margin:.2rem 0 .4rem 1.1rem; padding:0; }
-  .bloc li { margin:.15rem 0; }
-  .duo { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:.9rem; }
-  .carte-mini { border:1px solid var(--bord); border-radius:12px; padding:.7rem .8rem; background:#fbfdff; }
-  .carte-mini b { display:block; color:var(--go); margin-bottom:.2rem; }
-  table.evaluations { width:100%; border-collapse:collapse; margin:.4rem 0; }
-  table.evaluations th, table.evaluations td { border:1px solid var(--bord); padding:.45rem .55rem; text-align:left; font-size:.93rem; }
-  table.evaluations th { background:#f4f0fb; }
-  .dispo { color:#1f8a5b; font-weight:600; }
-  .a-venir { color:var(--gris); font-style:italic; }
-  .note-evolution { background:#fff7e6; border-left:3px solid #d69e2e; padding:.5rem .7rem;
-    border-radius:0 8px 8px 0; font-size:.9rem; margin:.6rem 0 0; }
-  .badge-temps { display:inline-block; background:var(--go); color:#fff; border-radius:999px; padding:.1rem .6rem; font-size:.78rem; font-weight:600; margin-left:.3rem; }
+.cours{max-width:900px;margin:0 auto;padding:1.2rem 1.3rem 3.5rem}
+.cours h1{font-size:1.75rem;margin:.4rem 0 .2rem}
+.cours .sous-titre{color:var(--doux);margin:0 0 1.6rem}
+.cours h2{font-size:1.35rem;margin:2.2rem 0 .8rem;padding-bottom:.35rem;
+  border-bottom:2px solid var(--couleur,#2b6cb0)}
+.cours h2 .num-section{color:var(--couleur,#2b6cb0)}
+.cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
+.cours p{margin:.65rem 0;text-align:justify}
+.cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
+.cours li{margin:.28rem 0}
+.boite{border-radius:12px;padding:.75rem .95rem;margin:1rem 0;border:1px solid var(--bord);
+  background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.06);border-left:6px solid var(--accent,#2b6cb0)}
+.boite-titre{font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:.78rem;
+  color:var(--accent,#2b6cb0)}
+.boite-sous-titre{font-weight:600;font-size:.95rem}
+.boite-corps{margin-top:.35rem}
+.boite-def{--accent:#2b6cb0;background:#f2f7fd}
+.boite-prop{--accent:#2f855a;background:#f1f9f4}
+.boite-ex{--accent:#718096;background:#f7f8fa}
+.boite-exo{--accent:#c05621;background:#fdf6f0}
+.boite-thm{--accent:#c53030;background:#fdf2f2}
+.boite-rem{--accent:#718096;background:#f7fafc}
+.boite-rappel{--accent:#805ad5;background:#f7f4fd}
+.boite-info{--accent:#2c7a7b;background:#f0f9f9}
+.boite-meth{--accent:#2b6cb0;background:#eef4fb}
+.boite-corr{--accent:#2f855a;background:#f1f9f4}
+.boite-preuve{--accent:#4a5568;background:#f8f9fb}
+.tableau{border-collapse:collapse;margin:.9rem auto;font-size:.97rem;width:auto}
+.tableau td{border:1px solid var(--bord);padding:.35rem .7rem;text-align:center;vertical-align:middle}
+.tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
+.tableau td.vide{border:none;background:transparent}
+.figure-cours{margin:1.1rem 0;text-align:center}
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
+  border-radius:10px;padding:6px}
+.maths{overflow-x:auto;margin:.9rem 0}
+.figure-manquante{color:#b33;font-style:italic}
+.mini-fig{max-height:1.44rem;vertical-align:middle}
+.minipage{margin:.8rem 0}
+.verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
+a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
+a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
+.onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
+.onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
+.onglet.actif{background:var(--couleur,#2b6cb0);border-color:var(--couleur,#2b6cb0);color:#fff;font-weight:600}
+.sommaire{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:.8rem 1.1rem;
+  margin:1.2rem 0}
+.sommaire ol{margin:.3rem 0 .3rem 1.2rem}
+.sommaire a{color:var(--couleur,#2b6cb0);text-decoration:none}
+.sommaire a:hover{text-decoration:underline}
 </style>
 </head>
-<body>
-<header>
-  <a href="../index.html" class="lien-titre"><span class="titre-site">Un stylo, un papier : Au travail !</span>
-  <h1>Terminale spécialité — Grand Oral</h1></a>
-  <nav class="onglets" aria-label="Documents du chapitre">
-    <span class="onglet actif">18 Grand Oral</span>
-    <a class="onglet" href="../index.html#terminale-spe">Retour au sommaire</a>
-  </nav>
-</header>
-<main>
-  <p><a class="retour" href="../index.html#terminale-spe">← Retour au site</a></p>
-
-  <section class="bloc">
-    <h2>1. Le principe de l'épreuve</h2>
-    <p>Le Grand Oral est une épreuve orale terminale, obligatoire pour tous les candidats de la voie générale.
-    Elle porte sur <b>deux questions</b> adossées aux <b>deux enseignements de spécialité</b> suivis en Terminale :
-    une question par spécialité, ou une question sur une spécialité et une question transversale, ou deux questions transversales.</p>
-    <div class="duo">
-      <div class="carte-mini"><b>Durée de l'épreuve</b> 20 minutes</div>
-      <div class="carte-mini"><b>Temps de préparation</b> 20 minutes</div>
-      <div class="carte-mini"><b>Jury</b> 2 examinateurs</div>
-      <div class="carte-mini"><b>Coefficient</b> 8 (voie générale)</div>
-    </div>
-    <p class="note-evolution">Texte de référence : <b>note de service du 10 septembre 2026</b>
-    (<a href="https://www.education.gouv.fr/bo/2026/Special4/MENE2622694N" target="_blank" rel="noopener">BO spécial n° 4 du 17 septembre 2026</a>),
-    applicable <b>à compter de la session 2027</b> : elle abroge la note de 2021 et supprime la partie
-    consacrée au projet d'orientation.</p>
-    <p style="margin-top:.6rem">Les deux questions sont remises au jury **sur une feuille signée par vos professeurs de spécialité et
-    portée par votre établissement**. Le jury en choisit une. **Aucun matériel n'est autorisé**, hormis le
-    nécessaire d'écriture ; le support éventuel préparé pendant les 20 minutes de préparation n'est pas évalué,
-    et un tableau est disponible si vous le souhaitez.</p>
-  </section>
-
-  <section class="bloc">
-    <h2>2. Le déroulé minuté <span class="badge-temps">2 × 10 min</span></h2>
-    <table class="evaluations">
-      <tr><th>Temps</th><th>Ce qui se passe</th></tr>
-      <tr><td><b>10 min</b><span class="badge-temps">présentation</span></td>
-          <td>Debout : pourquoi vous avez choisi cette question, puis son développement et sa réponse — problématique, plan, arguments mathématiques, conclusion.</td></tr>
-      <tr><td><b>10 min</b><span class="badge-temps">échange</span></td>
-          <td>Assis ou debout, au choix : le jury vous amène à préciser et approfondir, et peut interroger sur toute partie du programme du cycle terminal en lien avec la question.</td></tr>
-    </table>
-  </section>
-
-  <section class="bloc">
-    <h2>3. La préparation</h2>
-    <div class="duo">
-      <div class="carte-mini"><b>Choisir deux questions</b>
-        Une par spécialité si vous en gardez deux en Terminale, en lien avec le programme et vos intérêts.</div>
-      <div class="carte-mini"><b>Construire un dossier</b>
-        Notions, démonstrations, exemples, figures, sources vérifiées ; garder une trace écrite.</div>
-      <div class="carte-mini"><b>S'entraîner à l'oral</b>
-        Chronométrer les 10 minutes, s'enregistrer, répéter devant un camarade, anticiper 10 questions du jury.</div>
-      <div class="carte-mini"><b>Soigner la forme</b>
-        Plan annoncé, vocabulaire mathématique exact, voix posée, regard vers le jury, tableau si utile.</div>
-    </div>
-  </section>
-
-  <section class="bloc">
-    <h2>4. Ce que le jury évalue</h2>
-    <ul>
-      <li><b>Solidité des connaissances</b> et capacité à les mettre au service d'une argumentation ;</li>
-      <li><b>Capacité à argumenter et à relier les savoirs</b> ;</li>
-      <li><b>Esprit critique</b> ;</li>
-      <li><b>Précision de l'expression</b> et <b>clarté du propos</b> ;</li>
-      <li><b>Engagement dans la parole</b> et <b>force de conviction</b> ;</li>
-      <li>capacité à prendre la parole en public de façon claire et convaincante.</li>
-    </ul>
-    <p class="note-evolution">La formulation et la pertinence de la question ne sont pas des critères d'évaluation ;
-    le jury s'appuie sur la grille indicative de l'annexe 1 de la note de service.</p>
-  </section>
-
-  <section class="bloc">
-    <h2>5. Thèmes proposés</h2>
-    <p>Deux sujets sont déjà rédigés et disponibles ci-dessous ; les autres sont des pistes à préparer.</p>
-    <table class="evaluations">
-      <tr><th>Thème</th><th>Problématique possible</th><th>Document</th></tr>
-      <tr><td><b>Nombre d'or et spirale de Fibonacci</b></td>
-          <td>La spirale de Fibonacci est-elle une spirale d'or approchée, et que nous apprend cette convergence ?</td>
-          <td><span class="dispo">📝 sujet disponible</span> · <a href="../pdf/terminale-spe/18-grand-oral.pdf">PDF</a></td></tr>
-      <tr><td><b>L'ensemble des rationnels n'est pas complet</b></td>
-          <td>Peut-on approcher √2 par des rationnels sans jamais l'atteindre ? Que dit cette suite de la structure de ℝ ?</td>
-          <td><span class="dispo">📝 sujet disponible</span> · <a href="../pdf/terminale-spe/18-grand-oral-rationnels.pdf">PDF</a></td></tr>
-      <tr><td><b>L'équation x·e^x = a</b></td><td>D'un lancer de balle avec frottement à un algorithme de résolution : existence, unicité, suite de Newton et vitesse de convergence.</td><td><span class="dispo">📝 sujet disponible</span> · <a href="../pdf/terminale-spe/18-grand-oral-xex.pdf">PDF</a></td></tr>
-      <tr><td><b>Le surbooking dans les avions</b></td><td>Modéliser le risque de no-show par une loi binomiale, optimiser le gain de la compagnie et calculer la juste indemnisation des passagers refusés.</td><td><span class="dispo">📝 sujet disponible</span> · <a href="../pdf/terminale-spe/18-grand-oral-surbooking.pdf">PDF</a></td></tr>
-      <tr><td><b>Construction d'un QCM performant</b></td><td>Modéliser un QCM à quatre choix par une loi binomiale, choisir la pénalité qui annule l'espérance du hasard, puis calculer la probabilité d'avoir la moyenne selon le nombre de questions.</td><td><span class="dispo">📝 sujet disponible</span> · <a href="../pdf/terminale-spe/18-grand-oral-qcm.pdf">PDF</a></td></tr>
-      <tr><td><b>Modèles de croissance</b></td><td>Suites arithmétiques et géométriques : comment bien modéliser une évolution réelle, et quand le modèle se trompe-t-il ?</td><td><span class="a-venir">à préparer</span></td></tr>
-      <tr><td><b>Dérivation et optimisation</b></td><td>Comment la dérivée permet-elle de minimiser un coût ou de maximiser un bénéfice dans une entreprise ?</td><td><span class="a-venir">à préparer</span></td></tr>
-      <tr><td><b>Fonction exponentielle et évolutions</b></td><td>Croissance linéaire ou croissance exponentielle : quelles conséquences pour une population ou un capital ?</td><td><span class="a-venir">à préparer</span></td></tr>
-      <tr><td><b>Probabilités conditionnelles</b></td><td>Pourquoi un test positif peut-il être trompeur ? Sensibilité, spécificité et formule de Bayes.</td><td><span class="a-venir">à préparer</span></td></tr>
-      <tr><td><b>Loi binomiale</b></td><td>Comment estimer la fiabilité d'un contrôle de qualité et le nombre d'articles défectueux ?</td><td><span class="a-venir">à préparer</span></td></tr>
-      <tr><td><b>Statistiques à deux variables</b></td><td>Une régression linéaire permet-elle de prévoir un phénomène ? Corrélation ou causalité ?</td><td><span class="a-venir">à préparer</span></td></tr>
-      <tr><td><b>Intégrales et aires</b></td><td>Comment calculer l'aire d'une surface à bord courbe, et à quoi cela sert-il concrètement ?</td><td><span class="a-venir">à préparer</span></td></tr>
-      <tr><td><b>Suites et algorithmes</b></td><td>Combien de temps faut-il pour qu'un algorithme atteigne une précision donnée ? Vitesse de convergence.</td><td><span class="a-venir">à préparer</span></td></tr>
-      <tr><td><b>Géométrie et orientation</b></td><td>Produit scalaire, distances et plans : comment la géométrie vectorielle modélise-t-elle un espace ?</td><td><span class="a-venir">à préparer</span></td></tr>
-      <tr><td><b>Maths et informatique</b></td><td>Que signifie « croître vite » pour un algorithme ? Comparaison de complexités sur un exemple.</td><td><span class="a-venir">à préparer</span></td></tr>
-    </table>
-  </section>
-
-  <section class="bloc">
-    <h2>6. Documents de ce chapitre</h2>
-    <table class="evaluations">
-      <tr><th>Sujet</th><th>Pages</th><th>Durée de présentation</th></tr>
-      <tr><td><a href="../pdf/terminale-spe/18-grand-oral.pdf">Nombre d'or et spirale de Fibonacci</a></td><td>8</td><td>10 min (+ 10 min d'échange)</td></tr>
-      <tr><td><a href="../pdf/terminale-spe/18-grand-oral-rationnels.pdf">Les rationnels ne sont pas complets</a></td><td>13</td><td>10 min (+ 10 min d'échange)</td></tr>
-      <tr><td><a href="../pdf/terminale-spe/18-grand-oral-xex.pdf">L'équation x·e^x = a</a></td><td>17</td><td>10 min (+ 10 min d'échange)</td></tr>
-      <tr><td><a href="../pdf/terminale-spe/18-grand-oral-surbooking.pdf">Le surbooking dans les avions</a></td><td>20</td><td>10 min (+ 10 min d'échange)</td></tr>
-      <tr><td><a href="../pdf/terminale-spe/18-grand-oral-qcm.pdf">Construction d'un QCM performant</a></td><td>20</td><td>10 min (+ 10 min d'échange)</td></tr>
-    </table>
-  </section>
+<body style="--couleur:#2b6cb0">
+<main class="cours">
+  <p><a href="../index.html#terminale-spe-grand-oral.html">← Retour au site</a></p>
+  <h1>Grand Oral — Le nombre d&#x27;or et la spirale de Fibonacci Terminale spécialité mathématiques Spirale d&#x27;or et spirale de Fibonacci : une seule et même proportion ?</h1>
+  <p class="sous-titre">Terminale spécialité · Grand Oral · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Grand Oral</span><a class="onglet" href="../index.html#terminale-spe" target="_blank" rel="noopener">Retour au sommaire</a></nav>
+<nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Présentation du sujet</a></li><li><a href="#s2">II Notions et formules</a></li><li><a href="#s3">III Convergence du rapport de Fibonacci</a></li><li><a href="#s4">IV Le nombre d'or dans l'art : mythe et réalité</a></li><li><a href="#s5">V Déroulé de l'exposé</a></li><li><a href="#s6">VI Points de vigilance et questions du jury</a></li><li><a href="#s7">VII Sources</a></li><li><a href="#s8">VIII Preuve détaillée de la convergence (pour l'entretien)</a></li></ol></nav>
+<p><strong>Grand Oral — Le nombre d'or et la spirale de Fibonacci</strong><br> { Terminale spécialité mathématiques}<br> <em>Spirale d'or et spirale de Fibonacci : une seule et même proportion ?</em><br> { Frederik de Peyrelongue}</p>
+<p>{\color{tealCours}\rule{\textwidth}{0.8pt}}</p>
+<h2 id="s1"><span class="num-section">I.</span> Présentation du sujet</h2>
+<p>Le nombre d'or n'est pas un objet : c'est une <strong>proportion</strong>, le rapport de deux longueurs. On le rencontre dès qu'un rectangle se reproduit dans le rectangle qui reste lorsqu'on lui retire un carré. C'est cette propriété d'auto-reproduction qui produit à la fois le <strong>rectangle d'or</strong>, la <strong>spirale d'or</strong> et, par approximation, la <strong>spirale de Fibonacci</strong>.</p>
+<p>Le sujet part d'une observation visuelle très répandue — la spirale que l'on croit reconnaître dans le nautile, la pomme de pin ou le Parthénon — et la confronte à deux constructions mathématiques distinctes, qu'il ne faut pas confondre.</p>
+<section class="boite boite-info"><span class="boite-titre">Info</span> <span class="boite-sous-titre">Problématique</span><div class="boite-corps"><p><strong>La spirale de Fibonacci est-elle une spirale d'or approchée, et que nous apprend cette convergence sur la nature du nombre d'or ?</strong></p></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Message clé en trois points</span><div class="boite-corps"><ol><li>$\varphi$ est défini par une équation algébrique très simple : $\varphi = 1 + \dfrac{1}{\varphi}$, c'est-à-dire $\varphi^{2} - \varphi - 1 = 0$. D'où $\varphi = \dfrac{1+\sqrt5}{2} \approx 1{,}618$.</li><li>La suite de Fibonacci fournit une <strong>approximation</strong> de $\varphi$ : les rapports $F_{n+1}/F_n$ convergent vers $\varphi$, et l'écart est divisé par $\varphi^{2} \approx 2{,}618$ à chaque pas.</li><li>Le lien entre $\varphi$ et l'art est en grande partie <strong>reconstruit après coup</strong> : c'est un excellent exemple de mathématique qui modélise, mais aussi de mathématique qui raconte.</li></ol></div></section>
+<section class="boite boite-rappel"><span class="boite-titre">Rappel</span><div class="boite-corps"><p>[title={Ancrage dans le programme de Terminale spécialité}]</p>
+<ul><li><strong>Suites</strong> : suite définie par récurrence, monotonie, convergence, suites extraites.</li><li><strong>Dérivation</strong> : dérivée d'une fonction composée ($g = f \circ f$) et son signe.</li><li><strong>Théorème de convergence monotone</strong> : une suite croissante et majorée converge.</li><li><strong>Algorithmique</strong> (Python) : boucle \texttt{while}, recherche d'un seuil de convergence.</li></ul></div></section>
+<h2 id="s2"><span class="num-section">II.</span> Notions et formules</h2>
+<h3 id="s2-1"><span class="num-section">II.1</span> Le rectangle d'or et l'équation de \texorpdfstring{$\varphi$}{φ}</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Rectangle d'or</span><div class="boite-corps"><p>Un rectangle de côtés $l &lt; L$ est un <strong>rectangle d'or</strong> lorsque, si on lui retire un carré de côté $l$, le rectangle restant a <em>les mêmes proportions</em> que le rectangle de départ :</p>
+<div class="maths">\[
+  \frac{L+l}{L} = \frac{L}{l}.
+\]</div>
+<p>En posant $\varphi = \dfrac{L}{l}$, cette égalité devient $\varphi = 1 + \dfrac{1}{\varphi}$.</p></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Le nombre d'or</span><div class="boite-corps"><p>L'unique solution positive de $x^{2} - x - 1 = 0$ est</p>
+<div class="maths">\[
+  \boxed{\;\varphi = \frac{1+\sqrt5}{2} \approx 1{,}618\,033\,988\,7\;}
+\]</div>
+<p>et l'on a les identités</p>
+<div class="maths">\[
+  \varphi^{2} = \varphi + 1,
+  \qquad
+  \frac{1}{\varphi} = \varphi - 1 = \frac{\sqrt5 - 1}{2} \approx 0{,}618.
+\]</div></div></section>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>Le discriminant de $x^{2} - x - 1$ vaut $\Delta = 1 + 4 = 5$ ; les racines sont $\frac{1 \pm \sqrt5}{2}$, et seule $\frac{1+\sqrt5}{2}$ est positive : c'est $\varphi$.</p>
+<p>De $\varphi^{2} - \varphi - 1 = 0$ on tire $\varphi^{2} = \varphi + 1$ ; en divisant par $\varphi \neq 0$, on obtient $\varphi = 1 + \frac{1}{\varphi}$, donc $\frac{1}{\varphi} = \varphi - 1$.</p></div></section>
+<h3 id="s2-2"><span class="num-section">II.2</span> La suite de Fibonacci</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Suite de Fibonacci</span><div class="boite-corps"><p>On pose $F_{0} = 0$, $F_{1} = 1$, puis, pour tout $n \in ℕ$,</p>
+<div class="maths">\[
+  F_{n+2} = F_{n+1} + F_{n}.
+\]</div>
+<p>Les premiers termes sont $0,\; 1,\; 1,\; 2,\; 3,\; 5,\; 8,\; 13,\; 21,\; 34,\; 55,\; 89, \dots$</p></div></section>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>Certains auteurs commencent la suite à $F_{0} = F_{1} = 1$ (soit $1, 1, 2, 3, 5, \dots$) : les rapports étudiés ci-dessous ne changent pas, seul le décalage des indices change. Il faut donc toujours préciser l'indexation choisie avant de parler de $F_{n+1}/F_n$.</p></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Le rapport de deux termes consécutifs</span><div class="boite-corps"><p>Pour $n \geqslant 1$, posons $u_n = \dfrac{F_{n+1}}{F_n}$. Alors</p>
+<div class="maths">\[
+  u_1 = 1, \qquad u_2 = 2, \qquad u_3 = \frac{3}{2}, \qquad u_4 = \frac{5}{3}, \dots
+\]</div>
+<p>et, pour tout $n \geqslant 1$,</p>
+<div class="maths">\[
+  u_{n+1} = \frac{F_{n+2}}{F_{n+1}}
+          = \frac{F_{n+1} + F_n}{F_{n+1}}
+          = 1 + \frac{F_n}{F_{n+1}}
+          = 1 + \frac{1}{u_n}.
+\]</div>
+<p>Ainsi $u_{n+1} = f(u_n)$ avec $f(x) = 1 + \dfrac{1}{x}$.</p></div></section>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>$f$ est définie sur $]0\,;+\infty[$ et <strong>strictement décroissante</strong> car $f'(x) = -\dfrac{1}{x^{2}} &lt; 0$. Une suite définie par $u_{n+1} = f(u_n)$ avec $f$ décroissante n'est <em>pas</em> monotone : c'est la fonction $g = f \circ f$ qui l'est. C'est le point technique central du sujet.</p></div></section>
+<h3 id="s2-3"><span class="num-section">II.3</span> La spirale d'or</h3>
+<p>Dans un rectangle d'or, on retire un carré ; le rectangle restant est encore un rectangle d'or, et l'on recommence. Les carrés successifs ont donc pour côtés $1,\; \frac{1}{\varphi},\; \frac{1}{\varphi^{2}},\; \frac{1}{\varphi^{3}}, \dots$ Dans chaque carré, on trace le quart de cercle de rayon le côté du carré, centré en un sommet convenablement choisi : les arcs se raccordent alors <strong>tangentiellement</strong> et dessinent la spirale d'or.</p>
+<p>\begin{figure}[H] </p>
+<figure class="figure-cours"><img src="img/terminale-spe-grand-oral-fig01.png" alt="figure 1 du cours"></figure>
+<p>\caption{Le rectangle d'or et la spirale d'or. Les carrés successifs ont pour côtés $1$, $1/\varphi$, $1/\varphi^{2}$, … ; les diagonales en pointillés des rectangles successifs se coupent au point limite (parfois appelé « œil du Dieu »).} \label{fig:or} \end{figure}</p>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>La spirale d'or est une <strong>spirale logarithmique</strong> : son rayon est multiplié par $\varphi$ à chaque quart de tour. Elle est invariante par la similitude qui transforme le grand rectangle en le petit, ce qui explique qu'elle se prolonge indéfiniment vers le point limite.</p></div></section>
+<h3 id="s2-4"><span class="num-section">II.4</span> La réplication du rectangle d'or</h3>
+<p>\begin{figure}[H] </p>
+<div class="minipage"><p></p>
+<figure class="figure-cours"><img src="img/terminale-spe-grand-oral-fig02.png" alt="figure 2 du cours"></figure></div>
+<p></p>
+<div class="minipage"><p> Le grand rectangle a pour côtés $\varphi$ et $1$. On en retire le carré $1\times1$ : le reste a pour côtés $\varphi-1$ et $1$, donc pour rapport $1/(\varphi-1)$.</p>
+<p>Or $\varphi^{2}=\varphi+1$ s'écrit $\varphi(\varphi-1)=1$, soit $1/(\varphi-1)=\varphi$ : le reste est donc encore un rectangle d'or.</p>
+<p>Comme $\varphi-1=1/\varphi$, c'est le grand rectangle réduit de $1/\varphi$, tourné d'un quart de tour : l'<strong>auto-similarité</strong>.</p>
+<p>En répétant : les carrés $1,\ 1/\varphi,\ 1/\varphi^{2},\dots$ de la spirale d'or (figure&nbsp;\ref{fig:or}).</p></div>
+<p>\caption{La réplication du rectangle d'or : le carré $1\times1$ retiré, le reste $(\varphi-1)\times1$ est encore un rectangle d'or (rapport $\varphi$) ; après un quart de tour, c'est le grand rectangle réduit de $1/\varphi$.} \label{fig:replication} \end{figure}</p>
+<h3 id="s2-5"><span class="num-section">II.5</span> La spirale de Fibonacci</h3>
+<p>On reprend exactement le même principe, mais avec des carrés dont les côtés sont les termes de la suite de Fibonacci : $1,\; 1,\; 2,\; 3,\; 5,\; 8, \dots$ Ces carrés pavent un rectangle $13 \times 8$. En reliant les quarts de cercle, on obtient une courbe très proche de la spirale d'or.</p>
+<p>\begin{figure}[H] </p>
+<figure class="figure-cours"><img src="img/terminale-spe-grand-oral-fig03.png" alt="figure 3 du cours"></figure>
+<p>\caption{La spirale de Fibonacci : des carrés de côtés $1$, $1$, $2$, $3$, $5$, $8$ et un quart de cercle dans chacun. Les arcs sont tangents deux à deux, mais le rayon ne suit plus exactement une progression géométrique.} \label{fig:fib} \end{figure}</p>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p><strong>Ne pas confondre les deux courbes.</strong> La spirale de Fibonacci n'est pas une spirale logarithmique : c'est une réunion de quarts de cercle, dont la courbure change à chaque raccord. La spirale d'or est la courbe <em>limite</em> de cette construction : quand on poursuit indéfiniment le pavage, les rapports de côtés successifs tendent vers $\varphi$ et les deux courbes deviennent indiscernables à l'œil.</p></div></section>
+<h2 id="s3"><span class="num-section">III.</span> Convergence du rapport de Fibonacci</h2>
+<p>La convergence annoncée dans le message clé est-elle une intuition ou un fait ? On commence par regarder les nombres, puis on démontre.</p>
+<h3 id="s3-1"><span class="num-section">III.1</span> Étude empirique et conjecture</h3>
+<p>Valeurs exactes, valeurs décimales et écarts signés $u_n-\varphi$, pour $n=1$ à $12$ :</p>
+<p>{  </p>
+<table class="tableau"><tr><td>$n$</td><td>$u_n$ (exact)</td><td>$u_n$ (décimal)</td><td>$u_n-\varphi$</td><td>position</td></tr><tr><td>$1$</td><td>$1$</td><td>$1{,}000000$</td><td>$-0{,}618034$</td><td>en dessous</td></tr><tr><td>$2$</td><td>$2$</td><td>$2{,}000000$</td><td>$+0{,}381966$</td><td>au-dessus</td></tr><tr><td>$3$</td><td>$\tfrac{3}{2}$</td><td>$1{,}500000$</td><td>$-0{,}118034$</td><td>en dessous</td></tr><tr><td>$4$</td><td>$\tfrac{5}{3}$</td><td>$1{,}666667$</td><td>$+0{,}048633$</td><td>au-dessus</td></tr><tr><td>$5$</td><td>$\tfrac{8}{5}$</td><td>$1{,}600000$</td><td>$-0{,}018034$</td><td>en dessous</td></tr><tr><td>$6$</td><td>$\tfrac{13}{8}$</td><td>$1{,}625000$</td><td>$+0{,}006966$</td><td>au-dessus</td></tr><tr><td>$7$</td><td>$\tfrac{21}{13}$</td><td>$1{,}615385$</td><td>$-0{,}002649$</td><td>en dessous</td></tr><tr><td>$8$</td><td>$\tfrac{34}{21}$</td><td>$1{,}619048$</td><td>$+0{,}001014$</td><td>au-dessus</td></tr><tr><td>$9$</td><td>$\tfrac{55}{34}$</td><td>$1{,}617647$</td><td>$-0{,}000387$</td><td>en dessous</td></tr><tr><td>$10$</td><td>$\tfrac{89}{55}$</td><td>$1{,}618182$</td><td>$+0{,}000148$</td><td>au-dessus</td></tr><tr><td>$11$</td><td>$\tfrac{144}{89}$</td><td>$1{,}617978$</td><td>$-0{,}000056$</td><td>en dessous</td></tr><tr><td>$12$</td><td>$\tfrac{233}{144}$</td><td>$1{,}618056$</td><td>$+0{,}000022$</td><td>au-dessus</td></tr><tr><td class="vide"></td><td colspan="4" class="note-tableau">\addlinespace[2pt]</td></tr></table>
+<ul><li><strong>Alternance.</strong> Pour tous les rangs affichés, $u_{2n+1}&lt;\varphi&lt;u_{2n}$ : les indices impairs donnent des valeurs en dessous de $\varphi$, les indices pairs des valeurs au-dessus.</li><li><strong>Monotonie des sous-suites.</strong> $(u_{2n+1})$ est strictement croissante ($1&lt;1{,}5&lt;1{,}6&lt;\cdots$) et $(u_{2n})$ strictement décroissante ($2&gt;1{,}667&gt;1{,}625&gt;\cdots$).</li><li><strong>Écarts.</strong> $|u_1-\varphi|\approx0{,}618$, mais $|u_{12}-\varphi|\approx2{,}2\times10^{-5}$ : l'écart fond très vite.</li></ul>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>L'écart est divisé par $\varphi^{2} \approx 2{,}618$ à chaque pas : la convergence est <strong>géométrique</strong>, donc très rapide. On a $|u_n - \varphi| &lt; 10^{-2}$ dès $n = 6$, $|u_n - \varphi| &lt; 10^{-3}$ dès $n = 9$ et $|u_n - \varphi| &lt; 10^{-5}$ dès $n = 13$.</p></div></section>
+<p>\begin{figure}[H] </p>
+<figure class="figure-cours"><img src="img/terminale-spe-grand-oral-fig04.png" alt="figure 4 du cours"></figure>
+<p>\caption{Les deux sous-suites extraites : $(u_{2n+1})$ croît vers $\varphi$ en restant en dessous, $(u_{2n})$ décroît vers $\varphi$ en restant au-dessus. L'écart est divisé par $\varphi^{2}$ à chaque pas, d'où une convergence très rapide.} \label{fig:convergence} \end{figure}</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Conjecture</span><div class="boite-corps"><p>Tout porte à croire que $(u_n)$ converge vers $\varphi$ : les deux sous-suites sont monotones, encadrent $\varphi$, et leurs écarts à $\varphi$ tendent vers $0$.</p></div></section>
+<p>La conjecture est claire ; reste à la démontrer.</p>
+<h3 id="s3-2"><span class="num-section">III.2</span> Démonstration</h3>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Limite du rapport de deux termes consécutifs</span><div class="boite-corps"><p>La suite $(u_n)$ définie par $u_1 = 1$ et $u_{n+1} = 1 + \dfrac{1}{u_n}$ converge vers $\varphi$. Autrement dit,</p>
+<div class="maths">\[
+  \boxed{\;\frac{F_{n+1}}{F_n} \xrightarrow[n\to+\infty]{} \varphi\;}
+\]</div></div></section>
+<section class="boite boite-rappel"><span class="boite-titre">Rappel</span><div class="boite-corps"><p>[title={Théorème de convergence monotone (rappel)}] Toute suite croissante et majorée converge ; toute suite décroissante et minorée converge.</p></div></section>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>[title after break={Preuve (suite)}] <strong>1. Encadrement.</strong> Par récurrence, pour tout $n \geqslant 1$ :</p>
+<div class="maths">\[
+  1 \leqslant u_n \leqslant 2.
+\]</div>
+<p>En effet $u_1 = 1$ ; si $1 \leqslant u_n \leqslant 2$, alors $\frac12 \leqslant \frac{1}{u_n} \leqslant 1$, donc $1 \leqslant u_{n+1} \leqslant 2$.</p>
+<p><strong>2. Les deux suites extraites.</strong> Posons $g = f \circ f$. Pour $x &gt; 0$,</p>
+<div class="maths">\[
+  g(x) = 1 + \frac{1}{1 + \frac{1}{x}} = \frac{2x+1}{x+1},
+  \qquad
+  g'(x) = \frac{1}{(x+1)^{2}} &gt; 0.
+\]</div>
+<p>$g$ est donc strictement croissante sur $]0\,;+\infty[$. Comme $u_3 = \frac32 \geqslant u_1 = 1$ et $u_4 = \frac53 \leqslant u_2 = 2$, la croissance de $g$ donne, par récurrence,</p>
+<div class="maths">\[
+  u_{1} \leqslant u_{3} \leqslant u_{5} \leqslant \cdots
+  \qquad\text{et}\qquad
+  u_{2} \geqslant u_{4} \geqslant u_{6} \geqslant \cdots
+\]</div>
+<p><strong>3. Convergence.</strong> La suite $(u_{2n+1})$ est croissante et majorée par $2$, la suite $(u_{2n})$ est décroissante et minorée par $1$ : elles convergent. Notons $L = \lim u_{2n+1}$ et $L' = \lim u_{2n}$. Comme $g$ est continue sur $]0\,;+\infty[$ et que $u_{2n+2} = g(u_{2n})$, $u_{2n+3} = g(u_{2n+1})$, on obtient par passage à la limite</p>
+<div class="maths">\[
+  L = g(L) \quad\text{et}\quad L' = g(L').
+\]</div>
+<p>Or</p>
+<div class="maths">\[
+  x = \frac{2x+1}{x+1}
+  \iff x^{2} + x = 2x + 1
+  \iff x^{2} - x - 1 = 0,
+\]</div>
+<p>donc $L$ et $L'$ sont les racines de $x^{2} - x - 1 = 0$ ; comme $L, L' \geqslant 1 &gt; 0$, on a $L = L' = \varphi$.</p>
+<p><strong>4. Conclusion.</strong> Les deux suites extraites convergent vers $\varphi$ et encadrent $(u_n)$ : $u_{2n+1} \leqslant \varphi \leqslant u_{2n}$. Donc $u_n \to \varphi$.</p></div></section>
+<h3 id="s3-3"><span class="num-section">III.3</span> Vérification numérique en Python</h3>
+<section class="boite boite-info"><span class="boite-titre">Info</span> <span class="boite-sous-titre">Programme Python — seuil de convergence</span><div class="boite-corps"><p><em>def seuil(x):<br> u = 1<br> n = 0<br> phi = (1 + sqrt(5)) / 2<br> while abs(u - phi) &gt; x:<br> u = 1 + 1 / u<br> n = n + 1<br> print(u, n) </em></p></div></section>
+<p>L'appel \texttt{seuil(10**-2)} s'arrête sur $u = 1{,}625 = \frac{13}{8}$ : l'écart est inférieur à $10^{-2}$ dès le terme $\frac{13}{8}$. La suite de Fibonacci n'est donc pas seulement « esthétique » : c'est un excellent moyen d'approcher $\varphi$ numériquement.</p>
+<h2 id="s4"><span class="num-section">IV.</span> Le nombre d'or dans l'art : mythe et réalité</h2>
+<p>On entend souvent dire que le nombre d'or serait partout dans l'art : dans le Parthénon, dans la Joconde, dans les cathédrales. En réalité, cette idée est <strong>très tardive</strong> : elle apparaît seulement au XIX<sup>e</sup> siècle, notamment avec Adolf Zeising.</p>
+<ul><li><strong>Aucune preuve d'un usage conscient.</strong> Le nombre d'or intervient certes dans le pentagone régulier, étudié depuis l'Antiquité, mais aucun texte ancien n'en fait un principe de composition : l'idée d'un « canon » est une lecture moderne.</li><li><strong>Les mesures ne suivent pas.</strong> Les mesures modernes montrent que le Parthénon ou la Joconde ne correspondent pas exactement au nombre d'or. Ces interprétations sont souvent <em>reconstruites après coup</em>.</li><li><strong>Une influence réelle, mais moderne.</strong> Après la diffusion de cette théorie, de nombreux artistes et architectes s'en sont emparés : Le Corbusier en a fait une véritable <strong>norme de proportion</strong> dans son <em>Modulor</em>.</li><li><strong>Une préférence perceptive, pas une universalité.</strong> Lorsqu'on demande à un public de choisir le rectangle « le plus esthétique », environ <strong>30 %</strong> des personnes choisissent le rectangle d'or ; c'est le rectangle le plus souvent sélectionné, et il n'est presque jamais éliminé. Il existe donc une préférence perceptive, mais pas une universalité.</li></ul>
+<section class="boite boite-info"><span class="boite-titre">Info</span> <span class="boite-sous-titre">Conclusion de l'exposé</span><div class="boite-corps"><p>Le nombre d'or est une proportion mathématique remarquable : on le retrouve dans la géométrie du rectangle d'or, dans la spirale d'or, dans la convergence rapide de la suite de Fibonacci, et même dans certaines préférences perceptives humaines.</p>
+<p>Son rôle dans l'art <em>ancien</em> est largement exagéré, mais son influence <em>moderne</em> est bien réelle. Le nombre d'or se situe ainsi à la frontière entre <strong>mathématiques, perception et culture</strong>, ce qui en fait un sujet riche pour un Grand Oral.</p></div></section>
+<h2 id="s5"><span class="num-section">V.</span> Déroulé de l'exposé</h2>
+<table class="tableau"><tr><td><strong>Temps</strong></td><td><strong>Étape</strong></td><td><strong>Contenu</strong></td></tr><tr><td>0:00 – 0:30</td><td>Accroche</td><td>Une spirale au tableau (nautile, tournesol) : « est-ce la même courbe ? » puis annonce de la problématique.</td></tr><tr><td>0:30 – 1:30</td><td>Rectangle d'or</td><td>Définition, équation $\varphi = 1 + 1/\varphi$, résolution : $\varphi = \frac{1+\sqrt5}{2}$, puis $\varphi^{2} = \varphi + 1$.</td></tr><tr><td>1:30 – 2:30</td><td>Spirale d'or</td><td>Figure&nbsp;\ref{fig:or} : retrait des carrés, quarts de cercle tangents, spirale logarithmique, point limite ; réplication du rectangle (figure&nbsp;\ref{fig:replication}).</td></tr><tr><td>2:30 – 3:45</td><td>Fibonacci</td><td>Suite $F_{n+2}=F_{n+1}+F_n$, $u_{n+1}=1+1/u_n$, figure&nbsp;\ref{fig:fib}, convergence (figure&nbsp;\ref{fig:convergence}) et rôle de $g = f\circ f$.</td></tr><tr><td>3:45 – 4:30</td><td>Art</td><td>Zeising, Le Corbusier et le <em>Modulor</em>, les 30 %, la distinction entre mythe et réalité.</td></tr><tr><td>4:30 – 5:00</td><td>Conclusion</td><td>Réponse à la problématique, ouverture (perception, algorithmes, nature).</td></tr><tr><td class="vide"></td><td colspan="2" class="note-tableau"></td></tr></table>
+<p>L'<strong>entretien</strong> (10 minutes) porte sur le même sujet : le jury demande des précisions, des justifications et des prolongements. Les questions ci-dessous sont les plus probables.</p>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>Le découpage ci-dessus suit le format usuel de l'épreuve (5 minutes d'exposé, puis 10 minutes d'entretien). Si la convocation fixe une durée différente pour l'exposé, il suffit de comprimer les étapes 3 et 4 : la figure&nbsp;\ref{fig:or}, le mécanisme $u_{n+1}=1+1/u_n$ et la conclusion sont les trois passages à conserver absolument.</p></div></section>
+<h2 id="s6"><span class="num-section">VI.</span> Points de vigilance et questions du jury</h2>
+<section class="boite boite-info"><span class="boite-titre">Info</span> <span class="boite-sous-titre">Points de vigilance</span><div class="boite-corps"><ul><li><strong>Deux objets distincts.</strong> Spirale d'or (logarithmique, exacte) et spirale de Fibonacci (quarts de cercle tangents, approchée) ne sont pas la même courbe.</li><li><strong>$f$ décroissante.</strong> Ne pas appliquer le théorème de convergence monotone à $(u_n)$ directement : c'est $g = f \circ f$ qui est croissante.</li><li><strong>L'encadrement clé.</strong> $1 \leqslant u_n \leqslant 2$ et $u_{2n+1} \leqslant \varphi \leqslant u_{2n}$.</li><li><strong>Indexation.</strong> Toujours préciser $F_0 = 0$, $F_1 = 1$ (ou $F_0 = F_1 = 1$) avant d'écrire $u_n = F_{n+1}/F_n$.</li><li><strong>Le mythe de l'art.</strong> Distinguer ce qui est mesuré de ce qui est reconstruit ; ne pas affirmer que le nautile suit <em>exactement</em> la spirale d'or.</li><li><strong>Valeurs numériques.</strong> Recalculer tout écart annoncé avant l'oral.</li></ul></div></section>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Questions probables du jury (propositions)</span><div class="boite-corps"><ol><li>Démontrer que $\varphi^{2} = \varphi + 1$, puis en déduire $\frac{1}{\varphi} = \varphi - 1$.</li><li>Pourquoi les suites $(u_{2n})$ et $(u_{2n+1})$ convergent-elles ? Où utilise-t-on la continuité de $g$ ?</li><li>Que se passe-t-il si l'on change le premier terme, par exemple $u_1 = 3$ ? <em>(La limite reste $\varphi$.)</em></li><li>La spirale de Fibonacci est-elle une spirale logarithmique ? Justifier.</li><li>Pourquoi le rapport $F_{n+1}/F_n$ converge-t-il si vite ? <em>(Écart divisé par $\varphi^{2}$ à chaque pas.)</em></li><li>Où le nombre d'or intervient-il vraiment en mathématiques ? <em>(Suite de Fibonacci, pentagone régulier, fractions continues.)</em></li><li>Peut-on affirmer que le nombre d'or est présent dans la nature ? Avec quelles précautions ?</li></ol></div></section>
+<h2 id="s7"><span class="num-section">VII.</span> Sources</h2>
+<p>\addcontentsline{toc}{section}{Sources}</p>
+<p>\begingroup</p>
+<ul><li>Support de l'élève <em>« Nombre d'or, spirale de Fibonacci et spirale d'or »</em> (5 pages) : source du plan, des figures et des données.</li><li>Adolf Zeising, cité pour la théorie du nombre d'or au XIX<sup>e</sup> siècle.</li><li>Le Corbusier, <em>Le Modulor</em>, cité pour la notion de norme de proportion.</li></ul>
+<p>\endgroup</p>
+<p>\newpage \appendix</p>
+<h2 id="s8"><span class="num-section">VIII.</span> Preuve détaillée de la convergence (pour l'entretien)</h2>
+<p>Cette preuve, plus fine que celle du cours, montre que la convergence est <strong>géométrique</strong>.</p>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>Sur $[1\,;2]$, on a $x+1 \in [2\,;3]$, donc</p>
+<div class="maths">\[
+  0 &lt; g'(x) = \frac{1}{(x+1)^{2}} \leqslant \frac14.
+\]</div>
+<p>Pour tout $n \geqslant 2$, l'inégalité des accroissements finis appliquée à $g$ entre $u_{n-1}$ et $u_n$ (tous deux dans $[1\,;2]$) donne</p>
+<div class="maths">\[
+  |u_{n+2} - u_{n+1}|
+  = |g(u_n) - g(u_{n-1})|
+  \leqslant \frac14\,|u_n - u_{n-1}|.
+\]</div>
+<p>En posant $d_n = |u_{n+1} - u_n|$, on obtient $d_{n+1} \leqslant \frac14 d_{n-1}$, donc</p>
+<div class="maths">\[
+  d_{2k} \leqslant \left(\frac14\right)^{k-1} d_2
+  \qquad\text{et}\qquad
+  d_{2k+1} \leqslant \left(\frac14\right)^{k} d_1,
+\]</div>
+<p>avec $d_1 = |u_2 - u_1| = 1$ et $d_2 = |u_3 - u_2| = \frac12$. La série $\sum d_n$ converge (somme de deux séries géométriques de raison $\frac14$) : la suite $(u_n)$ est donc de Cauchy, donc convergente. Sa limite $\ell$ vérifie, par continuité de $f$,</p>
+<div class="maths">\[
+  \ell = 1 + \frac{1}{\ell}
+  \iff \ell^{2} - \ell - 1 = 0,
+\]</div>
+<p>et comme $\ell \geqslant 1 &gt; 0$, on a $\ell = \varphi$.</p></div></section>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>Cette écriture donne aussi le développement en fraction continue</p>
+<div class="maths">\[
+  \varphi = 1 + \cfrac{1}{1 + \cfrac{1}{1 + \cfrac{1}{1 + \cdots}}},
+\]</div>
+<p>dont les réduites sont exactement les rapports $F_{n+1}/F_n$.</p></div></section>
+  <p style="margin-top:2.5rem"><a href="../index.html#terminale-spe-grand-oral.html">← Retour au site</a></p>
 </main>
+<script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>

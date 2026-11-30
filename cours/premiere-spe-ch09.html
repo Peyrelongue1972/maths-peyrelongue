@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapitre 10 : Fonction exponentielle — Première spécialité</title>
+<title>Chapitre 10 : Fonction exponentielle</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
-    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}"} },
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
     options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
   };
 </script>
@@ -20,6 +20,9 @@
   border-bottom:2px solid var(--couleur,#2b6cb0)}
 .cours h2 .num-section{color:var(--couleur,#2b6cb0)}
 .cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
 .cours p{margin:.65rem 0;text-align:justify}
 .cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
 .cours li{margin:.28rem 0}
@@ -45,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -54,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -70,17 +73,17 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#premiere-spe">← Retour au site</a></p>
   <h1>Chapitre 10 : Fonction exponentielle</h1>
-  <p class="sous-titre">Première spécialité · Chapitre 9 — Fonction exponentielle · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Première spécialité · Fonction exponentielle · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Fonction exponentielle</span><a class="onglet" href="../pdf/premiere-spe/9-fonction-exponentielle.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/premiere-spe/fiche-activite-fonction-exponentielle.pdf" target="_blank" rel="noopener">Fiche activité</a><a class="onglet" href="../pdf/premiere-spe/td01-fonction-exponentielle.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/premiere-spe/td02-fonction-exponentielle.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/premiere-spe/td03-fonction-exponentielle.pdf" target="_blank" rel="noopener">TD n°3</a><a class="onglet" href="../quiz/premiere-spe-9.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Définition de la fonction exponentielle</a></li><li><a href="#s2">II Étude de la fonction exponentielle</a></li><li><a href="#s3">III Propriété de la fonction exponentielle</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Définition de la fonction exponentielle</h2>
-<h3><span class="num-section">I.1</span> Définition</h3>
-<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Lemme</span><div class="boite-corps"><p>S'il existe une fonction $f$ définie et dérivable sur $\R$ vérifiant, pour tout nombre réel $x$, $f'(x)=f(x)$ et $f(0)=1$, alors la fonction ne s'annule jamais.</p></div></section>
+<h3 id="s1-1"><span class="num-section">I.1</span> Définition</h3>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Lemme</span><div class="boite-corps"><p>S'il existe une fonction $f$ définie et dérivable sur $ℝ$ vérifiant, pour tout nombre réel $x$, $f'(x)=f(x)$ et $f(0)=1$, alors la fonction ne s'annule jamais.</p></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>$g(x)=f(x)\times f(-x)$.</p>
 <div class="maths">\[
 g(0)=f(0)\times f(-0)=1 .
 \]</div>
-<p>La fonction $g$ est le produit de deux fonctions dérivables sur $\R$ : elle est donc dérivable sur $\R$.</p>
+<p>La fonction $g$ est le produit de deux fonctions dérivables sur $ℝ$ : elle est donc dérivable sur $ℝ$.</p>
 <div class="maths">\[\begin{aligned}
 g'(x)&=f'(x)\times f(-x)+f(x)\times\bigl(f(-x)\bigr)'\\
 &=f'(x)\times f(-x)+f(x)\times\bigl(-f'(-x)\bigr)\\
@@ -88,40 +91,40 @@ g'(x)&=f'(x)\times f(-x)+f(x)\times\bigl(f(-x)\bigr)'\\
 \end{aligned}\]</div>
 <p>La fonction dérivée de $g$ est donc la fonction nulle. La fonction $g$ est donc constante, d'où</p>
 <div class="maths">\[
-\forall x\in\R,\ g(x)=g(0)=1 .
+\forall x\inℝ,\ g(x)=g(0)=1 .
 \]</div>
-<p>On suppose qu'il existe $a\in\R$ tel que $f(a)=0$ : on a alors $g(a)=f(a)\times f(-a)=0$, ce qui est absurde car $g$ est constante.</p>
+<p>On suppose qu'il existe $a\inℝ$ tel que $f(a)=0$ : on a alors $g(a)=f(a)\times f(-a)=0$, ce qui est absurde car $g$ est constante.</p>
 <p><strong>Conclusion :</strong> la fonction $f$ ne s'annule jamais et</p>
 <div class="maths">\[
-\forall x\in\R,\ f(-x)=\frac{1}{f(x)} .
+\forall x\inℝ,\ f(-x)=\frac{1}{f(x)} .
 \]</div></div></section>
-<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Théorème</span><div class="boite-corps"><p>Il existe une unique fonction $f$ définie et dérivable sur $\R$ vérifiant, pour tout nombre réel $x$, $f'(x)=f(x)$ et $f(0)=1$. Cette fonction est la fonction <strong>exponentielle</strong>, définie sur $\R$, et on l'a notée $f(x)=\exp(x)$ ou $f(x)=\e^{x}$.</p>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Théorème</span><div class="boite-corps"><p>Il existe une unique fonction $f$ définie et dérivable sur $ℝ$ vérifiant, pour tout nombre réel $x$, $f'(x)=f(x)$ et $f(0)=1$. Cette fonction est la fonction <strong>exponentielle</strong>, définie sur $ℝ$, et on l'a notée $f(x)=\exp(x)$ ou $f(x)=\e^{x}$.</p>
 <p>L'existence de cette fonction est admise.</p></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>vérifiant, pour tout nombre réel $x$, $f'(x)=f(x)$ et $f(0)=1$.</p>
-<p>On a vu précédemment que la fonction $f$ ne s'annule jamais : je peux donc définir sur $\R$ la fonction quotient</p>
+<p>On a vu précédemment que la fonction $f$ ne s'annule jamais : je peux donc définir sur $ℝ$ la fonction quotient</p>
 <div class="maths">\[
 d(x)=\frac{h(x)}{f(x)} .
 \]</div>
 <div class="maths">\[
 d(0)=\frac{h(0)}{f(0)}=1 .
 \]</div>
-<p>Cette fonction est bien définie et est dérivable sur $\R$ comme quotient de deux fonctions dérivables.</p>
+<p>Cette fonction est bien définie et est dérivable sur $ℝ$ comme quotient de deux fonctions dérivables.</p>
 <div class="maths">\[
 d'(x)=\frac{h'(x)f(x)-h(x)f'(x)}{f^{2}(x)}
 =\frac{h(x)f(x)-h(x)f(x)}{f^{2}(x)}=0 .
 \]</div>
 <p>La fonction $d$ est donc constante, d'où</p>
 <div class="maths">\[
-\forall x\in\R,\ d(x)=d(0)=1 .
+\forall x\inℝ,\ d(x)=d(0)=1 .
 \]</div>
 <p>D'où</p>
 <div class="maths">\[
-\forall x\in\R,\ \frac{h(x)}{f(x)}=1
+\forall x\inℝ,\ \frac{h(x)}{f(x)}=1
 \iff h(x)=f(x),
 \]</div>
 <p>d'où l'unicité !</p></div></section>
-<h3><span class="num-section">I.2</span> Propriété algébrique</h3>
-<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriété algébrique</span><div class="boite-corps"><ol><li>$\forall x,y\in\R$, $\e^{x+y}=\e^{x}\times\e^{y}$  (1)</li><li>$\forall x\in\R$, $\e^{-x}=\dfrac{1}{\e^{x}}$  (2)</li><li>$\forall x,y\in\R$, $\e^{x-y}=\dfrac{\e^{x}}{\e^{y}}$  (3)</li><li>$(\e^{x})^{n}=\e^{nx}$, avec $n\in\N$  (4)</li></ol></div></section>
+<h3 id="s1-2"><span class="num-section">I.2</span> Propriété algébrique</h3>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriété algébrique</span><div class="boite-corps"><ol><li>$\forall x,y\inℝ$, $\e^{x+y}=\e^{x}\times\e^{y}$  (1)</li><li>$\forall x\inℝ$, $\e^{-x}=\dfrac{1}{\e^{x}}$  (2)</li><li>$\forall x,y\inℝ$, $\e^{x-y}=\dfrac{\e^{x}}{\e^{y}}$  (3)</li><li>$(\e^{x})^{n}=\e^{nx}$, avec $n\inℕ$  (4)</li></ol></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p><strong>Preuve de (1) :</strong> soit</p>
 <div class="maths">\[
 f(x)=\frac{\e^{x+y}}{\e^{x}} .
@@ -133,15 +136,15 @@ f'(x)=\frac{\e^{x+y}\times\e^{x}-\e^{x}\times\e^{x+y}}{(\e^{x})^{2}}=0 .
 \]</div>
 <p>La fonction $f$ est constante, donc égale à $f(0)=\e^{y}$ :</p>
 <div class="maths">\[
-\forall x\in\R,\ \frac{\e^{x+y}}{\e^{x}}=\e^{y} .
+\forall x\inℝ,\ \frac{\e^{x+y}}{\e^{x}}=\e^{y} .
 \]</div>
 <p>Donc</p>
 <div class="maths">\[
-\forall x,y\in\R,\ \e^{x+y}=\e^{x}\times\e^{y} .
+\forall x,y\inℝ,\ \e^{x+y}=\e^{x}\times\e^{y} .
 \]</div>
 <p>On pose $y=-x$ :</p>
 <div class="maths">\[
-\forall x\in\R,\ \e^{x-x}=\e^{x}\times\e^{-x}=1,
+\forall x\inℝ,\ \e^{x-x}=\e^{x}\times\e^{-x}=1,
 \]</div>
 <p>d'où</p>
 <div class="maths">\[
@@ -162,16 +165,16 @@ C=\frac{1}{\left(\e^{-3}\right)^{2}}+\frac{\left(\e^{4}\right)^{-1}}{\e^{2}\time
 D=\frac{\left(\e^{2x}\right)^{3}}{\e^{3x+1}\times\e^{-x-1}}
 \]</div></div></section>
 <h2 id="s2"><span class="num-section">II.</span> Étude de la fonction exponentielle</h2>
-<h3><span class="num-section">II.1</span> Signe de la fonction exponentielle</h3>
+<h3 id="s2-1"><span class="num-section">II.1</span> Signe de la fonction exponentielle</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Positivité</span><div class="boite-corps"><p>Pour tout nombre réel $x$, $\e^{x}&gt;0$.</p></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><div class="maths">\[
 \e^{x}=\e^{\frac{x}{2}+\frac{x}{2}}=\e^{\frac{x}{2}}\times\e^{\frac{x}{2}}
 =\left(\e^{\frac{x}{2}}\right)^{2} .
 \]</div>
-<p>Dans $\R$, un carré est toujours positif ou nul. Or la fonction exponentielle ne s'annule jamais sur $\R$, donc, pour tout nombre réel $x$, $\left(\e^{\frac{x}{2}}\right)^{2}&gt;0$, d'où $\e^{x}&gt;0$.</p></div></section>
+<p>Dans $ℝ$, un carré est toujours positif ou nul. Or la fonction exponentielle ne s'annule jamais sur $ℝ$, donc, pour tout nombre réel $x$, $\left(\e^{\frac{x}{2}}\right)^{2}&gt;0$, d'où $\e^{x}&gt;0$.</p></div></section>
 <section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Signe d'expressions</span><div class="boite-corps"><p>Donner le signe des expressions suivantes : $\e^{-x}$ et $-\e^{-3x-1}$.</p></div></section>
-<h3><span class="num-section">II.2</span> Variations</h3>
-<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Sens de variation</span><div class="boite-corps"><p>La fonction exponentielle est strictement croissante sur $\R$.</p></div></section>
+<h3 id="s2-2"><span class="num-section">II.2</span> Variations</h3>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Sens de variation</span><div class="boite-corps"><p>La fonction exponentielle est strictement croissante sur $ℝ$.</p></div></section>
 <p>En effet, $(\e^{x})'&gt;0$, car $(\e^{x})'=\e^{x}&gt;0$.</p>
 <figure class="figure-cours"><img src="img/premiere-spe-ch09-fig01.png" alt="figure 1 du cours"></figure>
 <figure class="figure-cours"><img src="img/premiere-spe-ch09-fig02.png" alt="figure 2 du cours"></figure>
@@ -183,7 +186,7 @@ D=\frac{\left(\e^{2x}\right)^{3}}{\e^{3x+1}\times\e^{-x-1}}
 <ol><li>$\e^{a}=\e^{b}\iff a=b$ ;</li><li>$\e^{a}&lt;\e^{b}\iff a&lt;b$.</li></ol></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>donc :</p>
 <ul><li>deux images égales ont nécessairement le même antécédent ;</li><li>deux nombres et leur image sont classés dans le même ordre.</li></ul></div></section>
-<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Équation</span><div class="boite-corps"><p>Résoudre dans $\R$ l'équation $\e^{x^{2}-3}-\e^{-2x^{2}}=0$.</p>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Équation</span><div class="boite-corps"><p>Résoudre dans $ℝ$ l'équation $\e^{x^{2}-3}-\e^{-2x^{2}}=0$.</p>
 <div class="maths">\[
 \e^{x^{2}-3}-\e^{-2x^{2}}=0
 \iff \e^{x^{2}-3}=\e^{-2x^{2}} .
@@ -199,7 +202,7 @@ D=\frac{\left(\e^{2x}\right)^{3}}{\e^{3x+1}\times\e^{-x-1}}
 <div class="maths">\[
 S=\{-1\,;1\} .
 \]</div></div></section>
-<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Inéquation</span><div class="boite-corps"><p>Résoudre dans $\R$ l'inéquation $\e^{4x-1}\geqslant 1$.</p>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Inéquation</span><div class="boite-corps"><p>Résoudre dans $ℝ$ l'inéquation $\e^{4x-1}\geqslant 1$.</p>
 <div class="maths">\[
 \e^{4x-1}\geqslant 1
 \iff \e^{4x-1}\geqslant\e^{0}
@@ -210,7 +213,7 @@ S=\{-1\,;1\} .
 <div class="maths">\[
 S=\left[\frac{1}{4}\,;+\infty\right[ .
 \]</div></div></section>
-<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Étudier une fonction exponentielle</span><div class="boite-corps"><p>Soit $f$ la fonction définie sur $\R$ par $f(x)=(x+2)\e^{x}$.</p>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Étudier une fonction exponentielle</span><div class="boite-corps"><p>Soit $f$ la fonction définie sur $ℝ$ par $f(x)=(x+2)\e^{x}$.</p>
 <ol><li>Calculer la dérivée de la fonction $f$.</li><li>Dresser le tableau de variations de la fonction $f$.</li><li>Déterminer une équation de la tangente à la courbe au point d'abscisse $0$.</li><li>Tracer la courbe représentative de la fonction $f$ en s'aidant de la calculatrice.</li></ol></div></section>
 <p><strong>a)</strong></p>
 <div class="maths">\[
@@ -235,5 +238,25 @@ y=3x+2 .
   <p style="margin-top:2.5rem"><a href="../index.html#premiere-spe">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>

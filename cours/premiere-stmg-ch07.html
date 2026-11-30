@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapitre VII : Fréquences et probabilités conditionnelles — Première STMG</title>
+<title>Chapitre VII : Fréquences et probabilités conditionnelles</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
@@ -20,6 +20,9 @@
   border-bottom:2px solid var(--couleur,#2b6cb0)}
 .cours h2 .num-section{color:var(--couleur,#2b6cb0)}
 .cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
 .cours p{margin:.65rem 0;text-align:justify}
 .cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
 .cours li{margin:.28rem 0}
@@ -45,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -54,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -70,7 +73,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#premiere-stmg">← Retour au site</a></p>
   <h1>Chapitre VII : Fréquences et probabilités conditionnelles</h1>
-  <p class="sous-titre">Première STMG · Chapitre 7 — Fréquences et probabilités conditionnelles · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Première STMG · Fréquences et probabilités conditionnelles · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Fréquences et probabilités conditionnelles</span><a class="onglet" href="../pdf/premiere-stmg/vii-frequences-et-probabilites-conditionnelles.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/premiere-stmg/td01-statistiques-et-probabilites.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/premiere-stmg/td02-probabilites-preparation-ds.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../quiz/premiere-stmg-7.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Fréquences marginales</a></li><li><a href="#s2">II Probabilités – rappels</a></li><li><a href="#s3">III Probabilités conditionnelles</a></li><li><a href="#s4">IV Fiche méthode</a></li><li><a href="#s5">V Carte mentale</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Fréquences marginales</h2>
@@ -152,7 +155,7 @@ f_{P3}=\frac{224{,}4}{322{,}7}\approx 0{,}6954=69{,}54\,\% .
 <section class="boite boite-meth"><span class="boite-titre">Méthode</span> <span class="boite-sous-titre">Calculer une probabilité conditionnelle</span><div class="boite-corps"><ul><li>repérer la ligne ou la colonne du tableau par rapport à laquelle on conditionne : ici, on travaille avec la ligne « Jeunesse » ;</li><li><p>déterminer le nombre total d'éléments dans cette catégorie.</p>
 <p>La probabilité de $R$ relativement à $J$ est $\prob_{J}(R)=\dfrac{\Card(R\cap J)}{\Card(J)}$ ;</p></li><li>vérifier que la somme des probabilités conditionnelles relativement au même événement vaut $1$.</li></ul></div></section>
 <h2 id="s4"><span class="num-section">IV.</span> Fiche méthode</h2>
-<h3><span class="num-section">IV.1</span> Fréquence marginale</h3>
+<h3 id="s4-1"><span class="num-section">IV.1</span> Fréquence marginale</h3>
 <ul><li>On commence par déterminer les effectifs de $A$ et de $E$.</li><li><p>La fréquence marginale de $A$ dans $E$ est :</p>
 <div class="maths">        \[
         f=\frac{\text{Effectif total de } A}{\text{Effectif total de } E}
@@ -162,7 +165,7 @@ f_{P3}=\frac{224{,}4}{322{,}7}\approx 0{,}6954=69{,}54\,\% .
 <div class="maths">\[
 f=\frac{32}{100}=0{,}32 .
 \]</div>
-<h3><span class="num-section">IV.2</span> Fréquence conditionnelle</h3>
+<h3 id="s4-2"><span class="num-section">IV.2</span> Fréquence conditionnelle</h3>
 <ul><li>Pour calculer la fréquence conditionnelle de $A$ relativement à $B$, il faut déterminer l'effectif de $A\cap B$ et l'effectif total de $B$.</li><li><p>La fréquence conditionnelle de $A$ relativement à $B$ est :</p>
 <div class="maths">        \[
         f=\frac{\text{Effectif total de } A\cap B}{\text{Effectif total de } B}
@@ -172,9 +175,9 @@ f=\frac{32}{100}=0{,}32 .
 <div class="maths">\[
 f=\frac{20}{35} .
 \]</div>
-<h3><span class="num-section">IV.3</span> Compléter un tableau d'effectifs croisés</h3>
+<h3 id="s4-3"><span class="num-section">IV.3</span> Compléter un tableau d'effectifs croisés</h3>
 <ul><li>Compléter la dernière case d'une ligne ou d'une colonne en procédant par additions ou soustractions.</li><li>Utiliser les fréquences conditionnelles lorsqu'il manque plus d'une case sur une ligne ou sur une colonne : l'effectif de la case située à l'intersection de la colonne $A$ et de la ligne $B$ est égal à l'effectif de $B$ multiplié par la fréquence conditionnelle de $A$ relativement à $B$.</li></ul>
-<h3><span class="num-section">IV.4</span> Calcul d'une probabilité conditionnelle</h3>
+<h3 id="s4-4"><span class="num-section">IV.4</span> Calcul d'une probabilité conditionnelle</h3>
 <ul><li>Utiliser le tableau croisé d'effectifs.</li><li>Utiliser la formule $\prob_{B}(A)=\dfrac{\Card(A\cap B)}{\Card(B)}$.</li></ul>
 <table class="tableau"><tr><td></td><td>$A$</td><td>$\overline{A}$</td><td>Total</td></tr><tr><td>$B$</td><td>$\mathbf{20}$</td><td>$15$</td><td>$\mathbf{35}$</td></tr><tr><td>$\overline{B}$</td><td>$12$</td><td>$53$</td><td>$65$</td></tr></table>
 <div class="maths">\[
@@ -185,5 +188,25 @@ f=\frac{20}{35} .
   <p style="margin-top:2.5rem"><a href="../index.html#premiere-stmg">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>

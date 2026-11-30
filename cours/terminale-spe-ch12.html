@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapitre 12 : Fonction circulaire — Terminale spécialité</title>
+<title>Chapitre 12 : Fonction circulaire</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
@@ -48,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -57,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -73,228 +73,138 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#terminale-spe">← Retour au site</a></p>
   <h1>Chapitre 12 : Fonction circulaire</h1>
-  <p class="sous-titre">Terminale spécialité · Chapitre 12 - Fonction circulaire · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Terminale spécialité · Fonction circulaire · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Fonction circulaire</span><a class="onglet" href="../pdf/terminale-spe/12-fonction-circulaire.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-spe/td01-fonctions-sinus-cosinus.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-spe/td02-fonctions-trigonometriques.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../quiz/terminale-spe-12.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Définition, périodicité, parité</a></li><li><a href="#s2">II Étude de fonction trigonométrique</a></li></ol></nav>
 <p>Dans ce chapitre, on se place dans un repère orthogonal $(O\,;I\,,J)$.</p>
-<h2 id="s1"><span class="num-section">I.</span> Définition, périodicité, parité</h2><section class="applet" id="applet-cos-sin-courbes">
-  <h3>Animation — du cercle aux courbes de cosinus et de sinus</h3>
+<h2 id="s1"><span class="num-section">I.</span> Définition, périodicité, parité</h2><section class="applet" id="applet-comparaison-carres">
+  <h3>Animation — comparer deux carrés</h3>
   <p class="applet-consigne">
-    À gauche, le point $M$ du cercle trigonométrique associé au réel $x$, avec ses projections :
-    l'abscisse vaut $\cos x$, l'ordonnée vaut $\sin x$. À droite, on reporte ces deux valeurs :
-    la courbe du cosinus se trace au fur et à mesure que $x$ augmente, et celle du sinus se trouve en dessous.
-    Faites varier $x$ dans $]-4\pi\,;4\pi]$ ou lancez l'animation.
+    Pour comparer $a^2$ et $b^2$, on peut lire les ordonnées des points de la parabole d'équation $y=x^2$.
+    Déplacez $a$ et $b$ : la comparaison dépend des <strong>signes</strong> et de l'<strong>ordre</strong> des deux nombres.
   </p>
 
   <div class="applet-corps">
-    <svg id="cc-svg" viewBox="0 0 920 560" role="img" aria-label="Cercle trigonométrique et courbes du cosinus et du sinus">
+    <svg id="cc-svg" viewBox="0 0 460 400" role="img" aria-label="Comparaison de deux carrés sur la parabole">
+      <defs><clipPath id="cc-clip"><rect x="44" y="16" width="392" height="360"/></clipPath></defs>
       <g id="cc-grid"></g>
-
-      <!-- cercle -->
-      <circle cx="160" cy="250" r="118" fill="none" stroke="#33475b" stroke-width="2.2"/>
-      <line x1="30" y1="250" x2="300" y2="250" stroke="#33475b" stroke-width="1.4"/>
-      <line x1="160" y1="120" x2="160" y2="385" stroke="#33475b" stroke-width="1.4"/>
-      <path id="cc-angle" fill="none" stroke="#0f6f9c" stroke-width="2.2"/>
-      <text id="cc-lab-angle" font-size="14" font-weight="700" font-style="italic" fill="#0f6f9c" text-anchor="middle">x</text>
-      <line id="cc-rayon" x1="160" y1="250" x2="0" y2="0" stroke="#c0392b" stroke-width="1.8"/>
-      <line id="cc-cos" x1="160" y1="250" x2="0" y2="0" stroke="#1f8a4c" stroke-width="3.2"/>
-      <line id="cc-sin" x1="160" y1="250" x2="0" y2="0" stroke="#c0392b" stroke-width="3.2"/>
-      <line id="cc-tx" x1="0" y1="0" x2="0" y2="0" stroke="#1f8a4c" stroke-width="1.2" stroke-dasharray="4 4"/>
-      <line id="cc-ty" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4 4"/>
-      <circle id="cc-M" r="6.5" fill="#c0392b"/>
-      <text x="160" y="250" font-size="13" fill="#33475b" text-anchor="middle" dominant-baseline="middle">O</text>
-      <text id="cc-lab-cos" font-size="14" font-weight="700" fill="#14663a" text-anchor="middle">cos x</text>
-      <text id="cc-lab-sin" font-size="14" font-weight="700" fill="#a92e22" text-anchor="middle">sin x</text>
-
-      <!-- courbe du cosinus -->
-      <text x="330" y="30" font-size="15" font-weight="700" fill="#0f6f9c">y = cos x</text>
-      <g id="cc-axes-cos"></g>
-      <path id="cc-courbe-cos" fill="none" stroke="#0f6f9c" stroke-width="2.4"/>
-      <circle id="cc-pt-cos" r="5" fill="#0f6f9c"/>
-      <line id="cc-cur-cos" x1="0" y1="0" x2="0" y2="0" stroke="#9aa8b6" stroke-width="1.2" stroke-dasharray="4 4"/>
-
-      <!-- courbe du sinus -->
-      <text x="330" y="330" font-size="15" font-weight="700" fill="#a92e22">y = sin x</text>
-      <g id="cc-axes-sin"></g>
-      <path id="cc-courbe-sin" fill="none" stroke="#a92e22" stroke-width="2.4"/>
-      <circle id="cc-pt-sin" r="5" fill="#a92e22"/>
-      <line id="cc-cur-sin" x1="0" y1="0" x2="0" y2="0" stroke="#9aa8b6" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <g clip-path="url(#cc-clip)">
+        <polyline id="cc-courbe" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
+        <line id="cc-ha" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <line id="cc-hb" x1="0" y1="0" x2="0" y2="0" stroke="#1f8a4c" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <line id="cc-va" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <line id="cc-vb" x1="0" y1="0" x2="0" y2="0" stroke="#1f8a4c" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <circle id="cc-A" r="6.5" fill="#c0392b"/>
+        <circle id="cc-B" r="6.5" fill="#1f8a4c"/>
+      </g>
+      <g id="cc-axes"></g>
+      <g id="cc-labels"></g>
     </svg>
 
     <div class="applet-panneau">
-      <label>Réel x (radians) : <output id="cc-x-val">0,00</output>
-        <input id="cc-x-range" type="range" min="-12.566" max="12.566" step="0.0349" value="0">
-      </label>
-      <button id="cc-play" type="button" class="applet-btn">Tracer les courbes</button>
+      <div class="ligne-var">
+        <span class="lib">Nombre a</span>
+        <input id="cc-ar" type="range" min="-3" max="3" step="0.25" value="-2">
+        <output id="cc-av">−2,00</output>
+      </div>
+      <div class="ligne-var">
+        <span class="lib">Nombre b</span>
+        <input id="cc-br" type="range" min="-3" max="3" step="0.25" value="1.5">
+        <output id="cc-bv">1,50</output>
+      </div>
       <dl class="applet-lecture">
-        <dt>Valeur de x</dt>
-        <dd id="cc-frac">0</dd>
-        <dt>cos x</dt>
-        <dd id="cc-cosv">1,000</dd>
-        <dt>sin x</dt>
-        <dd id="cc-sinv">0,000</dd>
+        <dt>Valeurs des carrés</dt>
+        <dd id="cc-carres">a² = 4,00 · b² = 2,25</dd>
+        <dt>Conclusion (en gras)</dt>
+        <dd id="cc-concl" style="font-weight:800">a² &gt; b²</dd>
       </dl>
-      <p class="applet-note" id="cc-note">La courbe se dessine de gauche à droite : chaque position de $x$ ajoute un point à la courbe du cosinus (en haut) et à celle du sinus (en bas).</p>
+      <p class="applet-note" id="cc-note"></p>
     </div>
   </div>
 </section>
 
 <style>
-  .applet{border:1px solid #cdd8e2;border-radius:14px;padding:1rem 1.1rem;margin:1.6rem 0;background:#fbfdff}
-  .applet h3{margin:.1rem 0 .5rem;color:#0f6f9c;font-size:1.05rem}
-  .applet-consigne{margin:.2rem 0 .9rem;color:#1b2733;font-size:.95rem}
-  .applet-corps{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start}
-  #cc-svg{flex:1 1 520px;min-width:340px;max-width:920px;width:100%;height:auto;background:#fff;border-radius:10px}
-  .applet-panneau{flex:0 1 230px;min-width:210px;font-size:.9rem}
-  .applet-panneau label{display:block;margin-bottom:.75rem;color:#1b2733}
-  .applet-panneau input[type=range]{width:100%;margin-top:.25rem}
-  .applet-panneau output{font-weight:700;color:#0f6f9c}
-  .applet-btn{margin:.2rem 0 .8rem;padding:.45rem .8rem;border:0;border-radius:9px;background:#0f6f9c;color:#fff;
-    font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
-  .applet-btn:hover{background:#0b5678}
-  .applet-lecture{margin:0;display:grid;grid-template-columns:1fr;gap:.15rem}
-  .applet-lecture dt{color:#414f5c;font-size:.8rem;text-transform:uppercase;letter-spacing:.02em}
-  .applet-lecture dd{margin:0 0 .5rem;font-weight:700;font-size:1.02rem;color:#141414}
-  .applet-note{color:#414f5c;font-size:.82rem;margin:.4rem 0 0}
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#cc-svg{flex:0 0 400px;max-width:400px;width:400px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:245px;font-size:.9rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.ligne-var .lib{flex:0 0 34%;font-size:.85rem;color:#1b2733}
+.ligne-var input[type=range]{flex:1 1 auto;min-width:70px;margin:0}
+.ligne-var output{flex:0 0 46px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:830px){.applet-corps{flex-wrap:wrap}#cc-svg{flex:1 1 auto;width:100%;max-width:100%}}
 </style>
 
 <script>
 (function () {
-  const CX = 160, CY = 250, R = 118;
-  const PI = Math.PI, XMIN = -4 * PI, XMAX = 4 * PI;
+  const CX = 242, CY = 300, U = 60;
   const el = id => document.getElementById(id);
-  const dec = v => v.toFixed(3).replace('.', ',');
+  const dec = v => (Math.abs(v) < 1e-9 ? '0' : (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(2).replace('.', ',')));
+  const px = x => CX + x * U, py = y => CY - y * U;
 
-  // repères des courbes
-  const GX0 = 340, GX1 = 890;
-  const COS_Y0 = 60, COS_Y1 = 280;      // y = 1 en haut, y = -1 en bas
-  const SIN_Y0 = 360, SIN_Y1 = 540;
-
-  const pxX = x => GX0 + (x - XMIN) / (XMAX - XMIN) * (GX1 - GX0);
-  const pxY = (v, top, bot) => (top + bot) / 2 - v * (bot - top) / 2.6;
-
-  const range = el('cc-x-range'), outX = el('cc-x-val');
-  const outFrac = el('cc-frac'), outCos = el('cc-cosv'), outSin = el('cc-sinv'), note = el('cc-note');
-  const M = el('cc-M'), segCos = el('cc-cos'), segSin = el('cc-sin');
-  const tx = el('cc-tx'), ty = el('cc-ty'), rayon = el('cc-rayon');
-  const ang = el('cc-angle'), labAng = el('cc-lab-angle');
-  const labCos = el('cc-lab-cos'), labSin = el('cc-lab-sin');
-  const courbeCos = el('cc-courbe-cos'), courbeSin = el('cc-courbe-sin');
-  const ptCos = el('cc-pt-cos'), ptSin = el('cc-pt-sin');
-  const curCos = el('cc-cur-cos'), curSin = el('cc-cur-sin');
-
-  const remarquables = [[0, '0'], [1, 'π'], [-1, '−π'], [1 / 2, 'π/2'], [-1 / 2, '−π/2'], [1 / 3, 'π/3'],
-                        [-1 / 3, '−π/3'], [1 / 4, 'π/4'], [-1 / 4, '−π/4'], [2 / 3, '2π/3'], [3 / 4, '3π/4'],
-                        [5 / 6, '5π/6'], [7 / 6, '7π/6'], [4 / 3, '4π/3'], [3 / 2, '3π/2'], [5 / 3, '5π/3'],
-                        [2, '2π'], [-2, '−2π'], [3, '3π'], [-3, '−3π'], [4, '4π'], [-4, '−4π']];
-  function exact(x) {
-    for (const [k, lab] of remarquables) if (Math.abs(x - k * PI) < 0.04) return lab;
-    return dec(x) + ' rad';
-  }
-
-  // grilles et axes des deux courbes
   let g = '';
-  for (let k = -4; k <= 4; k++) {
-    const X = pxX(k * PI);
-    g += '<line x1="' + X + '" y1="50" x2="' + X + '" y2="' + SIN_Y1 + '" stroke="#f2f6fa"/>';
-    g += '<text x="' + X + '" y="552" font-size="10" fill="#7b8896" text-anchor="middle">' +
-      (k === 0 ? '0' : (k === 1 ? 'π' : (k === -1 ? '−π' : k + 'π'))) + '</text>';
-  }
+  for (let i = -3; i <= 3; i++) g += '<line x1="' + px(i) + '" y1="' + py(-0.4) + '" x2="' + px(i) + '" y2="' + py(5.8) + '" stroke="#f2f6fa"/>';
+  for (let j = 0; j <= 5; j++) g += '<line x1="' + px(-3.1) + '" y1="' + py(j) + '" x2="' + px(3.1) + '" y2="' + py(j) + '" stroke="#f2f6fa"/>';
   el('cc-grid').innerHTML = g;
+  el('cc-axes').innerHTML =
+    '<line x1="' + px(-3.1) + '" y1="' + py(0) + '" x2="' + px(3.2) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<line x1="' + px(0) + '" y1="' + py(-0.4) + '" x2="' + px(0) + '" y2="' + py(5.9) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<text x="' + (px(3.2) + 4) + '" y="' + (py(0) - 8) + '" font-size="13" font-style="italic" fill="#33475b">x</text>' +
+    '<text x="' + (px(0) + 8) + '" y="' + (py(5.9)) + '" font-size="13" font-style="italic" fill="#33475b">y</text>' +
+    '<text x="' + (px(0) - 8) + '" y="' + (py(0) + 18) + '" font-size="12" font-style="italic" fill="#33475b" text-anchor="end">O</text>';
+  let lab = '';
+  for (let i = -3; i <= 3; i++) if (i) lab += '<text x="' + px(i) + '" y="' + (py(0) + 16) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + i + '</text>';
+  for (let j = 1; j <= 5; j++) lab += '<text x="' + (px(0) - 6) + '" y="' + (py(j) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + j + '</text>';
+  el('cc-labels').innerHTML = lab;
 
-  const AXE0 = pxX(0);
-  el('cc-axes-cos').innerHTML =
-    '<line x1="' + GX0 + '" y1="' + (COS_Y0 + COS_Y1) / 2 + '" x2="' + GX1 + '" y2="' + (COS_Y0 + COS_Y1) / 2 + '" stroke="#33475b" stroke-width="1.3"/>' +
-    '<line x1="' + AXE0 + '" y1="' + COS_Y0 + '" x2="' + AXE0 + '" y2="' + COS_Y1 + '" stroke="#33475b" stroke-width="1.3"/>' +
-    '<text x="' + (AXE0 - 8) + '" y="' + (pxY(1, COS_Y0, COS_Y1) + 4) + '" font-size="11" fill="#414f5c" text-anchor="end">1</text>' +
-    '<text x="' + (AXE0 - 8) + '" y="' + (pxY(-1, COS_Y0, COS_Y1) + 4) + '" font-size="11" fill="#414f5c" text-anchor="end">−1</text>' +
-    '<text x="' + (AXE0 - 8) + '" y="' + ((COS_Y0 + COS_Y1) / 2 + 14) + '" font-size="11" fill="#414f5c" text-anchor="end">O</text>';
-  el('cc-axes-sin').innerHTML =
-    '<line x1="' + GX0 + '" y1="' + (SIN_Y0 + SIN_Y1) / 2 + '" x2="' + GX1 + '" y2="' + (SIN_Y0 + SIN_Y1) / 2 + '" stroke="#33475b" stroke-width="1.3"/>' +
-    '<line x1="' + AXE0 + '" y1="' + SIN_Y0 + '" x2="' + AXE0 + '" y2="' + SIN_Y1 + '" stroke="#33475b" stroke-width="1.3"/>' +
-    '<text x="' + (AXE0 - 8) + '" y="' + (pxY(1, SIN_Y0, SIN_Y1) + 4) + '" font-size="11" fill="#414f5c" text-anchor="end">1</text>' +
-    '<text x="' + (AXE0 - 8) + '" y="' + (pxY(-1, SIN_Y0, SIN_Y1) + 4) + '" font-size="11" fill="#414f5c" text-anchor="end">−1</text>' +
-    '<text x="' + (AXE0 - 8) + '" y="' + ((SIN_Y0 + SIN_Y1) / 2 + 14) + '" font-size="11" fill="#414f5c" text-anchor="end">O</text>';
-
-  function chemin(f, top, bot, jusqua) {
-    let d = '', premier = true;
-    for (let t = XMIN; t <= jusqua + 1e-9; t += (XMAX - XMIN) / 480) {
-      const X = pxX(t), Y = pxY(f(t), top, bot);
-      d += (premier ? 'M ' : ' L ') + X.toFixed(1) + ' ' + Y.toFixed(1);
-      premier = false;
-    }
-    return d;
+  const pts = [];
+  for (let i = 0; i <= 240; i++) {
+    const x = -3.05 + 6.1 * i / 240;
+    pts.push(px(x).toFixed(1) + ',' + py(x * x).toFixed(1));
   }
+  el('cc-courbe').setAttribute('points', pts.join(' '));
+
+  const ar = el('cc-ar'), br = el('cc-br');
+  const av = el('cc-av'), bv = el('cc-bv');
+  const carres = el('cc-carres'), concl = el('cc-concl'), note = el('cc-note');
+  const A = el('cc-A'), B = el('cc-B'), ha = el('cc-ha'), hb = el('cc-hb'), va = el('cc-va'), vb = el('cc-vb');
 
   function maj() {
-    const x = parseFloat(range.value);
-    const c = Math.cos(x), s = Math.sin(x);
-    const mx = CX + R * c, my = CY - R * s;
+    const a = parseFloat(ar.value), b = parseFloat(br.value);
+    const a2 = a * a, b2 = b * b;
+    A.setAttribute('cx', px(a)); A.setAttribute('cy', py(a2));
+    B.setAttribute('cx', px(b)); B.setAttribute('cy', py(b2));
 
-    M.setAttribute('cx', mx); M.setAttribute('cy', my);
-    rayon.setAttribute('x2', mx); rayon.setAttribute('y2', my);
-    segCos.setAttribute('x1', CX); segCos.setAttribute('y1', CY);
-    segCos.setAttribute('x2', mx); segCos.setAttribute('y2', CY);
-    segSin.setAttribute('x1', CX); segSin.setAttribute('y1', CY);
-    segSin.setAttribute('x2', CX); segSin.setAttribute('y2', my);
-    tx.setAttribute('x1', mx); tx.setAttribute('y1', my); tx.setAttribute('x2', mx); tx.setAttribute('y2', CY);
-    ty.setAttribute('x1', mx); ty.setAttribute('y1', my); ty.setAttribute('x2', CX); ty.setAttribute('y2', my);
+    va.setAttribute('x1', px(a)); va.setAttribute('y1', py(0));
+    va.setAttribute('x2', px(a)); va.setAttribute('y2', py(a2));
+    vb.setAttribute('x1', px(b)); vb.setAttribute('y1', py(0));
+    vb.setAttribute('x2', px(b)); vb.setAttribute('y2', py(b2));
+    ha.setAttribute('x1', px(0)); ha.setAttribute('y1', py(a2));
+    ha.setAttribute('x2', px(a)); ha.setAttribute('y2', py(a2));
+    hb.setAttribute('x1', px(0)); hb.setAttribute('y1', py(b2));
+    hb.setAttribute('x2', px(b)); hb.setAttribute('y2', py(b2));
 
-    // angle en O
-    const rAng = 40;
-    if (Math.abs(x) < 0.03) {
-      ang.setAttribute('d', '');
-    } else {
-      const p2x = CX + rAng * Math.cos(x), p2y = CY - rAng * Math.sin(x);
-      ang.setAttribute('d', 'M ' + (CX + rAng) + ' ' + CY + ' A ' + rAng + ' ' + rAng + ' 0 ' +
-        (Math.abs(x) > PI ? 1 : 0) + ' ' + (x >= 0 ? 0 : 1) + ' ' + p2x.toFixed(1) + ' ' + p2y.toFixed(1));
+    av.textContent = dec(a); bv.textContent = dec(b);
+    carres.textContent = 'a² = ' + dec(a2) + ' · b² = ' + dec(b2);
+    if (Math.abs(a2 - b2) < 1e-9) {
+      concl.textContent = 'a² = b²';
+      note.textContent = 'a et b sont opposés : leurs carrés sont égaux.';
+      return;
     }
-    labAng.setAttribute('x', (CX + (rAng + 15) * Math.cos(x / 2)).toFixed(1));
-    labAng.setAttribute('y', (CY - (rAng + 15) * Math.sin(x / 2) + 5).toFixed(1));
+    const sens = a2 < b2 ? '<' : '>';
+    concl.textContent = 'a² ' + sens + ' b²';
 
-    labCos.setAttribute('x', (CX + mx) / 2);
-    labCos.setAttribute('y', CY + (s >= 0 ? 22 : -10));
-    labSin.setAttribute('x', CX + (c >= 0 ? -30 : 30));
-    labSin.setAttribute('y', (CY + my) / 2 + 5);
-
-    // courbes tracées jusqu'à x
-    const xTrace = Math.max(XMIN, Math.min(XMAX, x));
-    courbeCos.setAttribute('d', xTrace > XMIN + 0.01 ? chemin(Math.cos, COS_Y0, COS_Y1, xTrace) : '');
-    courbeSin.setAttribute('d', xTrace > XMIN + 0.01 ? chemin(Math.sin, SIN_Y0, SIN_Y1, xTrace) : '');
-
-    const X = pxX(x);
-    ptCos.setAttribute('cx', X); ptCos.setAttribute('cy', pxY(c, COS_Y0, COS_Y1));
-    ptSin.setAttribute('cx', X); ptSin.setAttribute('cy', pxY(s, SIN_Y0, SIN_Y1));
-    curCos.setAttribute('x1', X); curCos.setAttribute('y1', COS_Y0);
-    curCos.setAttribute('x2', X); curCos.setAttribute('y2', COS_Y1);
-    curSin.setAttribute('x1', X); curSin.setAttribute('y1', SIN_Y0);
-    curSin.setAttribute('x2', X); curSin.setAttribute('y2', SIN_Y1);
-
-    outX.textContent = dec(x);
-    outFrac.textContent = exact(x);
-    outCos.textContent = dec(c);
-    outSin.textContent = dec(s);
-
-    note.textContent = (x >= XMAX - 0.01)
-      ? 'x = 4π : les courbes sont entièrement tracées sur un tour et demi de part et d’autre de O.'
-      : 'La courbe du cosinus (en haut) et celle du sinus (en bas) se complètent au fil du déplacement du curseur.';
+    const memeSigne = (a >= 0 && b >= 0) || (a <= 0 && b <= 0);
+    if (memeSigne) {
+      const ordre = a < b ? 'a < b' : 'a > b';
+      note.textContent = 'a et b sont de même signe (' + ordre + ') : le carré conserve l’ordre, donc a² ' + sens + ' b². ' +
+        'La fonction carré est croissante sur [0 ; +∞[ et décroissante sur ]−∞ ; 0].';
+    } else {
+      note.textContent = 'a et b sont de signes contraires : c’est celui qui est le plus éloigné de 0 qui a le plus grand carré. ' +
+        'Ici, c’est ' + (Math.abs(a) > Math.abs(b) ? 'a' : 'b') + ' qui a la plus grande distance à zéro.';
+    }
   }
 
-  range.addEventListener('input', maj);
-  const btn = el('cc-play');
-  let anim = null;
-  btn.addEventListener('click', () => {
-    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Tracer les courbes'; return; }
-    btn.textContent = 'Arrêter';
-    let x = XMIN;
-    range.value = x; maj();
-    anim = setInterval(() => {
-      x = Math.min(XMAX, x + 0.12);
-      range.value = x; maj();
-      if (x >= XMAX) { clearInterval(anim); anim = null; btn.textContent = 'Tracer les courbes'; }
-    }, 45);
-  });
-
+  [ar, br].forEach(r => r.addEventListener('input', maj));
   maj();
 })();
 </script>

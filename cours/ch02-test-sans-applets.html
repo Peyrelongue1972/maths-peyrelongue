@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapitre 2 : Complément sur la dérivation — Terminale spécialité</title>
+<title>Chapitre 2 : Complément sur la dérivation</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
-    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
     options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
   };
 </script>
@@ -184,11 +184,11 @@ u\circ v\,(x)=u\bigl(v(x)\bigr)=\left(\frac{x}{x+1}\right)^{2}+\frac{x}{x+1}.
 <h3 id="s3-3"><span class="num-section">III.3</span> Déterminer la dérivée de fonctions composées</h3>
 <p>Déterminer les dérivées des fonctions définies par :</p>
 <div class="maths">\[
-\textbf{a)}\ f(x)=\left(2x^{2}+3x-3\right)^{4}
+{a)}\ f(x)=\left(2x^{2}+3x-3\right)^{4}
 \qquad
-\textbf{b)}\ g(x)=2\,\e^{\frac{1}{x}}
+{b)}\ g(x)=2\,\e^{\frac{1}{x}}
 \qquad
-\textbf{c)}\ h(x)=\ln\left(2x-x^{2}\right)
+{c)}\ h(x)=\ln\left(2x-x^{2}\right)
 \]</div>
 <p><strong>a)</strong>  On pose $f(x)=\bigl(u(x)\bigr)^{4}$ avec $u(x)=2x^{2}+3x-3$, d'où $u'(x)=4x+3$.</p>
 <div class="maths">\[\begin{aligned}
@@ -522,7 +522,7 @@ f'(x)=3x^{2},\qquad f''(x)=6x .
   if (!window.MathJax) return;
   function rendre(node) {
     if (!node) return;
-    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () );
     else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
   }
   var obs = new MutationObserver(function (list) {

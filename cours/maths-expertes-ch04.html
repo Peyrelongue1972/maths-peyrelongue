@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapitre 4 : Les matrices — Maths expertes</title>
+<title>Chapitre 4 : Les matrices</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
-    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "Mnp": "{\\mathcal{M}_{n,p}(\\R)}", "Mn": "{\\mathcal{M}_{n}(\\R)}", "Mdeux": "{\\mathcal{M}_{2}(\\R)}", "detm": "{\\mathrm{det}}"} },
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "Mnp": "{\\mathcal{M}_{n,p}(\\R)}", "Mn": "{\\mathcal{M}_{n}(\\R)}", "Mdeux": "{\\mathcal{M}_{2}(\\R)}", "detm": "{\\mathrm{det}}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
     options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
   };
 </script>
@@ -20,6 +20,9 @@
   border-bottom:2px solid var(--couleur,#2b6cb0)}
 .cours h2 .num-section{color:var(--couleur,#2b6cb0)}
 .cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
 .cours p{margin:.65rem 0;text-align:justify}
 .cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
 .cours li{margin:.28rem 0}
@@ -45,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -54,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -70,7 +73,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#maths-expertes">← Retour au site</a></p>
   <h1>Chapitre 4 : Les matrices</h1>
-  <p class="sous-titre">Maths expertes · Chapitre 4 — Les matrices · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Maths expertes · Les matrices · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Les matrices</span><a class="onglet" href="../pdf/maths-expertes/Chapitre_IV_Les_Matrices.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/maths-expertes/td01-matrices.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/maths-expertes/td02-puissance-matrices.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/maths-expertes/td03-inverse-matrice.pdf" target="_blank" rel="noopener">TD n°3</a><a class="onglet" href="../pdf/maths-expertes/td04-suites-matrices.pdf" target="_blank" rel="noopener">TD n°4</a><a class="onglet" href="../quiz/maths-expertes-4.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Définition</a></li><li><a href="#s2">II Addition – Multiplication par un réel</a></li><li><a href="#s3">III Matrices carrées</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Définition</h2>
@@ -155,7 +158,7 @@ A=
 a_{i,j}=b_{i,j} .
 \]</div></div></section>
 <h2 id="s2"><span class="num-section">II.</span> Addition – Multiplication par un réel</h2>
-<h3><span class="num-section">II.1</span> Addition</h3>
+<h3 id="s2-1"><span class="num-section">II.1</span> Addition</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Addition matricielle</span><div class="boite-corps"><p>Soient $A=(a_{i,j})$ et $B=(b_{i,j})$ deux matrices de même dimension $n\times p$.</p>
 <p>L'addition de ces deux matrices restitue une matrice somme, notée $A+B=(s_{i,j})$, de dimension $n\times p$, définie par :</p>
 <div class="maths">\[
@@ -189,13 +192,13 @@ A+B=
 \]</div></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Groupe commutatif</span><div class="boite-corps"><p>L'ensemble $\Mnp$ (l'ensemble des matrices réelles de dimension $n\times p$) muni de la loi d'addition est un groupe commutatif, ce qui signifie que, quelles que soient les matrices $A$, $B$ et $C$ de même dimension $n\times p$, nous disposons des propriétés suivantes :</p>
 <ul><li>$A+B\in\Mnp$ (l'addition est stable) ;</li><li>$A+B=B+A$ (l'addition est commutative) ;</li><li>$(A+B)+C=A+(B+C)$ (l'addition est associative) ;</li><li>$A+(0)=(0)+A=A$ (l'addition admet un élément neutre $(0)$) ;</li><li>$A+(-A)=(-A)+A=(0)$ (tout élément de $\Mnp$ admet un symétrique, l'opposé, pour l'addition).</li></ul></div></section>
-<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>dans $\R$.</p></div></section>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>dans $ℝ$.</p></div></section>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Soustraction matricielle</span><div class="boite-corps"><p>Soient $A=(a_{i,j})$ et $B=(b_{i,j})$ deux matrices de même dimension $n\times p$.</p>
 <p>La <strong>soustraction matricielle</strong> $A-B$ est la matrice de dimension $n\times p$ définie par :</p>
 <div class="maths">\[
 A-B=A+(-B).
 \]</div></div></section>
-<h3><span class="num-section">II.2</span> Multiplication d'une matrice par un réel</h3>
+<h3 id="s2-2"><span class="num-section">II.2</span> Multiplication d'une matrice par un réel</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Multiplication par un réel</span><div class="boite-corps"><p>Soit $A=(a_{i,j})$ une matrice de dimension $n\times p$ et $k$ un nombre réel. Le produit de $A$ par $k$ est la matrice notée $kA$, de même dimension, définie par :</p>
 <div class="maths">\[
 kA=\left(k\,a_{i,j}\right).
@@ -218,7 +221,7 @@ A=
 <p><strong>Remarque :</strong> $1A=A$ ; $0A=(0)$ et $(-1)A=-A$.</p>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriétés</span><div class="boite-corps"><p>Soient $A=(a_{i,j})$ et $B=(b_{i,j})$ deux matrices de même dimension $n\times p$, et $k$ et $k'$ deux réels ; alors :</p>
 <ul><li>$k(A+B)=kA+kB$ ;</li><li>$(k+k')A=kA+k'A$ ;</li><li>$k(k'A)=(kk')A$.</li></ul></div></section>
-<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>des propriétés de l'addition dans $\R$.</p></div></section>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>des propriétés de l'addition dans $ℝ$.</p></div></section>
 <p><strong>Remarque :</strong> l'ensemble $\Mnp$ muni de l'addition et de la multiplication par un scalaire a une structure d'<strong>espace vectoriel</strong>. Cela signifie que $(\Mnp,+)$ est un groupe commutatif et que la multiplication par un scalaire vérifie les $3$ propriétés précédentes et $1A=A$.</p>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Combinaison linéaire</span><div class="boite-corps"><p>Soient $A=(a_{i,j})$ et $B=(b_{i,j})$ deux matrices de même dimension $n\times p$ : une <strong>combinaison linéaire</strong> de ces deux matrices est une matrice de la même dimension de la forme</p>
 <div class="maths">\[
@@ -237,9 +240,9 @@ e_{3}=\begin{pmatrix}0\\0\\1\end{pmatrix}
 <div class="maths">\[
 X=ae_{1}+be_{2}+ce_{3} .
 \]</div></div></section>
-<h3><span class="num-section">II.3</span> Multiplication matricielle</h3>
-<h3><span class="num-section">II.4</span> Multiplication d'une matrice ligne par une matrice colonne</h3>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Ligne par colonne</span><div class="boite-corps"><p>Soient $n\in\N^{*}$, $A=(a_{1},\dots,a_{n})$ une matrice ligne de dimension $1\times n$ et</p>
+<h3 id="s2-3"><span class="num-section">II.3</span> Multiplication matricielle</h3>
+<h3 id="s2-4"><span class="num-section">II.4</span> Multiplication d'une matrice ligne par une matrice colonne</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Ligne par colonne</span><div class="boite-corps"><p>Soient $n\inℕ^{*}$, $A=(a_{1},\dots,a_{n})$ une matrice ligne de dimension $1\times n$ et</p>
 <div class="maths">\[
 B=\begin{pmatrix}b_{1}\\b_{2}\\\vdots\\b_{n}\end{pmatrix}
 \]</div>
@@ -271,8 +274,8 @@ BA=\begin{pmatrix}2\\1\\3\end{pmatrix}\times
 \end{pmatrix}
 \]</div></div></section>
 <p><strong>Remarque :</strong> la multiplication n'est pas commutative, $AB\neq BA$.</p>
-<h3><span class="num-section">II.5</span> Multiplication d'une matrice $n\times p$ par une matrice colonne</h3>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Matrice par colonne</span><div class="boite-corps"><p>Soient $n\in\N^{*}$, $A=(a_{i,j})$ une matrice de dimension $n\times p$ et</p>
+<h3 id="s2-5"><span class="num-section">II.5</span> Multiplication d'une matrice $n\times p$ par une matrice colonne</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Matrice par colonne</span><div class="boite-corps"><p>Soient $n\inℕ^{*}$, $A=(a_{i,j})$ une matrice de dimension $n\times p$ et</p>
 <div class="maths">\[
 B=\begin{pmatrix}b_{1}\\b_{2}\\\vdots\\b_{p}\end{pmatrix}
 \]</div>
@@ -303,8 +306,8 @@ AB=\begin{pmatrix}
 \end{pmatrix}
 =\begin{pmatrix}0\\-3\end{pmatrix}
 \]</div></div></section>
-<h3><span class="num-section">II.6</span> Multiplication d'une matrice ligne par une matrice $n\times p$</h3>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Colonne par matrice</span><div class="boite-corps"><p>Soient $n\in\N^{*}$, $A=(a_{i,j})$ une matrice de dimension $n\times p$ et $B=(b_{1}\ \dots\ b_{n})$ une matrice ligne de dimension $1\times n$.</p>
+<h3 id="s2-6"><span class="num-section">II.6</span> Multiplication d'une matrice ligne par une matrice $n\times p$</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Colonne par matrice</span><div class="boite-corps"><p>Soient $n\inℕ^{*}$, $A=(a_{i,j})$ une matrice de dimension $n\times p$ et $B=(b_{1}\ \dots\ b_{n})$ une matrice ligne de dimension $1\times n$.</p>
 <p>Le <strong>produit de $B$ par $A$</strong>, noté $BA$, restitue une matrice ligne $C=(c_{1}\ \dots\ c_{p})$ de dimension $1\times p$ telle que</p>
 <div class="maths">\[
 \forall i\in[\![1,p]\!],\quad c_{i}=\sum_{k=1}^{k=n}a_{k,i}\times b_{k} .
@@ -325,7 +328,7 @@ BA=\begin{pmatrix}1 & 3 & 5\end{pmatrix}
 \begin{pmatrix}1 & -1\\2 & -2\\3 & 1\end{pmatrix}
 =\begin{pmatrix}26 & -2\end{pmatrix}
 \]</div></div></section>
-<h3><span class="num-section">II.7</span> Multiplication de deux matrices quelconques</h3>
+<h3 id="s2-7"><span class="num-section">II.7</span> Multiplication de deux matrices quelconques</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Produit matriciel</span><div class="boite-corps"><p>Soient $A=(a_{i,j})$ une matrice de dimension $n\times p$ et $B=(b_{j,k})$ une matrice de dimension $p\times q$.</p>
 <p>Le <strong>produit de $A$ par $B$</strong>, noté $AB$, est la matrice $C=(c_{i,k})$ de dimension $n\times q$ telle que</p>
 <div class="maths">\[
@@ -349,7 +352,7 @@ AB=\begin{pmatrix}1 & 2 & 3\\4 & 3 & 7\end{pmatrix}
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriétés du produit</span><div class="boite-corps"><p>Soient $A$, $B$, $C$ trois matrices dont les dimensions sont compatibles avec la multiplication matricielle, et soit $k$ un réel. Nous disposons des propriétés suivantes :</p>
 <ul><li>$A(BC)=(AB)C$ : associativité ;</li><li>$(A+B)C=AC+BC$ et $C(A+B)=CA+CB$ : distributivité de la multiplication sur l'addition ;</li><li>$(kA)B=A(kB)=k(AB)$.</li></ul></div></section>
 <h2 id="s3"><span class="num-section">III.</span> Matrices carrées</h2>
-<h3><span class="num-section">III.1</span> Matrices carrées particulières</h3>
+<h3 id="s3-1"><span class="num-section">III.1</span> Matrices carrées particulières</h3>
 <p><strong>Matrice diagonale :</strong> soit $n$ un entier naturel non nul et $A=(a_{i,j})$ une matrice carrée d'ordre $n$.</p>
 <p>Si $a_{i,j}=0$ pour tout $i\neq j$, alors $A$ est une <strong>matrice diagonale</strong>.</p>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Matrice diagonale</span><div class="boite-corps"><div class="maths">\[
@@ -407,8 +410,8 @@ A^{k}=A\times A\times A\times\dots\times A .
 (A+B)^{2}=A^{2}+AB+BA+B^{2}
 \]</div>
 <p>et on ne peut pas simplifier, car $AB\neq BA$ le plus souvent !</p>
-<h3><span class="num-section">III.2</span> Inverse de matrice</h3>
-<p><strong>Remarque :</strong> dans $\R^{*}$, tout élément $a$ admet un inverse $\dfrac{1}{a}$ ; ce n'est pas le cas dans $\Mn$. Cette propriété de $\R^{*}$ n'est pas transmise à l'ensemble des matrices !</p>
+<h3 id="s3-2"><span class="num-section">III.2</span> Inverse de matrice</h3>
+<p><strong>Remarque :</strong> dans $ℝ^{*}$, tout élément $a$ admet un inverse $\dfrac{1}{a}$ ; ce n'est pas le cas dans $\Mn$. Cette propriété de $ℝ^{*}$ n'est pas transmise à l'ensemble des matrices !</p>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Une matrice non inversible</span><div class="boite-corps"><p>Soit $A=\begin{pmatrix}1 & -1\\1 & -1\end{pmatrix}$ : on cherche une matrice $X=\begin{pmatrix}x & y\\z & t\end{pmatrix}$ tel que $AX=I_{2}$.</p>
 <div class="maths">\[
 AX=\begin{pmatrix}1 & -1\\1 & -1\end{pmatrix}\times
@@ -491,7 +494,7 @@ AB\times B^{-1}A^{-1}=A\times I_{n}\times A^{-1}=A\times A^{-1}=I_{n}
 B^{-1}A^{-1}AB=B^{-1}I_{n}B=B^{-1}B=I_{n} .
 \]</div>
 <p>Donc $B^{-1}A^{-1}$ est la matrice inverse de $AB$.</p></div></section>
-<h3><span class="num-section">III.3</span> Inversion de matrice et résolution de système</h3>
+<h3 id="s3-3"><span class="num-section">III.3</span> Inversion de matrice et résolution de système</h3>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Écriture matricielle d'un système</span><div class="boite-corps"><div class="maths">\[
 \begin{cases}
 3x+2y+3z=a\\
@@ -581,12 +584,12 @@ z=c
 0 & 0 & 1
 \end{pmatrix}
 \]</div>
-<h3><span class="num-section">III.4</span> Inverse d'une matrice diagonale</h3>
+<h3 id="s3-4"><span class="num-section">III.4</span> Inverse d'une matrice diagonale</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Inverse d'une matrice diagonale</span><div class="boite-corps"><p>Soit $D$ une matrice diagonale, de diagonale principale $d_{1},d_{2},\dots,d_{n}$. Si tous les réels $d_{i}$ sont non nuls, alors la matrice $D$ est inversible et sa matrice inverse $D^{-1}$ est une matrice diagonale qui a comme coefficients diagonaux</p>
 <div class="maths">\[
 \frac{1}{d_{1}},\ \frac{1}{d_{2}},\ \dots,\ \frac{1}{d_{n}} .
 \]</div></div></section>
-<h3><span class="num-section">III.5</span> Cas particulier des matrices carrées d'ordre 2</h3>
+<h3 id="s3-5"><span class="num-section">III.5</span> Cas particulier des matrices carrées d'ordre 2</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Déterminant d'ordre 2</span><div class="boite-corps"><p>Soit $A=\begin{pmatrix}a & c\\b & d\end{pmatrix}$ une matrice appartenant à $\Mdeux$.</p>
 <p>Le <strong>déterminant</strong> de $A$, noté $\detm(A)$, est le réel défini par</p>
 <div class="maths">\[
@@ -631,5 +634,25 @@ ad-bc & 0\\
   <p style="margin-top:2.5rem"><a href="../index.html#maths-expertes">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>

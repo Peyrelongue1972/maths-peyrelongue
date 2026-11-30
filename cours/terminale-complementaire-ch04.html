@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapitre 4 : Continuité et convexité — Terminale complémentaire</title>
+<title>Chapitre 4 : Continuité et convexité</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
-    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}"} },
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
     options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
   };
 </script>
@@ -20,6 +20,9 @@
   border-bottom:2px solid var(--couleur,#2b6cb0)}
 .cours h2 .num-section{color:var(--couleur,#2b6cb0)}
 .cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
 .cours p{margin:.65rem 0;text-align:justify}
 .cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
 .cours li{margin:.28rem 0}
@@ -45,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -54,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -70,11 +73,11 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#terminale-complementaire">← Retour au site</a></p>
   <h1>Chapitre 4 : Continuité et convexité</h1>
-  <p class="sous-titre">Terminale complémentaire · Chapitre 4 — Continuité et convexité · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Terminale complémentaire · Continuité et convexité · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Continuité et convexité</span><a class="onglet" href="../pdf/terminale-complementaire/4-continuite-et-convexite.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-complementaire/td01-complement-derivation-convexite.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../quiz/terminale-complementaire-4.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Continuité</a></li><li><a href="#s2">II Théorème des valeurs intermédiaires</a></li><li><a href="#s3">III Convexité</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Continuité</h2>
-<h3><span class="num-section">I.1</span> Définition</h3>
+<h3 id="s1-1"><span class="num-section">I.1</span> Définition</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Définition intuitive</span><div class="boite-corps"><p>une fonction est continue sur un intervalle, si sa courbe représentative peut se tracer sans lever le crayon.</p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Courbes continues et discontinues</span><div class="boite-corps"><figure class="figure-cours"><img src="img/terminale-complementaire-ch04-fig01.png" alt="figure 1 du cours"></figure>
 <p>La courbe de la fonction $f$ peut se tracer sans lever le crayon : elle est donc continue sur l'intervalle $[-2\,;2]$.</p>
@@ -84,17 +87,17 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <ul><li>$f$ est continue en $a$ si $\lim\limits_{x\to a}f(x)=f(a)$.</li><li>$f$ est continue sur $I$ si $f$ est continue en tout point de $I$.</li></ul></div></section>
 <p><strong>Contre-exemple :</strong></p>
 <figure class="figure-cours"><img src="img/terminale-complementaire-ch04-fig02.png" alt="figure 2 du cours"></figure>
-<h3><span class="num-section">I.2</span> Domaine de continuité des fonctions de référence</h3>
-<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Continuité des fonctions usuelles</span><div class="boite-corps"><ul><li>Les <strong>fonctions polynômes</strong> sont continues sur $\R$.</li><li>La <strong>fonction racine carrée</strong> est continue sur $[0\,;+\infty[$.</li><li>La <strong>fonction exponentielle</strong> est continue sur $\R$.</li><li>La <strong>fonction logarithme népérien</strong> est continue sur $]0\,;+\infty[$.</li><li>La <strong>fonction inverse</strong> est continue sur $]-\infty\,;0[$ <em>et sur</em> $]0\,;+\infty[$.</li><li>Les <strong>fonctions affines</strong> sont continues sur $\R$.</li></ul></div></section>
-<h3><span class="num-section">I.3</span> Opérations sur les fonctions continues</h3>
+<h3 id="s1-2"><span class="num-section">I.2</span> Domaine de continuité des fonctions de référence</h3>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Continuité des fonctions usuelles</span><div class="boite-corps"><ul><li>Les <strong>fonctions polynômes</strong> sont continues sur $ℝ$.</li><li>La <strong>fonction racine carrée</strong> est continue sur $[0\,;+\infty[$.</li><li>La <strong>fonction exponentielle</strong> est continue sur $ℝ$.</li><li>La <strong>fonction logarithme népérien</strong> est continue sur $]0\,;+\infty[$.</li><li>La <strong>fonction inverse</strong> est continue sur $]-\infty\,;0[$ <em>et sur</em> $]0\,;+\infty[$.</li><li>Les <strong>fonctions affines</strong> sont continues sur $ℝ$.</li></ul></div></section>
+<h3 id="s1-3"><span class="num-section">I.3</span> Opérations sur les fonctions continues</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span><div class="boite-corps"><p>Les opérations algébriques conservent la continuité. Si $f$ et $g$ sont deux fonctions continues sur un intervalle $I$ :</p>
 <table class="tableau"><tr><td><strong>Opération</strong></td><td><strong>Propriété</strong></td><td><strong>Condition</strong></td></tr><tr><td><strong>Somme</strong></td><td>$f+g$ est continue sur $I$</td><td>Aucune</td></tr><tr><td><strong>Produit</strong></td><td>$f\times g$ est continue sur $I$</td><td>Aucune</td></tr><tr><td><strong>Quotient</strong></td><td>$\dfrac{f}{g}$ est continue sur $I$</td><td>$g(x)\neq 0$ pour tout $x\in I$</td></tr><tr><td><strong>Composée</strong></td><td>$g\circ f$ est continue</td><td>$f$ continue sur $I$ et $g$ continue sur $f(I)$</td></tr></table></div></section>
-<h3><span class="num-section">I.4</span> Dérivabilité et continuité</h3>
+<h3 id="s1-4"><span class="num-section">I.4</span> Dérivabilité et continuité</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Dérivable implique continue (admis)</span><div class="boite-corps"><p>Si une fonction $f$ est dérivable sur un intervalle $I$, alors elle est continue sur cet intervalle.</p></div></section>
 <p><strong>La réciproque est fausse.</strong></p>
 <p><strong>Contre-exemple :</strong> la fonction racine carrée est continue en $0$ mais n'est pas dérivable en $0$.</p>
 <h2 id="s2"><span class="num-section">II.</span> Théorème des valeurs intermédiaires</h2>
-<h3><span class="num-section">II.1</span> Propriété fondamentale des fonctions continues</h3>
+<h3 id="s2-1"><span class="num-section">II.1</span> Propriété fondamentale des fonctions continues</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Théorème des valeurs intermédiaires (admis)</span><div class="boite-corps"><p>Soit $f$ une fonction continue sur un intervalle $I$.</p>
 <p>Soient $a\in I$ et $b\in I$ avec $a&lt;b$.</p>
 <p>Pour tout réel $k$ compris entre $f(a)$ et $f(b)$, il existe au moins un réel $c$ compris entre $a$ et $b$ tel que</p>
@@ -103,58 +106,483 @@ f(c)=k .
 \]</div></div></section>
 <p><strong>Autre formulation :</strong> si $k$ est compris entre $f(a)$ et $f(b)$, alors l'équation $f(x)=k$ a au moins une solution dans l'intervalle $[a\,;b]$.</p>
 <figure class="figure-cours"><img src="img/terminale-complementaire-ch04-fig03.png" alt="figure 3 du cours"></figure>
-<h3><span class="num-section">II.2</span> Fonctions continues strictement monotones</h3>
+<h3 id="s2-2"><span class="num-section">II.2</span> Fonctions continues strictement monotones</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Corollaire du TVI</span><div class="boite-corps"><p>Si $f$ est continue et strictement monotone sur $[a\,;b]$, alors, pour tout réel $k$ compris entre $f(a)$ et $f(b)$, l'équation $f(x)=k$ admet une <strong>unique</strong> solution dans $[a\,;b]$.</p></div></section>
-<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Nombre de solutions</span><div class="boite-corps"><p>Soit la fonction $f(x)=x^{3}-3x^{2}-1$ définie sur $\R$. Quel est le nombre de solutions de l'équation $f(x)=4$ sur $\R$ ?</p></div></section>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Nombre de solutions</span><div class="boite-corps"><p>Soit la fonction $f(x)=x^{3}-3x^{2}-1$ définie sur $ℝ$. Quel est le nombre de solutions de l'équation $f(x)=4$ sur $ℝ$ ?</p></div></section>
 <p><strong>Méthode :</strong></p>
 <ul><li>On détermine $f'$ et son signe.</li><li>On dresse le tableau de variations de $f$.</li><li>On se sert des extremums pour localiser les intervalles où peuvent se trouver les solutions.</li><li>On applique le corollaire du théorème des valeurs intermédiaires sur ces intervalles.</li></ul>
-<p><strong>Solution :</strong> $f$ est une fonction polynôme, donc elle est dérivable et continue sur $\R$.</p>
+<p><strong>Solution :</strong> $f$ est une fonction polynôme, donc elle est dérivable et continue sur $ℝ$.</p>
 <div class="maths">\[
 f'(x)=3x^{2}-6x=3x(x-2).
 \]</div>
 <figure class="figure-cours"><img src="img/terminale-complementaire-ch04-fig04.png" alt="figure 4 du cours"></figure>
 <p>Sur $]-\infty\,;2]$, le maximum de $f$ vaut $-1$, donc $f(x)=4$ n'a pas de solution sur cet intervalle.</p>
 <p>Sur $[2\,;+\infty[$, $f$ est <strong>continue et strictement croissante</strong> et $4$ est une valeur intermédiaire : donc, d'après le corollaire du théorème des valeurs intermédiaires, il existe un unique réel $c$ tel que $f(c)=4$.</p>
-<p>Donc l'équation n'admet qu'une seule solution sur $\R$.</p>
+<p>Donc l'équation n'admet qu'une seule solution sur $ℝ$.</p>
 <h2 id="s3"><span class="num-section">III.</span> Convexité</h2>
-<h3><span class="num-section">III.1</span> Définition</h3>
+<h3 id="s3-1"><span class="num-section">III.1</span> Définition</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonctions convexe et concave</span><div class="boite-corps"><p>Soit $f$ une fonction définie sur un intervalle $I$ et $\mathcal{C}_{f}$ la représentation graphique de la fonction $f$ dans un repère.</p>
 <ul><li>Dire que $f$ est <strong>convexe</strong> sur $I$ signifie que, pour tout point $A$ et $B$ distincts de $\mathcal{C}_{f}$, le segment $[AB]$ est <strong>au-dessus</strong> de la courbe $\mathcal{C}_{f}$ entre les points $A$ et $B$.</li><li>Dire que $f$ est <strong>concave</strong> sur $I$ signifie que, pour tout point $A$ et $B$ distincts de $\mathcal{C}_{f}$, le segment $[AB]$ est <strong>en dessous</strong> de la courbe $\mathcal{C}_{f}$ entre les points $A$ et $B$.</li></ul></div></section>
 <figure class="figure-cours"><img src="img/terminale-complementaire-ch04-fig05.png" alt="figure 5 du cours"></figure>
-<h3><span class="num-section">III.2</span> Cas d'une fonction dérivable</h3>
+<h3 id="s3-2"><span class="num-section">III.2</span> Cas d'une fonction dérivable</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Convexité et tangentes</span><div class="boite-corps"><p>Soit $f$ une fonction dérivable sur un intervalle $I$ et $\mathcal{C}_{f}$ la représentation graphique de la fonction $f$ dans un repère.</p>
 <ul><li>Dire que $f$ est convexe sur $I$ signifie que, sur l'intervalle $I$, la courbe $\mathcal{C}_{f}$ est <strong>au-dessus de chacune de ses tangentes</strong>.</li><li>Dire que $f$ est concave sur $I$ signifie que, sur l'intervalle $I$, la courbe $\mathcal{C}_{f}$ est <strong>en dessous de chacune de ses tangentes</strong>.</li></ul></div></section>
 <figure class="figure-cours"><img src="img/terminale-complementaire-ch04-fig06.png" alt="figure 6 du cours"></figure>
-<h3><span class="num-section">III.3</span> Dérivée seconde et convexité</h3>
+<h3 id="s3-3"><span class="num-section">III.3</span> Dérivée seconde et convexité</h3><section class="applet" id="applet-tangentes">
+  
+<section class="applet" id="applet-binomiale-stmg">
+  <h3>Animation — loi binomiale $\mathcal{B}(n\,;p)$</h3>
+  <p class="applet-consigne">
+    Si $X$ suit la loi binomiale de paramètres $n$ et $p$, alors
+    $\prob(X=k)=\dbinom{n}{k}p^{k}(1-p)^{n-k}$ pour $k=0,1,\dots,n$.
+    Faites varier $n$ (de 2 à 20) et $p$ (de 0 à 1) : les probabilités se répartissent en « cloche »
+    autour de l'espérance $E(X)=np$.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="bn-svg" viewBox="0 0 520 400" role="img" aria-label="Diagramme en bâtons de la loi binomiale">
+      <g id="bn-axes"></g>
+      <g id="bn-bars"></g>
+      <g id="bn-labels"></g>
+      <line id="bn-moyenne" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>
+      <text id="bn-moyenne-txt" x="0" y="0" font-size="12" fill="#a92e22" text-anchor="middle"></text>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="ligne-var">
+        <span class="lib">Nombre d'épreuves n</span>
+        <input id="bn-nr" type="range" min="2" max="20" step="1" value="10">
+        <output id="bn-nv">10</output>
+      </div>
+      <div class="ligne-var">
+        <span class="lib">Probabilité p</span>
+        <input id="bn-pr" type="range" min="0" max="1" step="0.02" value="0.12">
+        <output id="bn-pv">0,12</output>
+      </div>
+      <button id="bn-exemple" type="button" class="applet-btn petit">Revenir à l'exemple (n = 10 ; p = 0,12)</button>
+      <dl class="applet-lecture">
+        <dt>Espérance $E(X)=np$</dt>
+        <dd id="bn-esperance" style="color:#a92e22">E(X) = 1,20</dd>
+        <dt>Écart type $\sigma(X)$</dt>
+        <dd id="bn-ecart" style="color:#0f6f9c">σ(X) ≈ 1,03</dd>
+        <dt>Probabilité maximale</dt>
+        <dd id="bn-max" style="font-weight:800">P(X = 1) ≈ 0,38</dd>
+      </dl>
+      <p class="applet-note" id="bn-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#bn-svg{flex:0 0 470px;max-width:470px;width:470px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:235px;font-size:.9rem}
+.applet-btn.petit{font-size:.78rem;padding:.3rem .5rem;margin:.1rem 0 .6rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.ligne-var .lib{flex:0 0 46%;font-size:.85rem;color:#1b2733}
+.ligne-var input[type=range]{flex:1 1 auto;min-width:70px;margin:0}
+.ligne-var output{flex:0 0 40px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:860px){.applet-corps{flex-wrap:wrap}#bn-svg{flex:1 1 auto;width:100%;max-width:100%}}
+</style>
+
+<script>
+(function () {
+  const L = 52, T = 22, W = 430, H = 320;
+  const el = id => document.getElementById(id);
+  const dec = v => (v < 0.001 ? v.toFixed(4).replace('.', ',') : v.toFixed(3).replace('.', ','));
+  const cnpk = (n, k) => {
+    let c = 1;
+    for (let i = 0; i < k; i++) c = c * (n - i) / (i + 1);
+    return c;
+  };
+  const binom = (n, k, p) => cnpk(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k);
+
+  function maj() {
+    const n = parseInt(el('bn-nr').value, 10);
+    const p = parseFloat(el('bn-pr').value);
+    el('bn-nv').textContent = n;
+    el('bn-pv').textContent = p.toFixed(2).replace('.', ',');
+
+    const probs = [];
+    for (let k = 0; k <= n; k++) probs.push(binom(n, k, p));
+    const pmax = Math.max.apply(null, probs) || 1e-6;
+
+    const px = k => L + (n === 1 ? W / 2 : (k / n) * W);
+    const py = v => T + H - (v / pmax) * H;
+
+    // axes
+    el('bn-axes').innerHTML =
+      '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + (L + W + 12) + '" y2="' + (T + H) + '" stroke="#33475b" stroke-width="1.6"/>' +
+      '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + L + '" y2="' + (T - 8) + '" stroke="#33475b" stroke-width="1.6"/>' +
+      '<text x="' + (L + W + 14) + '" y="' + (T + H + 18) + '" font-size="13" font-style="italic" fill="#33475b">k</text>' +
+      '<text x="' + (L - 10) + '" y="' + (T + 10) + '" font-size="12" fill="#33475b" text-anchor="end">P(X=k)</text>';
+
+    // bâtons
+    let bars = '', labels = '';
+    const largeur = Math.max(4, Math.min(28, W / (n + 1) - 4));
+    for (let k = 0; k <= n; k++) {
+      const x = px(k) - largeur / 2;
+      const h = (probs[k] / pmax) * H;
+      bars += '<rect x="' + x + '" y="' + (T + H - h) + '" width="' + largeur + '" height="' + Math.max(0.8, h) +
+        '" fill="' + (Math.abs(probs[k] - pmax) < 1e-12 ? '#c0392b' : 'rgba(15,111,156,0.55)') + '" rx="2"/>';
+      if (n <= 12 || k % 2 === 0) {
+        labels += '<text x="' + px(k) + '" y="' + (T + H + 16) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + k + '</text>';
+      }
+    }
+    el('bn-bars').innerHTML = bars;
+
+    // espérance
+    const ex = n * p, ecart = Math.sqrt(n * p * (1 - p));
+    const xm = px(ex);
+    el('bn-moyenne').setAttribute('x1', xm); el('bn-moyenne').setAttribute('y1', T);
+    el('bn-moyenne').setAttribute('x2', xm); el('bn-moyenne').setAttribute('y2', T + H);
+    const mt = el('bn-moyenne-txt');
+    mt.setAttribute('x', xm); mt.setAttribute('y', T - 6);
+    mt.textContent = 'E(X) = ' + ex.toFixed(2).replace('.', ',');
+    el('bn-labels').innerHTML = labels;
+
+    // probabilité maximale
+    let kmax = 0;
+    for (let k = 1; k <= n; k++) if (probs[k] > probs[kmax]) kmax = k;
+    el('bn-esperance').textContent = 'E(X) = ' + ex.toFixed(2).replace('.', ',');
+    el('bn-ecart').textContent = 'σ(X) ≈ ' + ecart.toFixed(2).replace('.', ',');
+    el('bn-max').textContent = 'P(X = ' + kmax + ') ≈ ' + dec(probs[kmax]);
+
+    let commentaire;
+    if (p === 0) commentaire = 'p = 0 : aucun succès possible, X = 0 avec une probabilité 1.';
+    else if (p === 1) commentaire = 'p = 1 : tous les essais réussissent, X = n avec une probabilité 1.';
+    else if (Math.abs(p - 0.5) < 1e-9) commentaire = 'p = 0,5 : la loi est symétrique, le maximum est au centre.';
+    else if (p < 0.5) commentaire = 'p < 0,5 : la distribution est concentrée vers la gauche (peu de succès en moyenne).';
+    else commentaire = 'p > 0,5 : la distribution est concentrée vers la droite (beaucoup de succès en moyenne).';
+    el('bn-note').textContent = commentaire + ' L’espérance E(X) = np = ' + ex.toFixed(2).replace('.', ',') +
+      ' est le « centre » de la distribution ; l’écart type mesure son étalement.';
+  }
+
+  el('bn-nr').addEventListener('input', maj);
+  el('bn-pr').addEventListener('input', maj);
+  el('bn-exemple').addEventListener('click', () => {
+    el('bn-nr').value = 10;
+    el('bn-pr').value = 0.12;
+    maj();
+  });
+  maj();
+})();
+</script>
+<h3>Animation — position de la courbe par rapport à ses tangentes</h3>
+  <p class="applet-consigne">
+    À gauche une fonction convexe ($f(x)=x^2-2$), à droite une fonction concave ($g(x)=6-x^2$).
+    Le point de contact se déplace : on voit que la courbe est <strong>au-dessus de toutes ses tangentes</strong>
+    lorsqu'elle est convexe, et <strong>au-dessous</strong> lorsqu'elle est concave.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="tg-svg" viewBox="0 0 660 320" role="img" aria-label="Tangentes mobiles sur une courbe convexe et sur une courbe concave">
+      <!-- panneau convexe -->
+      <text x="30" y="26" font-size="15" font-weight="700" fill="#a92e22">Convexe</text>
+      <g id="tg-axes-g"></g>
+      <polyline id="tg-conv" fill="none" stroke="#c0392b" stroke-width="2.6"/>
+      <line id="tg-tan-conv" x1="0" y1="0" x2="0" y2="0" stroke="#e08a2e" stroke-width="2" stroke-dasharray="6 4"/>
+      <circle id="tg-p-conv" r="5.5" fill="#a92e22"/>
+
+      <!-- panneau concave -->
+      <text x="370" y="26" font-size="15" font-weight="700" fill="#22357a">Concave</text>
+      <g id="tg-axes-c"></g>
+      <polyline id="tg-conc" fill="none" stroke="#33479c" stroke-width="2.6"/>
+      <line id="tg-tan-conc" x1="0" y1="0" x2="0" y2="0" stroke="#e08a2e" stroke-width="2" stroke-dasharray="6 4"/>
+      <circle id="tg-p-conc" r="5.5" fill="#22357a"/>
+    </svg>
+
+    <div class="applet-panneau">
+      <label>Abscisse du point de contact : <output id="tg-a-val">1,00</output>
+        <input id="tg-a-range" type="range" min="-2.2" max="2.2" step="0.02" value="1">
+      </label>
+      <button id="tg-play" type="button" class="applet-btn">Déplacer les tangentes</button>
+      <dl class="applet-lecture">
+        <dt>Coefficient directeur (convexe)</dt>
+        <dd id="tg-pente-cv">2,00</dd>
+        <dt>Coefficient directeur (concave)</dt>
+        <dd id="tg-pente-cc">−2,00</dd>
+        <dt>Position de la courbe</dt>
+        <dd id="tg-pos">au-dessus (convexe) · au-dessous (concave)</dd>
+      </dl>
+      <p class="applet-note" id="tg-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#tg-svg{flex:0 0 480px;max-width:480px;width:480px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:210px;font-size:.9rem}
+@media (max-width:820px){
+  .applet-corps{flex-wrap:wrap}
+  #tg-svg{flex:1 1 auto;width:100%;max-width:100%}
+}
+</style>
+
+<script>
+(function () {
+  const W = 300, H = 250, Y0 = -3.2, Y1 = 7.2;
+  const GAUCHE = 20, DROITE = 340, HAUT = 44;
+  const el = id => document.getElementById(id);
+  const dec = v => (Math.abs(v) < 0.005 ? '0' : v.toFixed(2).replace('.', ','));
+
+  const f = x => x * x - 2, df = x => 2 * x;          // convexe
+  const g = x => 6 - x * x, dg = x => -2 * x;         // concave
+
+  function px(x, orig) { return orig + (x + 3) / 6 * (W - 20); }
+  function py(y) { return HAUT + (H - 20) - (y - Y0) / (Y1 - Y0) * (H - 40); }
+
+  const range = el('tg-a-range');
+  const outA = el('tg-a-val'), outPCv = el('tg-pente-cv'), outPCc = el('tg-pente-cc'), outPos = el('tg-pos'), note = el('tg-note');
+  const conv = el('tg-conv'), conc = el('tg-conc');
+  const tanCv = el('tg-tan-conv'), tanCc = el('tg-tan-conc');
+  const pCv = el('tg-p-conv'), pCc = el('tg-p-conc');
+
+  function axes(orig, cible) {
+    const X0px = px(0, orig), Y0px = py(0);
+    cible.innerHTML =
+      '<line x1="' + orig + '" y1="' + Y0px + '" x2="' + (orig + W) + '" y2="' + Y0px + '" stroke="#33475b" stroke-width="1.3"/>' +
+      '<line x1="' + X0px + '" y1="' + (HAUT - 8) + '" x2="' + X0px + '" y2="' + (HAUT + H - 20) + '" stroke="#33475b" stroke-width="1.3"/>' +
+      '<text x="' + (orig + W - 8) + '" y="' + (Y0px - 8) + '" font-size="12" font-style="italic" fill="#33475b" text-anchor="end">x</text>' +
+      '<text x="' + (X0px + 8) + '" y="' + (HAUT - 6) + '" font-size="12" font-style="italic" fill="#33475b">y</text>';
+  }
+  axes(GAUCHE, el('tg-axes-g'));
+  axes(DROITE, el('tg-axes-c'));
+
+  function trace(elm, fn, orig) {
+    const pts = [];
+    for (let i = 0; i <= 160; i++) {
+      const x = -3 + 6 * i / 160;
+      pts.push(px(x, orig).toFixed(1) + ',' + Math.max(HAUT - 20, Math.min(HAUT + H, py(fn(x)))).toFixed(1));
+    }
+    elm.setAttribute('points', pts.join(' '));
+  }
+
+  function tangente(ligne, a, fa, pente, orig) {
+    const x1 = -3, x2 = 3;
+    ligne.setAttribute('x1', px(x1, orig)); ligne.setAttribute('y1', py(fa + pente * (x1 - a)));
+    ligne.setAttribute('x2', px(x2, orig)); ligne.setAttribute('y2', py(fa + pente * (x2 - a)));
+  }
+
+  function maj() {
+    const a = parseFloat(range.value);
+    trace(conv, f, GAUCHE); trace(conc, g, DROITE);
+
+    const fa = f(a), penteCv = df(a);
+    const ga = g(a), penteCc = dg(a);
+    tangente(tanCv, a, fa, penteCv, GAUCHE);
+    tangente(tanCc, a, ga, penteCc, DROITE);
+    pCv.setAttribute('cx', px(a, GAUCHE)); pCv.setAttribute('cy', py(fa));
+    pCc.setAttribute('cx', px(a, DROITE)); pCc.setAttribute('cy', py(ga));
+
+    outA.textContent = dec(a);
+    outPCv.textContent = dec(penteCv);
+    outPCc.textContent = dec(penteCc);
+    outPos.textContent = 'au-dessus (convexe) · au-dessous (concave)';
+    note.textContent = 'En ' + dec(a) + ' : la tangente à la courbe convexe a pour pente ' + dec(penteCv) +
+      ', celle de la courbe concave ' + dec(penteCc) + '. La position relative ne dépend pas du point de contact.';
+  }
+
+  range.addEventListener('input', maj);
+  const btn = el('tg-play');
+  let anim = null;
+  btn.addEventListener('click', () => {
+    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Déplacer les tangentes'; return; }
+    btn.textContent = 'Arrêter';
+    let a = -2.2, sens = 1; range.value = a; maj();
+    anim = setInterval(() => {
+      a += sens * 0.04;
+      if (a >= 2.2) { a = 2.2; sens = -1; }
+      if (a <= -2.2) { a = -2.2; sens = 1; }
+      range.value = a; maj();
+    }, 60);
+  });
+
+  maj();
+})();
+</script>
+
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Dérivée seconde</span><div class="boite-corps"><p>Soit $f$ une fonction dérivable sur $I$. Dire que $f$ est <strong>deux fois dérivable</strong> sur $I$ signifie que la fonction $f'$ est elle-même dérivable sur $I$. La dérivée de $f'$ se note $f''$ et est appelée <strong>dérivée seconde</strong> de $f$.</p></div></section>
-<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Dérivée seconde de $f(x)=3x^{5}$</span><div class="boite-corps"><p>$f(x)=3x^{5}$ : la fonction $f$ est dérivable sur $\R$ car c'est un polynôme.</p>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Dérivée seconde de $f(x)=3x^{5}$</span><div class="boite-corps"><p>$f(x)=3x^{5}$ : la fonction $f$ est dérivable sur $ℝ$ car c'est un polynôme.</p>
 <div class="maths">\[
 f'(x)=15x^{4} .
 \]</div>
-<p>La fonction $f'$ est dérivable sur $\R$ car c'est un polynôme.</p>
+<p>La fonction $f'$ est dérivable sur $ℝ$ car c'est un polynôme.</p>
 <div class="maths">\[
 f''(x)=60x^{3} .
 \]</div></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Convexité et sens de variation de $f'$ (admise)</span><div class="boite-corps"><p>$f$ est une fonction dérivable sur $I$.</p>
 <ul><li>$f$ est convexe sur $I$ si, et seulement si, $f'$ est une fonction croissante sur $I$.</li><li>$f$ est concave sur $I$ si, et seulement si, $f'$ est une fonction décroissante sur $I$.</li></ul></div></section>
-<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$f:x\longmapsto x^{2}$</span><div class="boite-corps"><p>$f:x\longmapsto x^{2}$ est convexe sur $\R$.</p>
-<p>En effet, $f'(x)=2x$ et $f''(x)=2&gt;0$ ; donc la fonction $f'$ est strictement croissante sur $\R$, donc $f$ est une fonction convexe.</p></div></section>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$f:x\longmapsto x^{2}$</span><div class="boite-corps"><p>$f:x\longmapsto x^{2}$ est convexe sur $ℝ$.</p>
+<p>En effet, $f'(x)=2x$ et $f''(x)=2&gt;0$ ; donc la fonction $f'$ est strictement croissante sur $ℝ$, donc $f$ est une fonction convexe.</p></div></section>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Corollaire : signe de $f''$</span><div class="boite-corps"><p>$f$ est une fonction deux fois dérivable sur $I$.</p>
 <ul><li>$f$ est convexe sur $I$ si, et seulement si, pour tout réel $x$ de $I$, $f''(x)\geqslant 0$.</li><li>$f$ est concave sur $I$ si, et seulement si, pour tout réel $x$ de $I$, $f''(x)\leqslant 0$.</li></ul></div></section>
-<h3><span class="num-section">III.4</span> Point d'inflexion</h3>
+<h3 id="s3-4"><span class="num-section">III.4</span> Point d'inflexion</h3><section class="applet" id="applet-inflexion">
+  <h3>Animation — le point d'inflexion</h3>
+  <p class="applet-consigne">
+    On étudie $f(x)=\dfrac{x^3}{3}-x$, donc $f''(x)=2x$. La dérivée seconde <strong>change de signe en 0</strong> :
+    la courbe est concave avant, convexe après, et la tangente <strong>traverse la courbe</strong> au point d'inflexion $O(0\,;0)$.
+    Déplacez le point de contact pour comparer.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="if-svg" viewBox="0 0 520 380" role="img" aria-label="Point d'inflexion et tangente mobile">
+      <defs><clipPath id="if-clip"><rect x="50" y="16" width="450" height="330"/></clipPath></defs>
+      <g id="if-grid"></g>
+      <g clip-path="url(#if-clip)">
+        <line id="if-tan" x1="0" y1="0" x2="0" y2="0" stroke="#e08a2e" stroke-width="2" stroke-dasharray="6 4"/>
+        <polyline id="if-courbe" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
+        <line id="if-vert" x1="0" y1="0" x2="0" y2="0" stroke="#9aa8b6" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <circle id="if-O" r="6" fill="#c0392b"/>
+        <circle id="if-P" r="6" fill="#0f6f9c"/>
+      </g>
+      <g id="if-axes"></g>
+      <text id="if-lab" font-size="12" fill="#414f5c" text-anchor="middle"></text>
+    </svg>
+
+    <div class="applet-panneau">
+      <label>Abscisse du point de contact : <output id="if-a-val">1,20</output>
+        <input id="if-a-range" type="range" min="-2.2" max="2.2" step="0.02" value="1.2">
+      </label>
+      <button id="if-play" type="button" class="applet-btn">Déplacer la tangente</button>
+      <button id="if-zero" type="button" class="applet-btn secondaire">Aller au point d'inflexion</button>
+      <dl class="applet-lecture">
+        <dt>f″(a)</dt>
+        <dd id="if-d2">2,40</dd>
+        <dt>Concavité en ce point</dt>
+        <dd id="if-conc">convexe</dd>
+        <dt>Tangente et courbe</dt>
+        <dd id="if-croise">la tangente reste sous la courbe</dd>
+      </dl>
+      <p class="applet-note" id="if-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#if-svg{flex:0 0 430px;max-width:430px;width:430px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:210px;font-size:.9rem}
+.applet-btn.secondaire{background:#e7eff5;color:#0b5678}
+.applet-btn.secondaire:hover{background:#d3e2ec}
+@media (max-width:820px){
+  .applet-corps{flex-wrap:wrap}
+  #if-svg{flex:1 1 auto;width:100%;max-width:100%}
+}
+</style>
+
+<script>
+(function () {
+  const X0 = -2.6, X1 = 2.6, Y0 = -2.4, Y1 = 2.4;
+  const L = 50, T = 16, W = 450, H = 330;
+  const el = id => document.getElementById(id);
+  const dec = v => (Math.abs(v) < 0.005 ? '0' : v.toFixed(2).replace('.', ','));
+  const px = x => L + (x - X0) / (X1 - X0) * W;
+  const py = y => T + H - (y - Y0) / (Y1 - Y0) * H;
+
+  const f = x => x * x * x / 3 - x;
+  const df = x => x * x - 1;
+  const d2f = x => 2 * x;
+
+  const range = el('if-a-range');
+  const outA = el('if-a-val'), outD2 = el('if-d2'), outC = el('if-conc'), outX = el('if-croise'), note = el('if-note');
+  const courbe = el('if-courbe'), tan = el('if-tan'), vert = el('if-vert');
+  const O = el('if-O'), P = el('if-P'), lab = el('if-lab');
+
+  let g = '';
+  for (let x = -2; x <= 2; x++) g += '<line x1="' + px(x) + '" y1="' + T + '" x2="' + px(x) + '" y2="' + (T + H) + '" stroke="#eef2f6"/>';
+  for (let y = -2; y <= 2; y++) g += '<line x1="' + L + '" y1="' + py(y) + '" x2="' + (L + W) + '" y2="' + py(y) + '" stroke="#eef2f6"/>';
+  el('if-grid').innerHTML = g;
+  el('if-axes').innerHTML =
+    '<line x1="' + L + '" y1="' + py(0) + '" x2="' + (L + W) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<line x1="' + px(0) + '" y1="' + (T + H) + '" x2="' + px(0) + '" y2="' + (T - 6) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<text x="' + (L + W) + '" y="' + (py(0) - 8) + '" font-size="12" font-style="italic" fill="#33475b" text-anchor="end">x</text>' +
+    '<text x="' + (px(0) + 8) + '" y="' + (T - 2) + '" font-size="12" font-style="italic" fill="#33475b">y</text>';
+
+  const pts = [];
+  for (let i = 0; i <= 240; i++) {
+    const x = X0 + (X1 - X0) * i / 240;
+    pts.push(px(x).toFixed(1) + ',' + Math.max(T - 8, Math.min(T + H + 8, py(f(x)))).toFixed(1));
+  }
+  courbe.setAttribute('points', pts.join(' '));
+
+  function maj() {
+    const a = parseFloat(range.value);
+    const fa = f(a), p = df(a), s2 = d2f(a);
+    tan.setAttribute('x1', px(X0)); tan.setAttribute('y1', py(fa + p * (X0 - a)));
+    tan.setAttribute('x2', px(X1)); tan.setAttribute('y2', py(fa + p * (X1 - a)));
+    P.setAttribute('cx', px(a)); P.setAttribute('cy', py(fa));
+
+    // point d'inflexion fixe
+    O.setAttribute('cx', px(0)); O.setAttribute('cy', py(0));
+    vert.setAttribute('x1', px(0)); vert.setAttribute('y1', T); vert.setAttribute('x2', px(0)); vert.setAttribute('y2', T + H);
+    lab.setAttribute('x', px(0)); lab.setAttribute('y', py(0) + 26); lab.textContent = 'point d’inflexion';
+
+    outA.textContent = dec(a);
+    outD2.textContent = dec(s2);
+    outC.textContent = s2 > 0 ? 'convexe' : (s2 < 0 ? 'concave' : 'ni l’un ni l’autre (inflexion)');
+    outX.textContent = Math.abs(s2) < 0.05
+      ? 'la tangente traverse la courbe'
+      : (s2 > 0 ? 'la tangente reste sous la courbe' : 'la tangente reste au-dessus de la courbe');
+    note.textContent = Math.abs(s2) < 0.05
+      ? 'En a = 0, f″ s’annule en changeant de signe : la tangente traverse la courbe, c’est le point d’inflexion.'
+      : 'Ici f″(a) = ' + dec(s2) + ' : la courbe est ' + (s2 > 0 ? 'convexe' : 'concave') +
+        ' et la tangente ne traverse pas la courbe en ce point.';
+  }
+
+  range.addEventListener('input', maj);
+  el('if-zero').addEventListener('click', () => { range.value = 0; maj(); });
+
+  const btn = el('if-play');
+  let anim = null;
+  btn.addEventListener('click', () => {
+    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Déplacer la tangente'; return; }
+    btn.textContent = 'Arrêter';
+    let a = -2.2, sens = 1; range.value = a; maj();
+    anim = setInterval(() => {
+      a += sens * 0.04;
+      if (a >= 2.2) { a = 2.2; sens = -1; }
+      if (a <= -2.2) { a = -2.2; sens = 1; }
+      range.value = a; maj();
+    }, 60);
+  });
+
+  maj();
+})();
+</script>
+
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Point d'inflexion</span><div class="boite-corps"><p>$f$ est une fonction dérivable sur $I$ et $a\in I$. $\mathcal{C}_{f}$ est la représentation graphique de la fonction $f$ dans un repère.</p>
 <p>Dire que $A(a\,;f(a))$ est un <strong>point d'inflexion</strong> de $\mathcal{C}_{f}$ signifie qu'au point $A$, la courbe $\mathcal{C}_{f}$ <strong>traverse</strong> sa tangente.</p></div></section>
-<figure class="figure-cours"><img src="img/terminale-complementaire-ch04-fig07.png" alt="figure 7 du cours"></figure>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Caractérisation (admise)</span><div class="boite-corps"><p>$f$ est une fonction deux fois dérivable sur $I$. $\mathcal{C}_{f}$ est la représentation graphique de la fonction $f$ dans un repère.</p>
 <p>$A(a\,;f(a))$ est un point d'inflexion de $\mathcal{C}_{f}$ si, et seulement si, $f''$ s'annule en $a$ et change de signe.</p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$f:x\longmapsto x^{3}$</span><div class="boite-corps"><p>$f:x\longmapsto x^{3}$.</p>
 <div class="maths">\[
 f'(x)=3x^{2}, \qquad f''(x)=6x .
 \]</div>
-<figure class="figure-cours"><img src="img/terminale-complementaire-ch04-fig08.png" alt="figure 8 du cours"></figure>
 <p>$f''$ s'annule en $0$ et change de signe, donc le point $A(0\,;0)$ est un point d'inflexion.</p></div></section>
   <p style="margin-top:2.5rem"><a href="../index.html#terminale-complementaire">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>

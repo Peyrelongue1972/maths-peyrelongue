@@ -3,83 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Évaluations 2026/2027 — Terminale spécialité</title>
+<title>Chapitre 17 : Contrôles et devoirs surveillés</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
 <style>
-.cours{max-width:960px;margin:0 auto;padding:1.2rem 1.3rem 3.5rem}
-.cours h1{font-size:1.7rem;margin:.4rem 0 .2rem}
-.cours .sous-titre{color:var(--doux);margin:0 0 1.4rem}
+.cours{max-width:900px;margin:0 auto;padding:1.2rem 1.3rem 3.5rem}
+.cours h1{font-size:1.75rem;margin:.4rem 0 .2rem}
+.cours .sous-titre{color:var(--doux);margin:0 0 1.6rem}
+.cours h2{font-size:1.35rem;margin:2.2rem 0 .8rem;padding-bottom:.35rem;
+  border-bottom:2px solid var(--couleur,#2b6cb0)}
+.cours h2 .num-section{color:var(--couleur,#2b6cb0)}
+.cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
+.cours p{margin:.65rem 0;text-align:justify}
+.cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
+.cours li{margin:.28rem 0}
+.boite{border-radius:12px;padding:.75rem .95rem;margin:1rem 0;border:1px solid var(--bord);
+  background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.06);border-left:6px solid var(--accent,#2b6cb0)}
+.boite-titre{font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:.78rem;
+  color:var(--accent,#2b6cb0)}
+.boite-sous-titre{font-weight:600;font-size:.95rem}
+.boite-corps{margin-top:.35rem}
+.boite-def{--accent:#2b6cb0;background:#f2f7fd}
+.boite-prop{--accent:#2f855a;background:#f1f9f4}
+.boite-ex{--accent:#718096;background:#f7f8fa}
+.boite-exo{--accent:#c05621;background:#fdf6f0}
+.boite-thm{--accent:#c53030;background:#fdf2f2}
+.boite-rem{--accent:#718096;background:#f7fafc}
+.boite-rappel{--accent:#805ad5;background:#f7f4fd}
+.boite-info{--accent:#2c7a7b;background:#f0f9f9}
+.boite-meth{--accent:#2b6cb0;background:#eef4fb}
+.boite-corr{--accent:#2f855a;background:#f1f9f4}
+.boite-preuve{--accent:#4a5568;background:#f8f9fb}
+.tableau{border-collapse:collapse;margin:.9rem auto;font-size:.97rem;width:auto}
+.tableau td{border:1px solid var(--bord);padding:.35rem .7rem;text-align:center;vertical-align:middle}
+.tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
+.tableau td.vide{border:none;background:transparent}
+.figure-cours{margin:1.1rem 0;text-align:center}
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
+  border-radius:10px;padding:6px}
+.maths{overflow-x:auto;margin:.9rem 0}
+.figure-manquante{color:#b33;font-style:italic}
+.mini-fig{max-height:1.44rem;vertical-align:middle}
+.minipage{margin:.8rem 0}
+.verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
+a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
+a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
-.onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;
-  border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
-.onglet.actif{background:var(--couleur,#3182ce);border-color:var(--couleur,#3182ce);color:#fff;font-weight:600}
-table.evaluations{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--bord);
-  border-radius:12px;overflow:hidden;font-size:.96rem}
-table.evaluations th{background:#eef4fb;text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--bord);
-  font-size:.85rem;text-transform:uppercase;letter-spacing:.03em;color:var(--doux)}
-table.evaluations td{padding:.6rem .8rem;border-bottom:1px solid var(--bord);vertical-align:middle}
-table.evaluations tr:last-child td{border-bottom:none}
-.num-ds{font-weight:700;white-space:nowrap;color:var(--couleur,#3182ce)}
-.theme-ds{font-weight:500}
-.pastille{display:inline-block;margin:.12rem .25rem .12rem 0;padding:.25rem .6rem;border-radius:8px;
-  border:1px solid var(--bord);background:#fbfdff;color:inherit;text-decoration:none;font-size:.88rem}
-.pastille:hover{border-color:var(--couleur,#3182ce);background:#f2f8ff}
+.onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
+.onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
+.onglet.actif{background:var(--couleur,#2b6cb0);border-color:var(--couleur,#2b6cb0);color:#fff;font-weight:600}
+.sommaire{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:.8rem 1.1rem;
+  margin:1.2rem 0}
+.sommaire ol{margin:.3rem 0 .3rem 1.2rem}
+.sommaire a{color:var(--couleur,#2b6cb0);text-decoration:none}
+.sommaire a:hover{text-decoration:underline}
 </style>
 </head>
-<body style="--couleur:#3182ce">
+<body style="--couleur:#2b6cb0">
 <main class="cours">
-  <p><a href="../index.html#terminale-spe">← Retour au site</a></p>
-  <h1>Évaluations 2026/2027</h1>
-  <p class="sous-titre">Terminale spécialité · contrôles, devoirs surveillés, thèmes et corrigés</p>
-  <nav class="onglets" aria-label="Documents du chapitre">
-    <span class="onglet actif">Évaluation 2026/2027</span>
-    <a class="onglet" href="../index.html#terminale-spe">Retour au sommaire</a>
-  </nav>
-  <table class="evaluations">
-    <thead>
-      <tr><th>Évaluation</th><th>Thème</th><th>Sujet</th><th>Corrigé</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td class="num-ds">Contrôle n°1</td>
-        <td class="theme-ds">Suites</td>
-        <td><a class="pastille" href="../pdf/terminale-spe/controle-n1-suites.pdf" target="_blank" rel="noopener">📄 Sujet</a></td>
-        <td><a class="pastille" href="../pdf/terminale-spe/corrige-controle-n1.pdf" target="_blank" rel="noopener">📄 Corrigé</a></td>
-      </tr>
-      <tr>
-        <td class="num-ds">Contrôle n°2</td>
-        <td class="theme-ds">Convexité</td>
-        <td><a class="pastille" href="../pdf/terminale-spe/controle-n2-convexite.pdf" target="_blank" rel="noopener">📄 Sujet</a></td>
-        <td><a class="pastille" href="../pdf/terminale-spe/corrige-controle-n2.pdf" target="_blank" rel="noopener">📄 Corrigé</a></td>
-      </tr>
-      <tr>
-        <td class="num-ds">Contrôle n°3</td>
-        <td class="theme-ds">Limites</td>
-        <td><a class="pastille" href="../pdf/terminale-spe/controle-n3-limites.pdf" target="_blank" rel="noopener">📄 Sujet</a></td>
-        <td><a class="pastille" href="../pdf/terminale-spe/corrige-controle-n3.pdf" target="_blank" rel="noopener">📄 Corrigé</a></td>
-      </tr>
-      <tr>
-        <td class="num-ds">DST n°1</td>
-        <td class="theme-ds">Épreuve complète (2 h)</td>
-        <td><a class="pastille" href="../pdf/terminale-spe/dst1.pdf" target="_blank" rel="noopener">📄 Sujet</a></td>
-        <td><a class="pastille" href="../pdf/terminale-spe/dst1-correction.pdf" target="_blank" rel="noopener">📄 Corrigé</a></td>
-      </tr>
-      <tr>
-        <td class="num-ds">DST n°1 — rattrapage</td>
-        <td class="theme-ds">Épreuve complète (2 h) · rattrapage</td>
-        <td><a class="pastille" href="../pdf/terminale-spe/dst1-rattrapage.pdf" target="_blank" rel="noopener">📄 Sujet</a></td>
-        <td><a class="pastille" href="../pdf/terminale-spe/dst1-rattrapage-correction.pdf" target="_blank" rel="noopener">📄 Corrigé</a></td>
-      </tr>
-      <tr>
-        <td class="num-ds">Contrôle n°4</td>
-        <td class="theme-ds">Suites et probabilités conditionnelles</td>
-        <td><a class="pastille" href="../pdf/terminale-spe/ds05-suites-et-probabilites-conditionnelles.pdf" target="_blank" rel="noopener">📄 Sujet</a></td>
-        <td><a class="pastille" href="../pdf/terminale-spe/ds05-suites-et-probabilites-conditionnelles-corrige.pdf" target="_blank" rel="noopener">📄 Corrigé</a></td>
-      </tr>
-    </tbody>
-  </table>
-  <p style="margin-top:1.6rem"><a href="../index.html#terminale-spe">← Retour au site</a></p>
+  <p><a href="../index.html#terminale-spe-evaluations.html">← Retour au site</a></p>
+  <h1>Chapitre 17 : Contrôles et devoirs surveillés</h1>
+  <p class="sous-titre">Terminale spécialité · Évaluation 2026/2027 · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Évaluation 2026/2027</span><a class="onglet" href="../index.html#terminale-spe" target="_blank" rel="noopener">Retour au sommaire</a></nav>
+
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Comment utiliser ces sujets</span><div class="boite-corps"><p>Les contrôles de l'année sont regroupés ici. Chacun est un sujet complet, à traiter dans les conditions de l'épreuve :</p>
+<ul><li>la <strong>durée</strong> et les <strong>conditions</strong> (calculatrice autorisée ou non) sont rappelées en tête du sujet ;</li><li>les <strong>points</strong> de chaque exercice sont indiqués dans le titre ;</li><li>les exercices suivent l'ordre du programme : suites et récurrence en début d'année, puis dérivation, fonctions, intégration, probabilités.</li></ul></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Les sujets disponibles</span><div class="boite-corps"><table class="tableau"><tr><td><strong>N°</strong></td><td><strong>Thème principal</strong></td><td><strong>Date</strong></td><td><strong>Barème</strong></td></tr><tr><td>$1$</td><td>Suites, récurrence et limites</td><td>23/09/26</td><td>$20$ pts</td></tr><tr><td>$2$</td><td>Dérivation, variations et convexité</td><td>07/10/26</td><td>$20$ pts (+$2$)</td></tr><tr><td>$3$</td><td>Limites de suites</td><td>21/10/26</td><td>$20$ pts (+$2$)</td></tr><tr><td>$4$</td><td>Suites et probabilités conditionnelles</td><td>11/11/26</td><td>$20$ pts</td></tr><tr><td>$5$</td><td>Limites de fonctions</td><td>—</td><td>$20$ pts</td></tr></table>
+<p><em>D'autres contrôles viendront compléter cette page au fil de l'année.</em></p></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Les devoirs surveillés (DST)</span><div class="boite-corps"><p>Les <strong>DST</strong> sont les devoirs de deux heures donnés en classe : sujets complets, sur l'ensemble du programme traité, avec leur corrigé détaillé.</p>
+<table class="tableau"><tr><td><strong>N°</strong></td><td><strong>Sujet</strong></td><td><strong>Date</strong></td><td><strong>Durée</strong></td></tr><tr><td>$1$</td><td>DST de spécialité</td><td>Lundi 12 septembre</td><td>$2$ h</td></tr><tr><td>$1$</td><td>DST de spécialité (rattrapage)</td><td>Mardi 20 octobre</td><td>$2$ h</td></tr></table></div></section>
+  <p style="margin-top:2.5rem"><a href="../index.html#terminale-spe-evaluations.html">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>

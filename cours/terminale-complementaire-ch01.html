@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Les suites numériques — Terminale complémentaire</title>
+<title>Les suites numériques</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
@@ -20,6 +20,9 @@
   border-bottom:2px solid var(--couleur,#2b6cb0)}
 .cours h2 .num-section{color:var(--couleur,#2b6cb0)}
 .cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
 .cours p{margin:.65rem 0;text-align:justify}
 .cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
 .cours li{margin:.28rem 0}
@@ -45,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -54,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -70,32 +73,32 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#terminale-complementaire">← Retour au site</a></p>
   <h1>Les suites numériques</h1>
-  <p class="sous-titre">Terminale complémentaire · Chapitre 1 — Les suites numériques · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Terminale complémentaire · Les suites numériques · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Les suites numériques</span><a class="onglet" href="../pdf/terminale-complementaire/1-les-suites-numeriques.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-complementaire/td01-suites-arithmetiques-et-geometriques.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-complementaire/td01-limites-de-suites-geometriques.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/terminale-complementaire/td03-limites-de-suites.pdf" target="_blank" rel="noopener">TD n°3</a><a class="onglet" href="../quiz/terminale-complementaire-1.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Rappel</a></li><li><a href="#s2">II Limite d'une suite</a></li><li><a href="#s3">III Opérations sur les limites</a></li><li><a href="#s4">IV Limites et comparaison</a></li><li><a href="#s5">V Limite des suites géométriques</a></li><li><a href="#s6">VI Suites arithmético-géométriques</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Rappel</h2>
-<h3><span class="num-section">I.1</span> Suites arithmétiques</h3>
+<h3 id="s1-1"><span class="num-section">I.1</span> Suites arithmétiques</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Suite arithmétique</span><div class="boite-corps"><p>$(u_{n})$ est une suite arithmétique de raison $r$. Alors :</p>
-<ul><li>$\forall n\in\N$, $u_{n+1}=u_{n}+r$   (formule de récurrence) ;</li><li>$\forall n\in\N$, $\forall p\in\N$, $u_{n+p}=u_{n}+(n-p)\times r$ ;</li><li>$\forall n\in\N$, $u_{n}=u_{0}+nr$   (formule explicite).</li></ul></div></section>
+<ul><li>$\forall n\inℕ$, $u_{n+1}=u_{n}+r$   (formule de récurrence) ;</li><li>$\forall n\inℕ$, $\forall p\inℕ$, $u_{n+p}=u_{n}+(n-p)\times r$ ;</li><li>$\forall n\inℕ$, $u_{n}=u_{0}+nr$   (formule explicite).</li></ul></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Somme des entiers</span><div class="boite-corps"><div class="maths">\[
-\forall n\in\N,\quad 1+2+3+\dots+n=\frac{n(n+1)}{2} .
+\forall n\inℕ,\quad 1+2+3+\dots+n=\frac{n(n+1)}{2} .
 \]</div></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Somme des termes d'une suite arithmétique</span><div class="boite-corps"><p>Soit $(u_{n})$ une suite arithmétique de raison $r$ :</p>
 <div class="maths">\[
-\forall n\in\N,\quad u_{0}+u_{1}+\dots+u_{n}=\frac{u_{0}+u_{n}}{2}\times(n+1) .
+\forall n\inℕ,\quad u_{0}+u_{1}+\dots+u_{n}=\frac{u_{0}+u_{n}}{2}\times(n+1) .
 \]</div></div></section>
-<h3><span class="num-section">I.2</span> Suites géométriques</h3>
+<h3 id="s1-2"><span class="num-section">I.2</span> Suites géométriques</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Suite géométrique</span><div class="boite-corps"><p>$(u_{n})$ est une suite géométrique de raison $q$. Alors :</p>
-<ul><li>$\forall n\in\N$, $u_{n+1}=q\times u_{n}$   (formule de récurrence) ;</li><li>$\forall n\in\N$, $\forall p\in\N$, $u_{n+p}=q^{n-p}\,u_{n}$ ;</li><li>$\forall n\in\N$, $u_{n}=q^{n}\,u_{0}$   (formule explicite).</li></ul></div></section>
+<ul><li>$\forall n\inℕ$, $u_{n+1}=q\times u_{n}$   (formule de récurrence) ;</li><li>$\forall n\inℕ$, $\forall p\inℕ$, $u_{n+p}=q^{n-p}\,u_{n}$ ;</li><li>$\forall n\inℕ$, $u_{n}=q^{n}\,u_{0}$   (formule explicite).</li></ul></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Somme des puissances de $q$</span><div class="boite-corps"><div class="maths">\[
-\forall n\in\N,\quad 1+q+q^{2}+\dots+q^{n}=\frac{1-q^{n+1}}{1-q} .
+\forall n\inℕ,\quad 1+q+q^{2}+\dots+q^{n}=\frac{1-q^{n+1}}{1-q} .
 \]</div></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Somme des termes d'une suite géométrique</span><div class="boite-corps"><p>Soit $(u_{n})$ une suite géométrique de raison $q$ :</p>
 <div class="maths">\[
-\forall n\in\N,\quad u_{0}+u_{1}+\dots+u_{n}=\frac{u_{0}\left(1-q^{n+1}\right)}{1-q} .
+\forall n\inℕ,\quad u_{0}+u_{1}+\dots+u_{n}=\frac{u_{0}\left(1-q^{n+1}\right)}{1-q} .
 \]</div></div></section>
 <h2 id="s2"><span class="num-section">II.</span> Limite d'une suite</h2>
-<h3><span class="num-section">II.1</span> Suite de limite infinie</h3>
+<h3 id="s2-1"><span class="num-section">II.1</span> Suite de limite infinie</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Limite $+\infty$</span><div class="boite-corps"><p>On dit que la suite $(u_{n})$ admet pour <strong>limite</strong> $+\infty$ si $(u_{n})$ est aussi grand que l'on veut à partir d'un certain rang ; on note :</p>
 <div class="maths">\[
 \limn u_{n}=+\infty .
@@ -110,7 +113,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <p>En appliquant l'algorithme ci-contre avec $A=100$, on obtient en sortie $n=3$.</p>
 <p>À partir du terme $u_{3}$, les termes de la suite dépassent $100$.</p>
 <section class="boite boite-info"><p><strong>Langage naturel</strong><br> <span style="color:#9e0000">Définir fonction seuil($A$)</span><br> $n\leftarrow 0$<br> $u\leftarrow 2$<br> <span style="color:#16357f">Tant que $u&lt;A$</span><br> $n\leftarrow n+1$<br> $u\leftarrow 4u$<br> <span style="color:#16357f">Fin Tant que</span><br> <span style="color:#1d5c2c">Afficher $n$</span></p></section>
-<h3><span class="num-section">II.2</span> Suite de limite finie</h3>
+<h3 id="s2-2"><span class="num-section">II.2</span> Suite de limite finie</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Limite finie</span><div class="boite-corps"><p>On dit que la suite $(u_{n})$ admet pour <strong>limite</strong> $L$ si $u_{n}$ est aussi proche de $L$ que l'on veut à partir d'un certain rang ; on note :</p>
 <div class="maths">\[
 \limn u_{n}=L .
@@ -127,11 +130,11 @@ u_{1\,000}=1+\frac{1}{1\,000^{2}}=1{,}000001 .
 <p>Les termes de la suite se resserrent autour de $1$ à partir d'un certain rang.</p>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Suite divergente</span><div class="boite-corps"><p>Une suite qui n'est pas convergente est dite <strong>divergente</strong>.</p></div></section>
 <p><strong>Remarque :</strong> une suite qui est divergente n'admet pas nécessairement de limite infinie. Par exemple, la suite de terme général $(-1)^{n}$ prend alternativement les valeurs $-1$ et $1$. Elle n'admet donc pas de limite finie, ni infinie. Elle est donc divergente.</p>
-<h3><span class="num-section">II.3</span> Suites qui n'ont pas de limite</h3>
+<h3 id="s2-3"><span class="num-section">II.3</span> Suites qui n'ont pas de limite</h3>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span><div class="boite-corps"><p>la suite $(t_{n})$ définie pour tout $n$ non nul par $t_{n}=(-1)^{n}$.</p>
 <p>La suite $(t_{n})$ prend les valeurs $1$ et $-1$ : elle est bornée, mais je ne peux pas la rendre aussi proche de $1$ à partir d'un certain rang. En effet, elle alterne entre $1$ et $-1$.</p></div></section>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Suite divergente (bis)</span><div class="boite-corps"><p>Une suite qui n'est pas convergente est dite <strong>divergente</strong>. Une suite est dite divergente si sa limite est infinie ou si elle n'admet pas de limite.</p></div></section>
-<h3><span class="num-section">II.4</span> Limites des suites usuelles</h3>
+<h3 id="s2-4"><span class="num-section">II.4</span> Limites des suites usuelles</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Limites des suites usuelles</span><div class="boite-corps"><div class="maths">\[
 \limn n=+\infty,
 \qquad
@@ -147,7 +150,7 @@ u_{1\,000}=1+\frac{1}{1\,000^{2}}=1{,}000001 .
 \limn \frac{1}{\sqrt{n}}=0 .
 \]</div></div></section>
 <h2 id="s3"><span class="num-section">III.</span> Opérations sur les limites</h2>
-<h3><span class="num-section">III.1</span> Utiliser les propriétés des opérations sur les limites</h3>
+<h3 id="s3-1"><span class="num-section">III.1</span> Utiliser les propriétés des opérations sur les limites</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Somme de limite</span><div class="boite-corps"><table class="tableau"><tr><td>$\limn u_{n}=\ell$</td><td>$L$</td><td>$L$</td><td>$L$</td><td>$+\infty$</td><td>$-\infty$</td><td>$+\infty$</td></tr><tr><td>$\limn v_{n}=\ell'$</td><td>$L'$</td><td>$+\infty$</td><td>$-\infty$</td><td>$+\infty$</td><td>$-\infty$</td><td>$-\infty$</td></tr><tr><td>$\limn (u_{n}+v_{n})=\ell''$</td><td>$L+L'$</td><td>$+\infty$</td><td>$-\infty$</td><td>$+\infty$</td><td>$-\infty$</td><td><strong>F.I.*</strong></td></tr></table>
 <p>* Forme indéterminée : on ne peut pas prévoir la limite éventuelle.</p></div></section>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">produit de limite</span><div class="boite-corps"><p> $\infty$ désigne $+\infty$ ou $-\infty$</p>
@@ -157,7 +160,7 @@ u_{1\,000}=1+\frac{1}{1\,000^{2}}=1{,}000001 .
 <table class="tableau"><tr><td>$\limn u_{n}=\ell$</td><td>$L$</td><td>$L\neq 0$</td><td>$L$</td><td>$\infty$</td><td>$\infty$</td></tr><tr><td>$\limn v_{n}=\ell'$</td><td>$L'\neq 0$</td><td>$0$</td><td>$\infty$</td><td>$L$</td><td>$\infty$</td></tr><tr><td>$\limn \dfrac{u_{n}}{v_{n}}=\ell''$</td><td>$\dfrac{L}{L'}$</td><td>$0$</td><td>$\infty$</td><td>$0$</td><td>F.I.</td></tr></table>
 <p>On applique la règle des signes pour déterminer si le quotient est $+\infty$ ou $-\infty$.</p></div></section>
 <p>Tous ces résultats sont intuitifs. On retrouve par exemple un principe sur les opérations de limite semblable à la règle des signes établie sur les nombres relatifs.</p>
-<h3><span class="num-section">III.2</span> Méthode : calculer la limite d'une suite à l'aide des formules d'opération</h3>
+<h3 id="s3-2"><span class="num-section">III.2</span> Méthode : calculer la limite d'une suite à l'aide des formules d'opération</h3>
 <p>Calculer les limites :   a) $\limn n^{2}+n$   b) $\limn \left(\dfrac{1}{\sqrt n}+1\right)\left(n^{2}+3\right)$   c) $\limn \dfrac{2}{-n^{2}-3}$</p>
 <p><strong>Correction</strong></p>
 <p><strong>a)</strong> $\limn n^{2}+n=+\infty$</p>
@@ -191,7 +194,7 @@ u_{1\,000}=1+\frac{1}{1\,000^{2}}=1{,}000001 .
 \end{cases}
 \]</div>
 <p>D'après la propriété donnant la <strong>limite d'un quotient</strong> : $\limn \dfrac{2}{-n^{2}-3}=0$.</p>
-<h3><span class="num-section">III.3</span> Cas des formes indéterminées (non exigible)</h3>
+<h3 id="s3-3"><span class="num-section">III.3</span> Cas des formes indéterminées (non exigible)</h3>
 <p>On peut reconnaître les formes indéterminées pour lesquelles il faudra utiliser des calculs algébriques ou d'autres propriétés sur les calculs de limites afin de lever l'indétermination.</p>
 <section class="boite boite-info"><p>Les quatre formes indéterminées sont, par abus d'écriture :</p>
 <div class="maths">\[
@@ -251,8 +254,147 @@ n^{2}-5n+1=n^{2}\left(1-\frac{5n}{n^{2}}+\frac{1}{n^{2}}\right)
 \]</div>
 <p>Donc, comme limite d'un produit : $\limn n^{2}\left(1-\dfrac{5}{n}+\dfrac{1}{n^{2}}\right)=+\infty$.</p>
 <p>Soit : $\limn n^{2}-5n+1=+\infty$.</p>
+
+<section class="applet" id="applet-binomiale-stmg">
+  <h3>Animation — loi binomiale $\mathcal{B}(n\,;p)$</h3>
+  <p class="applet-consigne">
+    Si $X$ suit la loi binomiale de paramètres $n$ et $p$, alors
+    $\prob(X=k)=\dbinom{n}{k}p^{k}(1-p)^{n-k}$ pour $k=0,1,\dots,n$.
+    Faites varier $n$ (de 2 à 20) et $p$ (de 0 à 1) : les probabilités se répartissent en « cloche »
+    autour de l'espérance $E(X)=np$.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="bn-svg" viewBox="0 0 520 400" role="img" aria-label="Diagramme en bâtons de la loi binomiale">
+      <g id="bn-axes"></g>
+      <g id="bn-bars"></g>
+      <g id="bn-labels"></g>
+      <line id="bn-moyenne" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>
+      <text id="bn-moyenne-txt" x="0" y="0" font-size="12" fill="#a92e22" text-anchor="middle"></text>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="ligne-var">
+        <span class="lib">Nombre d'épreuves n</span>
+        <input id="bn-nr" type="range" min="2" max="20" step="1" value="10">
+        <output id="bn-nv">10</output>
+      </div>
+      <div class="ligne-var">
+        <span class="lib">Probabilité p</span>
+        <input id="bn-pr" type="range" min="0" max="1" step="0.02" value="0.12">
+        <output id="bn-pv">0,12</output>
+      </div>
+      <button id="bn-exemple" type="button" class="applet-btn petit">Revenir à l'exemple (n = 10 ; p = 0,12)</button>
+      <dl class="applet-lecture">
+        <dt>Espérance $E(X)=np$</dt>
+        <dd id="bn-esperance" style="color:#a92e22">E(X) = 1,20</dd>
+        <dt>Écart type $\sigma(X)$</dt>
+        <dd id="bn-ecart" style="color:#0f6f9c">σ(X) ≈ 1,03</dd>
+        <dt>Probabilité maximale</dt>
+        <dd id="bn-max" style="font-weight:800">P(X = 1) ≈ 0,38</dd>
+      </dl>
+      <p class="applet-note" id="bn-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#bn-svg{flex:0 0 470px;max-width:470px;width:470px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:235px;font-size:.9rem}
+.applet-btn.petit{font-size:.78rem;padding:.3rem .5rem;margin:.1rem 0 .6rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.ligne-var .lib{flex:0 0 46%;font-size:.85rem;color:#1b2733}
+.ligne-var input[type=range]{flex:1 1 auto;min-width:70px;margin:0}
+.ligne-var output{flex:0 0 40px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:860px){.applet-corps{flex-wrap:wrap}#bn-svg{flex:1 1 auto;width:100%;max-width:100%}}
+</style>
+
+<script>
+(function () {
+  const L = 52, T = 22, W = 430, H = 320;
+  const el = id => document.getElementById(id);
+  const dec = v => (v < 0.001 ? v.toFixed(4).replace('.', ',') : v.toFixed(3).replace('.', ','));
+  const cnpk = (n, k) => {
+    let c = 1;
+    for (let i = 0; i < k; i++) c = c * (n - i) / (i + 1);
+    return c;
+  };
+  const binom = (n, k, p) => cnpk(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k);
+
+  function maj() {
+    const n = parseInt(el('bn-nr').value, 10);
+    const p = parseFloat(el('bn-pr').value);
+    el('bn-nv').textContent = n;
+    el('bn-pv').textContent = p.toFixed(2).replace('.', ',');
+
+    const probs = [];
+    for (let k = 0; k <= n; k++) probs.push(binom(n, k, p));
+    const pmax = Math.max.apply(null, probs) || 1e-6;
+
+    const px = k => L + (n === 1 ? W / 2 : (k / n) * W);
+    const py = v => T + H - (v / pmax) * H;
+
+    // axes
+    el('bn-axes').innerHTML =
+      '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + (L + W + 12) + '" y2="' + (T + H) + '" stroke="#33475b" stroke-width="1.6"/>' +
+      '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + L + '" y2="' + (T - 8) + '" stroke="#33475b" stroke-width="1.6"/>' +
+      '<text x="' + (L + W + 14) + '" y="' + (T + H + 18) + '" font-size="13" font-style="italic" fill="#33475b">k</text>' +
+      '<text x="' + (L - 10) + '" y="' + (T + 10) + '" font-size="12" fill="#33475b" text-anchor="end">P(X=k)</text>';
+
+    // bâtons
+    let bars = '', labels = '';
+    const largeur = Math.max(4, Math.min(28, W / (n + 1) - 4));
+    for (let k = 0; k <= n; k++) {
+      const x = px(k) - largeur / 2;
+      const h = (probs[k] / pmax) * H;
+      bars += '<rect x="' + x + '" y="' + (T + H - h) + '" width="' + largeur + '" height="' + Math.max(0.8, h) +
+        '" fill="' + (Math.abs(probs[k] - pmax) < 1e-12 ? '#c0392b' : 'rgba(15,111,156,0.55)') + '" rx="2"/>';
+      if (n <= 12 || k % 2 === 0) {
+        labels += '<text x="' + px(k) + '" y="' + (T + H + 16) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + k + '</text>';
+      }
+    }
+    el('bn-bars').innerHTML = bars;
+
+    // espérance
+    const ex = n * p, ecart = Math.sqrt(n * p * (1 - p));
+    const xm = px(ex);
+    el('bn-moyenne').setAttribute('x1', xm); el('bn-moyenne').setAttribute('y1', T);
+    el('bn-moyenne').setAttribute('x2', xm); el('bn-moyenne').setAttribute('y2', T + H);
+    const mt = el('bn-moyenne-txt');
+    mt.setAttribute('x', xm); mt.setAttribute('y', T - 6);
+    mt.textContent = 'E(X) = ' + ex.toFixed(2).replace('.', ',');
+    el('bn-labels').innerHTML = labels;
+
+    // probabilité maximale
+    let kmax = 0;
+    for (let k = 1; k <= n; k++) if (probs[k] > probs[kmax]) kmax = k;
+    el('bn-esperance').textContent = 'E(X) = ' + ex.toFixed(2).replace('.', ',');
+    el('bn-ecart').textContent = 'σ(X) ≈ ' + ecart.toFixed(2).replace('.', ',');
+    el('bn-max').textContent = 'P(X = ' + kmax + ') ≈ ' + dec(probs[kmax]);
+
+    let commentaire;
+    if (p === 0) commentaire = 'p = 0 : aucun succès possible, X = 0 avec une probabilité 1.';
+    else if (p === 1) commentaire = 'p = 1 : tous les essais réussissent, X = n avec une probabilité 1.';
+    else if (Math.abs(p - 0.5) < 1e-9) commentaire = 'p = 0,5 : la loi est symétrique, le maximum est au centre.';
+    else if (p < 0.5) commentaire = 'p < 0,5 : la distribution est concentrée vers la gauche (peu de succès en moyenne).';
+    else commentaire = 'p > 0,5 : la distribution est concentrée vers la droite (beaucoup de succès en moyenne).';
+    el('bn-note').textContent = commentaire + ' L’espérance E(X) = np = ' + ex.toFixed(2).replace('.', ',') +
+      ' est le « centre » de la distribution ; l’écart type mesure son étalement.';
+  }
+
+  el('bn-nr').addEventListener('input', maj);
+  el('bn-pr').addEventListener('input', maj);
+  el('bn-exemple').addEventListener('click', () => {
+    el('bn-nr').value = 10;
+    el('bn-pr').value = 0.12;
+    maj();
+  });
+  maj();
+})();
+</script>
 <h2 id="s4"><span class="num-section">IV.</span> Limites et comparaison</h2>
-<h3><span class="num-section">IV.1</span> Théorèmes de comparaison</h3>
+<h3 id="s4-1"><span class="num-section">IV.1</span> Théorèmes de comparaison</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Théorème de compraison 1</span><div class="boite-corps"><p>Soit deux suites $(u_{n})$ et $(v_{n})$.</p>
 <p>Si, à partir d'un certain rang, on a</p>
 <div class="maths">\[
@@ -273,12 +415,12 @@ u_{n}\geqslant v_{n}\\
 \end{cases}
 \]</div>
 <p>alors $\limn v_{n}=-\infty$.</p></div></section>
-<h3><span class="num-section">IV.2</span> Méthode : déterminer une limite par comparaison</h3>
+<h3 id="s4-2"><span class="num-section">IV.2</span> Méthode : déterminer une limite par comparaison</h3>
 <p>Déterminer la limite suivante : $\limn n^{2}+(-1)^{n}$.</p>
 <p><strong>Correction</strong></p>
 <p>On a : $(-1)^{n}\geqslant -1$, donc $n^{2}+(-1)^{n}\geqslant n^{2}-1$.</p>
 <p>Or $\limn n^{2}-1=+\infty$, donc par comparaison, $\limn n^{2}+(-1)^{n}=+\infty$.</p>
-<h3><span class="num-section">IV.3</span> Théorème d'encadrement</h3>
+<h3 id="s4-3"><span class="num-section">IV.3</span> Théorème d'encadrement</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Théorème des gendarmes</span><div class="boite-corps"><p>Soit trois suites $(u_{n})$, $(v_{n})$ et $(w_{n})$.</p>
 <p>Si, à partir d'un certain rang, on a</p>
 <div class="maths">\[
@@ -292,7 +434,7 @@ u_{n}\leqslant v_{n}\leqslant w_{n}\\
 <figure class="figure-cours"><img src="img/terminale-complementaire-ch01-fig04.png" alt="figure 4 du cours"></figure>
 <p>Par abus de langage, on pourrait dire que les suites $(u_{n})$ et $(w_{n})$ (les gendarmes) se resserrent autour de la suite $(v_{n})$ à partir d'un certain rang pour la faire converger vers la même limite.</p>
 <p>Ce théorème est également appelé le <strong>théorème du sandwich</strong>.</p>
-<h3><span class="num-section">IV.4</span> Méthode : déterminer une limite par encadrement</h3>
+<h3 id="s4-4"><span class="num-section">IV.4</span> Méthode : déterminer une limite par encadrement</h3>
 <p>Déterminer la limite suivante : $\limn 1+\dfrac{\sin n}{n}$.</p>
 <p><strong>Correction</strong></p>
 <p>On a : $-1\leqslant\sin n\leqslant 1$, donc :</p>
@@ -313,7 +455,7 @@ u_{n}\leqslant v_{n}\leqslant w_{n}\\
 \]</div>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Comparaison ou encadrement ?</span><div class="boite-corps"><p>On utilise le théorème de comparaison pour démontrer une limite infinie, et le théorème d'encadrement pour une limite finie.</p></div></section>
 <h2 id="s5"><span class="num-section">V.</span> Limite des suites géométriques</h2>
-<h3><span class="num-section">V.1</span> Approche intuitive</h3>
+<h3 id="s5-1"><span class="num-section">V.1</span> Approche intuitive</h3>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$a_{n}=1{,}5^{n}$</span><div class="boite-corps"><p>La suite $(a_{n})$ est une suite géométrique de raison $q=1{,}5$.</p>
 <p>La suite $(a_{n})$ est strictement positive (produit de facteurs positifs).</p>
 <p>La suite $(a_{n})$ est strictement croissante : $a_{n+1}=1{,}5a_{n}$, donc $a_{n+1}-a_{n}=0{,}5a_{n}&gt;0$.</p>
@@ -324,7 +466,7 @@ u_{n}\leqslant v_{n}\leqslant w_{n}\\
 <p>La suite $(b_{n})$ est strictement décroissante : $b_{n+1}=0{,}5b_{n}$, donc $b_{n+1}-b_{n}=-0{,}5b_{n}&lt;0$.</p>
 <p>Et la suite $(b_{n})$ est décroissante, et à chaque itération est diminuée de $50\,\%$.</p>
 <p>Intuitivement, la suite $(b_{n})$ semble converger vers $0$.</p></div></section>
-<h3><span class="num-section">V.2</span> Limite de $q^{n}$</h3>
+<h3 id="s5-2"><span class="num-section">V.2</span> Limite de $q^{n}$</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Limite de $q^{n}$ (admise)</span><div class="boite-corps"><p>Soit $q$ un nombre réel strictement positif.</p>
 <ul><li>si $q&gt;1$, alors $\limn q^{n}=+\infty$ ;</li><li>si $0&lt;q&lt;1$, alors $\limn q^{n}=0$ ;</li><li>si $q=1$, alors $\limn q^{n}=1$.</li></ul></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Deux exemples</span><div class="boite-corps"><div class="maths">\[
@@ -332,7 +474,7 @@ u_{n}\leqslant v_{n}\leqslant w_{n}\\
 \qquad\qquad
 \limn 0{,}3^{n}=0 \text{ car } 0&lt;0{,}3&lt;1 .
 \]</div></div></section>
-<h3><span class="num-section">V.3</span> Limite de la somme des termes d'une suite géométrique</h3>
+<h3 id="s5-3"><span class="num-section">V.3</span> Limite de la somme des termes d'une suite géométrique</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Limite de la somme</span><div class="boite-corps"><p>Soit $(u_{n})$ une suite géométrique de raison $q$, avec $0&lt;q&lt;1$ :</p>
 <div class="maths">\[
 \limn u_{0}+u_{1}+\dots+u_{n}=\frac{u_{0}}{1-q} .
@@ -346,10 +488,190 @@ S_{n}=u_{0}\frac{1-q^{n+1}}{1-q}=\frac{u_{0}}{1-q}\left(1-q^{n+1}\right) .
 \limn S_{n}=\frac{u_{0}}{1-q} .
 \]</div></div></section>
 <h2 id="s6"><span class="num-section">VI.</span> Suites arithmético-géométriques</h2>
-<h3><span class="num-section">VI.1</span> Définition</h3>
+<h3 id="s6-1"><span class="num-section">VI.1</span> Définition</h3><section class="applet" id="applet-tvi">
+  <h3>Animation — le théorème des valeurs intermédiaires</h3>
+  <p class="applet-consigne">
+    On étudie $f(x)=(x+1)(x-1)(x-3)$, continue sur $\mathbb{R}$. Sur un intervalle donné, pour toute valeur $k$
+    comprise entre les valeurs de $f$ aux bornes, l'équation $f(x)=k$ a <strong>au moins une</strong> solution.
+    Faites varier $k$ et changez d'intervalle : le TVI garantit l'existence, pas le nombre de solutions.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="tv-svg" viewBox="0 0 560 380" role="img" aria-label="Théorème des valeurs intermédiaires">
+      <defs><clipPath id="tv-clip"><rect x="58" y="18" width="466" height="292"/></clipPath></defs>
+      <g id="tv-grid"></g>
+      <g clip-path="url(#tv-clip)">
+        <rect id="tv-domaine" x="0" y="18" width="0" height="292" fill="#f3f8fc"/>
+        <line id="tv-k" x1="58" y1="0" x2="524" y2="0" stroke="#1f8a4c" stroke-width="2" stroke-dasharray="8 5"/>
+        <polyline id="tv-courbe" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
+        <g id="tv-solutions"></g>
+      </g>
+      <g id="tv-axes"></g>
+      <g id="tv-labels"></g>
+      <text id="tv-lab-k" font-size="15" font-style="italic" font-weight="700" fill="#14663a" text-anchor="end">k</text>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="applet-choix">
+        <span>Intervalle :</span>
+        <button id="tv-mono" type="button" class="applet-btn petit actif">[0 ; 2]</button>
+        <button id="tv-nonmono" type="button" class="applet-btn petit">[−1,5 ; 3,5]</button>
+      </div>
+      <label>Valeur de k : <output id="tv-k-val">2,00</output>
+        <input id="tv-k-range" type="range" min="-4" max="4" step="0.02" value="2">
+      </label>
+      <button id="tv-play" type="button" class="applet-btn">Faire varier k</button>
+      <dl class="applet-lecture">
+        <dt>Nombre de solutions de f(x) = k</dt>
+        <dd id="tv-nb">1</dd>
+        <dt>Solution(s) approchée(s)</dt>
+        <dd id="tv-sol">2,00</dd>
+      </dl>
+      <p class="applet-note" id="tv-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#tv-svg{flex:0 0 470px;max-width:470px;width:470px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:215px;font-size:.9rem}
+.applet-choix{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:.7rem;color:#1b2733}
+.applet-btn.petit{font-size:.78rem;padding:.3rem .5rem;margin:0}
+.applet-btn.petit.actif{background:#0b5678;box-shadow:0 0 0 2px #9fc3d8 inset}
+@media (max-width:840px){
+  .applet-corps{flex-wrap:wrap}
+  #tv-svg{flex:1 1 auto;width:100%;max-width:100%}
+}
+</style>
+
+<script>
+(function () {
+  const L = 58, T = 18, W = 466, H = 292;
+  const X0 = -1.9, X1 = 3.9, Y0 = -4.4, Y1 = 4.4;   // fenêtre fixe couvrant les deux intervalles
+  const el = id => document.getElementById(id);
+  const dec = v => v.toFixed(2).replace('.', ',');
+
+  const f = x => (x + 1) * (x - 1) * (x - 3);
+  const px = x => L + (x - X0) / (X1 - X0) * W;
+  const py = y => T + H - (y - Y0) / (Y1 - Y0) * H;
+
+  let mono = true;                       // intervalle [0 ; 2] ou [-1,5 ; 3,5]
+  const borneA = () => (mono ? 0 : -1.5);
+  const borneB = () => (mono ? 2 : 3.5);
+
+  const range = el('tv-k-range');
+  const outK = el('tv-k-val'), outNb = el('tv-nb'), outSol = el('tv-sol'), note = el('tv-note');
+  const ligneK = el('tv-k'), courbe = el('tv-courbe'), gSol = el('tv-solutions'), labK = el('tv-lab-k'), dom = el('tv-domaine');
+
+  let g = '';
+  for (let x = -1.5; x <= 3.5; x += 0.5) g += '<line x1="' + px(x) + '" y1="' + T + '" x2="' + px(x) + '" y2="' + (T + H) + '" stroke="#f2f6fa"/>';
+  for (let y = -4; y <= 4; y += 1) g += '<line x1="' + L + '" y1="' + py(y) + '" x2="' + (L + W) + '" y2="' + py(y) + '" stroke="#f2f6fa"/>';
+  el('tv-grid').innerHTML = g;
+
+  el('tv-axes').innerHTML =
+    '<line x1="' + L + '" y1="' + py(0) + '" x2="' + (L + W) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<line x1="' + px(0) + '" y1="' + (T + H) + '" x2="' + px(0) + '" y2="' + (T - 6) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<text x="' + (L + W) + '" y="' + (py(0) - 10) + '" font-size="13" font-style="italic" fill="#33475b" text-anchor="end">x</text>' +
+    '<text x="' + (px(0) + 8) + '" y="' + (T - 2) + '" font-size="12" font-style="italic" fill="#33475b">y</text>';
+  let lab = '';
+  for (let x = -1; x <= 3; x++) lab += '<text x="' + px(x) + '" y="' + (py(0) + 17) + '" font-size="11" fill="#414f5c" text-anchor="middle">' + x + '</text>';
+  for (let y = -4; y <= 4; y += 2) lab += '<text x="' + (px(0) - 7) + '" y="' + (py(y) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + y + '</text>';
+  el('tv-labels').innerHTML = lab;
+
+  function trace() {
+    const pts = [];
+    for (let i = 0; i <= 300; i++) {
+      const x = X0 + (X1 - X0) * i / 300;
+      pts.push(px(x).toFixed(1) + ',' + Math.max(T - 10, Math.min(T + H + 10, py(f(x)))).toFixed(1));
+    }
+    courbe.setAttribute('points', pts.join(' '));
+  }
+
+  function solutions(k, a, b) {
+    const res = [], pas = 0.0002;
+    let prevX = a, prevD = f(a) - k;
+    for (let x = a + pas; x <= b + 1e-12; x += pas) {
+      const d = f(x) - k;
+      if (prevD === 0) { res.push(prevX); }
+      if (prevD * d < 0) {
+        // dichotomie de raffinement sur [prevX, x]
+        let lo = prevX, hi = x, dlo = prevD;
+        for (let i = 0; i < 60; i++) {
+          const mid = (lo + hi) / 2, dm = f(mid) - k;
+          if (dlo * dm < 0) { hi = mid; } else { lo = mid; dlo = dm; }
+        }
+        res.push((lo + hi) / 2);
+      }
+      prevX = x; prevD = d;
+    }
+    // fusion des doublons éventuels
+    const uniq = [];
+    res.forEach(r => { if (!uniq.some(u => Math.abs(u - r) < 1e-6)) uniq.push(r); });
+    return uniq.sort((p, q) => p - q);
+  }
+
+  function maj() {
+    const k = parseFloat(range.value);
+    const a = borneA(), b = borneB();
+    trace();
+
+    dom.setAttribute('x', px(a));
+    dom.setAttribute('width', Math.max(1, px(b) - px(a)));
+    ligneK.setAttribute('y1', py(k)); ligneK.setAttribute('y2', py(k));
+    labK.setAttribute('x', L - 8); labK.setAttribute('y', py(k) + 5);
+
+    const sols = solutions(k, a, b);
+    let html = '';
+    const noms = ['α₁', 'α₂', 'α₃', 'α₄'];
+    sols.forEach((x0, i) => {
+      html += '<line x1="' + px(x0) + '" y1="' + py(k) + '" x2="' + px(x0) + '" y2="' + py(0) + '" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="4 4"/>';
+      html += '<circle cx="' + px(x0) + '" cy="' + py(k) + '" r="6" fill="#c0392b"/>';
+      const dessus = f(x0) > 0;
+      html += '<text x="' + (px(x0) + 9) + '" y="' + (py(k) + (dessus ? -10 : 20)) + '" font-size="12" font-weight="700" fill="#a92e22">' +
+        (noms[i] || 'α' + (i + 1)) + '</text>';
+    });
+    gSol.innerHTML = html;
+
+    outK.textContent = dec(k);
+    outNb.textContent = sols.length;
+    outSol.textContent = sols.length ? sols.map(x0 => dec(x0)).join(' ; ') : 'aucune';
+    note.textContent = sols.length === 0
+      ? 'Aucune solution : k est hors des valeurs prises par f sur cet intervalle.'
+      : (sols.length === 1
+        ? 'Une seule solution : le TVI donne l’existence, et f est strictement monotone sur cet intervalle, d’où l’unicité.'
+        : sols.length + ' solutions : le TVI garantit seulement l’existence — f n’est pas monotone sur tout l’intervalle.');
+  }
+
+  el('tv-mono').addEventListener('click', () => {
+    mono = true; el('tv-mono').classList.add('actif'); el('tv-nonmono').classList.remove('actif'); maj();
+  });
+  el('tv-nonmono').addEventListener('click', () => {
+    mono = false; el('tv-nonmono').classList.add('actif'); el('tv-mono').classList.remove('actif'); maj();
+  });
+  range.addEventListener('input', maj);
+
+  const btn = el('tv-play');
+  let anim = null;
+  btn.addEventListener('click', () => {
+    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Faire varier k'; return; }
+    btn.textContent = 'Arrêter';
+    let k = -4, sens = 1; range.value = k; maj();
+    anim = setInterval(() => {
+      k += sens * 0.05;
+      if (k >= 4) { k = 4; sens = -1; }
+      if (k <= -4) { k = -4; sens = 1; }
+      range.value = k; maj();
+    }, 70);
+  });
+
+  maj();
+})();
+</script>
+
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Suite arithmético-géométrique</span><div class="boite-corps"><p>Une suite <strong>arithmético-géométrique</strong> est une suite $(u_{n})$ définie par la donnée du premier terme $u_{0}$ et de la relation de récurrence :</p>
 <div class="maths">\[
-\forall n\in\N,\quad u_{n+1}=a\times u_{n}+b,
+\forall n\inℕ,\quad u_{n+1}=a\times u_{n}+b,
 \]</div>
 <p>où $a$ et $b$ désignent deux nombres réels.</p></div></section>
 <p><strong>Cas particuliers :</strong></p>
@@ -360,5 +682,25 @@ S_{n}=u_{0}\frac{1-q^{n+1}}{1-q}=\frac{u_{0}}{1-q}\left(1-q^{n+1}\right) .
   <p style="margin-top:2.5rem"><a href="../index.html#terminale-complementaire">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapitre 13 : Variables aléatoires réelles — Première spécialité</title>
+<title>Chapitre 13 : Variables aléatoires réelles</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
@@ -20,6 +20,9 @@
   border-bottom:2px solid var(--couleur,#2b6cb0)}
 .cours h2 .num-section{color:var(--couleur,#2b6cb0)}
 .cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
 .cours p{margin:.65rem 0;text-align:justify}
 .cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
 .cours li{margin:.28rem 0}
@@ -70,12 +73,12 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#premiere-spe">← Retour au site</a></p>
   <h1>Chapitre 13 : Variables aléatoires réelles</h1>
-  <p class="sous-titre">Première spécialité · Chapitre 13 — Variables aléatoires · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Première spécialité · Variables aléatoires · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Variables aléatoires</span><a class="onglet" href="../pdf/premiere-spe/13-variables-aleatoires.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/premiere-spe/td01-variable-aleatoire.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../quiz/premiere-spe-13.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Notion de variable aléatoire réelle</a></li><li><a href="#s2">II Espérance d'une variable aléatoire réelle</a></li><li><a href="#s3">III Variance et écart-type</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Notion de variable aléatoire réelle</h2>
-<h3><span class="num-section">I.1</span> Variable aléatoire</h3>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Variable aléatoire</span><div class="boite-corps"><p>Soit $\Omega$ l'ensemble des issues d'une expérience aléatoire ($\Omega$ est l'univers). Une <strong>variable aléatoire</strong> sur $\Omega$ est une fonction définie sur $\Omega$ à valeurs dans $\R$.</p></div></section>
+<h3 id="s1-1"><span class="num-section">I.1</span> Variable aléatoire</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Variable aléatoire</span><div class="boite-corps"><p>Soit $\Omega$ l'ensemble des issues d'une expérience aléatoire ($\Omega$ est l'univers). Une <strong>variable aléatoire</strong> sur $\Omega$ est une fonction définie sur $\Omega$ à valeurs dans $ℝ$.</p></div></section>
 <p>Soient $X$ une variable aléatoire définie sur $\Omega$ et $x$ un réel.</p>
 <p><strong>1.</strong> L'événement « $X$ prend la valeur $x$ » est l'ensemble des issues de $\Omega$ auxquelles on associe le réel $x$.</p>
 <p><strong>2.</strong> L'événement « $X$ prend des valeurs supérieures ou égales à $x$ » est l'ensemble des issues de $\Omega$ auxquelles on associe un réel supérieur ou égal à $x$.</p>
@@ -87,7 +90,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <section class="boite boite-meth"><span class="boite-titre">Méthode</span><div class="boite-corps"><ul><li>il faut commencer par déterminer l'univers en fonction de l'expérience aléatoire ;</li><li>la variable aléatoire associe une valeur à chaque issue de l'univers.</li></ul></div></section>
 <p><strong>1.</strong> L'univers de cette expérience aléatoire est l'ensemble $\Omega_{1}$ des personnes du restaurant. Chaque personne interrogée répond $10$, $12$ ou $18$. On peut donc définir la variable $X_{1}$ sur $\Omega_{1}$, qui associe à chaque personne une valeur parmi $10$, $12$ ou $18$.</p>
 <p><strong>2.</strong> L'univers de cette expérience aléatoire est l'ensemble $\Omega_{2}=\{10\,;12\,;18\}$. Pour chaque valeur, on compte le nombre de personnes ayant choisi ce menu. La variable aléatoire $X_{2}$ est définie sur $\Omega_{2}$ et associe à chaque prix le nombre de personnes correspondant.</p>
-<h3><span class="num-section">I.2</span> Loi de probabilité d'une variable aléatoire réelle</h3>
+<h3 id="s1-2"><span class="num-section">I.2</span> Loi de probabilité d'une variable aléatoire réelle</h3>
 <p>La <strong>probabilité de l'événement</strong> $\{X=x_{i}\}$ est la somme des probabilités des issues de $X$ auxquelles on associe le réel $x_{i}$.</p>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Loi de probabilité</span><div class="boite-corps"><p>Soit $X$ une variable aléatoire définie sur $\Omega$. Définir la <strong>loi de probabilité</strong> de la variable aléatoire $X$, c'est associer à chaque valeur $x_{i}$ prise par $X$ la probabilité de l'événement $\{X=x_{i}\}$.</p>
 <p>On présente souvent la loi de probabilité de $X$ sous la forme d'un tableau.</p></div></section>
@@ -115,7 +118,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 &=a\,\Esp(X)+b .
 \end{aligned}\]</div></div></section>
 <p><strong>Rappel :</strong> on a utilisé la propriété $p_{1}+p_{2}+\dots+p_{r}=1$.</p>
-<h3><span class="num-section">II.1</span> Méthode</h3>
+<h3 id="s2-1"><span class="num-section">II.1</span> Méthode</h3>
 <p><strong>1.</strong> On applique la formule du cours en remplaçant les $x_{i}$ par les valeurs prises par la variable aléatoire $X$ et les $p_{i}$ par les probabilités correspondantes.</p>
 <p><strong>2.</strong> On interprète le résultat à l'aide d'une <strong>moyenne</strong>, en se rappelant que cela est valable uniquement pour un <strong>très grand nombre</strong> d'expériences identiques réalisées.</p>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Calculer et interpréter $\Esp(X)$</span><div class="boite-corps"><p>Soit $X$ une variable aléatoire dont on donne la loi de probabilité dans le tableau suivant. Calculer et interpréter $\Esp(X)$.</p>
@@ -156,7 +159,7 @@ V(X)&=\Esp\left(x^{2}\right)-2\,\Esp(x)\sum_{i=1}^{n}p_{i}x_{i}
 V(aX+b)=a^{2}\,V(X) .
 \]</div></div></section>
 <p>\end{boxprop}</p>
-<h3><span class="num-section">III.1</span> Méthode</h3>
+<h3 id="s3-1"><span class="num-section">III.1</span> Méthode</h3>
 <p><strong>1.</strong> On applique la formule du cours en remplaçant les $x_{i}$ par les valeurs prises par la variable aléatoire $X$ et les $p_{i}$ par les probabilités correspondantes.</p>
 <p><strong>2.</strong> L'écart-type s'obtient simplement en calculant la racine carrée de la variance.</p>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Variance et écart-type</span><div class="boite-corps"><p>Soit $X$ une variable aléatoire dont on donne la loi de probabilité dans le tableau suivant. Calculer la variance et l'écart-type de la variable aléatoire $X$.</p>
@@ -185,5 +188,25 @@ V(X)=\Esp\left(X^{2}\right)-\left[\Esp(X)\right]^{2}=6{,}1-1{,}3^{2}=6{,}1-1{,}6
   <p style="margin-top:2.5rem"><a href="../index.html#premiere-spe">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>

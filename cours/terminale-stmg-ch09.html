@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapitre IX : Statistique à deux variables — Terminale STMG</title>
+<title>Chapitre IX : Statistique à deux variables</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
-    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}"} },
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
     options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
   };
 </script>
@@ -20,6 +20,9 @@
   border-bottom:2px solid var(--couleur,#2b6cb0)}
 .cours h2 .num-section{color:var(--couleur,#2b6cb0)}
 .cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
 .cours p{margin:.65rem 0;text-align:justify}
 .cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
 .cours li{margin:.28rem 0}
@@ -45,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:57%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -54,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:57%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -70,7 +73,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#terminale-stmg">← Retour au site</a></p>
   <h1>Chapitre IX : Statistique à deux variables</h1>
-  <p class="sous-titre">Terminale STMG · Chapitre 9 — Statistique à deux variables · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Terminale STMG · Statistique à deux variables · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Statistique à deux variables</span><a class="onglet" href="../pdf/terminale-stmg/x-statistique-a-deux-variables.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-stmg/td01-statistiques-a-deux-variables.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-stmg/td02-statistiques-a-deux-variables.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../quiz/terminale-stmg-9.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Tableau d'effectifs – Nuage de points</a></li><li><a href="#s2">II Ajustement affine</a></li><li><a href="#s3">III Ajustement par changement de variable</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Tableau d'effectifs – Nuage de points</h2>
@@ -93,7 +96,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <figure class="figure-cours"><img src="img/terminale-stmg-ch09-fig02.png" alt="figure 2 du cours"></figure>
 <h2 id="s2"><span class="num-section">II.</span> Ajustement affine</h2>
 <p>Dans certaines situations, le nuage de points semble donner un ensemble de points presque alignés. On va alors dans ces cas faire un ajustement affine, c'est-à-dire trouver une droite d'équation $y=ax+b$ qui permet de représenter cette série.</p>
-<h3><span class="num-section">II.1</span> Interpolation, extrapolation</h3>
+<h3 id="s2-1"><span class="num-section">II.1</span> Interpolation, extrapolation</h3>
 <p>L'objectif est, à partir des valeurs d'une série statistique à deux variables, d'obtenir des approximations pour des valeurs inconnues de cette série.</p>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Budget pour un chiffre d'affaires de $80$ Mio</span><div class="boite-corps"><p>Quelle serait le budget publicitaire pour un chiffre d'affaires de $80$ Mio ?</p>
 <p>Ici, on est dans le domaine d'étude de la série : le chiffre d'affaires a été étudié entre $40$ Mio et $95$ Mio. L'estimation que l'on donnera sera une <strong>interpolation</strong>.</p></div></section>
@@ -102,15 +105,15 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Interpolation et extrapolation</span><div class="boite-corps"><p>L'<strong>interpolation</strong> et l'<strong>extrapolation</strong> sont des méthodes qui consistent à estimer une valeur inconnue dans une série statistique.</p>
 <ul><li>Pour une interpolation, le calcul est réalisé dans le domaine d'étude fourni par les valeurs de la série.</li><li>Pour une extrapolation, le calcul est réalisé en dehors du domaine d'étude.</li></ul></div></section>
 <p><strong>Remarque.</strong>  La méthode d'extrapolation est parfois contestable, car en dehors du domaine d'étude fourni par les valeurs de la série, rien ne nous assure que le modèle mathématique mis en œuvre soit encore valable.</p>
-<h3><span class="num-section">II.2</span> Droite d'ajustement</h3>
+<h3 id="s2-2"><span class="num-section">II.2</span> Droite d'ajustement</h3>
 <p>Pour obtenir de telles estimations, il faudra déterminer une droite passant « le plus près possible » des points du nuage.</p>
 <p>L'interpolation ou l'extrapolation consiste à effectuer l'estimation par lecture graphique sur la droite ou par calcul à l'aide de l'équation de la droite.</p>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Droite d'ajustement</span><div class="boite-corps"><p>Lorsque les points d'un nuage sont sensiblement alignés, on peut construire une droite, appelée <strong>droite d'ajustement</strong> (ou <strong>droite de régression</strong>), passant « au plus près » de ces points.</p></div></section>
 <figure class="figure-cours"><img src="img/terminale-stmg-ch09-fig03.png" alt="figure 3 du cours"></figure>
-<h3><span class="num-section">II.3</span> Méthode à main levée</h3>
+<h3 id="s2-3"><span class="num-section">II.3</span> Méthode à main levée</h3>
 <p>Sans technique particulière, on trace « au jugé » une droite passant « au plus près » des points du nuage, puis on détermine l'équation de cette droite $y=ax+b$.</p>
 <p>On peut alors utiliser cette droite pour faire des estimations de valeur théorique de $y$ pour $x=9$, par exemple.</p>
-<h3><span class="num-section">II.4</span> Méthode des points moyens (ajustement de Mayer)</h3>
+<h3 id="s2-4"><span class="num-section">II.4</span> Méthode des points moyens (ajustement de Mayer)</h3>
 <p>Cet ajustement consiste à déterminer la droite passant par deux points moyens du nuage de points.</p>
 <section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Droite de Mayer</span><div class="boite-corps"><p>Déterminer la droite d'ajustement par la méthode des points moyens. On reprend les données du paragraphe I.</p>
 <ol><li><p>Soit $G_{1}$ le point moyen associé aux trois premiers points du nuage et $G_{2}$ le point moyen associé aux trois derniers points du nuage.</p>
@@ -137,7 +140,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <p><strong>b)</strong>  Le budget publicitaire qu'il faudrait prévoir pour obtenir un chiffre d'affaire de $100\,000$&nbsp;\euro{} est de $20\,000$&nbsp;\euro.</p>
 <figure class="figure-cours"><img src="img/terminale-stmg-ch09-fig05.png" alt="figure 5 du cours"></figure>
 <p><strong>c)</strong>  Les lectures graphiques sont réalisées ici en dehors du domaine d'étude : on parle donc d'<strong>extrapolation</strong>.</p>
-<h3><span class="num-section">II.5</span> Méthode des moindres carrés</h3>
+<h3 id="s2-5"><span class="num-section">II.5</span> Méthode des moindres carrés</h3>
 <p>Cette méthode porte le nom de « moindres carrés » car elle consiste à rechercher la position de la droite d'ajustement telle que la somme des carrés des longueurs donnant les distances respectives entre la droite et les points soit minimale.</p>
 <p>Le principe consiste donc à déterminer les coefficients $a$ et $b$ d'une droite d'équation $y=ax+b$ de sorte qu'elle passe le « plus près possible » des points du nuage.</p>
 <p>Pour chaque abscisse $x_{i}$, on calcule la distance $M_{i}P_{i}$ entre le point du nuage et le point de la droite, soit :</p>
@@ -151,7 +154,7 @@ M_{1}P_{1}^{2}+\dots+M_{n}P_{n}^{2}
 =\bigl(y_{1}-(ax_{1}+b)\bigr)^{2}+\dots+\bigl(y_{n}-(ax_{n}+b)\bigr)^{2}
 \]</div>
 <p>est minimale.</p>
-<figure class="figure-cours"><img src="img/terminale-stmg-ch09-fig06.png" alt="figure 6 du cours" style="max-width:30%"></figure>
+<figure class="figure-cours"><img src="img/terminale-stmg-ch09-fig06.png" alt="figure 6 du cours"></figure>
 <section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Droite des moindres carrés</span><div class="boite-corps"><p>Déterminer la droite d'ajustement par la méthode des moindres carrés.</p>
 <p>On considère la série statistique à deux variables données dans le tableau suivant :</p>
 <table class="tableau"><tr><td>$x_{i}$</td><td>$5$</td><td>$10$</td><td>$15$</td><td>$20$</td><td>$25$</td><td>$30$</td><td>$35$</td><td>$40$</td></tr><tr><td>$y_{i}$</td><td>$13$</td><td>$23$</td><td>$34$</td><td>$44$</td><td>$50$</td><td>$65$</td><td>$75$</td><td>$90$</td></tr></table>
@@ -219,5 +222,25 @@ y=17{,}4864\times 10^{0{,}0214\times 55}\approx 263 .
   <p style="margin-top:2.5rem"><a href="../index.html#terminale-stmg">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>
