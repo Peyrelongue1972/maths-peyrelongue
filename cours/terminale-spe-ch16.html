@@ -48,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -57,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -73,7 +73,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#terminale-spe">← Retour au site</a></p>
   <h1>Chapitre 16 : Concentration et loi des grands nombres</h1>
-  <p class="sous-titre">Terminale spécialité · Concentration et loi des grands nombres · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Terminale spécialité · Chapitre 16 - Concentration et loi des grands nombres · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Concentration et loi des grands nombres</span><a class="onglet" href="../pdf/terminale-spe/16-concentration-et-loi-des-grands-nombres.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-spe/td01-loi-grands-nombres.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../quiz/terminale-spe-16.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Concentration</a></li><li><a href="#s2">II Loi des grands nombres</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Concentration</h2>
@@ -83,6 +83,144 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 \forall\delta\in\left[0\,;+\infty\right[,\qquad
 \prob{\left|X-\mu\right|\geqslant\delta}\leqslant\frac{V}{\delta^{2}} .
 \]</div></div></section>
+<section class="applet" id="applet-tchebychev">
+  <h3>Animation — inégalité de Bienaymé-Tchebychev</h3>
+  <p class="applet-consigne">
+    Soit $X$ une variable aléatoire d'espérance $\mu$ et de variance $V$. Pour tout $\delta\geqslant0$,
+    $\prob{\left|X-\mu\right|\geqslant\delta}\leqslant\dfrac{V}{\delta^{2}}$ :
+    la probabilité de sortir de l'intervalle $\left[\mu-\delta\,;\mu+\delta\right]$ est <strong>majorée</strong>
+    par $\dfrac{V}{\delta^{2}}$. Choisissez une loi, l'écart $\delta$, et comparez la probabilité exacte
+    à la majoration.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="bt-svg" viewBox="0 0 520 360" role="img" aria-label="Loi binomiale et intervalle autour de l'espérance">
+      <g id="bt-axes"></g>
+      <rect id="bt-zone" x="0" y="20" width="0" height="270" fill="rgba(15,111,156,0.10)" stroke="#0f6f9c" stroke-width="1.4" stroke-dasharray="5 4"/>
+      <g id="bt-bars"></g>
+      <line id="bt-mu" x1="0" y1="20" x2="0" y2="290" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>
+      <g id="bt-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="ligne-var">
+        <span class="lib">n (nombre d'épreuves)</span>
+        <input id="bt-nr" type="range" min="1" max="20" step="1" value="10">
+        <output id="bt-nv">10</output>
+      </div>
+      <div class="ligne-var">
+        <span class="lib">p (probabilité)</span>
+        <input id="bt-pr" type="range" min="0.1" max="0.9" step="0.05" value="0.5">
+        <output id="bt-pv">0,50</output>
+      </div>
+      <div class="ligne-var">
+        <span class="lib">δ (écart)</span>
+        <input id="bt-dr" type="range" min="0.5" max="8" step="0.1" value="1.5">
+        <output id="bt-dv">1,5</output>
+      </div>
+      <dl class="applet-lecture">
+        <dt>Espérance et variance</dt>
+        <dd id="bt-param" style="color:#0b5678">μ = 5,00 · V = 2,50</dd>
+        <dt>Probabilité exacte $\prob{\left|X-\mu\right|\geqslant\delta}$</dt>
+        <dd id="bt-exact" style="color:#a92e22">P ≈ 0,754</dd>
+        <dt>Majoration $\dfrac{V}{\delta^{2}}$</dt>
+        <dd id="bt-borne" style="font-weight:800;color:#14663a">V/δ² ≈ 1,111</dd>
+      </dl>
+      <p class="applet-note" id="bt-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#bt-svg{flex:0 0 470px;max-width:470px;width:470px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:245px;font-size:.9rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.45rem}
+.ligne-var .lib{flex:0 0 46%;min-width:0;font-size:.8rem;color:#1b2733}
+.ligne-var input[type=range]{flex:0 0 40%;width:40%;min-width:0;margin:0}
+.ligne-var output{flex:0 0 40px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:860px){.applet-corps{flex-wrap:wrap}#bt-svg{flex:1 1 auto;width:100%;max-width:100%}}
+</style>
+
+<script>
+(function () {
+  const L = 52, T = 20, W = 440, H = 270;
+  const el = id => document.getElementById(id);
+  const dec = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(2).replace('.', ','));
+  const cnpk = (n, k) => { let c = 1; for (let i = 0; i < k; i++) c = c * (n - i) / (i + 1); return c; };
+  const binom = (n, k, p) => cnpk(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k);
+
+  function maj() {
+    const n = parseInt(el('bt-nr').value, 10);
+    const p = parseFloat(el('bt-pr').value);
+    const d = parseFloat(el('bt-dr').value);
+    el('bt-nv').textContent = n;
+    el('bt-pv').textContent = p.toFixed(2).replace('.', ',');
+    el('bt-dv').textContent = d.toFixed(1).replace('.', ',');
+
+    const mu = n * p, V = n * p * (1 - p);
+    const probs = [];
+    for (let k = 0; k <= n; k++) probs.push(binom(n, k, p));
+    const pmax = Math.max.apply(null, probs) || 1e-9;
+
+    const px = k => L + (n === 0 ? W / 2 : (k / n) * W);
+    const py = v => T + H - (v / pmax) * H;
+
+    el('bt-axes').innerHTML =
+      '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + (L + W + 12) + '" y2="' + (T + H) + '" stroke="#33475b" stroke-width="1.6"/>' +
+      '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + L + '" y2="' + (T - 8) + '" stroke="#33475b" stroke-width="1.6"/>' +
+      '<text x="' + (L + W + 14) + '" y="' + (T + H + 18) + '" font-size="12" font-style="italic" fill="#33475b">k</text>' +
+      '<text x="' + (L - 8) + '" y="' + (T + 10) + '" font-size="11" fill="#33475b" text-anchor="end">P(X=k)</text>';
+
+    // zone [mu - delta ; mu + delta]
+    const zone = el('bt-zone');
+    zone.setAttribute('x', px(Math.max(0, mu - d)));
+    zone.setAttribute('width', Math.max(1, px(Math.min(n, mu + d)) - px(Math.max(0, mu - d))));
+
+    // bâtons : hors intervalle en rouge
+    let bars = '', labels = '';
+    const largeur = Math.max(4, Math.min(26, W / (n + 1) - 3));
+    let exact = 0;
+    for (let k = 0; k <= n; k++) {
+      const dehors = Math.abs(k - mu) >= d;
+      if (dehors) exact += probs[k];
+      const h = (probs[k] / pmax) * H;
+      bars += '<rect x="' + (px(k) - largeur / 2) + '" y="' + (T + H - h) + '" width="' + largeur + '" height="' + Math.max(0.8, h) +
+        '" fill="' + (dehors ? 'rgba(192,57,43,0.75)' : 'rgba(15,111,156,0.55)') + '" rx="2"/>';
+      if (n <= 12 || k % 2 === 0) {
+        labels += '<text x="' + px(k) + '" y="' + (T + H + 15) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + k + '</text>';
+      }
+    }
+    el('bt-bars').innerHTML = bars;
+
+    const muLine = el('bt-mu');
+    muLine.setAttribute('x1', px(mu)); muLine.setAttribute('x2', px(mu));
+
+    el('bt-labels').innerHTML = labels +
+      '<text x="' + px(mu) + '" y="' + (T - 2) + '" font-size="12" font-weight="700" fill="#a92e22" text-anchor="middle">μ = ' + dec(mu) + '</text>';
+
+    const borne = V / (d * d);
+    el('bt-param').textContent = 'μ = ' + dec(mu) + ' · V = ' + dec(V);
+    el('bt-exact').textContent = 'P ≈ ' + dec(exact);
+    el('bt-borne').textContent = 'V/δ² ≈ ' + dec(borne);
+
+    if (borne >= 1) {
+      el('bt-note').textContent = 'Ici V/δ² = ' + dec(borne) + ' > 1 : la majoration est vraie mais sans intérêt ' +
+        '(une probabilité est toujours inférieure ou égale à 1). Augmentez δ pour obtenir une information utile.';
+    } else if (exact > borne) {
+      el('bt-note').textContent = 'Attention : la probabilité exacte (' + dec(exact) + ') dépasse la majoration (' +
+        dec(borne) + ') — cela ne peut pas arriver ; vérifiez les paramètres.';
+    } else {
+      el('bt-note').textContent = 'L’inégalité est bien vérifiée : ' + dec(exact) + ' ⩽ ' + dec(borne) + '. ' +
+        'La majoration est d’autant plus fine que δ est grand : les bâtons rouges (hors intervalle) sont alors peu nombreux.';
+    }
+  }
+
+  ['bt-nr', 'bt-pr', 'bt-dr'].forEach(id => el(id).addEventListener('input', maj));
+  maj();
+})();
+</script>
+
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span><div class="boite-corps"><p>La probabilité que $X$ se trouve en dehors de l'intervalle $\left[\mu-\delta\,;\mu+\delta\right]$ est inférieure à $\dfrac{V}{\delta^{2}}$.</p>
 <p>Cette inégalité conduit à la loi des grands nombres.</p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">La taille des femmes françaises</span><div class="boite-corps"><p>La taille moyenne d'une femme française est de $1{,}65$ m et la variance est évaluée à $0{,}0025$. Majorer la proportion des femmes françaises dont la taille est inférieure ou égale à $1{,}55$ ou supérieure ou égale à $1{,}75$.</p>
@@ -141,14 +279,15 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <p>L'inégalité de Bienaymé-Tchebychev donne une majoration de $0{,}25$ qui est loin d'être optimale comme le calcul sur la calculatrice le montre.</p></div></section>
 <h2 id="s2"><span class="num-section">II.</span> Loi des grands nombres</h2>
 <h3 id="s2-1"><span class="num-section">II.1</span> Inégalité de concentration</h3>
-<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Inégalité de concentration</span><div class="boite-corps"><p>Soit $\left(X_{1},X_{2},\dots,X_{n}\right)$ un échantillon de variables aléatoires d'espérance $\mu$ et de variance $V$, et $M_{n}$ la variable aléatoire moyenne de cet échantillon.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span><div class="boite-corps"><p>Soit $\left(X_{1},X_{2},\dots,X_{n}\right)$ un échantillon de variables aléatoires indépendantes d'espérance $\mu$ et de variance $V$, et $M_{n}$ la variable aléatoire moyenne de cet échantillon. Alors</p>
+<div class="maths">\[
+M_{n}=\frac{X_{1}+X_{2}+\dots+X_{n}}{n}\qquad
+E\left(M_{n}\right)=\mu \qquad\text{et}\qquad V\left(M_{n}\right)=\frac{V}{n}
+\]</div></div></section>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Inégalité de concentration</span><div class="boite-corps"><p>Soit $\left(X_{1},X_{2},\dots,X_{n}\right)$ un échantillon de variables aléatoires in dépendantes d'espérance $\mu$ et de variance $V$, et $M_{n}$ la variable aléatoire moyenne de cet échantillon.</p>
 <div class="maths">\[
 \forall\delta\in\left[0\,;+\infty\right[,\qquad
 \prob{\left|M_{n}-\mu\right|\geqslant\delta}\leqslant\frac{V}{n\delta^{2}} .
-\]</div></div></section>
-<section class="boite boite-prop"><span class="boite-titre">Propriété</span><div class="boite-corps"><p>On rappelle que</p>
-<div class="maths">\[
-M_{n}=\frac{X_{1}+X_{2}+\dots+X_{n}}{n}.
 \]</div></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>D'après les relations sur l'espérance et la variance de la variable aléatoire d'un échantillon, on a :</p>
 <div class="maths">\[
