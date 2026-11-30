@@ -48,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -57,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -73,8 +73,8 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#terminale-spe">← Retour au site</a></p>
   <h1>Chapitre 5 : Étude de fonction – Limite et continuité</h1>
-  <p class="sous-titre">Terminale spécialité · Limite et continuité · cours de Frederik de Peyrelongue</p>
-<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Limite et continuité</span><a class="onglet" href="../pdf/terminale-spe/5-limite-et-continuite.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-spe/methodes-limites-fonctions.pdf" target="_blank" rel="noopener">Méthodes</a><a class="onglet" href="../pdf/terminale-spe/fiche-ap-limites-fonctions.pdf" target="_blank" rel="noopener">Fiche AP</a><a class="onglet" href="../pdf/terminale-spe/td01-limites-de-fonctions.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-spe/td01-limites-de-fonctions-corrige.pdf" target="_blank" rel="noopener">TD n°1 — corrigé</a><a class="onglet" href="../pdf/terminale-spe/td02-continuite-et-tvi.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/terminale-spe/td03-entrainement-controle5.pdf" target="_blank" rel="noopener">TD n°3</a><a class="onglet" href="../pdf/terminale-spe/td03-entrainement-controle5-corrige.pdf" target="_blank" rel="noopener">Corrigé TD n°3</a><a class="onglet" href="../quiz/terminale-spe-5.html" target="_blank" rel="noopener">Quiz</a></nav>
+  <p class="sous-titre">Terminale spécialité · Chapitre 5 - Étude de fonction : limite et continuité · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Étude de fonction : limite et continuité</span><a class="onglet" href="../pdf/terminale-spe/5-limite-et-continuite.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-spe/methodes-limites-fonctions.pdf" target="_blank" rel="noopener">Méthodes</a><a class="onglet" href="../pdf/terminale-spe/fiche-ap-limites-fonctions.pdf" target="_blank" rel="noopener">Fiche AP</a><a class="onglet" href="../pdf/terminale-spe/td01-limites-de-fonctions.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-spe/td01-limites-de-fonctions-corrige.pdf" target="_blank" rel="noopener">TD n°1 — corrigé</a><a class="onglet" href="../pdf/terminale-spe/td02-continuite-et-tvi.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/terminale-spe/td03-entrainement-controle5.pdf" target="_blank" rel="noopener">TD n°3</a><a class="onglet" href="../pdf/terminale-spe/td03-entrainement-controle5-corrige.pdf" target="_blank" rel="noopener">Corrigé TD n°3</a><a class="onglet" href="../quiz/terminale-spe-5.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Limite d'une fonction à l'infini</a></li><li><a href="#s2">II Limite d'une fonction en un réel $A$</a></li><li><a href="#s3">III Opérations sur les limites</a></li><li><a href="#s4">IV Limites et comparaison</a></li><li><a href="#s5">V Fonction continue</a></li><li><a href="#s6">VI Théorème des valeurs intermédiaires</a></li></ol></nav>
 <p>\newpage</p>
 <h2 id="s1"><span class="num-section">I.</span> Limite d'une fonction à l'infini</h2>
@@ -650,46 +650,43 @@ f(x)-f(a)=\frac{f(x)-f(a)}{x-a}\,(x-a).
 <p>Sur $]-\infty\,;2]$, le maximum de $f$ vaut $-1$, donc $f(x)=10$ n'a pas de solution sur cet intervalle.</p>
 <p>Sur $[2\,;+\infty[$, $f$ est <strong>continue et strictement croissante</strong> et $10$ est une valeur intermédiaire. D'après le corollaire du théorème des valeurs intermédiaires, il existe un unique $\alpha\in[2\,;+\infty[$ tel que $f(\alpha)=10$.</p>
 <p>Donc l'équation n'admet qu'une seule solution sur $ℝ$.</p>
-<h3 id="s6-3"><span class="num-section">VI.3</span> Dichotomie</h3><section class="applet" id="applet-densite-intervalle">
-  <h3>Animation — la probabilité $\prob(c\leqslant X\leqslant d)$ est une aire</h3>
+<h3 id="s6-3"><span class="num-section">VI.3</span> Dichotomie</h3><section class="applet" id="applet-dichotomie">
+  <h3>Animation — la méthode de dichotomie</h3>
   <p class="applet-consigne">
-    Si $f$ est une fonction de densité et $X$ la variable aléatoire associée, alors
-    $\prob(c\leqslant X\leqslant d)=\displaystyle\int_c^d f(x)\,\mathrm{d}x$ : c'est l'<strong>aire sous la courbe</strong>
-    entre les abscisses $c$ et $d$. Déplacez $c$ et $d$ pour voir l'aire varier.
+    On cherche l'unique solution de $f(x)=0$ sur $[0\,;1]$, avec $f(x)=x^3+x-1$ (continue et strictement croissante,
+    $f(0)<0$ et $f(1)>0$). À chaque étape, on coupe l'intervalle en deux et on garde la moitié où $f$ change de signe :
+    l'encadrement de $\alpha$ se resserre.
   </p>
 
   <div class="applet-corps">
-    <svg id="di-svg" viewBox="0 0 520 400" role="img" aria-label="Aire sous la courbe de densité gaussienne entre c et d">
-      <defs><clipPath id="di-clip"><rect x="56" y="20" width="440" height="320"/></clipPath></defs>
+    <svg id="di-svg" viewBox="0 0 560 360" role="img" aria-label="Méthode de dichotomie : encadrements successifs de la racine">
+      <defs><clipPath id="di-clip"><rect x="58" y="18" width="466" height="262"/></clipPath></defs>
       <g id="di-grid"></g>
       <g clip-path="url(#di-clip)">
-        <polygon id="di-aire" fill="rgba(31,138,76,0.28)" stroke="#14663a" stroke-width="1.4"/>
+        <rect id="di-zone" x="0" y="18" width="0" height="262" fill="#fdeee1"/>
+        <line id="di-ak" x1="0" y1="18" x2="0" y2="280" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <line id="di-bk" x1="0" y1="18" x2="0" y2="280" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <line id="di-mk" x1="0" y1="18" x2="0" y2="280" stroke="#7d4bb3" stroke-width="1.4"/>
         <polyline id="di-courbe" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
-        <line id="di-c" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="2"/>
-        <line id="di-d" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="2"/>
+        <circle id="di-alpha" r="5" fill="#1f8a4c"/>
+        <circle id="di-mpt" r="5.5" fill="#7d4bb3"/>
       </g>
       <g id="di-axes"></g>
       <g id="di-labels"></g>
     </svg>
 
     <div class="applet-panneau">
-      <div class="ligne-var">
-        <span class="lib">Borne c</span>
-        <input id="di-cr" type="range" min="-2" max="6" step="0.25" value="0.5">
-        <output id="di-cv">0,50</output>
-      </div>
-      <div class="ligne-var">
-        <span class="lib">Borne d</span>
-        <input id="di-dr" type="range" min="-2" max="6" step="0.25" value="3.5">
-        <output id="di-dv">3,50</output>
-      </div>
+      <label>Nombre d'étapes n : <output id="di-n-val">1</output>
+        <input id="di-n-range" type="range" min="0" max="12" step="1" value="1">
+      </label>
+      <button id="di-play" type="button" class="applet-btn">Enchaîner les étapes</button>
       <dl class="applet-lecture">
-        <dt>Densité utilisée</dt>
-        <dd id="di-f" style="color:#0b5678">f(x) = 1/√(2π) × exp(−(x − 2)²/2)</dd>
-        <dt>Probabilité (aire colorée)</dt>
-        <dd id="di-proba" style="font-weight:800;color:#14663a">P(0,5 ⩽ X ⩽ 3,5) ≈ 0,87</dd>
-        <dt>Aire totale sous la courbe</dt>
-        <dd id="di-total">1,00 (propriété d'une densité)</dd>
+        <dt>Encadrement aₙ ≤ α ≤ bₙ</dt>
+        <dd id="di-enc">0,50 ≤ α ≤ 1,00</dd>
+        <dt>Amplitude bₙ − aₙ</dt>
+        <dd id="di-largeur">0,500</dd>
+        <dt>f(mₙ)</dt>
+        <dd id="di-fm">0,375</dd>
       </dl>
       <p class="applet-note" id="di-note"></p>
     </div>
@@ -698,107 +695,97 @@ f(x)-f(a)=\frac{f(x)-f(a)}{x-a}\,(x-a).
 
 <style>
 .applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
-#di-svg{flex:0 0 450px;max-width:450px;width:450px;height:auto;background:#fff;border-radius:10px}
-.applet-panneau{flex:1 1 auto;min-width:245px;font-size:.9rem}
-.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
-.ligne-var .lib{flex:0 0 30%;font-size:.85rem;color:#1b2733}
-.ligne-var input[type=range]{flex:1 1 auto;min-width:70px;margin:0}
-.ligne-var output{flex:0 0 44px;text-align:right;font-weight:700;color:#0f6f9c}
-@media (max-width:850px){.applet-corps{flex-wrap:wrap}#di-svg{flex:1 1 auto;width:100%;max-width:100%}}
+#di-svg{flex:0 0 470px;max-width:470px;width:470px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:215px;font-size:.9rem}
+@media (max-width:840px){
+  .applet-corps{flex-wrap:wrap}
+  #di-svg{flex:1 1 auto;width:100%;max-width:100%}
+}
 </style>
 
 <script>
 (function () {
-  const L = 56, T = 20, W = 440, H = 320;
-  const XMIN = -3, XMAX = 7, YMAX = 0.42;
-  const MU = 2, SIGMA = 1;
+  const L = 58, T = 18, W = 466, H = 262;
+  const X0 = -0.06, X1 = 1.06, Y0 = -1.35, Y1 = 1.35;
   const el = id => document.getElementById(id);
-  const dec = v => (v < 0.001 ? v.toFixed(4).replace('.', ',') : v.toFixed(3).replace('.', ','));
+  const dec = v => v.toFixed(4).replace('.', ',');
 
-  const f = x => Math.exp(-Math.pow(x - MU, 2) / (2 * SIGMA * SIGMA)) / (SIGMA * Math.sqrt(2 * Math.PI));
+  const f = x => x * x * x + x - 1;
+  const px = x => L + (x - X0) / (X1 - X0) * W;
+  const py = y => T + H - (y - Y0) / (Y1 - Y0) * H;
 
-  // fonction de répartition : Phi(z) via une approximation de erf
-  function erf(z) {
-    const s = z < 0 ? -1 : 1;
-    const a = Math.abs(z);
-    const t = 1 / (1 + 0.3275911 * a);
-    const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-a * a);
-    return s * y;
-  }
-  const Phi = z => 0.5 * (1 + erf(z / Math.SQRT2));
-  const F = x => Phi((x - MU) / SIGMA);
-
-  const px = x => L + ((x - XMIN) / (XMAX - XMIN)) * W;
-  const py = y => T + H - (y / YMAX) * H;
+  const range = el('di-n-range');
+  const outN = el('di-n-val'), outEnc = el('di-enc'), outL = el('di-largeur'), outF = el('di-fm'), note = el('di-note');
+  const zone = el('di-zone'), ak = el('di-ak'), bk = el('di-bk'), mk = el('di-mk');
+  const courbe = el('di-courbe'), alpha = el('di-alpha'), mpt = el('di-mpt');
 
   let g = '';
-  for (let i = XMIN; i <= XMAX; i++) g += '<line x1="' + px(i) + '" y1="' + T + '" x2="' + px(i) + '" y2="' + (T + H) + '" stroke="#f2f6fa"/>';
-  for (let j = 1; j <= 4; j++) {
-    const y = j * 0.1;
-    g += '<line x1="' + L + '" y1="' + py(y) + '" x2="' + (L + W) + '" y2="' + py(y) + '" stroke="#f2f6fa"/>';
-  }
+  for (let x = 0; x <= 1.0001; x += 0.1) g += '<line x1="' + px(x) + '" y1="' + T + '" x2="' + px(x) + '" y2="' + (T + H) + '" stroke="#f2f6fa"/>';
+  for (let y = -1; y <= 1; y += 0.5) g += '<line x1="' + L + '" y1="' + py(y) + '" x2="' + (L + W) + '" y2="' + py(y) + '" stroke="#f2f6fa"/>';
   el('di-grid').innerHTML = g;
-
   el('di-axes').innerHTML =
-    '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + (L + W + 14) + '" y2="' + (T + H) + '" stroke="#33475b" stroke-width="1.7"/>' +
-    '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + L + '" y2="' + (T - 8) + '" stroke="#33475b" stroke-width="1.7"/>' +
-    '<text x="' + (L + W + 16) + '" y="' + (T + H + 18) + '" font-size="13" font-style="italic" fill="#33475b">x</text>' +
-    '<text x="' + (L - 10) + '" y="' + (T + 12) + '" font-size="12" fill="#33475b" text-anchor="end">y = f(x)</text>' +
-    '<text x="' + (L - 8) + '" y="' + (T + H + 18) + '" font-size="12" fill="#33475b" text-anchor="end">0</text>' +
-    '<line x1="' + px(MU) + '" y1="' + (T + H) + '" x2="' + px(MU) + '" y2="' + py(f(MU)) + '" stroke="#7d4bb3" stroke-width="1.4" stroke-dasharray="5 4"/>' +
-    '<text x="' + px(MU) + '" y="' + (T - 2) + '" font-size="12" fill="#6a3f9c" text-anchor="middle">x = 2</text>';
-
+    '<line x1="' + L + '" y1="' + py(0) + '" x2="' + (L + W) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + L + '" y2="' + (T - 6) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<text x="' + (L + W) + '" y="' + (py(0) - 10) + '" font-size="13" font-style="italic" fill="#33475b" text-anchor="end">x</text>' +
+    '<text x="' + (L - 24) + '" y="' + (T + 10) + '" font-size="12" fill="#33475b">f(x)</text>';
   let lab = '';
-  for (let i = XMIN; i <= XMAX; i++) lab += '<text x="' + px(i) + '" y="' + (T + H + 16) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + i + '</text>';
-  for (let j = 1; j <= 4; j++) {
-    const y = j * 0.1;
-    lab += '<text x="' + (L - 6) + '" y="' + (py(y) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + y.toFixed(1).replace('.', ',') + '</text>';
-  }
+  for (let x = 0; x <= 1.0001; x += 0.5) lab += '<text x="' + px(x) + '" y="' + (py(0) + 18) + '" font-size="11" fill="#414f5c" text-anchor="middle">' + x.toFixed(1).replace('.', ',') + '</text>';
   el('di-labels').innerHTML = lab;
 
   const pts = [];
-  for (let i = 0; i <= 300; i++) {
-    const x = XMIN + (XMAX - XMIN) * i / 300;
-    pts.push(px(x).toFixed(1) + ',' + py(f(x)).toFixed(1));
+  for (let i = 0; i <= 240; i++) {
+    const x = 0 + 1 * i / 240;
+    pts.push(px(x).toFixed(1) + ',' + Math.max(T - 10, Math.min(T + H + 10, py(f(x)))).toFixed(1));
   }
-  el('di-courbe').setAttribute('points', pts.join(' '));
+  courbe.setAttribute('points', pts.join(' '));
 
-  const cr = el('di-cr'), dr = el('di-dr');
-  const cv = el('di-cv'), dv = el('di-dv');
-  const proba = el('di-proba'), note = el('di-note'), total = el('di-total');
+  // racine de référence (dichotomie poussée)
+  let ra = 0, rb = 1;
+  for (let i = 0; i < 60; i++) {
+    const m = (ra + rb) / 2;
+    if (f(ra) * f(m) <= 0) rb = m; else ra = m;
+  }
+  const ALPHA = (ra + rb) / 2;
 
   function maj() {
-    let c = parseFloat(cr.value), d = parseFloat(dr.value);
-    if (c > d) { const t = c; c = d; d = t; cr.value = c; dr.value = d; }
-    cv.textContent = c.toFixed(2).replace('.', ',');
-    dv.textContent = d.toFixed(2).replace('.', ',');
-
-    const poly = [px(c) + ',' + py(0)];
-    const n = 60;
-    for (let i = 0; i <= n; i++) {
-      const x = c + (d - c) * i / n;
-      poly.push(px(x).toFixed(1) + ',' + py(f(x)).toFixed(1));
+    const n = parseInt(range.value, 10);
+    let a = 0, b = 1, m = (a + b) / 2;
+    for (let i = 0; i < n; i++) {
+      m = (a + b) / 2;
+      if (f(a) * f(m) <= 0) b = m; else a = m;
     }
-    poly.push(px(d) + ',' + py(0));
-    el('di-aire').setAttribute('points', poly.join(' '));
+    m = (a + b) / 2;
 
-    const lc = el('di-c'), ld = el('di-d');
-    lc.setAttribute('x1', px(c)); lc.setAttribute('y1', py(0)); lc.setAttribute('x2', px(c)); lc.setAttribute('y2', py(f(c)));
-    ld.setAttribute('x1', px(d)); ld.setAttribute('y1', py(0)); ld.setAttribute('x2', px(d)); ld.setAttribute('y2', py(f(d)));
+    zone.setAttribute('x', px(a));
+    zone.setAttribute('width', Math.max(1, px(b) - px(a)));
+    ak.setAttribute('x1', px(a)); ak.setAttribute('x2', px(a));
+    bk.setAttribute('x1', px(b)); bk.setAttribute('x2', px(b));
+    mk.setAttribute('x1', px(m)); mk.setAttribute('x2', px(m));
+    alpha.setAttribute('cx', px(ALPHA)); alpha.setAttribute('cy', py(0));
+    mpt.setAttribute('cx', px(m)); mpt.setAttribute('cy', py(f(m)));
 
-    const p = F(d) - F(c);
-    proba.textContent = 'P(' + c.toFixed(2).replace('.', ',') + ' ⩽ X ⩽ ' + d.toFixed(2).replace('.', ',') + ') ≈ ' + dec(p);
-    total.textContent = '1,00 (propriété d’une densité)';
-
-    if (Math.abs(c - d) < 1e-9) {
-      note.textContent = 'c = d : l’intervalle est réduit à un point, l’aire est nulle — donc P(X = x) = 0 pour tout x.';
-      return;
-    }
-    note.textContent = 'L’aire colorée vaut F(d) − F(c) ≈ ' + dec(F(d)) + ' − ' + dec(F(c)) + ' ≈ ' + dec(p) +
-      '. La courbe est la cloche de Gauss de centre x = 2 : elle est maximale en 2 et décroît de part et d’autre.';
+    outN.textContent = n;
+    outEnc.textContent = dec(a) + ' ≤ α ≤ ' + dec(b);
+    outL.textContent = dec(b - a);
+    outF.textContent = dec(f(m));
+    note.textContent = 'À l’étape ' + n + ', l’amplitude vaut ' + dec(b - a) +
+      ' = 1/2' + (n ? '^' + n : '') + ' : elle est divisée par 2 à chaque étape.';
   }
 
-  [cr, dr].forEach(r => r.addEventListener('input', maj));
+  range.addEventListener('input', maj);
+  const btn = el('di-play');
+  let anim = null;
+  btn.addEventListener('click', () => {
+    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Enchaîner les étapes'; return; }
+    btn.textContent = 'Arrêter';
+    let n = 0; range.value = n; maj();
+    anim = setInterval(() => {
+      n++;
+      if (n > 12) { clearInterval(anim); anim = null; btn.textContent = 'Enchaîner les étapes'; return; }
+      range.value = n; maj();
+    }, 500);
+  });
+
   maj();
 })();
 </script>
