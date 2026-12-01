@@ -48,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -57,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -73,7 +73,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#terminale-spe">← Retour au site</a></p>
   <h1>Chapitre 8 : Équations différentielles</h1>
-  <p class="sous-titre">Terminale spécialité · Équations différentielles · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Terminale spécialité · Chapitre 8 - Équations différentielles · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Équations différentielles</span><a class="onglet" href="../pdf/terminale-spe/8-equations-differentielles.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-spe/fiche-ap-primitives-equa-diff.pdf" target="_blank" rel="noopener">Fiche</a><a class="onglet" href="../pdf/terminale-spe/td01-equations-differentielles.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-spe/td02-equations-differentielles.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../quiz/terminale-spe-8.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Notion d'équation différentielle</a></li><li><a href="#s2">II Équations différentielles linéaires</a></li><li><a href="#s3">III Équations différentielles du type $y'=ay+b$</a></li><li><a href="#s4">IV Équation différentielle $y'=ay+f$ avec $a\neq 0$</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Notion d'équation différentielle</h2>
@@ -195,7 +195,7 @@ x\longmapsto C\e^{ax}-\frac{b}{a},\quad\text{où } C\inℝ .
 <section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Résoudre $2y'-y=3$</span><div class="boite-corps"><p>On considère l'équation différentielle $2y'-y=3$.</p>
 <ol><li>Déterminer la forme générale des solutions de l'équation.</li><li>Déterminer l'unique solution telle que $y(0)=-1$.</li></ol></div></section>
 <p><em>Corrigé.</em></p>
-<p><strong>1) Étape 0.</strong>  On transforme l'équation sous la forme $y'=ay+b$ :</p>
+<p><strong>Étape 0.</strong>  On transforme l'équation sous la forme $y'=ay+b$ :</p>
 <div class="maths">\[
 2y'-y=3 \iff 2y'=y+3 \iff y'=\frac{1}{2}y+\frac{3}{2} .
 \]</div>
@@ -212,7 +212,7 @@ k=-\frac{3}{2}\times 2=-3 .
 x\longmapsto y_{C}(x)+y_{0}(x)=C\e^{\frac{1}{2}x}-3 .
 \]</div>
 <p>Nous avons une infinité de solutions.</p>
-<p><strong>2) Étape 4.</strong>  Si on impose une condition initiale, ici $y(0)=-1$, cette condition va déterminer une unique valeur de $C$. En effet, avec la condition initiale on a</p>
+<p><strong>Étape 4.</strong>  Si on impose une condition initiale, ici $y(0)=-1$, cette condition va déterminer une unique valeur de $C$. En effet, avec la condition initiale on a</p>
 <div class="maths">\[
 C\e^{\frac{1}{2}\times 0}-3=-1 \iff C-3=-1 \iff C=2 .
 \]</div>
@@ -228,7 +228,7 @@ y(x)=2\e^{\frac{1}{2}x}-3 .
 <section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Résoudre $2y'+3y=6x+1$</span><div class="boite-corps"><p>Soit $(E) : 2y'+3y=6x+1$.</p>
 <ol><li>Trouver une solution particulière sous la forme $g(x)=ax+b$.</li><li>Résoudre $(E_{0}) : 2y'+3y=0$.</li><li>Résoudre $(E)$.</li></ol></div></section>
 <p><em>Corrigé.</em></p>
-<p><strong>1)</strong>  $g(x)=ax+b$ est une solution particulière de $(E)$, donc</p>
+<p><strong>Étape 1.</strong>  $g(x)=ax+b$ est une solution particulière de $(E)$, donc</p>
 <div class="maths">\[
 2g'(x)+3g(x)=6x+1
 \iff 2a+3(ax+b)=6x+1
@@ -252,16 +252,19 @@ b=-1
 \end{cases}
 \]</div>
 <p>Donc $g(x)=2x-1$ est une solution particulière de $(E)$.</p>
-<p><strong>2)</strong> </p>
+<p><strong>Étape 2.</strong> </p>
 <div class="maths">\[
 (E_{0}) : 2y'+3y=0 \iff y'=-\frac{3}{2}y .
 \]</div>
 <p>C'est une équation différentielle linéaire homogène du premier ordre : les solutions sont de la forme $y=k\e^{-\frac{3}{2}x}$, $k\inℝ$.</p>
-<p><strong>3)</strong>  Soit $y$ une solution de $(E)$. D'après la propriété \ref{prop:somme}, $y-g$ est solution de $(E_{0})$, c'est-à-dire</p>
+<p><strong>Étape 3.</strong>  Montrons que $y$ est solution de $(E)$ si et seulement si $y-g$ est solution de $(E_{0})$. Soit $y$ une solution de $(E)$ :</p>
 <div class="maths">\[
-2y'+3y=6x+1=2g'+3g
-\iff 2y'-2g'+3(y-g)=0
-\iff 2(y-g)'+3(y-g)=0,
+\begin{aligned}
+y \text{ solution de } (E)
+&\iff 2y'+3y=6x+1=2g'+3g \\
+&\iff 2y'-2g'+3(y-g)=0 \\
+&\iff 2(y-g)'+3(y-g)=0,
+\end{aligned}
 \]</div>
 <p>donc $(y-g)$ est solution de $(E_{0}) : 2y'+3y=0$, et</p>
 <div class="maths">\[
