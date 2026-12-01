@@ -48,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -57,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -143,7 +143,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <p>On parle de <strong>limite à gauche de $0$</strong> et de <strong>limite à droite de $0$</strong>.</p>
 <figure class="figure-cours"><img src="img/terminale-spe-ch05-fig05.png" alt="figure 5 du cours"></figure>
 <h3 id="s2-2"><span class="num-section">II.2</span> Limite en $0$ des fonctions élémentaires</h3>
-<table class="tableau"><tr><td>$f(x)$</td><td>$\dfrac{1}{x^{n}}$</td><td>$\dfrac{1}{\sqrt{x}}$</td></tr><tr><td>$\lim\limits_{x\to 0^{+}}f(x)$</td><td>$+\infty$</td><td>$+\infty$</td></tr><tr><td>$\lim\limits_{x\to 0^{-}}f(x)$</td><td>$+\infty$ \ $n$ pair<br> $-\infty$ \ $n$ impair</td><td>non défini</td></tr></table>
+<table class="tableau"><tr><td>$f(x)$</td><td>$\dfrac{1}{x^{n}}$</td><td>$\dfrac{1}{\sqrt{x}}$</td></tr><tr><td>$\lim\limits_{x\to 0^{+}}f(x)$</td><td>$+\infty$</td><td>$+\infty$</td></tr><tr><td>$\lim\limits_{x\to 0^{-}}f(x)$</td><td>$+\infty$ $n$ pair<br> $-\infty$ $n$ impair</td><td>non défini</td></tr></table>
 <h3 id="s2-3"><span class="num-section">II.3</span> Limite finie en un point</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Limite finie en $a$</span><div class="boite-corps"><p>Une fonction $f$ a pour <strong>limite $\ell$ en $a$</strong> si tout intervalle ouvert contenant $\ell$ contient toutes les valeurs de $f(x)$ pour $x$ assez proche de $a$.</p>
 <p>On note alors $\limx{a}f(x)=\ell$.</p>
