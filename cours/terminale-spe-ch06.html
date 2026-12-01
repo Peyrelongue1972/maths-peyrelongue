@@ -48,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -57,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -73,7 +73,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#terminale-spe">← Retour au site</a></p>
   <h1>Chapitre 6 : Fonction logarithme népérien</h1>
-  <p class="sous-titre">Terminale spécialité · Fonction logarithme népérien · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Terminale spécialité · Chapitre 6 - Fonction logarithme népérien · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Fonction logarithme népérien</span><a class="onglet" href="../pdf/terminale-spe/6-fonction-logarithme-neperien.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-spe/fiche-ap-exp-ln.pdf" target="_blank" rel="noopener">Fiche</a><a class="onglet" href="../pdf/terminale-spe/td01-logarithme.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-spe/td02-logarithme.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../quiz/terminale-spe-6.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Définition</a></li><li><a href="#s2">II Propriétés de la fonction logarithme népérien</a></li><li><a href="#s3">III Étude de la fonction logarithme népérien</a></li><li><a href="#s4">IV Études de fonctions contenant des logarithmes</a></li><li><a href="#s5">V Fonctions composées de la forme $\ln u$</a></li><li><a href="#s6">VI La fonction logarithme décimal</a></li></ol></nav>
 <p>L'objectif de ce chapitre est de construire la fonction logarithme népérien comme <em>fonction réciproque</em> de la fonction exponentielle, puis d'en étudier les propriétés algébriques, les variations et les applications.</p>
@@ -92,12 +92,159 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Conséquences immédiates de la définition</span><div class="boite-corps"><p>Pour tout réel $x&gt;0$ et tout réel $y$ :</p>
 <ol><li>$\ln x=y \iff x=\e^y$ ;</li><li>$\ln 1=0$,   $\ln \e=1$,   $\ln \dfrac{1}{\e}=-1$ ;</li><li>$\ln\left(\e^y\right)=y$ ;</li><li>$\e^{\ln x}=x$.</li></ol></div></section>
 <h3 id="s1-3"><span class="num-section">I.3</span> Remarques</h3>
+<section class="applet" id="applet-ln-exp-symetrie">
+  <h3>Animation — symétrie de $\ln$ et de $\exp$ par rapport à la droite $y=x$</h3>
+  <p class="applet-consigne">
+    Les courbes de $\exp$ et de $\ln$ sont <strong>symétriques par rapport à la droite</strong>
+    $y=x$ : c'est la traduction graphique du fait que ces fonctions sont <strong>réciproques</strong>
+    l'une de l'autre. Si $M\left(t\,;\mathrm{e}^{t}\right)$ est sur la courbe de $\exp$, alors
+    $M'\left(\mathrm{e}^{t}\,;t\right)$ est sur celle de $\ln$. Déplacez le curseur $t$.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="ls-svg" viewBox="0 0 480 480" role="img" aria-label="Courbes de exp et ln symétriques par rapport à la droite y égale x">
+      <defs><clipPath id="ls-clip"><rect x="40" y="40" width="400" height="400"/></clipPath></defs>
+      <rect x="40" y="40" width="400" height="400" fill="#fff" stroke="#e6edf3"/>
+      <g id="ls-grid"></g>
+      <g clip-path="url(#ls-clip)">
+        <line id="ls-bissectrice" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="7 5"/>
+        <polyline id="ls-exp" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
+        <polyline id="ls-ln" fill="none" stroke="#1f8a4c" stroke-width="2.8"/>
+        <path id="ls-chemin" d="" fill="none" stroke="#9aa8b6" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <line id="ls-perp" x1="0" y1="0" x2="0" y2="0" stroke="#b7791f" stroke-width="1.3" stroke-dasharray="5 4"/>
+        <circle id="ls-M" cx="0" cy="0" r="6" fill="#0f6f9c"/>
+        <circle id="ls-Mp" cx="0" cy="0" r="6" fill="#1f8a4c"/>
+      </g>
+      <g id="ls-axes"></g>
+      <g id="ls-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="ligne-var">
+        <span class="lib">Paramètre t</span>
+        <input id="ls-tr" type="range" min="-1.8" max="2" step="0.05" value="1">
+        <output id="ls-tv">1,00</output>
+      </div>
+      <dl class="applet-lecture">
+        <dt>Point sur la courbe de $\exp$</dt>
+        <dd id="ls-pointM" style="color:#0b5678;font-weight:700">M(1,00 ; 2,72)</dd>
+        <dt>Point symétrique sur $\ln$</dt>
+        <dd id="ls-pointMp" style="color:#14663a;font-weight:700">M′(2,72 ; 1,00)</dd>
+        <dt>Vérification</dt>
+        <dd id="ls-verif">ln(2,72) = 1,00</dd>
+      </dl>
+      <p class="applet-note" id="ls-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#ls-svg{flex:0 0 420px;max-width:420px;width:420px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:245px;font-size:.9rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.ligne-var .lib{flex:0 0 40%;min-width:0;font-size:.82rem}
+.ligne-var input[type=range]{flex:0 0 42%;width:42%;min-width:0;margin:0}
+.ligne-var output{flex:0 0 44px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:850px){.applet-corps{flex-wrap:wrap}#ls-svg{flex:1 1 auto;width:100%;max-width:100%}}
+</style>
+
+<script>
+(function () {
+  const XMIN = -2.5, XMAX = 7.5, PX0 = 40, PY0 = 440, U = 40;   // 40 px par unité, échelles égales
+  const el = id => document.getElementById(id);
+  const dec = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(2).replace('.', ','));
+  const px = x => PX0 + (x - XMIN) * U;
+  const py = y => PY0 - (y - XMIN) * U;
+
+  // grille
+  let g = '';
+  for (let i = Math.ceil(XMIN); i <= XMAX; i++) {
+    g += '<line x1="' + px(i) + '" y1="40" x2="' + px(i) + '" y2="440" stroke="#f2f6fa"/>';
+    g += '<line x1="40" y1="' + py(i) + '" x2="440" y2="' + py(i) + '" stroke="#f2f6fa"/>';
+  }
+  el('ls-grid').innerHTML = g;
+
+  el('ls-axes').innerHTML =
+    '<line x1="40" y1="' + py(0) + '" x2="452" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.6"/>' +
+    '<line x1="' + px(0) + '" y1="440" x2="' + px(0) + '" y2="32" stroke="#33475b" stroke-width="1.6"/>' +
+    '<text x="456" y="' + (py(0) - 8) + '" font-size="13" font-style="italic" fill="#33475b">x</text>' +
+    '<text x="' + (px(0) + 9) + '" y="38" font-size="13" font-style="italic" fill="#33475b">y</text>' +
+    '<text x="' + (px(0) - 8) + '" y="' + (py(0) + 17) + '" font-size="11" font-style="italic" fill="#33475b" text-anchor="end">O</text>';
+
+  let lab = '';
+  for (let i = Math.ceil(XMIN); i <= XMAX; i++) {
+    if (i === 0) continue;
+    lab += '<text x="' + px(i) + '" y="' + (py(0) + 15) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + i + '</text>';
+    lab += '<text x="' + (px(0) - 6) + '" y="' + (py(i) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + i + '</text>';
+  }
+  lab += '<text x="' + (px(5.6) + 6) + '" y="' + (py(5.6) - 10) + '" font-size="12" fill="#c0392b">y = x</text>' +
+         '<text x="' + (px(2.6) + 6) + '" y="' + (py(6.2)) + '" font-size="12" fill="#0f6f9c">y = eˣ</text>' +
+         '<text x="' + (px(4.2) + 6) + '" y="' + (py(1.15)) + '" font-size="12" fill="#1f8a4c">y = ln x</text>';
+  el('ls-labels').innerHTML = lab;
+
+  // bissectrice y = x
+  el('ls-bissectrice').setAttribute('x1', px(XMIN));
+  el('ls-bissectrice').setAttribute('y1', py(XMIN));
+  el('ls-bissectrice').setAttribute('x2', px(XMAX));
+  el('ls-bissectrice').setAttribute('y2', py(XMAX));
+
+  // courbes
+  const ptsExp = [];
+  for (let i = 0; i <= 300; i++) {
+    const x = XMIN + (2.02 - XMIN) * i / 300;
+    const y = Math.exp(x);
+    if (y > XMAX) break;
+    ptsExp.push(px(x).toFixed(1) + ',' + py(y).toFixed(1));
+  }
+  el('ls-exp').setAttribute('points', ptsExp.join(' '));
+
+  const ptsLn = [];
+  for (let i = 0; i <= 300; i++) {
+    const x = 0.002 + (XMAX - 0.002) * i / 300;
+    ptsLn.push(px(x).toFixed(1) + ',' + py(Math.log(x)).toFixed(1));
+  }
+  el('ls-ln').setAttribute('points', ptsLn.join(' '));
+
+  const tr = el('ls-tr'), tv = el('ls-tv');
+  const pointM = el('ls-pointM'), pointMp = el('ls-pointMp'), verif = el('ls-verif'), note = el('ls-note');
+
+  function maj() {
+    const t = parseFloat(tr.value);
+    const y = Math.exp(t);
+    tv.textContent = dec(t);
+
+    const M = [px(t), py(y)], Mp = [px(y), py(t)];
+    el('ls-M').setAttribute('cx', M[0]); el('ls-M').setAttribute('cy', M[1]);
+    el('ls-Mp').setAttribute('cx', Mp[0]); el('ls-Mp').setAttribute('cy', Mp[1]);
+
+    // chemin en escalier : M → (y ; y) → M′
+    el('ls-chemin').setAttribute('d',
+      'M ' + M[0] + ' ' + M[1] + ' L ' + px(y) + ' ' + py(y) + ' L ' + Mp[0] + ' ' + Mp[1]);
+
+    // segment perpendiculaire à y = x, qui joint M et M′
+    el('ls-perp').setAttribute('x1', M[0]); el('ls-perp').setAttribute('y1', M[1]);
+    el('ls-perp').setAttribute('x2', Mp[0]); el('ls-perp').setAttribute('y2', Mp[1]);
+
+    pointM.textContent = 'M(' + dec(t) + ' ; ' + dec(y) + ')';
+    pointMp.textContent = 'M′(' + dec(y) + ' ; ' + dec(t) + ')';
+    verif.textContent = 'ln(' + dec(y) + ') = ' + dec(t) + '   et   e^' + dec(t) + ' = ' + dec(y);
+
+    note.textContent = 'M est sur la courbe de exp (y = e^t), M′ sur celle de ln : leurs coordonnées sont ' +
+      'échangées, donc M′ est l’image de M par la symétrie d’axe y = x. Le segment orange qui les joint est ' +
+      'perpendiculaire à la droite y = x et son milieu est sur cette droite.';
+  }
+
+  tr.addEventListener('input', maj);
+  maj();
+})();
+</script>
+
 <ul><li>Les fonctions $\exp$ et $\ln$ sont des fonctions <strong>réciproques</strong> l'une de l'autre : leurs courbes représentatives sont <strong>symétriques par rapport à la droite d'équation</strong> $y=x$.</li><li>La fonction $\ln$ n'est définie que sur $]0\,;+\infty[$ : elle n'est ni définie en $0$, ni pour les réels négatifs.</li><li><p>Dans le domaine scientifique, on utilise aussi la fonction <strong>logarithme décimal</strong>, notée $\log$, définie sur $]0\,;+\infty[$ par</p>
 <div class="maths">        \[
         \log x=\frac{\ln x}{\ln 10}.
         \]</div>
 <p>Comme $\ln 10\approx 2{,}303$, on a par exemple $\log 2\approx 0{,}3010$.</p></li></ul>
-<figure class="figure-cours"><img src="img/terminale-spe-ch06-fig02.png" alt="figure 2 du cours"></figure>
 <h2 id="s2"><span class="num-section">II.</span> Propriétés de la fonction logarithme népérien</h2>
 <h3 id="s2-1"><span class="num-section">II.1</span> Relation fonctionnelle</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Relation fonctionnelle</span><div class="boite-corps"><p>Pour tous réels $a$ et $b$ strictement positifs,</p>
@@ -263,187 +410,7 @@ F : x\longmapsto \ln\left(x^{4}+5\right)+k .
 = \ln\frac{6}{5}.
 \]</div>
 <h2 id="s6"><span class="num-section">VI.</span> La fonction logarithme décimal</h2>
-<h3 id="s6-1"><span class="num-section">VI.1</span> Définition et propriétés algébriques</h3><section class="applet" id="applet-tvi">
-  <h3>Animation — le théorème des valeurs intermédiaires</h3>
-  <p class="applet-consigne">
-    On étudie $f(x)=(x+1)(x-1)(x-3)$, continue sur $\mathbb{R}$. Sur un intervalle donné, pour toute valeur $k$
-    comprise entre les valeurs de $f$ aux bornes, l'équation $f(x)=k$ a <strong>au moins une</strong> solution.
-    Faites varier $k$ et changez d'intervalle : le TVI garantit l'existence, pas le nombre de solutions.
-  </p>
-
-  <div class="applet-corps">
-    <svg id="tv-svg" viewBox="0 0 560 380" role="img" aria-label="Théorème des valeurs intermédiaires">
-      <defs><clipPath id="tv-clip"><rect x="58" y="18" width="466" height="292"/></clipPath></defs>
-      <g id="tv-grid"></g>
-      <g clip-path="url(#tv-clip)">
-        <rect id="tv-domaine" x="0" y="18" width="0" height="292" fill="#f3f8fc"/>
-        <line id="tv-k" x1="58" y1="0" x2="524" y2="0" stroke="#1f8a4c" stroke-width="2" stroke-dasharray="8 5"/>
-        <polyline id="tv-courbe" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
-        <g id="tv-solutions"></g>
-      </g>
-      <g id="tv-axes"></g>
-      <g id="tv-labels"></g>
-      <text id="tv-lab-k" font-size="15" font-style="italic" font-weight="700" fill="#14663a" text-anchor="end">k</text>
-    </svg>
-
-    <div class="applet-panneau">
-      <div class="applet-choix">
-        <span>Intervalle :</span>
-        <button id="tv-mono" type="button" class="applet-btn petit actif">[0 ; 2]</button>
-        <button id="tv-nonmono" type="button" class="applet-btn petit">[−1,5 ; 3,5]</button>
-      </div>
-      <label>Valeur de k : <output id="tv-k-val">2,00</output>
-        <input id="tv-k-range" type="range" min="-4" max="4" step="0.02" value="2">
-      </label>
-      <button id="tv-play" type="button" class="applet-btn">Faire varier k</button>
-      <dl class="applet-lecture">
-        <dt>Nombre de solutions de f(x) = k</dt>
-        <dd id="tv-nb">1</dd>
-        <dt>Solution(s) approchée(s)</dt>
-        <dd id="tv-sol">2,00</dd>
-      </dl>
-      <p class="applet-note" id="tv-note"></p>
-    </div>
-  </div>
-</section>
-
-<style>
-.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
-#tv-svg{flex:0 0 470px;max-width:470px;width:470px;height:auto;background:#fff;border-radius:10px}
-.applet-panneau{flex:1 1 auto;min-width:215px;font-size:.9rem}
-.applet-choix{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:.7rem;color:#1b2733}
-.applet-btn.petit{font-size:.78rem;padding:.3rem .5rem;margin:0}
-.applet-btn.petit.actif{background:#0b5678;box-shadow:0 0 0 2px #9fc3d8 inset}
-@media (max-width:840px){
-  .applet-corps{flex-wrap:wrap}
-  #tv-svg{flex:1 1 auto;width:100%;max-width:100%}
-}
-</style>
-
-<script>
-(function () {
-  const L = 58, T = 18, W = 466, H = 292;
-  const X0 = -1.9, X1 = 3.9, Y0 = -4.4, Y1 = 4.4;   // fenêtre fixe couvrant les deux intervalles
-  const el = id => document.getElementById(id);
-  const dec = v => v.toFixed(2).replace('.', ',');
-
-  const f = x => (x + 1) * (x - 1) * (x - 3);
-  const px = x => L + (x - X0) / (X1 - X0) * W;
-  const py = y => T + H - (y - Y0) / (Y1 - Y0) * H;
-
-  let mono = true;                       // intervalle [0 ; 2] ou [-1,5 ; 3,5]
-  const borneA = () => (mono ? 0 : -1.5);
-  const borneB = () => (mono ? 2 : 3.5);
-
-  const range = el('tv-k-range');
-  const outK = el('tv-k-val'), outNb = el('tv-nb'), outSol = el('tv-sol'), note = el('tv-note');
-  const ligneK = el('tv-k'), courbe = el('tv-courbe'), gSol = el('tv-solutions'), labK = el('tv-lab-k'), dom = el('tv-domaine');
-
-  let g = '';
-  for (let x = -1.5; x <= 3.5; x += 0.5) g += '<line x1="' + px(x) + '" y1="' + T + '" x2="' + px(x) + '" y2="' + (T + H) + '" stroke="#f2f6fa"/>';
-  for (let y = -4; y <= 4; y += 1) g += '<line x1="' + L + '" y1="' + py(y) + '" x2="' + (L + W) + '" y2="' + py(y) + '" stroke="#f2f6fa"/>';
-  el('tv-grid').innerHTML = g;
-
-  el('tv-axes').innerHTML =
-    '<line x1="' + L + '" y1="' + py(0) + '" x2="' + (L + W) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.5"/>' +
-    '<line x1="' + px(0) + '" y1="' + (T + H) + '" x2="' + px(0) + '" y2="' + (T - 6) + '" stroke="#33475b" stroke-width="1.5"/>' +
-    '<text x="' + (L + W) + '" y="' + (py(0) - 10) + '" font-size="13" font-style="italic" fill="#33475b" text-anchor="end">x</text>' +
-    '<text x="' + (px(0) + 8) + '" y="' + (T - 2) + '" font-size="12" font-style="italic" fill="#33475b">y</text>';
-  let lab = '';
-  for (let x = -1; x <= 3; x++) lab += '<text x="' + px(x) + '" y="' + (py(0) + 17) + '" font-size="11" fill="#414f5c" text-anchor="middle">' + x + '</text>';
-  for (let y = -4; y <= 4; y += 2) lab += '<text x="' + (px(0) - 7) + '" y="' + (py(y) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + y + '</text>';
-  el('tv-labels').innerHTML = lab;
-
-  function trace() {
-    const pts = [];
-    for (let i = 0; i <= 300; i++) {
-      const x = X0 + (X1 - X0) * i / 300;
-      pts.push(px(x).toFixed(1) + ',' + Math.max(T - 10, Math.min(T + H + 10, py(f(x)))).toFixed(1));
-    }
-    courbe.setAttribute('points', pts.join(' '));
-  }
-
-  function solutions(k, a, b) {
-    const res = [], pas = 0.0002;
-    let prevX = a, prevD = f(a) - k;
-    for (let x = a + pas; x <= b + 1e-12; x += pas) {
-      const d = f(x) - k;
-      if (prevD === 0) { res.push(prevX); }
-      if (prevD * d < 0) {
-        // dichotomie de raffinement sur [prevX, x]
-        let lo = prevX, hi = x, dlo = prevD;
-        for (let i = 0; i < 60; i++) {
-          const mid = (lo + hi) / 2, dm = f(mid) - k;
-          if (dlo * dm < 0) { hi = mid; } else { lo = mid; dlo = dm; }
-        }
-        res.push((lo + hi) / 2);
-      }
-      prevX = x; prevD = d;
-    }
-    // fusion des doublons éventuels
-    const uniq = [];
-    res.forEach(r => { if (!uniq.some(u => Math.abs(u - r) < 1e-6)) uniq.push(r); });
-    return uniq.sort((p, q) => p - q);
-  }
-
-  function maj() {
-    const k = parseFloat(range.value);
-    const a = borneA(), b = borneB();
-    trace();
-
-    dom.setAttribute('x', px(a));
-    dom.setAttribute('width', Math.max(1, px(b) - px(a)));
-    ligneK.setAttribute('y1', py(k)); ligneK.setAttribute('y2', py(k));
-    labK.setAttribute('x', L - 8); labK.setAttribute('y', py(k) + 5);
-
-    const sols = solutions(k, a, b);
-    let html = '';
-    const noms = ['α₁', 'α₂', 'α₃', 'α₄'];
-    sols.forEach((x0, i) => {
-      html += '<line x1="' + px(x0) + '" y1="' + py(k) + '" x2="' + px(x0) + '" y2="' + py(0) + '" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="4 4"/>';
-      html += '<circle cx="' + px(x0) + '" cy="' + py(k) + '" r="6" fill="#c0392b"/>';
-      const dessus = f(x0) > 0;
-      html += '<text x="' + (px(x0) + 9) + '" y="' + (py(k) + (dessus ? -10 : 20)) + '" font-size="12" font-weight="700" fill="#a92e22">' +
-        (noms[i] || 'α' + (i + 1)) + '</text>';
-    });
-    gSol.innerHTML = html;
-
-    outK.textContent = dec(k);
-    outNb.textContent = sols.length;
-    outSol.textContent = sols.length ? sols.map(x0 => dec(x0)).join(' ; ') : 'aucune';
-    note.textContent = sols.length === 0
-      ? 'Aucune solution : k est hors des valeurs prises par f sur cet intervalle.'
-      : (sols.length === 1
-        ? 'Une seule solution : le TVI donne l’existence, et f est strictement monotone sur cet intervalle, d’où l’unicité.'
-        : sols.length + ' solutions : le TVI garantit seulement l’existence — f n’est pas monotone sur tout l’intervalle.');
-  }
-
-  el('tv-mono').addEventListener('click', () => {
-    mono = true; el('tv-mono').classList.add('actif'); el('tv-nonmono').classList.remove('actif'); maj();
-  });
-  el('tv-nonmono').addEventListener('click', () => {
-    mono = false; el('tv-nonmono').classList.add('actif'); el('tv-mono').classList.remove('actif'); maj();
-  });
-  range.addEventListener('input', maj);
-
-  const btn = el('tv-play');
-  let anim = null;
-  btn.addEventListener('click', () => {
-    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Faire varier k'; return; }
-    btn.textContent = 'Arrêter';
-    let k = -4, sens = 1; range.value = k; maj();
-    anim = setInterval(() => {
-      k += sens * 0.05;
-      if (k >= 4) { k = 4; sens = -1; }
-      if (k <= -4) { k = -4; sens = 1; }
-      range.value = k; maj();
-    }, 70);
-  });
-
-  maj();
-})();
-</script>
-
+<h3 id="s6-1"><span class="num-section">VI.1</span> Définition et propriétés algébriques</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction logarithme décimal</span><div class="boite-corps"><p>On appelle <strong>fonction logarithme décimal</strong> la fonction, notée $\log$, définie sur $\left]0\,;+\infty\right[$ par</p>
 <div class="maths">\[
 f : x\longmapsto \log x=\frac{\ln x}{\ln 10}.
