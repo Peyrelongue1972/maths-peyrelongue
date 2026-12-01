@@ -48,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -57,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -73,7 +73,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#terminale-spe">← Retour au site</a></p>
   <h1>Chapitre 14 : Calcul intégral</h1>
-  <p class="sous-titre">Terminale spécialité · Calcul intégral · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Terminale spécialité · Chapitre 14 - Calcul intégral · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Calcul intégral</span><a class="onglet" href="../pdf/terminale-spe/14-calcul-integral.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-spe/fiche-methode-integration.pdf" target="_blank" rel="noopener">Fiche méthode</a><a class="onglet" href="../pdf/terminale-spe/td01-calcul-integral.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-spe/td02-calcul-integral.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../quiz/terminale-spe-14.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Définition</a></li><li><a href="#s2">II Primitives et intégrale</a></li><li><a href="#s3">III Propriétés de l'intégrale</a></li><li><a href="#s4">IV Intégration par parties</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Définition</h2>
@@ -83,7 +83,131 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <ul><li><strong>unité d'aire</strong> (u.a.) : l'aire du rectangle construit à partir des points $O$, $I$ et $J$ ;</li><li><strong>domaine sous la courbe</strong> : le domaine délimité par la courbe $\mathcal{C}_{f}$, l'axe des abscisses et les droites d'équation $x=a$ et $x=b$ ;</li><li><strong>intégrale de $f$ sur $[a\,;b]$</strong> : la mesure de l'aire en u.a. du domaine situé sous la courbe $\mathcal{C}_{f}$.</li></ul>
 <p>On note $\displaystyle\int_{a}^{b}f(x)\dx$.</p></div></section>
 <p><strong>Remarque.</strong>  Le signe $\int$ de l'intégrale est un signe de somme : $f(x)\times \mathrm{d}x$ est l'aire d'un rectangle de hauteur $f(x)$ et de largeur $\mathrm{d}x$. Comme $x$ varie de $a$ à $b$, l'intégrale est une somme de petits rectangles sous la courbe $\mathcal{C}_{f}$.</p>
-<figure class="figure-cours"><img src="img/terminale-spe-ch14-fig01.png" alt="figure 1 du cours" style="width:240px;max-width:100%;height:auto"></figure>
+
+<section class="applet" id="applet-integrale-b">
+  <h3>Animation — le domaine sous la courbe et la valeur de l'intégrale</h3>
+  <p class="applet-consigne">
+    Le domaine coloré est le domaine situé sous la courbe, entre les droites d'équation
+    $x=a$ et $x=b$. La valeur affichée est la <strong>mesure de son aire</strong>, en unités d'aire :
+    c'est l'intégrale de la fonction sur $\left[a\,;b\right]$. Déplacez le curseur : la borne $b$
+    change, et l'aire change avec elle.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="ib-svg" viewBox="0 0 470 360" role="img" aria-label="Domaine sous la courbe entre a et b">
+      <defs><clipPath id="ib-clip"><rect x="46" y="16" width="400" height="300"/></clipPath></defs>
+      <g id="ib-grid"></g>
+      <g clip-path="url(#ib-clip)">
+        <path id="ib-aire" fill="rgba(15,111,156,0.22)" stroke="none"/>
+        <polyline id="ib-courbe" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
+        <line id="ib-xa" x1="0" y1="0" x2="0" y2="0" stroke="#1f8a4c" stroke-width="2"/>
+        <line id="ib-xb" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="2"/>
+      </g>
+      <g id="ib-axes"></g>
+      <g id="ib-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="ligne-var">
+        <span class="lib">Faire varier la borne b</span>
+        <input id="ib-br" type="range" min="1" max="4" step="0.05" value="2">
+        <output id="ib-bv">b</output>
+      </div>
+      <p class="ib-resultat">
+        Aire du domaine coloré<br>
+        <span id="ib-valeur">≈ 2,33 u.a.</span>
+      </p>
+      <p class="applet-note" id="ib-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#ib-svg{flex:0 0 430px;max-width:430px;width:430px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:250px;font-size:.9rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.6rem}
+.ligne-var .lib{flex:0 0 46%;min-width:0;font-size:.82rem}
+.ligne-var input[type=range]{flex:0 0 44%;width:44%;min-width:0;margin:0}
+.ligne-var output{flex:0 0 32px;text-align:right;font-weight:700;color:#0f6f9c}
+.ib-resultat{background:#f7fafc;border:1px solid var(--bord);border-radius:10px;padding:.6rem .8rem;
+  margin:.2rem 0 .6rem;font-size:.85rem;color:#33475b}
+.ib-resultat span{display:block;margin-top:.15rem;font-size:1.35rem;font-weight:800;color:#a92e22}
+@media (max-width:850px){.applet-corps{flex-wrap:wrap}#ib-svg{flex:1 1 auto;width:100%;max-width:100%}}
+</style>
+
+<script>
+(function () {
+  const L = 46, T = 16, W = 400, H = 300;
+  const XMIN = -0.5, XMAX = 4.5, YMIN = 0, YMAX = 18;
+  const A = 1;
+  const el = id => document.getElementById(id);
+  const dec = v => v.toFixed(2).replace('.', ',');
+
+  const px = x => L + ((x - XMIN) / (XMAX - XMIN)) * W;
+  const py = y => T + H - ((y - YMIN) / (YMAX - YMIN)) * H;
+  const f = x => x * x;
+  const F = x => Math.pow(x, 3) / 3;
+
+  // grille sans aucune valeur affichée
+  let g = '';
+  for (let i = 0; i <= 4; i++) g += '<line x1="' + px(i) + '" y1="' + T + '" x2="' + px(i) + '" y2="' + (T + H) + '" stroke="#f2f6fa"/>';
+  for (let j = 0; j <= 16; j += 2) g += '<line x1="' + L + '" y1="' + py(j) + '" x2="' + (L + W) + '" y2="' + py(j) + '" stroke="#f2f6fa"/>';
+  el('ib-grid').innerHTML = g;
+
+  el('ib-axes').innerHTML =
+    '<line x1="' + L + '" y1="' + py(0) + '" x2="' + (L + W + 12) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.6"/>' +
+    '<line x1="' + px(0) + '" y1="' + (T + H) + '" x2="' + px(0) + '" y2="' + (T - 8) + '" stroke="#33475b" stroke-width="1.6"/>' +
+    '<text x="' + (L + W + 14) + '" y="' + (py(0) - 8) + '" font-size="12" font-style="italic" fill="#33475b">x</text>' +
+    '<text x="' + (px(0) + 8) + '" y="' + (T + 4) + '" font-size="12" font-style="italic" fill="#33475b">y</text>';
+
+  const pts = [];
+  for (let i = 0; i <= 200; i++) {
+    const x = XMIN + (XMAX - XMIN) * i / 200;
+    pts.push(px(x).toFixed(1) + ',' + py(f(x)).toFixed(1));
+  }
+  el('ib-courbe').setAttribute('points', pts.join(' '));
+
+  const br = el('ib-br'), bv = el('ib-bv');
+  const valeur = el('ib-valeur'), note = el('ib-note');
+
+  function maj() {
+    const b = parseFloat(br.value);
+    bv.textContent = b.toFixed(2).replace(/[.,]00$/, '');
+
+    // domaine sous la courbe entre a et b
+    let d = 'M ' + px(A) + ' ' + py(0);
+    const n = 60;
+    for (let i = 0; i <= n; i++) {
+      const x = A + (b - A) * i / n;
+      d += ' L ' + px(x).toFixed(1) + ' ' + py(f(x)).toFixed(1);
+    }
+    d += ' L ' + px(b) + ' ' + py(0) + ' Z';
+    el('ib-aire').setAttribute('d', d);
+
+    el('ib-xa').setAttribute('x1', px(A)); el('ib-xa').setAttribute('x2', px(A));
+    el('ib-xa').setAttribute('y1', py(0)); el('ib-xa').setAttribute('y2', py(f(A)));
+    el('ib-xb').setAttribute('x1', px(b)); el('ib-xb').setAttribute('x2', px(b));
+    el('ib-xb').setAttribute('y1', py(0)); el('ib-xb').setAttribute('y2', py(f(b)));
+
+    // seules étiquettes du graphique : a et b
+    el('ib-labels').innerHTML =
+      '<text x="' + px(A) + '" y="' + (py(0) + 16) + '" font-size="13" font-style="italic" ' +
+        'fill="#1f8a4c" text-anchor="middle">a</text>' +
+      '<text x="' + px(b) + '" y="' + (py(0) + 16) + '" font-size="13" font-style="italic" ' +
+        'fill="#c0392b" text-anchor="middle">b</text>';
+
+    const aire = F(b) - F(A);
+    valeur.textContent = '≈ ' + dec(aire) + ' u.a.';
+    note.textContent = 'Quand on déplace le curseur vers la droite, le domaine coloré s’agrandit et la ' +
+      'valeur augmente ; en revenant vers la gauche, le domaine rétrécit et la valeur diminue.';
+  }
+
+  br.addEventListener('input', maj);
+  maj();
+})();
+</script>
+
 <p><strong>Cas particulier.</strong>  Si $a=b$, alors $\displaystyle\int_{a}^{a}f(x)\dx=0$.</p>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Aire d'un triangle</span><div class="boite-corps"><p>On définit la fonction $f$ sur $ℝ$ par $f(x)=2-x$.</p>
 <p>Le domaine $\mathcal{D}$ ci-dessous est un triangle rectangle de base $5$ et de hauteur $5$. D'où</p>
@@ -97,6 +221,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 \int_{a}^{b}f(x)\dx=\int_{a}^{b}f(u)\mathrm{d}u
 =\int_{a}^{b}f(r)\mathrm{d}r=\int_{a}^{b}f(t)\dt .
 \]</div>
+<h3 id="s1-3"><span class="num-section">I.3</span> Définir l'intégrale d'une fonction négative</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Fonction négative</span><div class="boite-corps"><p>Si $f$ est une fonction continue et négative sur $[a\,;b]$, alors l'aire du domaine $\mathcal{D}$ en u.a. est</p>
 <div class="maths">\[
 \aire(\mathcal{D})=\int_{a}^{b}-f(x)\dx .
@@ -136,7 +261,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <div class="maths">\[
 \int_{-6}^{1}f(x)\dx=\aire(\mathcal{D})=70 .
 \]</div>
-<h3 id="s1-3"><span class="num-section">I.3</span> Intégrale de Riemann</h3><section class="applet" id="applet-riemann">
+<h3 id="s1-4"><span class="num-section">I.4</span> Intégrale de Riemann</h3><section class="applet" id="applet-riemann">
   <h3>Animation — l'intégrale de Riemann : encadrement par des rectangles</h3>
   <p class="applet-consigne">
     On découpe $[0\,;1]$ en $n$ intervalles de même longueur et on encadre l'aire sous la courbe de $f(x)=x^2$
@@ -298,11 +423,13 @@ f\left(\frac{i}{n}\right)\times\frac{1}{n}
 \leqslant\int_{a}^{b}f(t)\dt
 \leqslant\frac{1}{n}\sum_{i=0}^{i=n-1}f\left(\frac{i+1}{n}\right).
 \]</div>
-<figure class="figure-cours"><img src="img/terminale-spe-ch14-fig05.png" alt="figure 5 du cours" style="width:240px;max-width:100%;height:auto"></figure>
 <p>$S_{n}=\frac{1}{n}\sum_{i=0}^{i=n-1}f\left(\frac{i}{n}\right)$ et $T_{n}=\frac{1}{n}\sum_{i=0}^{i=n-1}f\left(\frac{i+1}{n}\right)$ sont appelés <strong>sommes de Riemann</strong>.</p>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Théorème admis.</span><div class="boite-corps"><p>Lorsque la fonction $f$ est <strong>continue</strong>, les sommes $S_{n}$ et $T_{n}$ de Riemann convergent vers la même limite, qui correspond à l'intégrale de $f$ sur $I$.</p></div></section>
 <h2 id="s2"><span class="num-section">II.</span> Primitives et intégrale</h2>
-<h3 id="s2-1"><span class="num-section">II.1</span> Dérivée de $x\longmapsto \int_{a}^{x}f(t)\dt$</h3>
+<h3 id="s2-1"><span class="num-section">II.1</span> Existence de primitive</h3>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Théorème admis.</span><div class="boite-corps"><p>Toute fonction $f$ continue sur un intervalle $I$ admet des primitives sur l'intervalle $I$.</p></div></section>
+<p>La preuve est la convergence des sommes de Riemann pour les fonctions continues.</p>
+<h3 id="s2-2"><span class="num-section">II.2</span> Dérivée de $x\longmapsto \int_{a}^{x}f(t)\dt$</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Primitive qui s'annule en $a$</span><div class="boite-corps"><p>Soient $f$ une fonction continue, positive et monotone sur un intervalle $I$, et $a\in I$. La fonction $F_{a}$, définie sur $I$ par</p>
 <div class="maths">\[
 F_{a}(x)=\int_{a}^{x}f(t)\dt,
@@ -326,8 +453,6 @@ f(x)\leqslant\frac{F_{a}(x+h)-F_{a}(x)}{h}\leqslant f(x+h).
 <p>On sait que la fonction $f$ est continue, donc $\lim\limits_{h\to 0}f(x+h)=f(x)$.</p>
 <p>D'après le théorème d'encadrement, $\lim\limits_{h\to 0}\dfrac{F_{a}(x+h)-F_{a}(x)}{h}=f(x)$, donc $F_{a}'=f$.</p></div></section>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Théorème fondamental.</span><div class="boite-corps"><p>Soient $f$ une fonction continue sur un intervalle $I$ et $a\in I$. La fonction $F_{a}$, définie sur $I$ par $F_{a}(x)=\displaystyle\int_{a}^{x}f(t)\dt$, est la primitive de $f$ qui s'annule en $a$.</p></div></section>
-<h3 id="s2-2"><span class="num-section">II.2</span> Existence de primitive</h3>
-<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Existence</span><div class="boite-corps"><p>Toute fonction $f$ continue sur un intervalle $I$ admet des primitives sur l'intervalle $I$.</p></div></section>
 <h3 id="s2-3"><span class="num-section">II.3</span> Calcul d'intégrale à l'aide d'une primitive</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Lien primitive – intégrale</span><div class="boite-corps"><p>Soient $F$ et $f$ deux fonctions telles que $F$ soit une primitive de $f$ sur $[a\,;b]$.</p>
 <p>On a alors</p>
