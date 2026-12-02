@@ -513,6 +513,208 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <figure class="figure-cours"><img src="img/premiere-spe-ch06-fig06.png" alt="figure 6 du cours"></figure>
 <ul><li>Les angles de mesures $x$ et $-x$ sont symétriques par rapport à l'axe des abscisses. Par symétrie, on en déduit que : $\cos(-x)=\cos x$ et $\sin(-x)=-\sin x$.</li><li>Les angles de mesures $x$ et $\pi-x$ sont symétriques par rapport à l'axe des ordonnées. Par symétrie, on en déduit que : $\cos(\pi-x)=-\cos x$ et $\sin(\pi-x)=\sin x$.</li><li>Les angles de mesures $x$ et $\pi+x$ sont symétriques par rapport à l'origine. Par symétrie, on en déduit que : $\cos(\pi+x)=-\cos x$ et $\sin(\pi+x)=-\sin x$.</li></ul>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span><div class="boite-corps"><table class="tableau"><tr><td>$\cos\left(\dfrac{\pi}{2}-x\right)=\sin x$</td><td>$\sin\left(\dfrac{\pi}{2}-x\right)=\cos x$</td></tr><tr><td>$\cos\left(\dfrac{\pi}{2}+x\right)=-\sin x$</td><td>$\sin\left(\dfrac{\pi}{2}+x\right)=\cos x$</td></tr><tr><td>$\cos(x+2\pi)=\cos x$</td><td>$\sin(x+2\pi)=\sin x$</td></tr></table></div></section>
+
+<section class="applet" id="applet-angles-associes">
+  <h3>Animation — angles associés et symétries du cercle trigonométrique</h3>
+  <p class="applet-consigne">
+    Le point $M$ est placé sur le cercle trigonométrique à l'angle $x$, avec $x\in\left[-\pi\,;\pi\right]$.
+    Choisissez la position du point $M'$ : chaque choix correspond à une <strong>transformation
+    géométrique</strong> du plan, et donne deux égalités entre cosinus et sinus.
+  </p>
+
+  <div class="applet-corps">
+    <div class="aa-gauche">
+      <svg id="aa-svg" viewBox="0 0 340 340" role="img" aria-label="Cercle trigonométrique, point M et point M' associé">
+        <circle cx="170" cy="170" r="110" fill="#fff" stroke="#9aa8b6" stroke-width="1.4"/>
+        <g id="aa-symetrie"></g>
+        <line x1="40" y1="170" x2="306" y2="170" stroke="#33475b" stroke-width="1.5"/>
+        <line x1="170" y1="330" x2="170" y2="34" stroke="#33475b" stroke-width="1.5"/>
+        <text x="310" y="186" font-size="12" font-style="italic" fill="#33475b">x</text>
+        <text x="176" y="34" font-size="12" font-style="italic" fill="#33475b">y</text>
+        <path id="aa-arc-x" d="" fill="none" stroke="#0f6f9c" stroke-width="2.4"/>
+        <path id="aa-arc-xp" d="" fill="none" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="5 4"/>
+        <line id="aa-seg" x1="0" y1="0" x2="0" y2="0" stroke="#8a9aa8" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <line id="aa-projx" x1="0" y1="0" x2="0" y2="0" stroke="#1f8a4c" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <line id="aa-projy" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <circle id="aa-M" cx="0" cy="0" r="6" fill="#0f6f9c"/>
+        <circle id="aa-Mp" cx="0" cy="0" r="6" fill="#c0392b"/>
+        <text id="aa-M-lab" x="0" y="0" font-size="13" font-style="italic" fill="#0f6f9c">M</text>
+        <text id="aa-Mp-lab" x="0" y="0" font-size="13" font-style="italic" fill="#c0392b">M′</text>
+        <circle cx="170" cy="170" r="3" fill="#33475b"/>
+        <text x="150" y="186" font-size="12" font-style="italic" fill="#33475b">O</text>
+      </svg>
+    </div>
+
+    <div class="aa-droite">
+      <div class="aa-choix">
+        <label><input type="radio" name="aa-cas" value="0" checked> M′ = M(−x) <span class="aa-axe">symétrie / (Ox)</span></label>
+        <label><input type="radio" name="aa-cas" value="1"> M′ = M(π − x) <span class="aa-axe">symétrie / (Oy)</span></label>
+        <label><input type="radio" name="aa-cas" value="2"> M′ = M(x + π) <span class="aa-axe">symétrie centrale de centre O</span></label>
+        <label><input type="radio" name="aa-cas" value="3"> M′ = M(π/2 − x) <span class="aa-axe">symétrie / (d) : y = x</span></label>
+      </div>
+
+      <div class="ligne-var">
+        <span class="lib">Angle x</span>
+        <input id="aa-xr" type="range" min="-3.1416" max="3.1416" step="0.01" value="0.8">
+        <output id="aa-xv">0,25π</output>
+      </div>
+
+      <dl class="applet-lecture">
+        <dt>Point $M$</dt>
+        <dd id="aa-M-val" style="color:#0b5678;font-weight:700">M : cos x = 0,70 ; sin x = 0,72</dd>
+        <dt>Point $M'$</dt>
+        <dd id="aa-Mp-val" style="color:#a92e22;font-weight:700">M′ : cos x′ = 0,70 ; sin x′ = −0,72</dd>
+      </dl>
+
+      <p class="applet-note" id="aa-egalites"></p>
+      <p class="applet-note" id="aa-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start}
+.aa-gauche{flex:0 0 320px;max-width:320px}
+#aa-svg{width:320px;height:auto;background:#fff;border-radius:10px;display:block}
+.aa-droite{flex:1 1 260px;min-width:250px;font-size:.9rem}
+.aa-choix{display:grid;gap:.2rem;margin-bottom:.6rem;font-size:.86rem}
+.aa-choix label{display:flex;gap:.4rem;align-items:baseline}
+.aa-axe{color:#5b6770;font-size:.78rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.ligne-var .lib{flex:0 0 22%;font-size:.85rem}
+.ligne-var input[type=range]{flex:0 0 58%;width:58%;min-width:0}
+.ligne-var output{flex:0 0 54px;text-align:right;font-weight:700;color:#0f6f9c}
+.applet-lecture{display:grid;grid-template-columns:auto 1fr;gap:.15rem .5rem;margin:.3rem 0 .5rem}
+.applet-lecture dt{font-weight:600;color:#33475b;font-size:.85rem}
+.applet-lecture dd{margin:0}
+#aa-egalites{background:#f7fafc;border:1px solid var(--bord);border-radius:8px;padding:.5rem .6rem;font-size:.88rem}
+@media (max-width:700px){.aa-gauche{flex:1 1 100%;max-width:100%}#aa-svg{width:100%}}
+</style>
+
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const PI = Math.PI, CX = 170, CY = 170, R = 110;
+  const dec = v => (Math.abs(v) < 5e-3 ? "0" : v.toFixed(2).replace('.', ','));
+  const enPi = v => {
+    const q = v / PI;
+    return (Math.abs(q) < 5e-3 ? "0" : (Math.abs(Math.abs(q) - 1) < 5e-3 ? (q < 0 ? "−π" : "π")
+      : q.toFixed(2).replace('.', ',') + "π"));
+  };
+  const px = a => CX + R * Math.cos(a), py = a => CY - R * Math.sin(a);
+
+  const CAS = [
+    {    // M'(-x)
+      nom: "M(−x)",
+      f: x => -x,
+      sym: "axe",
+      egalites: (x, xp) => [
+        "cos(−x) = cos x  →  " + dec(Math.cos(xp)) + " = " + dec(Math.cos(x)),
+        "sin(−x) = −sin x  →  " + dec(Math.sin(xp)) + " = −(" + dec(Math.sin(x)) + ")"
+      ],
+      note: "Les angles x et −x sont symétriques par rapport à l'axe des abscisses : les cosinus sont égaux, les sinus opposés."
+    },
+    {    // M'(π - x)
+      nom: "M(π − x)",
+      f: x => PI - x,
+      sym: "axeY",
+      egalites: (x, xp) => [
+        "cos(π − x) = −cos x  →  " + dec(Math.cos(xp)) + " = −(" + dec(Math.cos(x)) + ")",
+        "sin(π − x) = sin x  →  " + dec(Math.sin(xp)) + " = " + dec(Math.sin(x))
+      ],
+      note: "Les angles x et π − x sont symétriques par rapport à l'axe des ordonnées : les sinus sont égaux, les cosinus opposés."
+    },
+    {    // M'(x + π)
+      nom: "M(x + π)",
+      f: x => x + PI,
+      sym: "centre",
+      egalites: (x, xp) => [
+        "cos(x + π) = −cos x  →  " + dec(Math.cos(xp)) + " = −(" + dec(Math.cos(x)) + ")",
+        "sin(x + π) = −sin x  →  " + dec(Math.sin(xp)) + " = −(" + dec(Math.sin(x)) + ")"
+      ],
+      note: "Les angles x et x + π sont symétriques par rapport au centre O : cosinus et sinus sont tous deux opposés."
+    },
+    {    // M'(π/2 - x)
+      nom: "M(π/2 − x)",
+      f: x => PI / 2 - x,
+      sym: "bissectrice",
+      egalites: (x, xp) => [
+        "cos(π/2 − x) = sin x  →  " + dec(Math.cos(xp)) + " = " + dec(Math.sin(x)),
+        "sin(π/2 − x) = cos x  →  " + dec(Math.sin(xp)) + " = " + dec(Math.cos(x))
+      ],
+      note: "Les angles x et π/2 − x sont symétriques par rapport à la droite (d) : y = x : cosinus et sinus sont échangés."
+    }
+  ];
+
+  function arcDe(a, couleur) {
+    if (Math.abs(a) < 1e-4) return "";
+    const ax = px(a), ay = py(a);
+    const grand = Math.abs(a) > PI ? 1 : 0;
+    const sens = a > 0 ? 0 : 1;
+    return "M " + CX + " " + CY + " L " + (CX + R) + " " + CY + " A " + R + " " + R + " 0 " + grand + " " + sens + " " + ax + " " + ay;
+  }
+
+  const xr = el('aa-xr');
+  const xv = el('aa-xv');
+  const mVal = el('aa-M-val'), mpVal = el('aa-Mp-val');
+  const egal = el('aa-egalites'), note = el('aa-note');
+
+  function casChoisi() {
+    const coché = document.querySelector('input[name="aa-cas"]:checked');
+    return CAS[parseInt(coché.value, 10)];
+  }
+
+  function maj() {
+    const x = parseFloat(xr.value);
+    const cas = casChoisi();
+    const xp = cas.f(x);
+    xv.textContent = enPi(x);
+
+    // symétrie mise en évidence
+    let sym = '';
+    if (cas.sym === "axe") {
+      sym = '<line x1="55" y1="170" x2="285" y2="170" stroke="#1f8a4c" stroke-width="3" opacity="0.5"/>';
+    } else if (cas.sym === "axeY") {
+      sym = '<line x1="170" y1="55" x2="170" y2="285" stroke="#1f8a4c" stroke-width="3" opacity="0.5"/>';
+    } else if (cas.sym === "centre") {
+      sym = '<circle cx="170" cy="170" r="6" fill="#1f8a4c" opacity="0.55"/>';
+    } else {
+      sym = '<line x1="' + (CX - 78) + '" y1="' + (CY + 78) + '" x2="' + (CX + 78) + '" y2="' + (CY - 78) +
+            '" stroke="#1f8a4c" stroke-width="3" opacity="0.5"/>';
+    }
+    el('aa-symetrie').innerHTML = sym;
+
+    // arcs
+    el('aa-arc-x').setAttribute('d', arcDe(x));
+    el('aa-arc-xp').setAttribute('d', arcDe(xp));
+
+    // points et projections
+    const Mx = px(x), My = py(x), Px = px(xp), Py = py(xp);
+    el('aa-M').setAttribute('cx', Mx); el('aa-M').setAttribute('cy', My);
+    el('aa-Mp').setAttribute('cx', Px); el('aa-Mp').setAttribute('cy', Py);
+    el('aa-seg').setAttribute('x1', Mx); el('aa-seg').setAttribute('y1', My);
+    el('aa-seg').setAttribute('x2', Px); el('aa-seg').setAttribute('y2', Py);
+    el('aa-projx').setAttribute('x1', Mx); el('aa-projx').setAttribute('y1', My);
+    el('aa-projx').setAttribute('x2', Mx); el('aa-projx').setAttribute('y2', CY);
+    el('aa-projy').setAttribute('x1', Mx); el('aa-projy').setAttribute('y1', My);
+    el('aa-projy').setAttribute('x2', CX); el('aa-projy').setAttribute('y2', My);
+    el('aa-M-lab').setAttribute('x', Mx + 9); el('aa-M-lab').setAttribute('y', My - 9);
+    el('aa-Mp-lab').setAttribute('x', Px + 9); el('aa-Mp-lab').setAttribute('y', Py - 9);
+
+    mVal.textContent = "M : cos x = " + dec(Math.cos(x)) + " ; sin x = " + dec(Math.sin(x));
+    mpVal.textContent = "M′ : cos x′ = " + dec(Math.cos(xp)) + " ; sin x′ = " + dec(Math.sin(xp));
+
+    const lignes = cas.egalites(x, xp);
+    egal.innerHTML = "<strong>" + cas.nom + "</strong><br>" + lignes.join("<br>") +
+      "<br><span style=\"color:#5b6770\">x = " + enPi(x) + " et x′ = " + enPi(xp) + "</span>";
+    note.textContent = cas.note;
+  }
+
+  document.querySelectorAll('input[name="aa-cas"]').forEach(r => r.addEventListener('change', maj));
+  xr.addEventListener('input', maj);
+  maj();
+})();
+</script>
 <h2 id="s6"><span class="num-section">VI.</span> Équations trigonométriques</h2>
 <h3 id="s6-1"><span class="num-section">VI.1</span> Équations de la forme $\cos x=a$, $a\inℝ$</h3>
 <p><strong>1<sup>er</sup> cas : $|a|&gt;1$.</strong> Pas de solution, car, pour tout $x$, $-1\leqslant\cos(x)\leqslant 1$.</p>
