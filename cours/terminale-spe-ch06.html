@@ -80,8 +80,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <h2 id="s1"><span class="num-section">I.</span> Définition</h2>
 <h3 id="s1-1"><span class="num-section">I.1</span> Existence et unicité</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Existence et unicité de la solution de $\e^x=a$</span><div class="boite-corps"><p>Pour tout réel $a$ de $]0\,;+\infty[$, l'équation $\e^x=a$ admet une <strong>unique</strong> solution dans $ℝ$.</p></div></section>
-<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p><strong>Existence.</strong>  La fonction $\exp$ est continue et strictement croissante sur $ℝ$, à valeurs dans $]0\,;+\infty[$. Donc, pour tout $a&gt;0$, d'après le théorème des valeurs intermédiaires (version « monotonie »), il existe au moins un réel $x$ tel que $\e^x=a$.</p>
-<p><strong>Unicité.</strong>  Supposons qu'il existe deux solutions distinctes $x$ et $y$, avec par exemple $x&gt;y$. La fonction $\exp$ étant strictement croissante, on aurait $\e^x&gt;\e^y$, c'est-à-dire $a&gt;a$ : c'est impossible. De même si $y&gt;x$. La solution est donc unique.</p></div></section>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p><strong>Existence et unicité</strong>  La fonction $\exp$ est continue et strictement croissante sur $ℝ$, à valeurs dans $]0\,;+\infty[$. Donc, pour tout $a&gt;0$, d'après le corollaire du théorème des valeurs intermédiaires (version « monotonie »), il existe un unique réel $x$ tel que $\e^x=a$.</p></div></section>
 <figure class="figure-cours"><img src="img/terminale-spe-ch06-fig01.png" alt="figure 1 du cours"></figure>
 <h3 id="s1-2"><span class="num-section">I.2</span> Définition du logarithme népérien</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Logarithme népérien d'un réel strictement positif</span><div class="boite-corps"><p>On appelle <strong>logarithme népérien</strong> d'un réel strictement positif $a$ l'unique solution de l'équation $\e^x=a$. On la note $\ln a$.</p>
@@ -261,7 +260,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 \log(36\times 62)=\log 36+\log 62\approx 1{,}5563+1{,}7924.
 \]</div>
 <p>L'addition étant beaucoup plus simple à effectuer que la multiplication, on trouve facilement $\log(36\times 62)\approx 3{,}3487$. En cherchant dans la table le logarithme égal à $3{,}3487$, on trouve $2232$, soit $36\times 62=2232$.</p>
-<table class="tableau"><tr><td>$x$</td><td>$\log(x)$</td></tr><tr><td>$1$</td><td>$0$</td></tr><tr><td>$2$</td><td>$0{,}3010$</td></tr><tr><td>$3$</td><td>$0{,}4771$</td></tr><tr><td>$\vdots$</td><td>$\vdots$</td></tr><tr><td>$34$</td><td>$1{,}5315$</td></tr><tr><td>$35$</td><td>$1{,}5441$</td></tr><tr><td>$36$</td><td>$1{,}5563$</td></tr><tr><td>$\vdots$</td><td>$\vdots$</td></tr><tr><td>$62$</td><td>$1{,}7924$</td></tr><tr><td>$\vdots$</td><td>$\vdots$</td></tr><tr><td>$2231$</td><td>$3{,}3485$</td></tr><tr><td>$2232$</td><td>$3{,}3487$</td></tr><tr><td>$2233$</td><td>$3{,}3489$</td></tr><tr><td colspan="2" class="note-tableau"></td></tr></table>
+<table class="tableau"><tr><td>$x$</td><td>$\log(x)$</td></tr><tr><td>$1$</td><td>$0$</td></tr><tr><td>$2$</td><td>$0{,}3010$</td></tr><tr><td>$3$</td><td>$0{,}4771$</td></tr><tr><td>$\vdots$</td><td>$\vdots$</td></tr><tr><td>$35$</td><td>$1{,}5441$</td></tr><tr><td>$36$</td><td>$1{,}5563$</td></tr><tr><td>$\vdots$</td><td>$\vdots$</td></tr><tr><td>$62$</td><td>$1{,}7924$</td></tr><tr><td>$\vdots$</td><td>$\vdots$</td></tr><tr><td>$2231$</td><td>$3{,}3485$</td></tr><tr><td>$2232$</td><td>$3{,}3487$</td></tr><tr><td colspan="2" class="note-tableau"></td></tr></table>
 <h3 id="s2-2"><span class="num-section">II.2</span> Conséquences</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriétés algébriques</span><div class="boite-corps"><p>Pour tous réels $a$ et $b$ strictement positifs :</p>
 <ol><li>$\ln \dfrac{1}{a}=-\ln a$ ;</li><li>$\ln \dfrac{a}{b}=\ln a-\ln b$ ;</li><li>$\ln \sqrt{a}=\dfrac{1}{2}\ln a$ ;</li><li>$\ln\left(a^{n}\right)=n\ln a$ pour tout entier relatif $n$ ;</li><li>$\ln\left(a^{x}\right)=x\ln a$ pour tout réel $x$.</li></ol></div></section>
@@ -314,7 +313,13 @@ C=2\ln \e-\left(\ln 2-\ln \e\right)=2-\ln 2+1=3-\ln 2.
 <div class="maths">\[
 \left(\ln x\right)'=\frac{1}{x}.
 \]</div></div></section>
-<p><strong>Remarque.</strong>  Ce résultat s'obtient en dérivant la fonction réciproque de $\exp$ : si $y=\ln x$, alors $x=\e^{y}$ et $\dfrac{\mathrm{d}x}{\mathrm{d}y}=\e^{y}=x$, donc $\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{1}{x}$.</p>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>Soit la fonction $f$ définie sur $ℝ^{*+}$ par $f(x)=\exp(\ln x)$.<br> On remarque que $f(x)=\exp(\ln x)=x$. On dérive les deux membres de l'égalité :</p>
+<div class="maths">\[
+\left(\exp(\ln x)\right)'=1
+\iff (\ln x)'\times\exp(\ln x)=1
+\iff (\ln x)'\times x=1
+\iff (\ln x)'=\frac{1}{x}.
+\]</div></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Dériver une fonction contenant $\ln$</span><div class="boite-corps"><p>Dériver sur $\left]0\,;+\infty\right[$ la fonction $f$ définie par $f(x)=\dfrac{\ln x}{x}$.</p></div></section>
 <p>$f$ est de la forme $\dfrac{u}{v}$ avec $u(x)=\ln x$ (donc $u'(x)=\frac{1}{x}$) et $v(x)=x$ (donc $v'(x)=1$). Ainsi, pour tout $x&gt;0$,</p>
 <div class="maths">\[
@@ -332,7 +337,11 @@ f'(x)=\frac{\frac{1}{x}\times x-\ln x\times 1}{x^{2}}
 \qquad\text{et}\qquad
 \lim_{x\to +\infty}\ln x=+\infty .
 \]</div></div></section>
-<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>La fonction $\ln$ est strictement croissante et $\ln\left(\e^{n}\right)=n$ pour tout entier $n$ : elle prend donc des valeurs arbitrairement grandes, autrement dit elle n'est pas majorée. Une fonction croissante et non majorée tend vers $+\infty$, d'où $\lim\limits_{x\to+\infty}\ln x=+\infty$.</p>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>La fonction $\ln$ est strictement croissante et $\ln\left(\e^{n}\right)=n$.<br></p>
+<div class="maths">\[
+\forall A&gt;0,\quad \forall x\inℝ^{*+},\quad x&gt;\e^{A}\ \Rightarrow\ \ln x&gt;A,
+\qquad\text{d'où}\qquad \lim_{x\to+\infty}\ln x=+\infty .
+\]</div>
 <p>Enfin, pour tout $x&gt;0$, $\ln\left(\frac{1}{x}\right)=-\ln x$. Lorsque $x\to 0^{+}$, on a $\frac{1}{x}\to+\infty$, donc $\ln\left(\frac{1}{x}\right)\to+\infty$, et par suite $\ln x\to-\infty$.</p></div></section>
 <h3 id="s3-4"><span class="num-section">III.4</span> Courbe représentative</h3>
 <p>Valeurs particulières : $\ln 1=0$ et $\ln \e=1$.</p>
