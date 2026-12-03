@@ -48,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -57,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -73,11 +73,11 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#prepa-a-la-prepa">← Retour au site</a></p>
   <h1>Chapitre 2 : Notions sur les applications et les ensembles</h1>
-  <p class="sous-titre">Prépa à la prépa · Applications et ensembles · cours de Frederik de Peyrelongue</p>
-<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Applications et ensembles</span><a class="onglet" href="../pdf/prepa-a-la-prepa/2-applications-et-ensembles.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/prepa-a-la-prepa/td01-raisonnement-ensembles.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/prepa-a-la-prepa/td02-applications.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/prepa-a-la-prepa/td03-ensembles-cardinalite.pdf" target="_blank" rel="noopener">TD n°3</a><a class="onglet" href="../quiz/prepa-a-la-prepa-2.html" target="_blank" rel="noopener">Quiz</a></nav>
-<nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I I  Méthodes de raisonnement</a></li><li><a href="#s2">II II  Notions d'ensemble</a></li><li><a href="#s3">III III  Cardinalité et dénombrement</a></li><li><a href="#s4">IV IV  Applications</a></li><li><a href="#s5">V V  Éléments de théorie des cardinaux</a></li></ol></nav>
-<h2 id="s1"><span class="num-section">I.</span> I  Méthodes de raisonnement</h2>
-<h3 id="s1-1">1.1  La contraposée</h3>
+  <p class="sous-titre">Prépa à la prépa · Chapitre 2 : Notions sur les applications et les ensembles · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Chapitre 2 : Notions sur les applications et les ensembles</span><a class="onglet" href="../pdf/prepa-a-la-prepa/2-applications-et-ensembles.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/prepa-a-la-prepa/td01-raisonnement-ensembles.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/prepa-a-la-prepa/td02-applications.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/prepa-a-la-prepa/td03-ensembles-cardinalite.pdf" target="_blank" rel="noopener">TD n°3</a><a class="onglet" href="../quiz/prepa-a-la-prepa-2.html" target="_blank" rel="noopener">Quiz</a></nav>
+<nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Méthodes de raisonnement</a></li><li><a href="#s2">II Notions d'ensemble</a></li><li><a href="#s3">III Cardinalité et dénombrement</a></li><li><a href="#s4">IV Applications</a></li><li><a href="#s5">V Éléments de théorie des cardinaux</a></li></ol></nav>
+<h2 id="s1"><span class="num-section">I.</span> Méthodes de raisonnement</h2>
+<h3 id="s1-1"><span class="num-section">I.1</span> La contraposée</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Méthode : contraposée</span><div class="boite-corps"><p>Soit $P\Rightarrow Q$ une implication. Sa <strong>contraposée</strong> est $\text{non }Q\Rightarrow\text{non }P$.</p></div></section>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Propriété</span><div class="boite-corps"><p>Une implication est vraie si et seulement si sa contraposée est vraie.</p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Exemple</span><div class="boite-corps"><p>Prouvons que, pour tout entier $n$, l'implication « $n^{2}$ pair $\Rightarrow n$ pair » est vraie. Montrons pour cela sa contraposée : « $n$ impair $\Rightarrow n^{2}$ impair ».</p>
@@ -88,7 +88,7 @@ n^{2}=(2k+1)^{2}=4k^{2}+4k+1=2\left(2k^{2}+2k\right)+1 .
 <p>Donc $n^{2}$ est impair.</p></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Avertissement</span><div class="boite-corps"><p>Il ne faut pas confondre la contraposée avec la <strong>réciproque</strong> de $P\Rightarrow Q$, qui est $Q\Rightarrow P$. La réciproque n'est pas toujours vraie lorsque l'implication initiale est vraie.</p>
 <p>Par exemple, « $x\geqslant1\Rightarrow x^{2}\geqslant1$ » est vraie, mais sa réciproque « $x^{2}\geqslant1\Rightarrow x\geqslant1$ » est fausse : prendre $x=-2$.</p></div></section>
-<h3 id="s1-2">1.2  Le raisonnement par l'absurde</h3>
+<h3 id="s1-2"><span class="num-section">I.2</span> Le raisonnement par l'absurde</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Méthode : raisonnement par l'absurde</span><div class="boite-corps"><p>Pour montrer qu'une proposition $P$ est vraie, on peut supposer que non $P$ est vraie, c'est-à-dire que $P$ est fausse, puis aboutir à une contradiction.</p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Exemple : $\sqrt{2}\notinℚ$</span><div class="boite-corps"><p>Supposons par l'absurde que $\sqrt{2}\inℚ$. Alors il existe deux entiers $p$ et $q$, avec $q\neq0$, premiers entre eux, tels que</p>
 <div class="maths">\[
@@ -97,11 +97,11 @@ n^{2}=(2k+1)^{2}=4k^{2}+4k+1=2\left(2k^{2}+2k\right)+1 .
 <p>Ainsi $p^{2}$ est pair, donc $p$ est pair d'après l'exemple précédent. Il existe donc $k\inℤ$ tel que $p=2k$.</p>
 <p>En remplaçant, on obtient $(2k)^{2}=2q^{2}$, donc $4k^{2}=2q^{2}$, donc $q^{2}=2k^{2}$. Ainsi $q^{2}$ est pair, donc $q$ est pair.</p>
 <p>Les entiers $p$ et $q$ sont donc tous les deux pairs, ce qui contredit le fait qu'ils sont premiers entre eux. C'est absurde. On conclut que $\sqrt{2}\notinℚ$.</p></div></section>
-<h3 id="s1-3">1.3  Le raisonnement par disjonction de cas</h3>
+<h3 id="s1-3"><span class="num-section">I.3</span> Le raisonnement par disjonction de cas</h3>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Exemple : $\forall x\inℝ$, $|x|\geqslant x$</span><div class="boite-corps"><p>Montrons que $\forall x\inℝ$, $|x|\geqslant x$. On distingue deux cas :</p>
 <ul><li>si $x\geqslant0$, alors $|x|=x$, donc $|x|\geqslant x$ ;</li><li>si $x&lt;0$, alors $|x|\geqslant0&gt;x$, donc $|x|\geqslant x$.</li></ul>
 <p>Dans tous les cas, $|x|\geqslant x$.</p></div></section>
-<h3 id="s1-4">1.4  Le raisonnement par implications successives</h3>
+<h3 id="s1-4"><span class="num-section">I.4</span> Le raisonnement par implications successives</h3>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Exemple</span><div class="boite-corps"><p>Montrons que $\forall x\geqslant0$, $\mathrm{e}^{x}+\dfrac{1}{x+1}-1\geqslant0$.</p>
 <div class="maths">\[\begin{aligned}
 \forall x\geqslant0 \Rightarrow \mathrm{e}^{x}\geqslant\mathrm{e}^{0}
@@ -110,12 +110,12 @@ n^{2}=(2k+1)^{2}=4k^{2}+4k+1=2\left(2k^{2}+2k\right)+1 .
 \end{aligned}\]</div>
 <p>De plus, $\forall x\geqslant0$, $1+x\geqslant1\Rightarrow\dfrac{1}{x+1}&gt;0$ $(I_{2})$.</p>
 <p>$(I_{1})$ et $(I_{2})$ $\Rightarrow$ $\mathrm{e}^{x}+\dfrac{1}{x+1}-1\geqslant0$   <em>en sommant ces deux inégalités.</em></p></div></section>
-<h3 id="s1-5">1.5  Le contre-exemple</h3>
+<h3 id="s1-5"><span class="num-section">I.5</span> Le contre-exemple</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Méthode : contre-exemple</span><div class="boite-corps"><p>Pour montrer qu'une proposition du type « $\forall x$, $P(x)$ » est fausse, il suffit de trouver un exemple de $x$ pour lequel $P(x)$ est fausse.</p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Exemple</span><div class="boite-corps"><p>Montrons que la proposition $\forall x\inℝ$, $x^{2}\geqslant x$ est fausse.</p>
 <p>Pour $x=\dfrac{1}{2}$, on a $\left(\dfrac{1}{2}\right)^{2}\geqslant\dfrac{1}{2}$, c'est-à-dire $\dfrac{1}{4}\geqslant\dfrac{1}{2}$, ce qui est faux.</p></div></section>
 <section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>Le contre-exemple sert uniquement à infirmer une proposition universelle. On ne peut pas démontrer une proposition universelle avec un simple exemple.</p></div></section>
-<h3 id="s1-6">1.6  La double implication</h3>
+<h3 id="s1-6"><span class="num-section">I.6</span> La double implication</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Méthode : équivalence</span><div class="boite-corps"><p>Pour démontrer une équivalence $P\iff Q$, on peut démontrer séparément les deux implications $P\Rightarrow Q$ et $Q\Rightarrow P$.</p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Exemple : $A\cup B=A\iff B\subset A$</span><div class="boite-corps"><p>Soient $A$ et $B$ deux ensembles. Montrons que $A\cup B=A\iff B\subset A$.</p>
 <ul><li>Supposons $A\cup B=A$. Soit $x\in B$. Alors $x\in A\cup B$. Or $A\cup B=A$, donc $x\in A$. Ainsi, $B\subset A$.</li><li><p>Supposons $B\subset A$. Montrons $A\cup B=A$ par double inclusion.</p>
@@ -124,8 +124,8 @@ n^{2}=(2k+1)^{2}=4k^{2}+4k+1=2\left(2k^{2}+2k\right)+1 .
 <p>Ainsi, $A\cup B\subset A$.</p></li><li>Soit $x\in A$. Alors $x\in A\cup B$. Ainsi, $A\subset A\cup B$.</li></ul>
 <p>Par double inclusion, on obtient $A\cup B=A$.</p></li></ul></div></section>
 <section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>L'expression « si et seulement si » correspond à une équivalence, notée $\iff$.</p></div></section>
-<h2 id="s2"><span class="num-section">II.</span> II  Notions d'ensemble</h2>
-<h3 id="s2-1">2.1  Définitions et notations</h3>
+<h2 id="s2"><span class="num-section">II.</span> Notions d'ensemble</h2>
+<h3 id="s2-1"><span class="num-section">II.1</span> Définitions et notations</h3>
 <p>On peut définir un ensemble de plusieurs manières :</p>
 <ul><li>en listant ses éléments : par exemple $E=\{1\,;4\,;-2\}$ ou encore $ℕ=\{0\,;1\,;2\,;3\,;\dots\}$ ;</li><li><p>à l'aide d'une propriété vérifiée par ses éléments :</p>
 <ul><li>$E=\{n\inℕ \mid n \text{ est pair}\}$ ;</li></ul></li></ul>
@@ -134,7 +134,7 @@ n^{2}=(2k+1)^{2}=4k^{2}+4k+1=2\left(2k^{2}+2k\right)+1 .
 <p>L'étoile signifie qu'on retire $0$ de l'ensemble : $ℕ^{*}=\{1\,;2\,;3\,;\dots\}$.</p>
 <p>On note également les intervalles ouverts $\left]a\,;b\right[=\{x\inℝ \mid a&lt;x&lt;b\}$ et les segments $[a\,;b]$.</p></div></section>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Notations ensemblistes</span><div class="boite-corps"><ul><li>$x\in A$ signifie que $x$ est un élément de l'ensemble $A$ ; $x\notin A$ signifie que $x$ n'est pas un élément de $A$.</li><li>$A\subset B$ signifie que $A$ est inclus dans $B$, c'est-à-dire que tous les éléments de $A$ sont aussi des éléments de $B$.</li><li>$\varnothing$ est l'ensemble vide : il ne possède aucun élément.</li></ul></div></section>
-<h3 id="s2-2">2.2  Opérations : réunion, intersection, différence, complémentaire</h3>
+<h3 id="s2-2"><span class="num-section">II.2</span> Opérations : réunion, intersection, différence, complémentaire</h3>
 <p>Soient $A$ et $B$ deux sous-ensembles d'un ensemble $E$.</p>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Opérations courantes</span><div class="boite-corps"><ul><li>Union : $A\cup B=\{x\in E \mid x\in A \text{ ou } x\in B\}$.</li><li>Intersection : $A\cap B=\{x\in E \mid x\in A \text{ et } x\in B\}$.</li><li>Différence : $A\setminus B=\{x\in E \mid x\in A \text{ et } x\notin B\}$ ; $A\setminus B$ se lit « $A$ privé de $B$ ».</li><li>Complémentaire de $A$ dans $E$ : $\overline{A}=\{x\in E \mid x\notin A\}$.</li></ul></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Exemples</span><div class="boite-corps"><p>Soient $A$ et $B$ des sous-ensembles de $ℝ$.</p>
@@ -152,7 +152,7 @@ n^{2}=(2k+1)^{2}=4k^{2}+4k+1=2\left(2k^{2}+2k\right)+1 .
 <section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>La proposition se généralise à une union et une intersection quelconques.</p></div></section>
 <p><strong>Preuve.</strong> On va procéder par équivalence.</p>
 <ul><li>$x\in\overline{A\cup B}\iff x\notin A\cup B \iff \text{non}\left(x\in A \text{ ou } x\in B\right) \iff x\notin A \text{ et } x\notin B \iff x\in\overline{A} \text{ et } x\in\overline{B} \iff x\in\overline{A}\cap\overline{B}$.</li><li>$x\in\overline{A\cap B}\iff x\notin A\cap B \iff \text{non}\left(x\in A \text{ et } x\in B\right) \iff x\notin A \text{ ou } x\notin B \iff x\in\overline{A} \text{ ou } x\in\overline{B} \iff x\in\overline{A}\cup\overline{B}$.</li></ul>
-<h3 id="s2-3">2.3  Ensemble des parties et produit cartésien</h3>
+<h3 id="s2-3"><span class="num-section">II.3</span> Ensemble des parties et produit cartésien</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Ensemble des parties</span><div class="boite-corps"><p>Soit $E$ un ensemble. On définit l'ensemble des parties de $E$, noté $\mathcal{P}(E)$, comme l'ensemble des sous-ensembles de $E$ :</p>
 <div class="maths">\[
 A\in\mathcal{P}(E)\iff A\subset E .
@@ -165,12 +165,12 @@ A\times B=\left\{(a\,;b) \mid a\in A \text{ et } b\in B\right\}.
 \]</div>
 <p>Il se lit « $A$ croix $B$ ».</p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Exemples</span><div class="boite-corps"><ul><li>$ℕ\timesℝ$ est l'ensemble des couples dont le premier élément est un entier naturel et le second un réel.</li><li>$\{0\,;2\}\times\{1\,;2\,;3\}=\{(0\,;1)\,;(0\,;2)\,;(0\,;3)\,;(2\,;1)\,;(2\,;2)\,;(2\,;3)\}$.</li><li>$ℝ\timesℝ=ℝ^{2}$ : c'est le plan.</li><li>$ℝ\timesℝ\timesℝ=ℝ^{3}$ : c'est l'espace.</li></ul></div></section>
-<h2 id="s3"><span class="num-section">III.</span> III  Cardinalité et dénombrement</h2>
-<h3 id="s3-1">3.1  Cardinal d'un ensemble fini</h3>
+<h2 id="s3"><span class="num-section">III.</span> Cardinalité et dénombrement</h2>
+<h3 id="s3-1"><span class="num-section">III.1</span> Cardinal d'un ensemble fini</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Cardinal</span><div class="boite-corps"><p>Soit $E$ un ensemble fini. On appelle <strong>cardinal</strong> de $E$ le nombre d'éléments de $E$. On le note $\mathrm{Card}(E)$.</p>
 <p>En particulier, $\mathrm{Card}(\varnothing)=0$.</p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Exemple</span><div class="boite-corps"><p>Si $E=\{1\,;2\,;3\,;4\,;5\,;6\}$, alors $\mathrm{Card}(E)=6$.</p></div></section>
-<h3 id="s3-2">3.2  Factorielle et permutations</h3>
+<h3 id="s3-2"><span class="num-section">III.2</span> Factorielle et permutations</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Factorielle</span><div class="boite-corps"><p>On définit la suite $(n!)_{n\inℕ}$ par récurrence en posant</p>
 <div class="maths">\[
 0!=1 \qquad\text{et}\qquad \forall n\inℕ,\ (n+1)!=(n+1)\,n! .
@@ -185,7 +185,7 @@ n!=1\times2\times\dots\times n .
 (A\,;B\,;C)\,;(A\,;C\,;B)\,;(B\,;A\,;C)\,;(B\,;C\,;A)\,;(C\,;A\,;B)\,;(C\,;B\,;A) .
 \]</div></div></section>
 <p><strong>Preuve.</strong> Étant donné une liste à $n$ éléments $(x_{1}\,;\dots\,;x_{n})$, on peut permuter $x_{1}$ de $n$ manières, puis on peut permuter $x_{2}$ de $n-1$ manières (il ne peut pas prendre la place du précédent), etc. Il y a donc $n(n-1)\times\dots\times2\times1$ façons de permuter $n$ éléments.</p>
-<h3 id="s3-3">3.3  Coefficients binomiaux</h3>
+<h3 id="s3-3"><span class="num-section">III.3</span> Coefficients binomiaux</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Coefficient binomial</span><div class="boite-corps"><p>Soient $n\inℕ$ et $k\in\{0\,;\dots\,;n\}$. On appelle <strong>coefficient binomial</strong> « $k$ parmi $n$ », et on note $\dbinom{n}{k}$, le nombre de parties à $k$ éléments d'un ensemble à $n$ éléments.</p></div></section>
 <section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>Un ensemble possède une unique partie à $0$ élément, qui est l'ensemble vide. Ses parties à un élément sont ses <strong>singletons</strong> (c'est-à-dire une partie possédant un seul élément). Par conséquent,</p>
 <div class="maths">\[
@@ -224,8 +224,8 @@ n(n-1)\cdots(n-k+1)=\frac{n!}{(n-k)!} .
 \frac{n!}{(n-k)!}=\binom{n}{k}\times k!,
 \]</div>
 <p>d'où le résultat.</p>
-<h2 id="s4"><span class="num-section">IV.</span> IV  Applications</h2>
-<h3 id="s4-1">4.1  Définition</h3>
+<h2 id="s4"><span class="num-section">IV.</span> Applications</h2>
+<h3 id="s4-1"><span class="num-section">IV.1</span> Définition</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Application</span><div class="boite-corps"><p>Soient $E$ et $F$ deux ensembles. Une <strong>application</strong> $f$ de $E$ dans $F$ est une relation entre ces deux ensembles qui, à tout élément $x$ de $E$ (qu'on appelle l'ensemble de départ ou de définition), associe un unique élément $f(x)$ de $F$ (l'ensemble d'arrivée). On note :</p>
 <div class="maths">\[
 f\ :\ E\to F, \qquad x\mapsto f(x) .
@@ -233,14 +233,14 @@ f\ :\ E\to F, \qquad x\mapsto f(x) .
 <p>$f(x)$ est l'<strong>image</strong> de $x$ par $f$ et $x$ est un <strong>antécédent</strong> de $f(x)$ par $f$.</p></div></section>
 <section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>Nous retiendrons qu'une application associe à chaque élément de son ensemble de définition une unique image. Si un élément n'a pas d'image, il n'appartient pas à l'ensemble de définition.</p>
 <p>Une fonction réelle est une application de $ℝ$ dans $ℝ$.</p></div></section>
-<h3 id="s4-2">4.2  Composition de fonctions</h3>
+<h3 id="s4-2"><span class="num-section">IV.2</span> Composition de fonctions</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Composée</span><div class="boite-corps"><p>Soient $f : E\to F$ et $g : F\to G$ deux applications. On définit la composée $g\circ f : E\to G$ par $x\mapsto g\left(f(x)\right)$.</p></div></section>
 <section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>On peut composer plus de deux applications à condition que les ensembles d'arrivée et de départ s'emboîtent correctement. Par exemple, si $f : E\to F$, $g : F\to G$ et $h : G\to H$, alors $h\circ(g\circ f)=(h\circ g)\circ f$.</p>
 <p>La composition est donc <strong>associative</strong>, mais elle n'est <strong>pas commutative</strong> en général : même lorsque $f\circ g$ et $g\circ f$ existent toutes les deux, on n'a pas forcément $f\circ g=g\circ f$.</p></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Exemple</span><div class="boite-corps"><p>Soient $f : ℝ\toℝ$, $x\mapsto x-1$ et $g : ℝ\toℝ$, $x\mapsto x^{2}$.</p>
 <p>Alors $(g\circ f)(x)=(x-1)^{2}$ et $(f\circ g)(x)=x^{2}-1$.</p>
 <p>Ces deux applications sont donc différentes.</p></div></section>
-<h3 id="s4-3">4.3  Injection, surjection, bijection</h3>
+<h3 id="s4-3"><span class="num-section">IV.3</span> Injection, surjection, bijection</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Injection, surjection, bijection</span><div class="boite-corps"><p>Soit $f : E\to F$ une application.</p>
 <ul><li>On dit que $f$ est <strong>injective</strong> (de $E$ dans $F$) si tout élément de $F$ possède au plus un antécédent dans $E$. Autrement dit : $\forall(x\,;y)\in E^{2}$, $f(x)=f(y)\Rightarrow x=y$.</li><li>On dit que $f$ est <strong>surjective</strong> (de $E$ dans $F$) si tout élément de $F$ possède au moins un antécédent dans $E$. Autrement dit : $\forall y\in F$, $\exists x\in E$ tel que $f(x)=y$.</li><li>On dit que $f$ est <strong>bijective</strong> (de $E$ dans $F$) si $f$ est injective et surjective. Autrement dit : $\forall y\in F$, $\exists!\,x\in E$ tel que $f(x)=y$.</li></ul></div></section>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Exemples</span><div class="boite-corps"><ul><li>$f : ℝ\toℝ$, $x\mapsto x^{2}$ n'est ni injective ($1$ a $2$ antécédents : $1$ et $-1$) ni surjective ($-1$ n'a pas d'antécédent).</li><li>$g : ℝ^{+}\toℝ$, $x\mapsto x^{2}$ est injective.</li><li>$h : ℝ^{+}\toℝ^{+}$, $x\mapsto x^{2}$ est bijective.</li></ul></div></section>
@@ -283,8 +283,8 @@ g(x)=
 1 & \text{si } x=0
 \end{cases}
 \]</div></div></section>
-<h2 id="s5"><span class="num-section">V.</span> V  Éléments de théorie des cardinaux</h2>
-<h3 id="s5-1">5.1  Ensemble fini et cardinal</h3>
+<h2 id="s5"><span class="num-section">V.</span> Éléments de théorie des cardinaux</h2>
+<h3 id="s5-1"><span class="num-section">V.1</span> Ensemble fini et cardinal</h3>
 <p>Lorsque l'on veut dénombrer les éléments d'un ensemble fini (par exemple, si on veut savoir combien de poires contient un panier), on établit une bijection entre un ensemble d'entiers et l'ensemble en question. On attribue le nombre $1$ à une poire, le nombre $2$ à une autre, le nombre $3$ à une troisième, et ainsi de suite, jusqu'à finalement attribuer un entier $n$ à la dernière poire du panier.</p>
 <p>On a alors défini une bijection entre l'ensemble des poires du panier et l'ensemble $\left[\![1\,;n\right]\!]$. Cette bijection n'est pas unique s'il y a au moins deux poires, mais l'entier $n$ que l'on obtient est toujours le même. On dit alors qu'il y a $n$ poires dans le panier. Lorsque l'on est plus jeune, et que l'on doit encore compter sur ses doigts, on établit en fait une bijection entre l'ensemble des poires et un ensemble de doigts.</p>
 <p>Dans tous les cas, on a compté en établissant <strong>une bijection entre l'ensemble étudié et un ensemble de référence</strong> bien compris.</p>
@@ -322,7 +322,7 @@ x & \text{si } x\in E\setminus B
 \]</div>
 <p>L'application $h$ est injective (pour $x\in B$, $h=g\circ f$ est une composée de deux applications injectives donc injective ; pour $x\in E\setminus B$, $h=id$ donc injective).</p>
 <p>Cela définit une bijection de $E$ dans $\widetilde{F}$. Alors $g^{-1}\circ h$ est une bijection de $E$ dans $F$.</p>
-<h3 id="s5-2">5.2  Ensemble fini</h3>
+<h3 id="s5-2"><span class="num-section">V.2</span> Ensemble fini</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Lemme</span><div class="boite-corps"><p>Soit $(n\,;p)\inℕ^{2}$. S'il existe une injection de $\left[\![1\,;n\right]\!]$ dans $\left[\![1\,;p\right]\!]$ alors $n\leqslant p$.</p></div></section>
 <p><strong>Preuve.</strong> On montre le résultat par récurrence sur $p\inℕ$. Si $p=0$ alors $n=0$, car il n'existe pas d'application d'un ensemble non vide dans l'ensemble vide. On suppose le résultat acquis jusqu'au rang $p-1$ (récurrence forte) et on suppose qu'il existe une injection $i$ de $\left[\![1\,;n\right]\!]$ dans $\left[\![1\,;p\right]\!]$. Si $n=0$ alors on a bien $n\leqslant p$. On suppose maintenant que $n\geqslant1$.</p>
 <p>On considère la permutation $\pi$ de $\left[\![1\,;p\right]\!]$ qui échange $i(n)$ et $p$, et laisse invariants les autres éléments. Alors $\pi\circ i$ est une injection de $\left[\![1\,;n\right]\!]$ dans $\left[\![1\,;p\right]\!]$ qui envoie $n$ sur $p$. Par restriction, elle induit une injection $\left[\![1\,;n-1\right]\!]$ dans $\left[\![1\,;p-1\right]\!]$. Par hypothèse de récurrence on a alors $n-1\leqslant p-1$, et donc $n\leqslant p$. D'où le résultat.</p>
@@ -372,7 +372,7 @@ g(x)+n & \text{si } x\in G
 <p>Soit $n\inℕ$ ; supposons avoir défini $\psi(k)$ pour tout $k\in\left[\![0\,;n-1\right]\!]$. Puisque la partie $\{\psi(0)\,;\psi(1)\,;\dots\,;\psi(n-1)\}$ est finie, elle n'est pas égale à $E$. On peut donc trouver un $\psi(n)$ tel que $\psi(n)\in E\setminus\{\psi(0)\,;\psi(1)\,;\dots\,;\psi(n-1)\}$.</p>
 <p>Cela définit par récurrence une application injective de $ℕ$ dans $E$.</p>
 <p>En effet, supposons par l'absurde pour $n&lt;p$ que $\psi(n)=\psi(p)$ : cela contredit la construction de l'application. C'est donc absurde.</p>
-<h3 id="s5-3">5.3  Ensemble dénombrable</h3>
+<h3 id="s5-3"><span class="num-section">V.3</span> Ensemble dénombrable</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Ensemble dénombrable</span><div class="boite-corps"><p>On dit d'un ensemble qu'il est <strong>dénombrable</strong> s'il est en bijection avec une partie de $ℕ$.</p>
 <p>En particulier, un ensemble fini est considéré comme dénombrable.</p></div></section>
 <section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>Certains mathématiciens définissent les ensembles dénombrables comme étant les ensembles en bijection avec $ℕ$, auquel cas les ensembles finis ne sont pas dénombrables.</p></div></section>
