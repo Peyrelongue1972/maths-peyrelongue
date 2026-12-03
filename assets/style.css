@@ -105,10 +105,37 @@ body{
   .entete{padding:2rem 0 1.75rem}
   .niveau{margin:2rem 0}
 }
+/* ---------------- impression ---------------- */
 @media print{
-  .barre,.pied,.actions{display:none}
-  .carte{break-inside:avoid; box-shadow:none}
-  .entete{background:#fff; color:#000}
+  @page { margin: 14mm 12mm; }
+  html, body { background:#fff !important; color:#000 !important; font-size:10.5pt; }
+  .barre, .pied, .actions, .onglets, .filtres, .recherche, form, button,
+  .btn, a.onglet, .chips, .grille, .retour, .navigation { display:none !important; }
+  .entete, .bandeau { background:#fff !important; color:#000 !important; padding:0 0 .6rem !important; }
+  .entete img, .bandeau img { max-height:58px; }
+  a { color:#000 !important; text-decoration:none; }
+  main, main.cours, .contenu { max-width:none !important; width:100% !important; margin:0 !important; padding:0 !important; }
+
+  /* pas de coupure au milieu d'un encadré, d'une figure ou d'une animation */
+  .boxexo, .boxexonum, .boxprop, .boxdef, .boxmethode, .boxex, .boxconsigne,
+  .encadre, figure, .figure-cours, .applet, .question, table, blockquote,
+  .carte, pre { break-inside:avoid; page-break-inside:avoid; }
+  h1, h2, h3, h4 { break-after:avoid; page-break-after:avoid; }
+  h2 { break-before:auto; }
+  img, svg, video { max-width:100% !important; height:auto; }
+
+  /* les animations restent lisibles, sans leurs contrôles */
+  .applet { border:1px solid #999 !important; border-radius:6px; padding:.5rem; background:#fff !important; box-shadow:none !important; }
+  .applet input, .applet select, .applet button { display:none !important; }
+
+  /* tableaux : traits fins et en-têtes répétés */
+  table { border-collapse:collapse; width:100%; }
+  th, td { border:1px solid #999 !important; padding:.25em .4em; }
+  thead { display:table-header-group; }
+  tr { break-inside:avoid; }
+
+  /* adresse des liens externes, discrète */
+  main a[href^="http"]::after { content:" (" attr(href) ")"; font-size:80%; color:#555; word-break:break-all; }
 }
 
 /* images des questions de quiz */
