@@ -48,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -57,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -73,8 +73,8 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#premiere-stmg">← Retour au site</a></p>
   <h1>Chapitre IV : Le second degré</h1>
-  <p class="sous-titre">Première STMG · Le second degré · cours de Frederik de Peyrelongue</p>
-<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Le second degré</span><a class="onglet" href="../pdf/premiere-stmg/iv-le-second-degre.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/premiere-stmg/td01-forme-canonique.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/premiere-stmg/td02-problemes-second-degre.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../quiz/premiere-stmg-4.html" target="_blank" rel="noopener">Quiz</a></nav>
+  <p class="sous-titre">Première STMG · Chapitre IV : Le second degré · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Chapitre IV : Le second degré</span><a class="onglet" href="../pdf/premiere-stmg/iv-le-second-degre.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/premiere-stmg/td01-forme-canonique.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/premiere-stmg/td02-problemes-second-degre.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../quiz/premiere-stmg-4.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Le second degré</a></li><li><a href="#s2">II Forme canonique</a></li><li><a href="#s3">III Représentation graphique</a></li><li><a href="#s4">IV Étude de la fonction polynôme du second degré</a></li><li><a href="#s5">V Forme factorisée</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Le second degré</h2>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Polynôme du second degré</span><div class="boite-corps"><p>On appelle <strong>polynôme du second degré</strong> toute fonction définie sur $ℝ$ par</p>
@@ -87,18 +87,14 @@ f(x)=ax^{2}+bx+c,
 <h2 id="s2"><span class="num-section">II.</span> Forme canonique</h2>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriété 1</span><div class="boite-corps"><p>Toute fonction du $2^{\text{nd}}$ degré peut s'écrire sous la forme canonique :</p>
 <div class="maths">\[
-f(x)=a\left(x+\frac{b}{2a}\right)^{2}-\frac{b^{2}-4ac}{4a} .
-\]</div></div></section>
-<p>En posant</p>
+f(x)=a\left(x-\alpha\right)^{2}+\beta .
+\]</div>
 <div class="maths">\[
+\text{Avec}\quad
 \alpha=-\frac{b}{2a}
 \qquad\text{et}\qquad
-\beta=-\frac{b^{2}-4ac}{4a},
-\]</div>
-<p>la forme canonique s'écrit :</p>
-<div class="maths">\[
-f(x)=a(x-\alpha)^{2}+\beta .
-\]</div>
+\beta=-\frac{b^{2}-4ac}{4a}.
+\]</div></div></section>
 <p>Pour calculer alpha, il suffit de calculer $-\dfrac{b}{2a}$ ; et pour calculer $\beta$, on calcule $f(\alpha)$.</p>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$f(x)=3x^{2}-4x+5$</span><div class="boite-corps"><p>$f(x)=3x^{2}-4x+5$ : ici $a=3$, $b=-4$ et $c=5$.</p>
 <div class="maths">\[
@@ -267,8 +263,11 @@ f(x)=3\left(x-\frac{2}{3}\right)^{2}+\frac{11}{3} .
 f(x)=3x^{2}-4x+5=3\left(x-\frac{2}{3}\right)^{2}+\frac{11}{3} .
 \]</div></div></section>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriété 2</span><div class="boite-corps"><p>La parabole est orientée vers le haut lorsque « $a$ » est positif, et vers le bas lorsque « $a$ » est négatif.</p></div></section>
-<figure class="figure-cours"></figure>
-<section class="boite boite-meth"><span class="boite-titre">Méthode</span> <span class="boite-sous-titre">Tracer une parabole</span><div class="boite-corps"><p>pour tracer la parabole, on calcule $\alpha=-\dfrac{b}{2a}$ et $\beta=f(\alpha)$, puis on trace l'axe de symétrie vertical $D : x=-\dfrac{b}{2a}$ ; on place le sommet $S$, on place deux ou trois points d'un côté de l'axe de symétrie, on place les autres par symétrie et on trace la courbe.</p></div></section>
+<section class="boite boite-meth"><span class="boite-titre">Méthode</span> <span class="boite-sous-titre">Tracer une parabole</span><div class="boite-corps"><p>Pour tracer la parabole représentant une fonction polynôme du second degré $f(x)=ax^{2}+bx+c$ :</p>
+<p><strong>Étape 1 :</strong> obtenir la <strong>forme canonique</strong> : calculer $\alpha=-\dfrac{b}{2a}$ et $\beta=f(\alpha)$, puis écrire $f(x)=a\left(x-\alpha\right)^{2}+\beta$.</p>
+<p><strong>Étape 2 :</strong> donner les coordonnées du <strong>sommet</strong> $S(\alpha\,;\beta)$ et placer ce point dans le repère orthonormé.</p>
+<p><strong>Étape 3 :</strong> donner l'équation de l'<strong>axe de symétrie</strong> $x=\alpha$ et le tracer en pointillés dans le repère.</p>
+<p><strong>Étape 4 :</strong> selon le <strong>signe du paramètre</strong> $a$, donner l'orientation de la parabole (vers le haut si $a&gt;0$, vers le bas si $a&lt;0$), puis tracer la courbe.</p></div></section>
 <h2 id="s4"><span class="num-section">IV.</span> Étude de la fonction polynôme du second degré</h2>
 <p>Soit $f(x)=ax^{2}+bx+c$ avec $a\neq 0$.</p>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Sens de variation</span><div class="boite-corps"><p>Si $a&gt;0$, alors $f$ est décroissante sur $\left]-\infty\,;-\dfrac{b}{2a}\right]$ et croissante sur $\left[-\dfrac{b}{2a}\,;+\infty\right[$.</p>
@@ -283,11 +282,14 @@ f(x)=3x^{2}-4x+5=3\left(x-\frac{2}{3}\right)^{2}+\frac{11}{3} .
 <div class="maths">\[
 f(x)=a(x-u)(x-v),
 \]</div>
-<p>où $a$, $u$ et $v$ sont des paramètres réels et $a$ est non nul, est une fonction polynôme du second degré. On dit que $f$ est donnée sous la <strong>forme factorisée</strong>.</p></div></section>
+<p>où $a$, $u$ et $v$ sont des paramètres réels et $a$ est non nul, est une fonction polynôme du second degré dont les racines sont $u$ et $v$. On dit que $f$ est donnée sous la <strong>forme factorisée</strong>.</p></div></section>
 <section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><div class="maths">\[
 f(x)=a(x-u)(x-v)=ax^{2}-a(u+v)x+auv .
 \]</div>
-<p>On a ici $a=a$, $b=a(u+v)$ et $c=auv$.</p></div></section>
+<p>On a ici $a=a$, $b=-a(u+v)$ et $c=auv$.<br> Les racines de $f$ sont les solutions de $f(x)=0$</p>
+<div class="maths">\[
+f(x)=0\iff a(x-u)(x-v)=0 \iff x-u=0\ \text{ ou }\ x-v=0 \iff x=u\ \text{ ou }\ x=v .
+\]</div></div></section>
 <h3 id="s5-2"><span class="num-section">V.2</span> Avantage de la forme factorisée</h3>
 <p>Soit $f$ une fonction polynôme du second degré, donnée sous la forme factorisée (ce n'est pas toujours possible)</p>
 <div class="maths">\[
