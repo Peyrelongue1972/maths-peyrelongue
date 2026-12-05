@@ -48,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -57,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -73,7 +73,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <main class="cours">
   <p><a href="../index.html#terminale-spe">← Retour au site</a></p>
   <h1>Chapitre 6 : Fonction logarithme népérien</h1>
-  <p class="sous-titre">Terminale spécialité · Chapitre 6 - Fonction logarithme népérien · cours de Frederik de Peyrelongue</p>
+  <p class="sous-titre">Terminale spécialité · Chapitre 6 — Fonction logarithme népérien · cours de Frederik de Peyrelongue</p>
 <nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Fonction logarithme népérien</span><a class="onglet" href="../pdf/terminale-spe/6-fonction-logarithme-neperien.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-spe/fiche-ap-exp-ln.pdf" target="_blank" rel="noopener">Fiche</a><a class="onglet" href="../pdf/terminale-spe/td01-logarithme.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-spe/td02-logarithme.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../quiz/terminale-spe-6.html" target="_blank" rel="noopener">Quiz</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Définition</a></li><li><a href="#s2">II Propriétés de la fonction logarithme népérien</a></li><li><a href="#s3">III Étude de la fonction logarithme népérien</a></li><li><a href="#s4">IV Études de fonctions contenant des logarithmes</a></li><li><a href="#s5">V Fonctions composées de la forme $\ln u$</a></li><li><a href="#s6">VI La fonction logarithme décimal</a></li></ol></nav>
 <p>L'objectif de ce chapitre est de construire la fonction logarithme népérien comme <em>fonction réciproque</em> de la fonction exponentielle, puis d'en étudier les propriétés algébriques, les variations et les applications.</p>
@@ -239,11 +239,7 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 })();
 </script>
 
-<ul><li>Les fonctions $\exp$ et $\ln$ sont des fonctions <strong>réciproques</strong> l'une de l'autre : leurs courbes représentatives sont <strong>symétriques par rapport à la droite d'équation</strong> $y=x$.</li><li>La fonction $\ln$ n'est définie que sur $]0\,;+\infty[$ : elle n'est ni définie en $0$, ni pour les réels négatifs.</li><li><p>Dans le domaine scientifique, on utilise aussi la fonction <strong>logarithme décimal</strong>, notée $\log$, définie sur $]0\,;+\infty[$ par</p>
-<div class="maths">        \[
-        \log x=\frac{\ln x}{\ln 10}.
-        \]</div>
-<p>Comme $\ln 10\approx 2{,}303$, on a par exemple $\log 2\approx 0{,}3010$.</p></li></ul>
+<ul><li>Les fonctions $\exp$ et $\ln$ sont des fonctions <strong>réciproques</strong> l'une de l'autre : leurs courbes représentatives sont <strong>symétriques par rapport à la droite d'équation</strong> $y=x$.</li><li>La fonction $\ln$ n'est définie que sur $]0\,;+\infty[$ : elle n'est ni définie en $0$, ni pour les réels négatifs. .</li></ul>
 <h2 id="s2"><span class="num-section">II.</span> Propriétés de la fonction logarithme népérien</h2>
 <h3 id="s2-1"><span class="num-section">II.1</span> Relation fonctionnelle</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Relation fonctionnelle</span><div class="boite-corps"><p>Pour tous réels $a$ et $b$ strictement positifs,</p>
@@ -346,6 +342,40 @@ f'(x)=\frac{\frac{1}{x}\times x-\ln x\times 1}{x^{2}}
 <h3 id="s3-4"><span class="num-section">III.4</span> Courbe représentative</h3>
 <p>Valeurs particulières : $\ln 1=0$ et $\ln \e=1$.</p>
 <figure class="figure-cours"><img src="img/terminale-spe-ch06-fig04.png" alt="figure 4 du cours"></figure>
+<h3 id="s3-5"><span class="num-section">III.5</span> Limites de croissances comparées</h3>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Croissances comparées</span><div class="boite-corps"><p>Pour tout réel $x&gt;0$,</p>
+<div class="maths">\[
+\lim_{x\to 0^{+}} x\ln x=0
+\qquad\text{et}\qquad
+\lim_{x\to +\infty}\frac{\ln x}{x}=0 .
+\]</div></div></section>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p><strong>En $0^{+}$.</strong>  On pose $X=\ln x$. Lorsque $x\to 0^{+}$, on a $X\to-\infty$ et $x=\e^{X}$. D'après la croissance comparée de l'exponentielle,</p>
+<div class="maths">\[
+\lim_{X\to-\infty}\e^{X}\times X=0.
+\]</div>
+<p>Ainsi</p>
+<div class="maths">\[\begin{aligned}
+\lim_{x\to 0^{+}}x\ln x
+&=\lim_{X\to -\infty}\e^{X}\times X\\
+&=0.
+\end{aligned}\]</div>
+<p><strong>En $+\infty$.</strong>  On pose de nouveau $X=\ln x$. Lorsque $x\to+\infty$, on a $X\to+\infty$ et $x=\e^{X}$. Ainsi</p>
+<div class="maths">\[\begin{aligned}
+\frac{\ln x}{x}
+&=\frac{X}{\e^{X}}\\
+&=X\e^{-X}.
+\end{aligned}\]</div>
+<p>De même, d'après la croissance comparée de l'exponentielle,</p>
+<div class="maths">\[
+\lim_{X\to+\infty}\frac{\e^{X}}{X}=+\infty,
+\qquad\text{donc}\qquad
+\lim_{X\to+\infty}\frac{X}{\e^{X}}=0.
+\]</div>
+<p>Par suite,</p>
+<div class="maths">\[
+\lim_{x\to +\infty}\frac{\ln x}{x}=0 .
+\]</div></div></section>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>En $0^{+}$, $x$ tend vers $0$ plus vite que $|\ln x|$ ne tend vers $+\infty$ ; en $+\infty$, $x$ croît plus vite que $\ln x$. Plus généralement, les puissances de $x$ l'emportent sur $\ln x$ en $+\infty$.</p></div></section>
 <h2 id="s4"><span class="num-section">IV.</span> Études de fonctions contenant des logarithmes</h2>
 <h3 id="s4-1"><span class="num-section">IV.1</span> Étudier les variations d'une fonction</h3>
 <p>Déterminer les variations de la fonction $f$ définie sur $\left]0\,;+\infty\right[$ par</p>
@@ -379,7 +409,6 @@ g'(x)=1-\frac{1}{x}=\frac{x-1}{x}.
 \]</div>
 <p>La courbe de la fonction $\ln$ est donc située <em>entièrement sous</em> la droite d'équation $y=x$.</p>
 <h2 id="s5"><span class="num-section">V.</span> Fonctions composées de la forme $\ln u$</h2>
-<h3 id="s5-1"><span class="num-section">V.1</span> Dérivée de $\ln u$</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Dérivée de $\ln u$ (admise)</span><div class="boite-corps"><p>Soit $u$ une fonction dérivable et <strong>strictement positive</strong> ($u&gt;0$) sur un intervalle $I$ de $ℝ$. La fonction</p>
 <div class="maths">\[
 f : x\longmapsto \ln\bigl(u(x)\bigr)
@@ -388,35 +417,10 @@ f : x\longmapsto \ln\bigl(u(x)\bigr)
 <div class="maths">\[
 f'(x)=\frac{u'(x)}{u(x)}.
 \]</div></div></section>
-<p><span class="fbox">\bfseries On retient la formule   $\left(\ln u\right)'=\dfrac{u'}{u}$</span></p>
 <section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Dériver $\ln(x^{2}+1)$</span><div class="boite-corps"><p>Soit $f(x)=\ln\left(x^{2}+1\right)$. $f$ est de la forme $\ln\bigl(u(x)\bigr)$ avec $u(x)=x^{2}+1&gt;0$ sur $ℝ$.</p></div></section>
 <p>Pour calculer $f'(x)$, je calcule d'abord $u'(x)=2x$. On trouve alors</p>
 <div class="maths">\[
 f'(x)=\frac{2x}{x^{2}+1}.
-\]</div>
-<h3 id="s5-2"><span class="num-section">V.2</span> Primitive des fonctions de la forme $\frac{u'}{u}$</h3>
-<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Primitives de $\dfrac{u'}{u}$</span><div class="boite-corps"><p>Soit $u$ une fonction dérivable et <strong>strictement positive</strong> ($u&gt;0$) sur un intervalle $I$ de $ℝ$. Les primitives de la fonction</p>
-<div class="maths">\[
-g : x\longmapsto \frac{u'(x)}{u(x)}
-\]</div>
-<p>sont les fonctions</p>
-<div class="maths">\[
-G : x\longmapsto \ln\bigl(u(x)\bigr)+k,
-\]</div>
-<p>où $k$ est une constante réelle.</p></div></section>
-<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>Je dérive $G$ : $G'(x)=\dfrac{u'(x)}{u(x)}=g(x)$. Ainsi $G$ est bien une primitive de $g$ sur $I$.</p></div></section>
-<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Primitive et calcul intégral</span><div class="boite-corps"><p>Soit $f(x)=\dfrac{4x^{3}}{x^{4}+5}$ sur $ℝ$.</p></div></section>
-<p>Je remarque que le numérateur est la dérivée du dénominateur : $f$ est donc de la forme $\dfrac{u'}{u}$ avec $u(x)=x^{4}+5$ et $u'(x)=\left(x^{4}+5\right)'=4x^{3}$.</p>
-<p>Les primitives de $f$ sont donc les fonctions</p>
-<div class="maths">\[
-F : x\longmapsto \ln\left(x^{4}+5\right)+k .
-\]</div>
-<p>On en déduit</p>
-<div class="maths">\[
-\int_{0}^{1}\frac{4x^{3}}{x^{4}+5}\dx
-= F(1)-F(0)
-= \ln 6-\ln 5
-= \ln\frac{6}{5}.
 \]</div>
 <h2 id="s6"><span class="num-section">VI.</span> La fonction logarithme décimal</h2>
 <h3 id="s6-1"><span class="num-section">VI.1</span> Définition et propriétés algébriques</h3>
