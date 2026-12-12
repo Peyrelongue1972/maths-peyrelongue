@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre 10 : Étude de la fonction carré — version cahier</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
+<style>
+.cours{max-width:900px;margin:0 auto;padding:1.2rem 1.3rem 3.5rem}
+.cours h1{font-size:1.75rem;margin:.4rem 0 .2rem}
+.cours .sous-titre{color:var(--doux);margin:0 0 1.6rem}
+.cours h2{font-size:1.35rem;margin:2.2rem 0 .8rem;padding-bottom:.35rem;
+  border-bottom:2px solid var(--couleur,#2b6cb0)}
+.cours h2 .num-section{color:var(--couleur,#2b6cb0)}
+.cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
+.cours p{margin:.65rem 0;text-align:justify}
+.cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
+.cours li{margin:.28rem 0}
+.boite{border-radius:12px;padding:.75rem .95rem;margin:1rem 0;border:1px solid var(--bord);
+  background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.06);border-left:6px solid var(--accent,#2b6cb0)}
+.boite-titre{font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:.78rem;
+  color:var(--accent,#2b6cb0)}
+.boite-sous-titre{font-weight:600;font-size:.95rem}
+.boite-corps{margin-top:.35rem}
+.boite-def{--accent:#2b6cb0;background:#f2f7fd}
+.boite-prop{--accent:#2f855a;background:#f1f9f4}
+.boite-ex{--accent:#718096;background:#f7f8fa}
+.boite-exo{--accent:#c05621;background:#fdf6f0}
+.boite-thm{--accent:#c53030;background:#fdf2f2}
+.boite-rem{--accent:#718096;background:#f7fafc}
+.boite-rappel{--accent:#805ad5;background:#f7f4fd}
+.boite-info{--accent:#2c7a7b;background:#f0f9f9}
+.boite-meth{--accent:#2b6cb0;background:#eef4fb}
+.boite-corr{--accent:#2f855a;background:#f1f9f4}
+.boite-preuve{--accent:#4a5568;background:#f8f9fb}
+.tableau{border-collapse:collapse;margin:.9rem auto;font-size:.97rem;width:auto}
+.tableau td{border:1px solid var(--bord);padding:.35rem .7rem;text-align:center;vertical-align:middle}
+.tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
+.tableau td.vide{border:none;background:transparent}
+.figure-cours{margin:1.1rem 0;text-align:center}
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
+  border-radius:10px;padding:6px}
+.maths{overflow-x:auto;margin:.9rem 0}
+.figure-manquante{color:#b33;font-style:italic}
+.mini-fig{max-height:1.44rem;vertical-align:middle}
+.minipage{margin:.8rem 0}
+.verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
+a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
+a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
+.onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
+.onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
+.onglet.actif{background:var(--couleur,#2b6cb0);border-color:var(--couleur,#2b6cb0);color:#fff;font-weight:600}
+.sommaire{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:.8rem 1.1rem;
+  margin:1.2rem 0}
+.sommaire ol{margin:.3rem 0 .3rem 1.2rem}
+.sommaire a{color:var(--couleur,#2b6cb0);text-decoration:none}
+.sommaire a:hover{text-decoration:underline}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/cours-manuscrit.css">
+<script src="../assets/cours-manuscrit-embed.js"></script>
+</head>
+<body class="cahier" style="--couleur:#2b6cb0">
+<main class="cours">
+  <div class="cahier-entete"><span>Cahier de maths</span><span>Version manuscrite</span></div>
+  <p><a href="../index.html#seconde">← Retour au site</a></p>
+  <h1>Chapitre 10 : Étude de la fonction carré</h1>
+  <p class="sous-titre">Seconde · Étude de la fonction carré · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Étude de la fonction carré</span><a class="onglet" href="../pdf/seconde/10-etude-de-la-fonction-carre.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/seconde/activite1-fonction-carre.pdf" target="_blank" rel="noopener">Activité 1 — La fonction carré</a><a class="onglet" href="../pdf/seconde/td01-fonction-carre.pdf" target="_blank" rel="noopener">TD n°1 — Fonction carré</a><a class="onglet" href="../pdf/seconde/td02-fonction-carre.pdf" target="_blank" rel="noopener">TD n°2 — Fonction carré</a><a class="onglet" href="../pdf/seconde/td03-calcul-algebrique.pdf" target="_blank" rel="noopener">TD n°3 — Calcul algébrique</a><a class="onglet" href="../pdf/seconde/probleme-fonction-geometrie.pdf" target="_blank" rel="noopener">Problème — fonction et géométrie</a><a class="onglet" href="../quiz/seconde-10.html" target="_blank" rel="noopener">Quiz</a><a class="onglet onglet--classique" href="seconde-ch10.html?classique=1">Version classique</a></nav>
+<nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Définition et propriétés</a></li><li><a href="#s2">II Représentation graphique et parité</a></li><li><a href="#s3">III Comparer les carrés de deux nombres</a></li><li><a href="#s4">IV Résoudre l'équation $x^{2}=k$</a></li><li><a href="#s5">V Résoudre une inéquation</a></li></ol></nav>
+<h2 id="s1"><span class="num-section">I.</span> Définition et propriétés</h2>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction carré</span><div class="boite-corps"><p>La <strong>fonction carré</strong> est la fonction $f$ définie sur $ℝ$ par</p>
+<div class="maths">\[
+f(x)=x^{2} .
+\]</div></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Variations de la fonction carré</span><div class="boite-corps"><p>La <strong>fonction carré</strong> est strictement décroissante sur $\left]-\infty\,;0 \right]$ et strictement croissante sur $\left[0\,;+\infty\right[$.</p></div></section>
+<p><strong>Tableau de variation de la fonction carré :</strong></p>
+<figure class="figure-cours"><img src="img/seconde-ch10-fig01.png" alt="figure 1 du cours"></figure>
+<p><strong>Démonstration :</strong></p>
+<p><em>Démontrons que $f$ est strictement croissante sur $\left[0\,;+\infty\right[$ :</em> soit $a$ et $b$ deux nombres tels que $0&lt;a&lt;b$.</p>
+<p>Je dois donc prouver que $f(a)&lt;f(b)$, ou que $f(a)-f(b)&lt;0$ :</p>
+<div class="maths">\[
+f(a)-f(b)=a^{2}-b^{2}=(a-b)(a+b) .
+\]</div>
+<p>Par hypothèse : $a$ et $b$ sont positifs, donc $a+b&gt;0$ ; et $a&lt;b$, donc $a-b&lt;0$.</p>
+<p>Donc, d'après la règle des signes d'un produit : $f(a)-f(b)&lt;0$, ou encore $f(a)&lt;f(b)$.</p>
+<div class="maths">\[
+\forall a,\ b\inℝ^{+},\quad 0&lt;a&lt;b\ \Longrightarrow\ f(a)&lt;f(b) :
+\]</div>
+<p>$f$ est donc strictement croissante sur $\left[0\,;+\infty\right[$.</p>
+<p><strong>Démonstration (suite) :</strong></p>
+<p><em>Démontrons que $f$ est strictement décroissante sur $\left]-\infty\,;0\right]$ :</em> soit $a$ et $b$ deux nombres tels que $a&lt;b&lt;0$.</p>
+<p>Je dois donc prouver que $f(a)&gt;f(b)$, ou que $f(a)-f(b)&gt;0$ :</p>
+<div class="maths">\[
+f(a)-f(b)=a^{2}-b^{2}=(a-b)(a+b) .
+\]</div>
+<p>Par hypothèse : $a$ et $b$ sont négatifs, donc $a+b&lt;0$ ; et $a&lt;b$, donc $a-b&lt;0$.</p>
+<p>Donc, d'après la règle des signes d'un produit : $f(a)-f(b)&gt;0$, ou $f(a)&gt;f(b)$.</p>
+<div class="maths">\[
+\forall a,\ b\inℝ^{-},\quad a&lt;b&lt;0\ \Longrightarrow\ f(a)&gt;f(b) :
+\]</div>
+<p>$f$ est donc strictement décroissante sur $\left]-\infty\,;0\right]$.</p>
+<h2 id="s2"><span class="num-section">II.</span> Représentation graphique et parité</h2>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction paire</span><div class="boite-corps"><p>Une fonction qui vérifie la propriété $f(-x)=f(x)$ pour tout $x\inℝ$ est une fonction <strong>paire</strong>.</p></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Symétrie de la courbe d'une fonction paire</span><div class="boite-corps"><p>La courbe représentative d'une fonction paire est symétrique par rapport à l'axe des ordonnées.</p></div></section>
+<section class="applet" id="applet-carre-parite">
+  <h3>Animation — la fonction carré est paire</h3>
+  <p class="applet-consigne">
+    La fonction carré $f(x)=x^2$ vérifie $f(-x)=f(x)$ pour tout réel $x$ : elle est <strong>paire</strong>.
+    Les points $M\left(x\,;x^2\right)$ et $M'\left(-x\,;x^2\right)$ ont donc la <strong>même ordonnée</strong> :
+    ils sont <strong>symétriques par rapport à l'axe des ordonnées</strong> $(Oy)$.
+    Déplacez le point $M$ pour le vérifier.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="qp-svg" viewBox="0 0 460 400" role="img" aria-label="Symétrie axiale de la parabole, fonction carré paire">
+      <defs><clipPath id="qp-clip"><rect x="44" y="16" width="392" height="360"/></clipPath></defs>
+      <g id="qp-grid"></g>
+      <g clip-path="url(#qp-clip)">
+        <polyline id="qp-courbe" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
+        <line id="qp-seg" x1="0" y1="0" x2="0" y2="0" stroke="#9aa8b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <circle id="qp-M" r="6.5" fill="#c0392b"/>
+        <circle id="qp-Mp" r="6.5" fill="#1f8a4c"/>
+      </g>
+      <line id="qp-axe" x1="0" y1="0" x2="0" y2="0" stroke="#7d4bb3" stroke-width="2" stroke-dasharray="7 5"/>
+      <g id="qp-axes"></g>
+      <g id="qp-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="ligne-var">
+        <span class="lib">Abscisse x de M</span>
+        <input id="qp-xr" type="range" min="-2.6" max="2.6" step="0.05" value="1.6">
+        <output id="qp-xv">1,60</output>
+      </div>
+      <dl class="applet-lecture">
+        <dt>Point M</dt>
+        <dd id="qp-mc" style="color:#a92e22">M(1,6 ; 2,56)</dd>
+        <dt>Point M′ (symétrique par rapport à l'axe des ordonnées)</dt>
+        <dd id="qp-mpc" style="color:#14663a">M′(−1,6 ; 2,56)</dd>
+        <dt>Vérification</dt>
+        <dd id="qp-verif" style="font-weight:800">f(−x) = f(x)</dd>
+      </dl>
+      <p class="applet-note" id="qp-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#qp-svg{flex:0 0 400px;max-width:400px;width:400px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:240px;font-size:.9rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem}
+.ligne-var .lib{flex:0 0 42%;font-size:.85rem;color:#1b2733}
+.ligne-var input[type=range]{flex:1 1 auto;min-width:70px;margin:0}
+.ligne-var output{flex:0 0 40px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:820px){.applet-corps{flex-wrap:wrap}#qp-svg{flex:1 1 auto;width:100%;max-width:100%}}
+</style>
+
+<script>
+(function () {
+  const CX = 242, CY = 300, U = 62;          // origine en bas au centre, unité 62 px
+  const el = id => document.getElementById(id);
+  const dec = v => (Math.abs(v) < 1e-9 ? '0' : (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(2).replace('.', ',')));
+  const px = x => CX + x * U, py = y => CY - y * U;
+  const f = x => x * x;
+
+  let g = '';
+  for (let i = -3; i <= 3; i++) g += '<line x1="' + px(i) + '" y1="' + py(-0.4) + '" x2="' + px(i) + '" y2="' + py(5.8) + '" stroke="#f2f6fa"/>';
+  for (let j = 0; j <= 5; j++) g += '<line x1="' + px(-3.1) + '" y1="' + py(j) + '" x2="' + px(3.1) + '" y2="' + py(j) + '" stroke="#f2f6fa"/>';
+  el('qp-grid').innerHTML = g;
+  el('qp-axes').innerHTML =
+    '<line x1="' + px(-3.1) + '" y1="' + py(0) + '" x2="' + px(3.2) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<line x1="' + px(0) + '" y1="' + py(-0.4) + '" x2="' + px(0) + '" y2="' + py(5.9) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<text x="' + (px(3.2) + 4) + '" y="' + (py(0) - 8) + '" font-size="13" font-style="italic" fill="#33475b">x</text>' +
+    '<text x="' + (px(0) + 8) + '" y="' + (py(5.9)) + '" font-size="13" font-style="italic" fill="#33475b">y</text>' +
+    '<text x="' + (px(0) - 8) + '" y="' + (py(0) + 18) + '" font-size="12" font-style="italic" fill="#33475b" text-anchor="end">O</text>';
+  let lab = '';
+  for (let i = -3; i <= 3; i++) if (i) lab += '<text x="' + px(i) + '" y="' + (py(0) + 16) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + i + '</text>';
+  for (let j = 1; j <= 5; j++) lab += '<text x="' + (px(0) - 6) + '" y="' + (py(j) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + j + '</text>';
+  lab += '<text x="' + (px(0) + 8) + '" y="' + (py(5)) + '" font-size="11" fill="#7d4bb3">axe de symétrie</text>';
+  el('qp-labels').innerHTML = lab;
+
+  const pts = [];
+  for (let i = 0; i <= 240; i++) {
+    const x = -3.05 + 6.1 * i / 240;
+    pts.push(px(x).toFixed(1) + ',' + py(f(x)).toFixed(1));
+  }
+  el('qp-courbe').setAttribute('points', pts.join(' '));
+  const axe = el('qp-axe');
+  axe.setAttribute('x1', px(0)); axe.setAttribute('x2', px(0));
+  axe.setAttribute('y1', py(-0.4)); axe.setAttribute('y2', py(5.8));
+
+  const xr = el('qp-xr'), xv = el('qp-xv');
+  const mc = el('qp-mc'), mpc = el('qp-mpc'), verif = el('qp-verif'), note = el('qp-note');
+
+  function maj() {
+    const x = parseFloat(xr.value);
+    const y = f(x);
+    const M = el('qp-M'), Mp = el('qp-Mp');
+    M.setAttribute('cx', px(x)); M.setAttribute('cy', py(y));
+    Mp.setAttribute('cx', px(-x)); Mp.setAttribute('cy', py(y));
+    const seg = el('qp-seg');
+    seg.setAttribute('x1', px(x)); seg.setAttribute('y1', py(y));
+    seg.setAttribute('x2', px(-x)); seg.setAttribute('y2', py(y));
+
+    xv.textContent = dec(x);
+    mc.textContent = 'M(' + dec(x) + ' ; ' + dec(y) + ')';
+    mpc.textContent = 'M′(' + dec(-x) + ' ; ' + dec(y) + ')';
+    verif.textContent = 'f(' + dec(-x) + ') = ' + dec(y) + ' = f(' + dec(x) + ')';
+    note.textContent = (Math.abs(x) < 1e-9)
+      ? 'x = 0 : les deux points sont confondus au sommet de la parabole, sur l’axe de symétrie.'
+      : 'M et M′ ont la même ordonnée : le segment [MM′] est horizontal et l’axe des ordonnées est sa médiatrice. ' +
+        'La parabole est donc symétrique par rapport à l’axe (Oy) : la fonction carré est paire.';
+  }
+
+  xr.addEventListener('input', maj);
+  maj();
+})();
+</script>
+
+<p><strong>Preuve :</strong> soit $M(x\,;y)\in\mathcal{C}_{f}$, donc $y=f(x)$ ; soit $M'$ l'image de $M$ par rapport à l'axe $(Oy)$.</p>
+<p>Les coordonnées de $M'$ sont $M'(-x\,;y)=(-x\,;f(x))$.</p>
+<p>Si $f$ est paire, alors $f(-x)=f(x)$, donc $M'(-x\,;f(-x))$. L'ordonnée de $M'$ est l'image de l'abscisse, donc $M'\in\mathcal{C}_{f}$. Si l'on a tracé la fonction sur $ℝ^{+}$, on obtient le complément par <strong>symétrie d'axe $(Oy)$</strong>.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">La fonction carré est paire</span><div class="boite-corps"><p>La fonction carré est une fonction <strong>paire</strong>.</p>
+<p>En effet : $f(-x)=(-x)^{2}=x^{2}=f(x)$ pour tout $x\inℝ$.</p></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">La parabole $\mathcal{P}$ (admise)</span><div class="boite-corps"><p>Dans un repère orthogonal $(O\,;I\,,J)$, la courbe représentative de la fonction carré est une <strong>parabole</strong> $\mathcal{P}$ de <em>sommet</em> $O$ et d'axe de symétrie $(Oy)$.</p>
+<ul><li>La parabole $\mathcal{P}$ est entièrement située au-dessus de l'axe des abscisses : en effet, pour tout réel $x$, $x^{2}\geqslant 0$.</li><li>Dans un repère orthonormé $(O\,;I\,,J)$, l'axe des ordonnées est un axe de symétrie de la parabole.</li></ul></div></section>
+<figure class="figure-cours"><img src="img/seconde-ch10-fig02.png" alt="figure 2 du cours"></figure>
+<h2 id="s3"><span class="num-section">III.</span> Comparer les carrés de deux nombres</h2>
+<p>En utilisant les variations de la fonction carré, on obtient les propriétés suivantes :</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Comparaison des carrés</span><div class="boite-corps"><ul><li><p>Deux nombres <strong>négatifs</strong> et leurs carrés sont rangés dans des ordres <strong>contraires</strong> :</p>
+<p>pour tous réels $a$ et $b$ tels que $a&lt;b\leqslant 0$, on a $a^{2}&gt;b^{2}$ ;</p></li><li><p>Deux nombres <strong>positifs</strong> et leurs carrés sont rangés dans le <strong>même ordre</strong> :</p>
+<p>pour tous réels $a$ et $b$ tels que $0\leqslant a&lt;b$, on a $a^{2}&lt;b^{2}$.</p></li></ul></div></section>
+<section class="applet" id="applet-comparaison-carres">
+  <h3>Animation — comparer deux carrés</h3>
+  <p class="applet-consigne">
+    Pour comparer $a^2$ et $b^2$, on peut lire les ordonnées des points de la parabole d'équation $y=x^2$.
+    Déplacez $a$ et $b$ : la comparaison dépend des <strong>signes</strong> et de l'<strong>ordre</strong> des deux nombres.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="cc-svg" viewBox="0 0 460 400" role="img" aria-label="Comparaison de deux carrés sur la parabole">
+      <defs><clipPath id="cc-clip"><rect x="44" y="16" width="392" height="360"/></clipPath></defs>
+      <g id="cc-grid"></g>
+      <g clip-path="url(#cc-clip)">
+        <polyline id="cc-courbe" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
+        <line id="cc-ha" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <line id="cc-hb" x1="0" y1="0" x2="0" y2="0" stroke="#1f8a4c" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <line id="cc-va" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <line id="cc-vb" x1="0" y1="0" x2="0" y2="0" stroke="#1f8a4c" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <circle id="cc-A" r="6.5" fill="#c0392b"/>
+        <circle id="cc-B" r="6.5" fill="#1f8a4c"/>
+      </g>
+      <g id="cc-axes"></g>
+      <g id="cc-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="ligne-var">
+        <span class="lib">Nombre a</span>
+        <input id="cc-ar" type="range" min="-3" max="3" step="0.25" value="-2">
+        <output id="cc-av">−2,00</output>
+      </div>
+      <div class="ligne-var">
+        <span class="lib">Nombre b</span>
+        <input id="cc-br" type="range" min="-3" max="3" step="0.25" value="1.5">
+        <output id="cc-bv">1,50</output>
+      </div>
+      <dl class="applet-lecture">
+        <dt>Valeurs des carrés</dt>
+        <dd id="cc-carres">a² = 4,00 · b² = 2,25</dd>
+        <dt>Conclusion (en gras)</dt>
+        <dd id="cc-concl" style="font-weight:800">a² &gt; b²</dd>
+      </dl>
+      <p class="applet-note" id="cc-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#cc-svg{flex:0 0 400px;max-width:400px;width:400px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:245px;font-size:.9rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.ligne-var .lib{flex:0 0 34%;font-size:.85rem;color:#1b2733}
+.ligne-var input[type=range]{flex:1 1 auto;min-width:70px;margin:0}
+.ligne-var output{flex:0 0 46px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:830px){.applet-corps{flex-wrap:wrap}#cc-svg{flex:1 1 auto;width:100%;max-width:100%}}
+</style>
+
+<script>
+(function () {
+  const CX = 242, CY = 300, U = 60;
+  const el = id => document.getElementById(id);
+  const dec = v => (Math.abs(v) < 1e-9 ? '0' : (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(2).replace('.', ',')));
+  const px = x => CX + x * U, py = y => CY - y * U;
+
+  let g = '';
+  for (let i = -3; i <= 3; i++) g += '<line x1="' + px(i) + '" y1="' + py(-0.4) + '" x2="' + px(i) + '" y2="' + py(5.8) + '" stroke="#f2f6fa"/>';
+  for (let j = 0; j <= 5; j++) g += '<line x1="' + px(-3.1) + '" y1="' + py(j) + '" x2="' + px(3.1) + '" y2="' + py(j) + '" stroke="#f2f6fa"/>';
+  el('cc-grid').innerHTML = g;
+  el('cc-axes').innerHTML =
+    '<line x1="' + px(-3.1) + '" y1="' + py(0) + '" x2="' + px(3.2) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<line x1="' + px(0) + '" y1="' + py(-0.4) + '" x2="' + px(0) + '" y2="' + py(5.9) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<text x="' + (px(3.2) + 4) + '" y="' + (py(0) - 8) + '" font-size="13" font-style="italic" fill="#33475b">x</text>' +
+    '<text x="' + (px(0) + 8) + '" y="' + (py(5.9)) + '" font-size="13" font-style="italic" fill="#33475b">y</text>' +
+    '<text x="' + (px(0) - 8) + '" y="' + (py(0) + 18) + '" font-size="12" font-style="italic" fill="#33475b" text-anchor="end">O</text>';
+  let lab = '';
+  for (let i = -3; i <= 3; i++) if (i) lab += '<text x="' + px(i) + '" y="' + (py(0) + 16) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + i + '</text>';
+  for (let j = 1; j <= 5; j++) lab += '<text x="' + (px(0) - 6) + '" y="' + (py(j) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + j + '</text>';
+  el('cc-labels').innerHTML = lab;
+
+  const pts = [];
+  for (let i = 0; i <= 240; i++) {
+    const x = -3.05 + 6.1 * i / 240;
+    pts.push(px(x).toFixed(1) + ',' + py(x * x).toFixed(1));
+  }
+  el('cc-courbe').setAttribute('points', pts.join(' '));
+
+  const ar = el('cc-ar'), br = el('cc-br');
+  const av = el('cc-av'), bv = el('cc-bv');
+  const carres = el('cc-carres'), concl = el('cc-concl'), note = el('cc-note');
+  const A = el('cc-A'), B = el('cc-B'), ha = el('cc-ha'), hb = el('cc-hb'), va = el('cc-va'), vb = el('cc-vb');
+
+  function maj() {
+    const a = parseFloat(ar.value), b = parseFloat(br.value);
+    const a2 = a * a, b2 = b * b;
+    A.setAttribute('cx', px(a)); A.setAttribute('cy', py(a2));
+    B.setAttribute('cx', px(b)); B.setAttribute('cy', py(b2));
+
+    va.setAttribute('x1', px(a)); va.setAttribute('y1', py(0));
+    va.setAttribute('x2', px(a)); va.setAttribute('y2', py(a2));
+    vb.setAttribute('x1', px(b)); vb.setAttribute('y1', py(0));
+    vb.setAttribute('x2', px(b)); vb.setAttribute('y2', py(b2));
+    ha.setAttribute('x1', px(0)); ha.setAttribute('y1', py(a2));
+    ha.setAttribute('x2', px(a)); ha.setAttribute('y2', py(a2));
+    hb.setAttribute('x1', px(0)); hb.setAttribute('y1', py(b2));
+    hb.setAttribute('x2', px(b)); hb.setAttribute('y2', py(b2));
+
+    av.textContent = dec(a); bv.textContent = dec(b);
+    carres.textContent = 'a² = ' + dec(a2) + ' · b² = ' + dec(b2);
+    if (Math.abs(a2 - b2) < 1e-9) {
+      concl.textContent = 'a² = b²';
+      note.textContent = 'a et b sont opposés : leurs carrés sont égaux.';
+      return;
+    }
+    const sens = a2 < b2 ? '<' : '>';
+    concl.textContent = 'a² ' + sens + ' b²';
+
+    const memeSigne = (a >= 0 && b >= 0) || (a <= 0 && b <= 0);
+    if (memeSigne) {
+      const ordre = a < b ? 'a < b' : 'a > b';
+      note.textContent = 'a et b sont de même signe (' + ordre + ') : le carré conserve l’ordre, donc a² ' + sens + ' b². ' +
+        'La fonction carré est croissante sur [0 ; +∞[ et décroissante sur ]−∞ ; 0].';
+    } else {
+      note.textContent = 'a et b sont de signes contraires : c’est celui qui est le plus éloigné de 0 qui a le plus grand carré. ' +
+        'Ici, c’est ' + (Math.abs(a) > Math.abs(b) ? 'a' : 'b') + ' qui a la plus grande distance à zéro.';
+    }
+  }
+
+  [ar, br].forEach(r => r.addEventListener('input', maj));
+  maj();
+})();
+</script>
+
+<figure class="figure-cours"><img src="img/seconde-ch10-fig03.png" alt="figure 3 du cours"></figure>
+<h2 id="s4"><span class="num-section">IV.</span> Résoudre l'équation $x^{2}=k$</h2>
+<p>Les solutions de l'équation $x^{2}=k$ sont les abscisses des points d'intersection de la parabole $\mathcal{P}$ et de la droite parallèle à l'axe des abscisses d'équation $y=k$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Nombre de solutions de $x^{2}=k$</span><div class="boite-corps"><p>Soit un réel $k$.</p>
+<ul><li>Si $k&lt;0$, l'équation $x^{2}=k$ n'a pas de solution.</li><li>Si $k=0$, l'équation $x^{2}=k$ a une unique solution : $S=\{0\}$.</li><li>Si $k&gt;0$, l'équation $x^{2}=k$ a deux solutions : $S=\left\{-\sqrt{k}\,;\sqrt{k}\right\}$.</li></ul></div></section>
+<section class="applet" id="applet-equation-carre">
+  <h3>Animation — résoudre $x^2=k$</h3>
+  <p class="applet-consigne">
+    Les solutions de l'équation $x^2=k$ sont les <strong>abscisses des points d'intersection</strong> de la parabole
+    $y=x^2$ et de la droite horizontale $y=k$. Déplacez la droite avec le curseur $k$ et observez le nombre de solutions.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="ec-svg" viewBox="0 0 460 400" role="img" aria-label="Résolution graphique de l'équation x carré égale k">
+      <defs><clipPath id="ec-clip"><rect x="44" y="16" width="392" height="360"/></clipPath></defs>
+      <g id="ec-grid"></g>
+      <g clip-path="url(#ec-clip)">
+        <polyline id="ec-courbe" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
+        <line id="ec-droite" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="2.2"/>
+        <line id="ec-v1" x1="0" y1="0" x2="0" y2="0" stroke="#9aa8b6" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <line id="ec-v2" x1="0" y1="0" x2="0" y2="0" stroke="#9aa8b6" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <circle id="ec-P1" r="6.5" fill="#c0392b"/>
+        <circle id="ec-P2" r="6.5" fill="#c0392b"/>
+      </g>
+      <g id="ec-axes"></g>
+      <g id="ec-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="ligne-var">
+        <span class="lib">Valeur de k</span>
+        <input id="ec-kr" type="range" min="-2" max="6" step="0.5" value="4">
+        <output id="ec-kv">4,0</output>
+      </div>
+      <dl class="applet-lecture">
+        <dt>Équation</dt>
+        <dd id="ec-eq" style="font-weight:800">x² = 4</dd>
+        <dt>Solutions</dt>
+        <dd id="ec-sol" style="color:#14663a">x = −2 ou x = 2</dd>
+        <dt>Ensemble des solutions</dt>
+        <dd id="ec-ens" style="font-weight:800">S = {−2 ; 2}</dd>
+      </dl>
+      <p class="applet-note" id="ec-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#ec-svg{flex:0 0 400px;max-width:400px;width:400px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:245px;font-size:.9rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.ligne-var .lib{flex:0 0 36%;font-size:.85rem;color:#1b2733}
+.ligne-var input[type=range]{flex:1 1 auto;min-width:70px;margin:0}
+.ligne-var output{flex:0 0 42px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:830px){.applet-corps{flex-wrap:wrap}#ec-svg{flex:1 1 auto;width:100%;max-width:100%}}
+</style>
+
+<script>
+(function () {
+  const CX = 242, CY = 320, UX = 58, UY = 44;
+  const el = id => document.getElementById(id);
+  const dec = v => (Math.abs(v) < 1e-9 ? '0' : (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(2).replace('.', ',')));
+  const px = x => CX + x * UX, py = y => CY - y * UY;
+
+  let g = '';
+  for (let i = -3; i <= 3; i++) g += '<line x1="' + px(i) + '" y1="' + py(-0.4) + '" x2="' + px(i) + '" y2="' + py(7.2) + '" stroke="#f2f6fa"/>';
+  for (let j = 0; j <= 7; j++) g += '<line x1="' + px(-3.1) + '" y1="' + py(j) + '" x2="' + px(3.1) + '" y2="' + py(j) + '" stroke="#f2f6fa"/>';
+  el('ec-grid').innerHTML = g;
+  el('ec-axes').innerHTML =
+    '<line x1="' + px(-3.1) + '" y1="' + py(0) + '" x2="' + px(3.2) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<line x1="' + px(0) + '" y1="' + py(-0.4) + '" x2="' + px(0) + '" y2="' + py(7.4) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<text x="' + (px(3.2) + 4) + '" y="' + (py(0) - 8) + '" font-size="13" font-style="italic" fill="#33475b">x</text>' +
+    '<text x="' + (px(0) + 8) + '" y="' + (py(7.4)) + '" font-size="13" font-style="italic" fill="#33475b">y</text>' +
+    '<text x="' + (px(0) - 8) + '" y="' + (py(0) + 18) + '" font-size="12" font-style="italic" fill="#33475b" text-anchor="end">O</text>';
+  let lab = '';
+  for (let i = -3; i <= 3; i++) if (i) lab += '<text x="' + px(i) + '" y="' + (py(0) + 16) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + i + '</text>';
+  for (let j = 1; j <= 7; j++) lab += '<text x="' + (px(0) - 6) + '" y="' + (py(j) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + j + '</text>';
+  el('ec-labels').innerHTML = lab;
+
+  const pts = [];
+  for (let i = 0; i <= 240; i++) {
+    const x = -3.05 + 6.1 * i / 240;
+    if (x * x > 7.4) continue;
+    pts.push(px(x).toFixed(1) + ',' + py(x * x).toFixed(1));
+  }
+  el('ec-courbe').setAttribute('points', pts.join(' '));
+
+  const kr = el('ec-kr'), kv = el('ec-kv');
+  const eq = el('ec-eq'), sol = el('ec-sol'), ens = el('ec-ens'), note = el('ec-note');
+  const droite = el('ec-droite'), P1 = el('ec-P1'), P2 = el('ec-P2'), v1 = el('ec-v1'), v2 = el('ec-v2');
+
+  function typeset() {
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([el('ec-eq'), el('ec-sol'), el('ec-ens'), el('ec-note')]).catch(function () {});
+    }
+  }
+
+  function maj() {
+    const k = parseFloat(kr.value);
+    kv.textContent = dec(k);
+    eq.textContent = 'x² = ' + dec(k);
+    droite.setAttribute('x1', px(-3.1)); droite.setAttribute('y1', py(k));
+    droite.setAttribute('x2', px(3.1)); droite.setAttribute('y2', py(k));
+
+    if (k > 0) {
+      const r = Math.sqrt(k);
+      P1.setAttribute('cx', px(-r)); P1.setAttribute('cy', py(k)); P1.setAttribute('r', 6.5);
+      P2.setAttribute('cx', px(r)); P2.setAttribute('cy', py(k)); P2.setAttribute('r', 6.5);
+      v1.setAttribute('x1', px(-r)); v1.setAttribute('y1', py(k)); v1.setAttribute('x2', px(-r)); v1.setAttribute('y2', py(0));
+      v2.setAttribute('x1', px(r)); v2.setAttribute('y1', py(k)); v2.setAttribute('x2', px(r)); v2.setAttribute('y2', py(0));
+      const val = dec(k).replace(',', '{,}');
+      const rac = '\\sqrt{' + val + '}';
+      sol.innerHTML = 'x = $-' + rac + '$ ou x = $' + rac + '$';
+      ens.innerHTML = 'S = $\\left\\{-' + rac + '\\,;\\,' + rac + '\\right\\}$';
+      note.innerHTML = 'k &gt; 0 : la droite coupe la parabole en deux points, d’où deux solutions opposées : $-' + rac +
+        '$ et $' + rac + '$ (valeur exacte, sans arrondi).';
+      typeset();
+    } else if (Math.abs(k) < 1e-9) {
+      P1.setAttribute('cx', px(0)); P1.setAttribute('cy', py(0)); P1.setAttribute('r', 6.5);
+      P2.setAttribute('r', 0);
+      v1.setAttribute('x1', px(0)); v1.setAttribute('y1', py(0)); v1.setAttribute('x2', px(0)); v1.setAttribute('y2', py(0));
+      v2.setAttribute('x1', px(0)); v2.setAttribute('y1', py(0)); v2.setAttribute('x2', px(0)); v2.setAttribute('y2', py(0));
+      sol.innerHTML = 'x = $0$';
+      ens.innerHTML = 'S = $\\{0\\}$';
+      typeset();
+      note.textContent = 'k = 0 : la droite est tangente à la parabole en O, il n’y a qu’une solution : 0.';
+    } else {
+      P1.setAttribute('r', 0); P2.setAttribute('r', 0);
+      v1.setAttribute('x1', px(0)); v1.setAttribute('y1', py(0)); v1.setAttribute('x2', px(0)); v1.setAttribute('y2', py(0));
+      v2.setAttribute('x1', px(0)); v2.setAttribute('y1', py(0)); v2.setAttribute('x2', px(0)); v2.setAttribute('y2', py(0));
+      sol.innerHTML = 'aucune solution';
+      ens.innerHTML = 'S = $\\varnothing$';
+      typeset();
+      note.textContent = 'k < 0 : la droite est sous la parabole, il n’y a aucun point d’intersection — un carré n’est jamais négatif.';
+    }
+  }
+
+  kr.addEventListener('input', maj);
+  maj();
+})();
+</script>
+
+<p><strong>Résolution algébrique de $x^{2}=k$ :</strong></p>
+<p><em>1<sup>er</sup> cas : $k&lt;0$.</em> Un carré est toujours positif : l'équation n'a pas de solution. L'ensemble des solutions est vide.</p>
+<p><em>2<sup>e</sup> cas : $k\geqslant 0$.</em> On utilise l'identité remarquable $a^{2}-b^{2}=(a-b)(a+b)$.</p>
+<p>Comme $k&gt;0$, $k$ est le carré de $\sqrt{k}$ :</p>
+<div class="maths">\[
+x^{2}=\left(\sqrt{k}\right)^{2}
+\iff x^{2}-\left(\sqrt{k}\right)^{2}=0
+\iff \left(x-\sqrt{k}\right)\left(x+\sqrt{k}\right)=0 .
+\]</div>
+<p><strong>Théorème :</strong> un produit de facteurs est nul si et seulement si l'un de ses facteurs est nul.</p>
+<div class="maths">\[
+x^{2}=k\iff x-\sqrt{k}=0 \ \text{ou}\ x+\sqrt{k}=0
+\iff x=\sqrt{k}\ \text{ou}\ x=-\sqrt{k} .
+\]</div>
+<p>Les solutions de l'équation sont donc $S=\left\{-\sqrt{k}\,;\sqrt{k}\right\}$.</p>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Résoudre $x^{2}=4$ et $x^{2}=-1$</span><div class="boite-corps"><ul><li>L'équation $x^{2}=4$ admet deux solutions : $-2$ et $2$.</li><li>L'équation $x^{2}=-1$ n'admet pas de solution.</li></ul>
+<figure class="figure-cours"><img src="img/seconde-ch10-fig04.png" alt="figure 4 du cours"></figure></div></section>
+<h2 id="s5"><span class="num-section">V.</span> Résoudre une inéquation</h2>
+<h3 id="s5-1">5.1  Résoudre graphiquement une inéquation</h3>
+<ul><li>Soit $x$ un réel : déterminer les solutions de l'inéquation $x^{2}\leqslant a$ en utilisant la représentation graphique de la fonction carré.</li><li>Les solutions de l'inéquation $x^{2}\leqslant a$ sont les abscisses des points de la courbe de la fonction carré qui ont une ordonnée inférieure ou égale à $a$.</li><li>On trace la droite d'équation $y=a$, on repasse en couleur les points de la courbe qui sont situés en dessous de la droite, puis on lit les abscisses de ces points.</li></ul>
+<figure class="figure-cours"><img src="img/seconde-ch10-fig05.png" alt="figure 5 du cours"></figure>
+<h3 id="s5-2">5.2  Résoudre algébriquement une inéquation</h3>
+<p><strong>Résoudre $f(x)&lt;k$ :</strong></p>
+<ol><li>On se ramène à une comparaison à zéro : $f(x)&lt;k\iff f(x)-k&lt;0$.</li><li>On factorise l'expression obtenue.</li><li>On dresse un tableau de signes et, par lecture du tableau, on peut conclure.</li></ol>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Résoudre $x^{2}&lt;4$</span><div class="boite-corps"><p>Résoudre $x^{2}&lt;4$ :</p>
+<div class="maths">\[
+x^{2}&lt;4\iff x^{2}-4&lt;0\iff (x-2)(x+2)&lt;0 .
+\]</div>
+<p>On dresse le tableau de signes :</p>
+<table class="tableau"><tr><td>$x$</td><td>$-\infty$</td><td>$-2$</td><td></td><td>$2$</td><td>$+\infty$</td></tr><tr><td>$(x-2)$</td><td>$-$</td><td></td><td>$-$</td><td>$0$</td><td>$+$</td></tr><tr><td>$(x+2)$</td><td>$-$</td><td>$0$</td><td>$+$</td><td></td><td>$+$</td></tr><tr><td>$(x-2)(x+2)$</td><td>$+$</td><td>$0$</td><td>$-$</td><td>$0$</td><td>$+$</td></tr></table>
+<p>On peut conclure que, dans l'intervalle $\left]-2\,;2\right[$, l'expression $(x-2)(x+2)$ est strictement négative :</p>
+<div class="maths">\[
+S=\left]-2\,;2\right[ .
+\]</div></div></section>
+<section class="applet" id="applet-inequation-carre">
+  <h3>Animation — résoudre $x^2 \leqslant k$ et $x^2 \geqslant k$</h3>
+  <p class="applet-consigne">
+    Résoudre une inéquation du type $x^2\leqslant k$, c'est chercher les abscisses des points de la parabole
+    dont l'ordonnée est <strong>inférieure ou égale</strong> à $k$ : on repère la portion de courbe située
+    sous la droite $y=k$. Choisissez le sens de l'inégalité puis déplacez $k$.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="ic-svg" viewBox="0 0 460 400" role="img" aria-label="Résolution graphique d'une inéquation avec la fonction carré">
+      <defs>
+        <clipPath id="ic-clip"><rect x="44" y="16" width="392" height="360"/></clipPath>
+        <clipPath id="ic-clip2"><rect x="44" y="16" width="392" height="360"/></clipPath>
+      </defs>
+      <g id="ic-grid"></g>
+      <g clip-path="url(#ic-clip)"><rect id="ic-zone" x="0" y="0" width="0" height="0" fill="rgba(31,138,76,0.10)" stroke="none"/></g>
+      <g clip-path="url(#ic-clip2)">
+        <polyline id="ic-bas" fill="none" stroke="#0f6f9c" stroke-width="2.6"/>
+        <polyline id="ic-haut" fill="none" stroke="#e08a2e" stroke-width="3.6"/>
+        <polyline id="ic-haut2" fill="none" stroke="#e08a2e" stroke-width="3.6"/>
+        <line id="ic-droite" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="2.2"/>
+        <line id="ic-va" x1="0" y1="0" x2="0" y2="0" stroke="#9aa8b6" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <line id="ic-vb" x1="0" y1="0" x2="0" y2="0" stroke="#9aa8b6" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <circle id="ic-P1" r="5.5" fill="#c0392b"/>
+        <circle id="ic-P2" r="5.5" fill="#c0392b"/>
+      </g>
+      <g id="ic-axes"></g>
+      <g id="ic-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <button id="ic-inf" type="button" class="applet-btn petit actif">x² ⩽ k</button>
+      <button id="ic-sup" type="button" class="applet-btn petit">x² ⩾ k</button>
+      <div class="ligne-var" style="margin-top:.55rem">
+        <span class="lib">Valeur de k</span>
+        <input id="ic-kr" type="range" min="0" max="6" step="0.5" value="4">
+        <output id="ic-kv">4,0</output>
+      </div>
+      <dl class="applet-lecture">
+        <dt>Inéquation</dt>
+        <dd id="ic-ineq" style="font-weight:800">x² ⩽ 4</dd>
+        <dt>Ensemble des solutions</dt>
+        <dd id="ic-ens" style="font-weight:800;color:#14663a">S = [−2 ; 2]</dd>
+      </dl>
+      <p class="applet-note" id="ic-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#ic-svg{flex:0 0 400px;max-width:400px;width:400px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:245px;font-size:.9rem}
+.applet-btn.petit{font-size:.8rem;padding:.3rem .5rem;margin:0 .3rem .2rem 0}
+.applet-btn.petit.actif{background:#0b5678;box-shadow:0 0 0 2px #9fc3d8 inset}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.ligne-var .lib{flex:0 0 36%;font-size:.85rem;color:#1b2733}
+.ligne-var input[type=range]{flex:1 1 auto;min-width:70px;margin:0}
+.ligne-var output{flex:0 0 42px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:830px){.applet-corps{flex-wrap:wrap}#ic-svg{flex:1 1 auto;width:100%;max-width:100%}}
+</style>
+
+<script>
+(function () {
+  const CX = 242, CY = 320, UX = 58, UY = 44;
+  const el = id => document.getElementById(id);
+  const dec = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(2).replace('.', ','));
+  const px = x => CX + x * UX, py = y => CY - y * UY;
+
+  let g = '';
+  for (let i = -3; i <= 3; i++) g += '<line x1="' + px(i) + '" y1="' + py(-0.4) + '" x2="' + px(i) + '" y2="' + py(7.2) + '" stroke="#f2f6fa"/>';
+  for (let j = 0; j <= 7; j++) g += '<line x1="' + px(-3.1) + '" y1="' + py(j) + '" x2="' + px(3.1) + '" y2="' + py(j) + '" stroke="#f2f6fa"/>';
+  el('ic-grid').innerHTML = g;
+  el('ic-axes').innerHTML =
+    '<line x1="' + px(-3.1) + '" y1="' + py(0) + '" x2="' + px(3.2) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<line x1="' + px(0) + '" y1="' + py(-0.4) + '" x2="' + px(0) + '" y2="' + py(7.4) + '" stroke="#33475b" stroke-width="1.7"/>' +
+    '<text x="' + (px(3.2) + 4) + '" y="' + (py(0) - 8) + '" font-size="13" font-style="italic" fill="#33475b">x</text>' +
+    '<text x="' + (px(0) + 8) + '" y="' + (py(7.4)) + '" font-size="13" font-style="italic" fill="#33475b">y</text>' +
+    '<text x="' + (px(0) - 8) + '" y="' + (py(0) + 18) + '" font-size="12" font-style="italic" fill="#33475b" text-anchor="end">O</text>';
+  let lab = '';
+  for (let i = -3; i <= 3; i++) if (i) lab += '<text x="' + px(i) + '" y="' + (py(0) + 16) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + i + '</text>';
+  for (let j = 1; j <= 7; j++) lab += '<text x="' + (px(0) - 6) + '" y="' + (py(j) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + j + '</text>';
+  el('ic-labels').innerHTML = lab;
+
+  function courbe(xMin, xMax) {
+    const pts = [];
+    for (let i = 0; i <= 200; i++) {
+      const x = xMin + (xMax - xMin) * i / 200;
+      pts.push(px(x).toFixed(1) + ',' + py(x * x).toFixed(1));
+    }
+    return pts.join(' ');
+  }
+  el('ic-bas').setAttribute('points', courbe(-3.05, 3.05));
+
+  const kr = el('ic-kr'), kv = el('ic-kv');
+  const ineq = el('ic-ineq'), ens = el('ic-ens'), note = el('ic-note');
+  const zone = el('ic-zone'), haut = el('ic-haut'), haut2 = el('ic-haut2'), droite = el('ic-droite');
+  const P1 = el('ic-P1'), P2 = el('ic-P2'), va = el('ic-va'), vb = el('ic-vb');
+
+  let sens = 'inf';
+  el('ic-inf').addEventListener('click', () => { sens = 'inf'; el('ic-inf').classList.add('actif'); el('ic-sup').classList.remove('actif'); maj(); });
+  el('ic-sup').addEventListener('click', () => { sens = 'sup'; el('ic-sup').classList.add('actif'); el('ic-inf').classList.remove('actif'); maj(); });
+
+  function typeset() {
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([el('ic-ineq'), el('ic-ens'), el('ic-note')]).catch(function () {});
+    }
+  }
+
+  function maj() {
+    const k = parseFloat(kr.value);
+    const r = Math.sqrt(k);
+    const val = dec(k).replace(',', '{,}');
+    const rac = '\\sqrt{' + val + '}';
+    kv.textContent = dec(k);
+    droite.setAttribute('x1', px(-3.1)); droite.setAttribute('y1', py(k));
+    droite.setAttribute('x2', px(3.1)); droite.setAttribute('y2', py(k));
+    P1.setAttribute('cx', px(-r)); P1.setAttribute('cy', py(k));
+    P2.setAttribute('cx', px(r)); P2.setAttribute('cy', py(k));
+    va.setAttribute('x1', px(-r)); va.setAttribute('y1', py(k)); va.setAttribute('x2', px(-r)); va.setAttribute('y2', py(0));
+    vb.setAttribute('x1', px(r)); vb.setAttribute('y1', py(k)); vb.setAttribute('x2', px(r)); vb.setAttribute('y2', py(0));
+
+    const signe = sens === 'inf' ? '⩽' : '⩾';
+    ineq.textContent = 'x² ' + signe + ' ' + dec(k);
+
+    if (sens === 'inf') {
+      haut2.setAttribute('points', '');
+      haut.setAttribute('points', courbe(-r, r));
+      zone.setAttribute('x', px(-r)); zone.setAttribute('y', py(k));
+      zone.setAttribute('width', (2 * r) * UX); zone.setAttribute('height', k * UY);
+      ens.innerHTML = 'S = $\\left[-' + rac + '\\,;\\,' + rac + '\\right]$';
+      note.innerHTML = 'La portion de parabole sous la droite correspond aux abscisses comprises entre $-' + rac + '$ et $' + rac +
+        '$ : l’ensemble des solutions est l’intervalle fermé $\\left[-\\sqrt{k}\\,;\\,\\sqrt{k}\\right]$.';
+      typeset();
+    } else {
+      haut.setAttribute('points', courbe(-3.05, -r));
+      haut2.setAttribute('points', courbe(r, 3.05));
+      zone.setAttribute('x', px(-3.1)); zone.setAttribute('y', py(7.4));
+      zone.setAttribute('width', 6.2 * UX); zone.setAttribute('height', (7.4 - k) * UY);
+      ens.innerHTML = 'S = $\\left]-\\infty\\,;-' + rac + '\\right]\\cup\\left[' + rac + '\\,;+\\infty\\right[$';
+      note.innerHTML = 'Les points de la parabole situés au-dessus de la droite ont des abscisses inférieures à $-' + rac +
+        '$ ou supérieures à $' + rac + '$ : la réunion de deux intervalles.';
+      typeset();
+    }
+  }
+
+  kr.addEventListener('input', maj);
+  maj();
+})();
+</script>
+
+  <p style="margin-top:2.5rem"><a href="../index.html#seconde">← Retour au site</a></p>
+</main>
+<script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
+</body>
+</html>
