@@ -1,0 +1,425 @@
+/* ============================================================
+   cours-manuscrit.css
+   Variante « cahier de maths » : papier réglé, encre et surligneur.
+   À charger après la feuille de style principale.
+   ============================================================ */
+
+:root{
+  --papier:#fbf6e8;
+  --papier-bord:#e3d7c2;
+  --encre:#26344b;
+  --encre-douce:#59616f;
+  --regle:rgba(82,128,174,.20);
+  --marge:rgba(184,74,58,.25);
+  --rouge:#b84a3a;
+  --bleu:#285f8f;
+  --vert:#3f7a55;
+  --jaune:#fff2b8;
+  --rose:#f8ded9;
+  --orange:#f9e4cf;
+  --violet:#eadff4;
+  --surligneur:rgba(255,224,120,.55);
+}
+
+html{background:#e9dfce}
+body.cahier{
+  margin:0;
+  padding:28px 16px 54px;
+  color:var(--encre);
+  font-family:"Kalam","Segoe Print","Comic Sans MS",cursive;
+  font-size:19px;
+  line-height:1.65;
+  background:
+    radial-gradient(circle at 18% 8%, rgba(255,255,255,.52), transparent 38%),
+    radial-gradient(circle at 82% 92%, rgba(255,255,255,.34), transparent 42%),
+    repeating-linear-gradient(0deg, rgba(105,78,42,.028) 0 1px, transparent 1px 4px),
+    #e9dfce;
+}
+
+/* ---------- la feuille ---------- */
+.cours{
+  position:relative;
+  max-width:1020px;
+  margin:0 auto;
+  padding:48px 58px 78px 98px;
+  background-color:var(--papier);
+  background-image:
+    linear-gradient(90deg, transparent 0 79px, var(--marge) 79px 80px, transparent 80px),
+    repeating-linear-gradient(180deg, transparent 0 31px, var(--regle) 31px 32px);
+  background-size:100% 100%, 100% 32px;
+  border:1px solid var(--papier-bord);
+  border-radius:3px 7px 5px 2px;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.8) inset,
+    0 2px 0 rgba(163,143,111,.18),
+    0 18px 48px rgba(78,61,35,.18);
+}
+.cours::before{
+  content:"";
+  position:absolute;left:25px;top:52px;bottom:52px;width:20px;
+  background:radial-gradient(circle at 10px 13px, #d9cdb8 0 6px, #fdf9ef 6.5px 9px, transparent 9.5px) repeat-y;
+  background-size:20px 92px;
+  opacity:.82;
+  pointer-events:none;
+}
+
+/* ---------- en-tête de cahier ---------- */
+.cahier-entete{
+  display:flex;align-items:baseline;justify-content:space-between;gap:18px;
+  margin:0 0 18px;padding:0 0 7px;
+  border-bottom:2px dashed rgba(184,74,58,.36);
+  color:var(--rouge);
+  font-family:"Caveat","Segoe Script",cursive;
+  font-size:24px;font-weight:600;line-height:1.1;
+}
+.cahier-entete span:last-child{color:var(--encre-douce);font-size:19px;white-space:nowrap}
+
+/* ---------- titres ---------- */
+.cours h1{
+  margin:.2rem 0 .1rem;
+  color:var(--encre);
+  font-family:"Caveat","Segoe Script",cursive;
+  font-size:clamp(38px,5vw,56px);
+  line-height:1.02;
+  font-weight:700;
+  letter-spacing:.01em;
+}
+.cours h1::after{
+  content:"";
+  display:block;width:min(320px,72%);height:7px;margin:7px 0 0;
+  background:
+    radial-gradient(ellipse at 6px 4px, transparent 0 5px, var(--rouge) 5.5px 6.5px, transparent 7px) repeat-x;
+  background-size:14px 7px;
+  opacity:.4;
+}
+.cours .sous-titre{
+  margin:.3rem 0 1.35rem;
+  color:var(--encre-douce);
+  font-family:"Kalam",cursive;
+  font-size:17px;
+  line-height:1.5;
+}
+.cours h2{
+  margin:1.9rem 0 .75rem;
+  padding:0 0 .25rem;
+  color:var(--encre);
+  font-family:"Caveat","Segoe Script",cursive;
+  font-size:clamp(29px,3.5vw,38px);
+  line-height:1.08;
+  font-weight:700;
+  border-bottom:2px dashed rgba(40,95,143,.28);
+}
+.cours h2 .num-section{color:var(--rouge);margin-right:.12em}
+.cours h3{
+  margin:1.25rem 0 .45rem;
+  color:var(--bleu);
+  font-family:"Caveat","Segoe Script",cursive;
+  font-size:28px;
+  line-height:1.12;
+  font-weight:600;
+}
+.cours h3 .num-section{color:var(--rouge);margin-right:.1em}
+
+/* ---------- texte ---------- */
+.cours p,
+.cours li{
+  color:var(--encre);
+  font-family:"Kalam","Segoe Print",cursive;
+  font-size:19px;
+  line-height:1.65;
+  text-align:left;
+}
+.cours p{margin:.45rem 0 .75rem}
+.cours ul,.cours ol{margin:.4rem 0 .8rem 1.35rem}
+.cours li{margin:.2rem 0}
+.cours strong{color:var(--rouge);font-weight:700}
+.cours em{color:var(--bleu)}
+.cours a{
+  color:var(--bleu);
+  text-decoration:underline;
+  text-decoration-style:wavy;
+  text-decoration-color:rgba(40,95,143,.35);
+  text-underline-offset:3px;
+}
+.cours a:hover{color:var(--rouge);text-decoration-color:rgba(184,74,58,.5)}
+
+/* ---------- sommaire façon pense-bête ---------- */
+.sommaire{
+  position:relative;
+  margin:1.15rem 0 1.35rem;
+  padding:14px 18px 12px 22px;
+  background:#fff4c9;
+  border:1.5px dashed rgba(160,126,44,.45);
+  border-radius:5px 12px 7px 10px;
+  box-shadow:3px 4px 0 rgba(120,96,45,.10);
+  transform:rotate(.2deg);
+}
+.sommaire strong{
+  display:block;
+  color:var(--rouge);
+  font-family:"Caveat",cursive;
+  font-size:26px;
+  line-height:1;
+  margin-bottom:4px;
+}
+.sommaire ol{
+  list-style:none;
+  margin:.15rem 0 .1rem;
+  padding-left:0;
+}
+.sommaire li{
+  position:relative;
+  padding-left:1.15rem;
+  margin:.08rem 0;
+}
+.sommaire li::before{
+  content:"→";
+  position:absolute;left:0;top:0;
+  color:var(--rouge);
+  font-family:"Kalam",cursive;
+  font-size:15px;
+}
+.sommaire a{color:var(--encre);text-decoration:none}
+.sommaire a:hover{color:var(--rouge);text-decoration:underline wavy}
+
+/* ---------- onglets ---------- */
+.onglets{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 1.2rem}
+.onglet{
+  display:inline-flex;align-items:center;gap:.3rem;
+  padding:5px 11px;
+  border:1.5px solid rgba(38,52,75,.25);
+  border-radius:11px 7px 13px 8px;
+  background:#fffaf0;
+  color:var(--encre);
+  font-family:"Kalam",cursive;
+  font-size:15px;
+  line-height:1.25;
+  text-decoration:none;
+  box-shadow:1px 2px 0 rgba(38,52,75,.08);
+  transform:rotate(-.2deg);
+  transition:background .15s,border-color .15s,transform .15s;
+}
+.onglet:nth-child(even){transform:rotate(.25deg)}
+.onglet:hover{border-color:var(--bleu);background:#fff;text-decoration:none;transform:translateY(-1px)}
+.onglet.actif{
+  background:var(--surligneur);
+  border-color:rgba(160,126,44,.55);
+  color:var(--encre);
+  font-weight:700;
+}
+.onglet--classique{background:#f0ece1;color:var(--encre-douce)}
+a.onglet[href*="quiz/"]{background:#fbe0ea;border-color:#d99bb8;color:#8f2d63}
+a.onglet[href*="quiz/"]:hover{background:#f8d4e2;border-color:#c77da3}
+
+/* ---------- encadrés ---------- */
+.boite{
+  position:relative;
+  margin:1.05rem 0;
+  padding:.8rem 1rem .9rem 1.15rem;
+  border:1.5px solid rgba(38,52,75,.20);
+  border-left:6px solid var(--accent,var(--bleu));
+  border-radius:12px 18px 10px 16px;
+  box-shadow:2px 3px 0 rgba(38,52,75,.07);
+  transform:rotate(-.12deg);
+}
+.boite:nth-of-type(even){transform:rotate(.12deg)}
+.boite-titre{
+  display:inline-block;
+  color:var(--encre);
+  font-family:"Caveat",cursive;
+  font-size:23px;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:.01em;
+  text-transform:none;
+  padding:1px 7px 2px;
+  border-radius:3px;
+}
+.boite-sous-titre{
+  display:inline;
+  color:var(--encre-douce);
+  font-family:"Kalam",cursive;
+  font-size:16px;
+  font-weight:700;
+}
+.boite-corps{margin-top:.45rem}
+.boite-corps p{margin:.35rem 0 .55rem}
+.boite-corps p:last-child{margin-bottom:0}
+.boite-def{--accent:#b08a2e;background:#fff3bf;border-color:#d9bd63}
+.boite-thm{--accent:#b84a3a;background:#f9ddd8;border-color:#d39387}
+.boite-prop{--accent:#3f7a55;background:#e2f0dc;border-color:#8fb58d}
+.boite-ex{--accent:#6f7a87;background:#f1eee6;border-color:#b9b0a0}
+.boite-exo{--accent:#c06a2e;background:#f9e3cd;border-color:#d5a06e}
+.boite-rem{--accent:#7d7462;background:#f4efe3;border-color:#c2b59e}
+.boite-rappel{--accent:#805ad5;background:#eee5f7;border-color:#b399d2}
+.boite-info{--accent:#2c7a7b;background:#dcf0ee;border-color:#82b9b4}
+.boite-meth{--accent:#285f8f;background:#e2edf7;border-color:#8eafd0}
+.boite-corr{--accent:#3f7a55;background:#e2f0dc;border-color:#8fb58d}
+.boite-preuve{--accent:#4a5568;background:#e8edf4;border-color:#9aa9bb}
+
+/* ---------- tableaux ---------- */
+.tableau{
+  border-collapse:collapse;
+  margin:.9rem auto;
+  background:rgba(255,255,255,.28);
+  font-family:"Kalam",cursive;
+  font-size:17px;
+}
+.tableau td{
+  border:1.5px solid rgba(38,52,75,.28);
+  padding:.32rem .65rem;
+  text-align:center;
+  vertical-align:middle;
+}
+.tableau td.note-tableau{color:var(--encre-douce);font-size:15px}
+.tableau td.vide{border:none;background:transparent}
+
+/* ---------- figures ---------- */
+.figure-cours{
+  margin:1.15rem 0;
+  padding:4px 10px 8px;
+  text-align:center;
+}
+.figure-cours img{
+  max-width:64%;
+  height:auto;
+  background:#fffdf7;
+  border:2px solid rgba(38,52,75,.18);
+  border-radius:4px;
+  padding:7px;
+  box-shadow:2px 3px 0 rgba(38,52,75,.08);
+  transform:rotate(-.35deg);
+}
+.img-cours{
+  max-width:64%;
+  border:2px solid rgba(38,52,75,.18);
+  border-radius:4px;
+  padding:7px;
+  background:#fffdf7;
+  transform:rotate(-.25deg);
+  box-shadow:2px 3px 0 rgba(38,52,75,.08);
+}
+.figure-manquante{color:var(--rouge);font-style:italic}
+.mini-fig{max-height:1.5rem;vertical-align:middle}
+
+/* ---------- formules ---------- */
+.maths{
+  margin:.35rem 0 .45rem;
+  padding:0 .65rem;
+  line-height:1.1;
+  overflow-x:auto;
+}
+/* Réduire la hauteur des formules centrées à l’intérieur de .maths */
+.maths mjx-container[display="true"]{
+  margin:.08em 0!important;
+}
+mjx-container{color:var(--encre)!important;font-size:1.02em!important}
+
+/* ---------- appliquette ---------- */
+.applet{
+  margin:1.2rem 0;
+  padding:14px 16px;
+  background:rgba(255,255,255,.34);
+  border:1.5px dashed rgba(40,95,143,.28);
+  border-radius:12px 18px 10px 16px;
+}
+.applet h3{margin-top:.15rem}
+.applet-consigne{font-size:17px!important}
+#ls-svg{background:#fffdf7!important;border:1px solid rgba(38,52,75,.16);box-shadow:2px 3px 0 rgba(38,52,75,.06)}
+.applet-panneau{color:var(--encre)}
+
+/* ---------- divers ---------- */
+.verbatim{
+  background:#f0ece1;
+  border:1.5px dashed rgba(38,52,75,.25);
+  border-radius:6px 10px 7px 9px;
+  color:var(--encre);
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:.86rem;
+}
+.cours .fbox{
+  border:1.5px solid rgba(38,52,75,.28);
+  border-radius:7px 10px 6px 9px;
+  background:#fff5c9;
+  padding:.1em .5em;
+}
+.cours .fbox::before{content:"";}
+
+/* ---------- impression ---------- */
+@media print{
+  html,body.cahier{background:#fff}
+  body.cahier{padding:0;font-size:11pt}
+  .cours{
+    max-width:none;margin:0;padding:0 0 0 18mm;
+    background:#fff;border:0;border-radius:0;box-shadow:none;
+  }
+  .cours::before,.cours::after{display:none}
+  .onglets{display:none!important}
+  .boite,.figure-cours,.tableau{break-inside:avoid;box-shadow:none;transform:none}
+}
+
+/* ---------- petits écrans ---------- */
+@media (max-width:760px){
+  body.cahier{padding:0;font-size:17px;background:#fbf6e8}
+  .cours{
+    max-width:none;margin:0;padding:28px 18px 46px 52px;
+    background-color:var(--papier);
+    background-image:
+      linear-gradient(90deg, transparent 0 37px, var(--marge) 37px 38px, transparent 38px),
+      repeating-linear-gradient(180deg, transparent 0 27px, var(--regle) 27px 28px);
+    background-size:100% 100%, 100% 28px;
+    border:0;border-radius:0;box-shadow:none;
+  }
+  .cours::before{left:10px;top:26px;bottom:26px;background-size:20px 82px}
+  .cours::after{display:none}
+  .cahier-entete{font-size:20px;flex-wrap:wrap;gap:4px}
+  .cahier-entete span:last-child{font-size:16px}
+  .cours h1{font-size:38px}
+  .cours h2{font-size:29px}
+  .cours h3{font-size:24px}
+  .cours p,.cours li{font-size:17px;line-height:28px}
+  .boite{padding:.65rem .75rem .7rem .85rem}
+  .boite-titre{font-size:21px}
+  .figure-cours img,.img-cours{max-width:100%}
+  .tableau{font-size:15px;display:block;overflow-x:auto}
+  .sommaire{transform:none}
+}
+
+
+/* Tableau horizontal x / ln(x) */
+.tableau-scroll{
+  max-width:100%;
+  overflow-x:auto;
+  margin:.9rem 0;
+  -webkit-overflow-scrolling:touch;
+}
+.tableau-horizontal{
+  width:100%;
+  min-width:820px;
+  table-layout:fixed;
+  font-size:.88rem;
+}
+.tableau-horizontal td{
+  min-width:54px;
+  padding:.3rem .35rem;
+  white-space:nowrap;
+}
+.tableau-horizontal td:first-child{
+  font-weight:700;
+  background:rgba(255,255,255,.38);
+}
+
+/* Page manuscrite chargée dans l’espace de travail : le titre est déjà affiché par l’hôte. */
+
+/* En mode intégré, on conserve le titre du chapitre (il défile avec la page),
+   mais on masque les rappels de contexte et le lien de retour. */
+
+/* En mode intégré : le titre du chapitre reste visible et défile avec la page.
+   Seuls le rappel de contexte et le lien de retour sont masqués. */
+html.embed .cahier-entete,
+html.embed .cours > .sous-titre,
+html.embed .cours > p:first-child,
+html.embed .cours > p:first-of-type{
+  display:none!important;
+}
+html.embed .cours{padding-top:18px}

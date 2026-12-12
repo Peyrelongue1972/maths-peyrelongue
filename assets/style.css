@@ -121,7 +121,6 @@ body{
   .encadre, figure, .figure-cours, .applet, .question, table, blockquote,
   .carte, pre { break-inside:avoid; page-break-inside:avoid; }
   h1, h2, h3, h4 { break-after:avoid; page-break-after:avoid; }
-  h2 { break-before:auto; }
   img, svg, video { max-width:100% !important; height:auto; }
 
   /* les animations restent lisibles, sans leurs contrôles */
@@ -137,6 +136,21 @@ body{
   /* adresse des liens externes, discrète */
   main a[href^="http"]::after { content:" (" attr(href) ")"; font-size:80%; color:#555; word-break:break-all; }
 }
+
+/* ---------------- blocs de code (Python, algorithmes) ---------------- */
+pre, pre.verbatim, pre.code-python{
+  font-family: "Cascadia Mono", "Consolas", "DejaVu Sans Mono", monospace;
+  font-size: .86rem; line-height: 1.45; font-style: normal;
+  background: #f7fafc; border: 1px solid var(--bord, #cfd6e0); border-left: 3px solid #2b6cb0;
+  border-radius: 6px; padding: .6rem .8rem; margin: .5rem 0 .7rem;
+  overflow-x: auto; white-space: pre; tab-size: 4; -moz-tab-size: 4;
+  break-inside: avoid; page-break-inside: avoid;
+}
+pre code{ background: none; border: 0; padding: 0; font-size: inherit; }
+code{ font-family: "Cascadia Mono", "Consolas", "DejaVu Sans Mono", monospace;
+  font-size: .9em; background: #f2f5f8; border: 1px solid var(--bord, #e2e8f0);
+  border-radius: 4px; padding: .05em .3em; }
+pre em, pre i{ font-style: normal; }
 
 /* images des questions de quiz */
 .question .figure{margin:.6rem 0 .2rem;text-align:center}
@@ -167,4 +181,27 @@ a.btn[href*="quiz/"]:hover, a.onglet[href*="quiz/"]:hover{background:#fbdcec;bor
     .onglet:link,.onglet:visited{color:inherit}
     .onglet.actif:link,.onglet.actif:visited{color:#fff}
     body a:link,body a:visited{color:inherit}
-    
+
+
+/* Tableau horizontal x / ln(x) */
+.tableau-scroll{
+  max-width:100%;
+  overflow-x:auto;
+  margin:.9rem 0;
+  -webkit-overflow-scrolling:touch;
+}
+.tableau-horizontal{
+  width:100%;
+  min-width:820px;
+  table-layout:fixed;
+  font-size:.88rem;
+}
+.tableau-horizontal td{
+  min-width:54px;
+  padding:.3rem .35rem;
+  white-space:nowrap;
+}
+.tableau-horizontal td:first-child{
+  font-weight:700;
+  background:rgba(255,255,255,.38);
+}
