@@ -92,10 +92,10 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
   </p>
 
   <div class="applet-corps">
-    <svg id="dm-svg" viewBox="0 0 660 300" role="img" aria-label="Effet domino et principe de récurrence">
+    <svg id="dm-svg" viewBox="0 125 660 185" role="img" aria-label="Effet domino et principe de récurrence">
       <line x1="30" y1="248" x2="640" y2="248" stroke="#33475b" stroke-width="2"/>
       <g id="dm-dominos"></g>
-      <text id="dm-etat" x="330" y="30" font-size="15" font-weight="700" fill="#0f6f9c" text-anchor="middle"></text>
+      <text id="dm-etat" x="330" y="145" font-size="15" font-weight="700" fill="#0f6f9c" text-anchor="middle"></text>
     </svg>
 
     <div class="applet-panneau">
@@ -120,6 +120,13 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 
 <style>
   #dm-svg{flex:1 1 440px;min-width:320px;max-width:660px;width:100%;height:auto;background:#fff;border-radius:10px}
+  #applet-domino .applet-corps{display:flex;align-items:flex-start;gap:18px}
+  #applet-domino .applet-panneau{flex:0 0 240px;min-width:200px}
+  #applet-domino .applet-panneau .applet-btn{display:block;width:100%;margin:0 0 .4rem;text-align:left}
+  @media (max-width:850px){
+    #applet-domino .applet-corps{flex-direction:column}
+    #applet-domino .applet-panneau{flex:1 1 auto;width:100%}
+  }
   .applet-btn.secondaire{background:#e7eff5;color:#0b5678}
   .applet-btn.secondaire:hover{background:#d3e2ec}
 </style>
