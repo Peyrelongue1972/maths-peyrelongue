@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre 5 : Étude de fonction – Limite et continuité — version cahier</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1], "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}"} },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
+<style>
+.cours{max-width:900px;margin:0 auto;padding:1.2rem 1.3rem 3.5rem}
+.cours h1{font-size:1.75rem;margin:.4rem 0 .2rem}
+.cours .sous-titre{color:var(--doux);margin:0 0 1.6rem}
+.cours h2{font-size:1.35rem;margin:2.2rem 0 .8rem;padding-bottom:.35rem;
+  border-bottom:2px solid var(--couleur,#2b6cb0)}
+.cours h2 .num-section{color:var(--couleur,#2b6cb0)}
+.cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
+.cours p{margin:.65rem 0;text-align:justify}
+.cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
+.cours li{margin:.28rem 0}
+.boite{border-radius:12px;padding:.75rem .95rem;margin:1rem 0;border:1px solid var(--bord);
+  background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.06);border-left:6px solid var(--accent,#2b6cb0)}
+.boite-titre{font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:.78rem;
+  color:var(--accent,#2b6cb0)}
+.boite-sous-titre{font-weight:600;font-size:.95rem}
+.boite-corps{margin-top:.35rem}
+.boite-def{--accent:#2b6cb0;background:#f2f7fd}
+.boite-prop{--accent:#2f855a;background:#f1f9f4}
+.boite-ex{--accent:#718096;background:#f7f8fa}
+.boite-exo{--accent:#c05621;background:#fdf6f0}
+.boite-thm{--accent:#c53030;background:#fdf2f2}
+.boite-rem{--accent:#718096;background:#f7fafc}
+.boite-rappel{--accent:#805ad5;background:#f7f4fd}
+.boite-info{--accent:#2c7a7b;background:#f0f9f9}
+.boite-meth{--accent:#2b6cb0;background:#eef4fb}
+.boite-corr{--accent:#2f855a;background:#f1f9f4}
+.boite-preuve{--accent:#4a5568;background:#f8f9fb}
+.tableau{border-collapse:collapse;margin:.9rem auto;font-size:.97rem;width:auto}
+.tableau td{border:1px solid var(--bord);padding:.35rem .7rem;text-align:center;vertical-align:middle}
+.tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
+.tableau td.vide{border:none;background:transparent}
+.figure-cours{margin:1.1rem 0;text-align:center}
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
+  border-radius:10px;padding:6px}
+.maths{overflow-x:auto;margin:.9rem 0}
+.figure-manquante{color:#b33;font-style:italic}
+.mini-fig{max-height:1.44rem;vertical-align:middle}
+.minipage{margin:.8rem 0}
+.verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
+a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
+a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
+.onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
+.onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
+.onglet.actif{background:var(--couleur,#2b6cb0);border-color:var(--couleur,#2b6cb0);color:#fff;font-weight:600}
+.sommaire{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:.8rem 1.1rem;
+  margin:1.2rem 0}
+.sommaire ol{margin:.3rem 0 .3rem 1.2rem}
+.sommaire a{color:var(--couleur,#2b6cb0);text-decoration:none}
+.sommaire a:hover{text-decoration:underline}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/cours-manuscrit.css">
+<script src="../assets/cours-manuscrit-embed.js"></script>
+</head>
+<body class="cahier" style="--couleur:#2b6cb0">
+<main class="cours">
+  <div class="cahier-entete"><span>Cahier de maths — Terminale spécialité</span><span>Version manuscrite</span></div>
+  <p><a href="../index.html#terminale-spe">← Retour au site</a></p>
+  <h1>Chapitre 5 : Étude de fonction – Limite et continuité</h1>
+  <p class="sous-titre">Terminale spécialité · Chapitre 5 - Étude de fonction : limite et continuité · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Limite et continuité</span><a class="onglet" href="../pdf/terminale-spe/5-limite-et-continuite.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-spe/fiche-ap-limites-fonctions.pdf" target="_blank" rel="noopener">Fiche</a><a class="onglet" href="../pdf/terminale-spe/methodes-limites-fonctions.pdf" target="_blank" rel="noopener">Méthodes</a><a class="onglet" href="../pdf/terminale-spe/td01-limites-de-fonctions.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-spe/td02-continuite-et-tvi.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/terminale-spe/td03-entrainement-controle5.pdf" target="_blank" rel="noopener">TD n°3</a><a class="onglet" href="../pdf/terminale-spe/td01-limites-de-fonctions-corrige.pdf" target="_blank" rel="noopener">Corrigé TD n°1</a><a class="onglet" href="../pdf/terminale-spe/td03-entrainement-controle5-corrige.pdf" target="_blank" rel="noopener">Corrigé TD n°3</a><a class="onglet" href="../quiz/terminale-spe-5.html" target="_blank" rel="noopener">Quiz</a><a class="onglet onglet--classique" href="terminale-spe-ch05.html?classique=1">Version classique</a></nav>
+<nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Limite d'une fonction à l'infini</a></li><li><a href="#s2">II Limite d'une fonction en un réel $A$</a></li><li><a href="#s3">III Opérations sur les limites</a></li><li><a href="#s4">IV Limites et comparaison</a></li><li><a href="#s5">V Fonction continue</a></li><li><a href="#s6">VI Théorème des valeurs intermédiaires</a></li></ol></nav>
+
+<h2 id="s1"><span class="num-section">I.</span> Limite d'une fonction à l'infini</h2>
+<h3 id="s1-1"><span class="num-section">I.1</span> Fonction sans limite à l'infini</h3>
+<p>Il existe des fonctions qui ne possèdent pas de limite à l'infini. C'est le cas des fonctions sinusoïdales.</p>
+<figure class="figure-cours"><img src="img/terminale-spe-ch05-fig01.png" alt="figure 1 du cours"></figure>
+<h3 id="s1-2"><span class="num-section">I.2</span> Limite finie à l'infini</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Limite finie en $+\infty$</span><div class="boite-corps"><p>On dit que la fonction $f$ admet pour <strong>limite $L$ en $+\infty$</strong> si tout intervalle ouvert contenant $L$ contient toutes les valeurs de $f(x)$ dès que $x$ est suffisamment grand, et on note</p>
+<div class="maths">\[
+\limx{+\infty}f(x)=L .
+\]</div>
+<p><strong>Notation mathématique :</strong></p>
+<div class="maths">\[
+\forall\varepsilon&gt;0,\ \exists A,\ \forall x&gt;A,\ f(x)\in\,]L-\varepsilon\,;L+\varepsilon[
+\quad\text{ou encore}\quad |f(x)-L|&lt;\varepsilon .
+\]</div></div></section>
+<figure class="figure-cours"><img src="img/terminale-spe-ch05-fig02.png" alt="figure 2 du cours"></figure>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Asymptote horizontale</span><div class="boite-corps"><ul><li>La droite d'équation $y=L$ est <strong>asymptote horizontale</strong> à la courbe représentative de la fonction $f$ en $+\infty$ si $\limx{+\infty}f(x)=L$.</li><li>La droite d'équation $y=L$ est <strong>asymptote horizontale</strong> à la courbe représentative de la fonction $f$ en $-\infty$ si $\limx{-\infty}f(x)=L$.</li></ul></div></section>
+<p><strong>Remarque.</strong>  Lorsque $x$ tend vers $+\infty$, la courbe de la fonction « se rapproche » de son asymptote : la distance $MN$ tend vers $0$.</p>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Asymptote horizontale</span><div class="boite-corps"><p>$f(x)=5+\dfrac{1}{x}$.</p>
+<p>Lorsque $x$ devient très grand, la fonction $f$ se rapproche de $5$ de plus en plus sans le toucher :</p>
+<div class="maths">\[
+\limx{+\infty}f(x)=5 .
+\]</div>
+<p>Graphiquement, la fonction devient horizontale : on dit que $\mathcal{C}_{f}$ admet une asymptote horizontale au voisinage de $+\infty$.</p></div></section>
+<h3 id="s1-3"><span class="num-section">I.3</span> Limite infinie en $+\infty$ et $-\infty$</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Limite $+\infty$ en $+\infty$</span><div class="boite-corps"><p>On dit que la fonction $f$ admet pour <strong>limite $+\infty$ en $+\infty$</strong> si, pour tout nombre $M$ réel aussi grand soit-il, il existe une valeur de $A$ telle que, pour $x$ supérieur à $A$, on aura $f(x)&gt;M$, et on note</p>
+<div class="maths">\[
+\limx{+\infty}f(x)=+\infty .
+\]</div>
+<p><strong>Notation mathématique :</strong></p>
+<div class="maths">\[
+\forall M\inℝ,\quad \exists A,\ \forall x&gt;A,\ f(x)&gt;M .
+\]</div></div></section>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Limite $-\infty$ en $+\infty$</span><div class="boite-corps"><p>On dit que la fonction $f$ admet pour <strong>limite $-\infty$ en $+\infty$</strong> si, pour tout nombre $M$ réel aussi négatif soit-il, il existe une valeur de $A$ telle que, pour $x$ supérieur à $A$, on aura $f(x)&lt;M$, et on note</p>
+<div class="maths">\[
+\limx{+\infty}f(x)=-\infty .
+\]</div>
+<p><strong>Notation mathématique :</strong></p>
+<div class="maths">\[
+\forall M\inℝ,\quad \exists A,\ \forall x&gt;A,\ f(x)&lt;M .
+\]</div></div></section>
+<figure class="figure-cours"><img src="img/terminale-spe-ch05-fig03.png" alt="figure 3 du cours"></figure>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Limite infinie en $+\infty$</span><div class="boite-corps"><p>La fonction définie par $f(x)=x^{2}$ a pour limite $+\infty$ lorsque $x$ tend vers $+\infty$.</p>
+<p>En effet, les valeurs de la fonction deviennent aussi grandes que l'on souhaite dès que $x$ est suffisamment grand. Si on prend un réel $a$ quelconque, l'intervalle $]a\,;+\infty[$ contient toutes les valeurs de la fonction dès que $x$ est suffisamment grand.</p></div></section>
+<h3 id="s1-4"><span class="num-section">I.4</span> Limites des fonctions usuelles</h3>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Limites de référence</span><div class="boite-corps"><ul><li>$\limx{+\infty}x^{2}=+\infty$ et $\limx{-\infty}x^{2}=+\infty$ ;</li><li>$\limx{+\infty}x^{3}=+\infty$ et $\limx{-\infty}x^{3}=-\infty$ ;</li><li>$\limx{+\infty}x^{n}=+\infty$ et $\limx{-\infty}x^{n}=+\infty$ (pour $n$ pair) ;</li><li>$\limx{+\infty}x^{n}=+\infty$ et $\limx{-\infty}x^{n}=-\infty$ (pour $n$ impair) ;</li><li>$\limx{+\infty}\sqrt{x}=+\infty$ ;</li><li>$\limx{+\infty}\dfrac{1}{x}=0$ et $\limx{-\infty}\dfrac{1}{x}=0$ ;</li><li>$\limx{+\infty}\e^{x}=+\infty$ et $\limx{-\infty}\e^{x}=0$.</li></ul></div></section>
+<h2 id="s2"><span class="num-section">II.</span> Limite d'une fonction en un réel $A$</h2>
+<h3 id="s2-1"><span class="num-section">II.1</span> Limite infinie en un point</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Limite infinie en $A$</span><div class="boite-corps"><ul><li><p>On dit que la fonction $f$ admet pour <strong>limite $+\infty$ en $A$</strong> si tout intervalle $]a\,;+\infty[$, $a$ réel, contient toutes les valeurs de $f(x)$ dès que $x$ est suffisamment proche de $A$, et on note $\limx{A}f(x)=+\infty$.</p>
+<p><strong>Notation mathématique :</strong></p>
+<div class="maths">        \[
+        \forall a&gt;0,\ \exists\mu,\ \forall x,\ |x-A|&lt;\mu
+        \Longrightarrow f(x)&gt;a .
+        \]</div></li><li>On dit que la fonction $f$ admet pour <strong>limite $-\infty$ en $A$</strong> si tout intervalle $]-\infty\,;b]$, $b$ réel, contient toutes les valeurs de $f(x)$ dès que $x$ est suffisamment proche de $A$, et on note $\limx{A}f(x)=-\infty$.</li></ul></div></section>
+<figure class="figure-cours"><img src="img/terminale-spe-ch05-fig04.png" alt="figure 4 du cours"></figure>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Asymptote verticale</span><div class="boite-corps"><p>La droite d'équation $x=A$ est <strong>asymptote verticale</strong> à la courbe représentative de la fonction $f$ si</p>
+<div class="maths">\[
+\limx{A}f(x)=+\infty
+\qquad\text{ou}\qquad
+\limx{A}f(x)=-\infty .
+\]</div></div></section>
+<p><strong>Remarque.</strong>  Certaines fonctions admettent des limites différentes en un réel $A$ selon que $x&gt;A$ ou $x&lt;A$.</p>
+<p>Considérons la fonction inverse définie sur $ℝ^{*}$ par $f(x)=\dfrac{1}{x}$.</p>
+<ul><li>Si $x&lt;0$ : lorsque $x$ tend vers $0$, $f(x)$ tend vers $-\infty$ et on note $\lim\limits_{\substack{x\to 0\\ x&lt;0}}f(x)=-\infty$ ou $\lim\limits_{x\to 0^{-}}f(x)=-\infty$.</li><li>Si $x&gt;0$ : lorsque $x$ tend vers $0$, $f(x)$ tend vers $+\infty$ et on note $\lim\limits_{\substack{x\to 0\\ x&gt;0}}f(x)=+\infty$ ou $\lim\limits_{x\to 0^{+}}f(x)=+\infty$.</li></ul>
+<p>On parle de <strong>limite à gauche de $0$</strong> et de <strong>limite à droite de $0$</strong>.</p>
+<figure class="figure-cours"><img src="img/terminale-spe-ch05-fig05.png" alt="figure 5 du cours"></figure>
+<h3 id="s2-2"><span class="num-section">II.2</span> Limite en $0$ des fonctions élémentaires</h3>
+<table class="tableau"><tr><td>$f(x)$</td><td>$\dfrac{1}{x^{n}}$</td><td>$\dfrac{1}{\sqrt{x}}$</td></tr><tr><td>$\lim\limits_{x\to 0^{+}}f(x)$</td><td>$+\infty$</td><td>$+\infty$</td></tr><tr><td>$\lim\limits_{x\to 0^{-}}f(x)$</td><td>$+\infty$ $n$ pair<br> $-\infty$ $n$ impair</td><td>non défini</td></tr></table>
+<h3 id="s2-3"><span class="num-section">II.3</span> Limite finie en un point</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Limite finie en $a$</span><div class="boite-corps"><p>Une fonction $f$ a pour <strong>limite $\ell$ en $a$</strong> si tout intervalle ouvert contenant $\ell$ contient toutes les valeurs de $f(x)$ pour $x$ assez proche de $a$.</p>
+<p>On note alors $\limx{a}f(x)=\ell$.</p>
+<p><strong>Notation mathématique :</strong></p>
+<div class="maths">\[
+\forall\varepsilon&gt;0,\ \exists\mu,\ |x-a|&lt;\mu
+\Longrightarrow |f(x)-\ell|&lt;\varepsilon .
+\]</div></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriétés (admises)</span><div class="boite-corps"><p>Soit $a$ un réel.</p>
+<ul><li>Si $a\geqslant 0$, $\limx{a}\sqrt{x}=\sqrt{a}$.</li><li>Si $P$ est un polynôme, alors $\limx{a}P(x)=P(a)$.</li><li>Si $F$ est une fonction rationnelle (quotient de deux polynômes) définie en $a$, alors $\limx{a}F(x)=F(a)$.</li><li>$\limx{a}\cos(x)=\cos(a)$ et $\limx{a}\sin(x)=\sin(a)$.</li><li>$\limx{a}\e^{x}=\e^{a}$.</li></ul></div></section>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Lecture d'un tableau de variations</span><div class="boite-corps"><p>Soit $f$ une fonction définie et dérivable sur $ℝ\setminus\{-1\}$ dont on donne le tableau de variations ci-dessous.</p>
+<ol><li>Donner les limites de $f$ en $+\infty$, $-\infty$ et $-1$.</li><li>Préciser les asymptotes.</li><li>Tracer une allure de $\mathcal{C}_{f}$.</li></ol></div></section>
+<figure class="figure-cours"><img src="img/terminale-spe-ch05-fig06.png" alt="figure 6 du cours"></figure>
+<p><strong>Correction.</strong></p>
+<p>D'après le tableau :</p>
+<ul><li>$\limx{-\infty}f(x)=2$ : $\mathcal{C}_{f}$ admet donc, au voisinage de $-\infty$, une asymptote horizontale d'équation $y=2$.</li><li>$\limx{+\infty}f(x)=-\infty$ : pas d'asymptote horizontale.</li><li>$\lim\limits_{\substack{x\to -1\\ x&lt;-1}}f(x)=+\infty$ et $\lim\limits_{\substack{x\to -1\\ x&gt;-1}}f(x)=+\infty$ : $\mathcal{C}_{f}$ admet donc, au voisinage de $-1$, une asymptote verticale d'équation $x=-1$.</li></ul>
+<figure class="figure-cours"><img src="img/terminale-spe-ch05-fig07.png" alt="figure 7 du cours"></figure>
+<h2 id="s3"><span class="num-section">III.</span> Opérations sur les limites</h2>
+<p>$\alpha$ peut désigner $+\infty$, $-\infty$ ou un nombre réel.</p>
+<h3 id="s3-1"><span class="num-section">III.1</span> Limite d'une somme</h3>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Limite d'une somme</span><div class="boite-corps"><table class="tableau"><tr><td>$\lim\limits_{x\to\alpha}f(x)=$</td><td>$L$</td><td>$L$</td><td>$L$</td><td>$+\infty$</td><td>$-\infty$</td><td>$+\infty$</td></tr><tr><td>$\lim\limits_{x\to\alpha}g(x)=$</td><td>$L'$</td><td>$+\infty$</td><td>$-\infty$</td><td>$+\infty$</td><td>$-\infty$</td><td>$-\infty$</td></tr><tr><td>$\lim\limits_{x\to\alpha}f(x)+g(x)=$</td><td>$L+L'$</td><td>$+\infty$</td><td>$-\infty$</td><td>$+\infty$</td><td>$-\infty$</td><td><strong>F.I.*</strong></td></tr></table>
+<p>* Forme indéterminée : on ne peut pas prévoir la limite éventuelle.</p></div></section>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Limite d'une somme</span><div class="boite-corps"><p>$f(x)=x^{2}+\dfrac{1}{x}$.</p>
+<div class="maths">\[
+\limx{+\infty}x^{2}=+\infty
+\quad\text{et}\quad
+\limx{+\infty}\frac{1}{x}=0
+\quad\text{par somme}\quad
+\limx{+\infty}f(x)=+\infty .
+\]</div></div></section>
+<h3 id="s3-2"><span class="num-section">III.2</span> Limite d'un produit</h3>
+<p>$\infty$ désigne $+\infty$ ou $-\infty$.</p>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Limite d'un produit</span><div class="boite-corps"><table class="tableau"><tr><td>$\lim\limits_{x\to\alpha}f(x)=$</td><td>$L$</td><td>$L$</td><td>$\infty$</td><td>$0$</td></tr><tr><td>$\lim\limits_{x\to\alpha}g(x)=$</td><td>$L'$</td><td>$\infty$</td><td>$\infty$</td><td>$\infty$</td></tr><tr><td>$\lim\limits_{x\to\alpha}f(x)g(x)=$</td><td>$L\,L'$</td><td>$\infty$</td><td>$\infty$</td><td><strong>F.I.</strong></td></tr></table>
+<p>On applique la <strong>règle des signes</strong> pour déterminer si le produit est $+\infty$ ou $-\infty$.</p></div></section>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Limite d'un produit</span><div class="boite-corps"><div class="maths">\[
+\limx{-\infty}(x-5)\left(3+x^{2}\right)=?
+\]</div>
+<p>Or $\limx{-\infty}(x-5)=-\infty$ et $\limx{-\infty}\left(3+x^{2}\right)=+\infty$.</p>
+<p>D'après la règle sur la limite d'un produit :</p>
+<div class="maths">\[
+\limx{-\infty}(x-5)\left(3+x^{2}\right)=-\infty .
+\]</div></div></section>
+<h3 id="s3-3"><span class="num-section">III.3</span> Limite d'un quotient</h3>
+<p>$\infty$ désigne $+\infty$ ou $-\infty$.</p>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Limite d'un quotient</span><div class="boite-corps"><table class="tableau"><tr><td>$\lim\limits_{x\to\alpha}f(x)=$</td><td>$L$</td><td>$L\neq 0$</td><td>$L$</td><td>$\infty$</td><td>$\infty$</td><td>$0$</td></tr><tr><td>$\lim\limits_{x\to\alpha}g(x)=$</td><td>$L'\neq 0$</td><td>$0$</td><td>$\infty$</td><td>$L$</td><td>$\infty$</td><td>$0$</td></tr><tr><td>$\lim\limits_{x\to\alpha}\dfrac{f(x)}{g(x)}=$</td><td>$\dfrac{L}{L'}$</td><td>$\infty$</td><td>$0$</td><td>$\infty$</td><td><strong>F.I.</strong></td><td><strong>F.I.</strong></td></tr></table></div></section>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Limite d'un quotient</span><div class="boite-corps"><div class="maths">\[
+\limx{3}\frac{1-2x}{x-3}=?
+\]</div>
+<p>Or $\limx{3}1-2x=-5$, et $\lim\limits_{\substack{x\to 3\\ x&lt;3}}x-3=0^{-}$, $\lim\limits_{\substack{x\to 3\\ x&gt;3}}x-3=0^{+}$.</p>
+<p>D'après la règle sur la limite d'un quotient :</p>
+<div class="maths">\[
+\lim_{\substack{x\to 3\\ x&lt;3}}\frac{1-2x}{x-3}=+\infty
+\qquad\text{et}\qquad
+\lim_{\substack{x\to 3\\ x&gt;3}}\frac{1-2x}{x-3}=-\infty .
+\]</div></div></section>
+<p><strong>Remarque.</strong>  Comme pour les suites, on rappelle que les quatre formes indéterminées sont, par abus d'écriture :</p>
+<div class="maths">\[
+\text{« }\infty-\infty\text{ »},\quad
+\text{« }0\times\infty\text{ »},\quad
+\text{« }\frac{\infty}{\infty}\text{ »}\quad\text{et}\quad
+\text{« }\frac{0}{0}\text{ »}.
+\]</div>
+<h3 id="s3-4"><span class="num-section">III.4</span> Composition de limite</h3>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Composition de limite</span><div class="boite-corps"><p>Soient $u$ une fonction définie au voisinage de $A$ (réel ou infini) et $f$ une fonction définie au voisinage de $b$ (réel ou infini). Si</p>
+<div class="maths">\[
+\limx{A}u(x)=b
+\qquad\text{et}\qquad
+\lim\limits_{X\to b}f(X)=\ell ,
+\]</div>
+<p>alors</p>
+<div class="maths">\[
+\limx{A}f\big(u(x)\big)=\ell .
+\]</div></div></section>
+<p><strong>Autrement dit.</strong>  On pose $X=u(x)$ : lorsque $x$ tend vers $A$, la variable $X$ tend vers $b$ ; la limite de $f$ en $b$ fournit alors celle de $f\circ u$ en $A$.</p>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Limite de $\e^{1/x}$ en $0$</span><div class="boite-corps"><p>Calculons $\displaystyle\limx{0^{+}}\e^{1/x}$.</p>
+<p>On pose $u(x)=\dfrac{1}{x}$ et $f(X)=\e^{X}$, de sorte que $\e^{1/x}=f\big(u(x)\big)$.</p>
+<ul><li>$\limx{0^{+}}\dfrac{1}{x}=+\infty$ ;</li><li>$\lim\limits_{X\to+\infty}\e^{X}=+\infty$.</li></ul>
+<p>D'après le théorème de composition de limite :</p>
+<div class="maths">\[
+\limx{0^{+}}\e^{1/x}=+\infty .
+\]</div></div></section>
+<p><strong>Remarque.</strong>  En $0^{-}$, on a $\limx{0^{-}}\dfrac{1}{x}=-\infty$ et $\lim\limits_{X\to-\infty}\e^{X}=0$ : par composition, $\limx{0^{-}}\e^{1/x}=0$. Les limites à gauche et à droite étant différentes, la fonction $x\mapsto\e^{1/x}$ n'a pas de limite en $0$.</p>
+<h3 id="s3-5"><span class="num-section">III.5</span> Méthode : lever une forme indéterminée sur les fonctions polynômes et rationnelles</h3>
+<p><strong>Calculer</strong> $\displaystyle\limx{+\infty}-3x^{3}+2x^{2}-6x+1$.</p>
+<p>On a $\limx{+\infty}-3x^{3}=-\infty$ et $\limx{+\infty}2x^{2}=+\infty$.</p>
+<p>On reconnaît une forme indéterminée du type « $\infty-\infty$ ».</p>
+<p>Levons l'indétermination par la <strong>factorisation par le monôme de plus haut degré</strong> :</p>
+<div class="maths">\[
+-3x^{3}+2x^{2}-6x+1=x^{3}\left(-3+\frac{2}{x}-\frac{6}{x^{2}}
++\frac{1}{x^{3}}\right).
+\]</div>
+<p>Or $\limx{+\infty}\dfrac{2}{x}=\limx{+\infty}\dfrac{6}{x^{2}} =\limx{+\infty}\dfrac{1}{x^{3}}=0$.</p>
+<p>Donc, par limite d'une somme :</p>
+<div class="maths">\[
+\limx{+\infty}-3+\frac{2}{x}-\frac{6}{x^{2}}+\frac{1}{x^{3}}=-3 .
+\]</div>
+<p>De plus $\limx{+\infty}x^{3}=+\infty$, donc, par limite d'un produit :</p>
+<div class="maths">\[
+\limx{+\infty}x^{3}\left(-3+\frac{2}{x}-\frac{6}{x^{2}}+\frac{1}{x^{3}}\right)
+=-\infty .
+\]</div>
+<p>Soit :</p>
+<div class="maths">\[
+\limx{+\infty}-3x^{3}+2x^{2}-6x+1=-\infty .
+\]</div>
+<p> <strong>Calculer</strong> $\displaystyle\limx{+\infty}\frac{2x^{2}-5x+1}{6x^{2}-5}$ : c'est une limite de type « $\dfrac{\infty}{\infty}$ ».</p>
+<p>Levons l'indétermination en factorisant le plus grand monôme au numérateur et au dénominateur :</p>
+<div class="maths">\[
+\frac{2x^{2}-5x+1}{6x^{2}-5}
+=\frac{x^{2}\left(2-\frac{5}{x}+\frac{1}{x^{2}}\right)}
+       {x^{2}\left(6-\frac{5}{x^{2}}\right)}
+=\frac{2-\frac{5}{x}+\frac{1}{x^{2}}}{6-\frac{5}{x^{2}}}.
+\]</div>
+<p>Or $\limx{+\infty}\dfrac{5}{x}=\limx{+\infty}\dfrac{1}{x^{2}} =\limx{+\infty}\dfrac{5}{x^{2}}=0$.</p>
+<p>Donc, par limite d'une somme :</p>
+<div class="maths">\[
+\limx{+\infty}2-\frac{5}{x}+\frac{1}{x^{2}}=2
+\qquad\text{et}\qquad
+\limx{+\infty}6-\frac{5}{x^{2}}=6 .
+\]</div>
+<p>Donc, par limite d'un quotient :</p>
+<div class="maths">\[
+\limx{+\infty}\frac{2-\frac{5}{x}+\frac{1}{x^{2}}}{6-\frac{5}{x^{2}}}
+=\frac{2}{6}=\frac{1}{3}.
+\]</div>
+<p>Soit :</p>
+<div class="maths">\[
+\limx{+\infty}\frac{2x^{2}-5x+1}{6x^{2}-5}=\frac{1}{3}.
+\]</div>
+<p> <strong>Calculer</strong> $\displaystyle\limx{-\infty}\frac{3x^{2}+2}{4x-1}$ : il s'agit d'une forme indéterminée du type « $\dfrac{\infty}{\infty}$ ».</p>
+<p>Levons l'indétermination en factorisant le plus grand monôme au numérateur et au dénominateur :</p>
+<div class="maths">\[
+\frac{3x^{2}+2}{4x-1}
+=\frac{x^{2}\left(3+\frac{2}{x^{2}}\right)}{x\left(4-\frac{1}{x}\right)}
+=x\times\frac{3+\frac{2}{x^{2}}}{4-\frac{1}{x}} .
+\]</div>
+<p>Or $\limx{-\infty}\dfrac{1}{x}=\limx{-\infty}\dfrac{2}{x^{2}}=0$.</p>
+<p>Donc, par limite d'une somme :</p>
+<div class="maths">\[
+\limx{-\infty}3+\frac{2}{x^{2}}=3
+\qquad\text{et}\qquad
+\limx{-\infty}4-\frac{1}{x}=4 .
+\]</div>
+<p>Donc, par limite d'un quotient :</p>
+<div class="maths">\[
+\limx{-\infty}\frac{3+\frac{2}{x^{2}}}{4-\frac{1}{x}}=\frac{3}{4}.
+\]</div>
+<p>De plus $\limx{-\infty}x=-\infty$, donc, par limite d'un produit :</p>
+<div class="maths">\[
+\limx{-\infty}x\times\frac{3+\frac{2}{x^{2}}}{4-\frac{1}{x}}=-\infty .
+\]</div>
+<p>Soit :</p>
+<div class="maths">\[
+\limx{-\infty}\frac{3x^{2}+2}{4x-1}=-\infty .
+\]</div>
+<h2 id="s4"><span class="num-section">IV.</span> Limites et comparaison</h2>
+<h3 id="s4-1"><span class="num-section">IV.1</span> Théorème de comparaison</h3>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Théorème de comparaison</span><div class="boite-corps"><p>Soient $f$ et $g$ deux fonctions définies sur un intervalle $I$ de la forme $I=[A\,;+\infty[$ où $A$ est soit un réel, soit $-\infty$.</p>
+<ul><li>Si, pour tout $x\in I$, $f(x)\geqslant g(x)$ et $\limx{+\infty}g(x)=+\infty$, alors $\limx{+\infty}f(x)=+\infty$.</li><li>Si, pour tout $x\in I$, $f(x)\leqslant g(x)$ et $\limx{+\infty}g(x)=-\infty$, alors $\limx{+\infty}f(x)=-\infty$.</li></ul></div></section>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><ul><li><p>On suppose que, pour tout $x\in I$, $f(x)\geqslant g(x)$ et $\limx{+\infty}g(x)=+\infty$.</p>
+<div class="maths">        \[
+        \limx{+\infty}g(x)=+\infty
+        \iff \forall M,\ \exists A,\ x\geqslant A,\ g(x)\geqslant M .
+        \]</div>
+<p>Or, pour tout $x\in I$, $f(x)\geqslant g(x)$, donc</p>
+<div class="maths">        \[
+        \forall M,\ \exists A,\ x\geqslant A,\ f(x)\geqslant M
+        \iff \limx{+\infty}f(x)=+\infty .
+        \]</div></li><li><p>On suppose que, pour tout $x\in I$, $f(x)\leqslant g(x)$ et $\limx{+\infty}g(x)=-\infty$.</p>
+<div class="maths">        \[
+        \limx{+\infty}g(x)=-\infty
+        \iff \forall M,\ \exists A,\ x\geqslant A,\ g(x)\leqslant M .
+        \]</div>
+<p>Or, pour tout $x\in I$, $f(x)\leqslant g(x)$, donc</p>
+<div class="maths">        \[
+        \forall M,\ \exists A,\ x\geqslant A,\ f(x)\leqslant M
+        \iff \limx{+\infty}f(x)=-\infty .
+        \]</div></li></ul></div></section>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Inégalité de convexité</span><div class="boite-corps"><p>Pour tout $x\inℝ$, $\e^{x}\geqslant x+1$ (inégalité de convexité).</p>
+<p>En déduire la limite $\displaystyle\limx{+\infty}\e^{x}$.</p></div></section>
+<p><strong>Correction.</strong></p>
+<ul><li>$\limx{+\infty}x+1=+\infty$ ;</li><li>$\forall x\inℝ$, $\e^{x}\geqslant x+1$ ;</li></ul>
+<p>d'après le théorème de comparaison,</p>
+<div class="maths">\[
+\limx{+\infty}\e^{x}=+\infty .
+\]</div>
+<h3 id="s4-2"><span class="num-section">IV.2</span> Théorème d'encadrement (théorème des gendarmes)</h3>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Théorème des gendarmes</span><div class="boite-corps"><p>Soient $f$, $g$ et $h$ trois fonctions définies sur un intervalle $I$ de la forme $I=[A\,;+\infty[$ où $A$ est soit un réel, soit $-\infty$. Soit $\ell$ un nombre réel ou $+\infty$ ou $-\infty$. Si, pour tout $x\in I$,</p>
+<div class="maths">\[
+g(x)\leqslant f(x)\leqslant h(x)
+\]</div>
+<p>et si les fonctions $g$ et $h$ ont la même limite $\ell$ en $+\infty$, alors $\limx{+\infty}f(x)=\ell$.</p></div></section>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>Cas où $\alpha=+\infty$.</p>
+<p>On suppose que, pour tout $x\in I$, $g(x)\leqslant f(x)\leqslant h(x)$ et $\limx{+\infty}g(x)=\limx{+\infty}h(x)=\ell$.</p>
+<p>Quel que soit $\varepsilon&gt;0$ :</p>
+<div class="maths">\[
+\limx{+\infty}g(x)=\ell
+\iff \exists M_{1},\ x&gt;M_{1},\ |g(x)-\ell|&lt;\varepsilon
+\iff -\varepsilon\leqslant g(x)-\ell\leqslant\varepsilon
+\]</div>
+<div class="maths">\[
+\limx{+\infty}h(x)=\ell
+\iff \exists M_{2},\ x&gt;M_{2},\ |h(x)-\ell|&lt;\varepsilon
+\iff -\varepsilon\leqslant h(x)-\ell\leqslant\varepsilon .
+\]</div>
+<p>Posons $M=\max(M_{1}\,;M_{2})$.</p>
+<p>Or, pour tout $x\in I$, $g(x)\leqslant f(x)\leqslant h(x)$, donc</p>
+<div class="maths">\[
+g(x)-\ell\leqslant f(x)-\ell\leqslant h(x)-\ell .
+\]</div>
+<p>Pour $x&gt;M$ :</p>
+<div class="maths">\[
+-\varepsilon\leqslant f(x)-\ell\leqslant\varepsilon
+\iff |f(x)-\ell|&lt;\varepsilon .
+\]</div>
+<p><strong>Conclusion.</strong></p>
+<div class="maths">\[
+\forall\varepsilon&gt;0,\ \exists M,\ x&gt;M,\ |f(x)-\ell|&lt;\varepsilon
+\iff \limx{+\infty}f(x)=\ell .
+\]</div></div></section>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Limite de $\dfrac{\sin x}{x}$</span><div class="boite-corps"><p>Calculer $\displaystyle\limx{+\infty}\frac{\sin(x)}{x}$.</p></div></section>
+<p><strong>Correction.</strong></p>
+<ul><li>Pour tout $x\inℝ^{++}$, $-1\leqslant\sin(x)\leqslant 1$, donc $-\dfrac{1}{x}\leqslant\dfrac{\sin(x)}{x}\leqslant\dfrac{1}{x}$ (car $x&gt;0$).</li><li>$\limx{+\infty}-\dfrac{1}{x}=0$ et $\limx{+\infty}\dfrac{1}{x}=0$.</li></ul>
+<p>D'après le théorème des gendarmes,</p>
+<div class="maths">\[
+\limx{+\infty}\frac{\sin(x)}{x}=0 .
+\]</div>
+<h3 id="s4-3"><span class="num-section">IV.3</span> Théorème de croissance comparée</h3>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Croissance comparée</span><div class="boite-corps"><p>Pour tout $n\inℕ$,</p>
+<div class="maths">\[
+\limx{+\infty}\frac{\e^{x}}{x^{n}}=+\infty
+\qquad\text{et}\qquad
+\limx{-\infty}x^{n}\e^{x}=0 .
+\]</div></div></section>
+<p><strong>Application :</strong> calculer $\displaystyle\limx{+\infty}\e^{x}-x^{2}$.</p>
+<p>On a $\limx{+\infty}\e^{x}=+\infty$ et $\limx{+\infty}-x^{2}=-\infty$, donc $\limx{+\infty}\e^{x}-x^{2}$ est une forme indéterminée.</p>
+<p><strong>On factorise $x^{2}$ :</strong></p>
+<div class="maths">\[
+\limx{+\infty}\e^{x}-x^{2}=\limx{+\infty}x^{2}\left(\frac{\e^{x}}{x^{2}}-1\right).
+\]</div>
+<p>D'après le théorème de croissance comparée, $\limx{+\infty}\dfrac{\e^{x}}{x^{2}}=+\infty$, donc par somme $\limx{+\infty}\dfrac{\e^{x}}{x^{2}}-1=+\infty$.</p>
+<p>Par produit :</p>
+<div class="maths">\[
+\limx{+\infty}x^{2}\left(\frac{\e^{x}}{x^{2}}-1\right)=+\infty .
+\]</div>
+<h2 id="s5"><span class="num-section">V.</span> Fonction continue</h2>
+<h3 id="s5-1"><span class="num-section">V.1</span> Définition</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Continuité en un point</span><div class="boite-corps"><p>Soient $f$ une fonction définie sur un intervalle $I$ et $a$ un réel appartenant à $I$.</p>
+<ul><li>$f$ est <strong>continue en $a$</strong> lorsque $f$ admet une limite en $a$ et que cette limite est $f(a)$.</li><li>$f$ est <strong>continue sur un intervalle $I$</strong> lorsqu'elle est continue en $a$ pour tout $a\in I$.</li></ul></div></section>
+<section class="boite boite-meth"><span class="boite-titre">Méthode</span> <span class="boite-sous-titre">Méthode d'étude de limite de $f$ en $a$.</span><div class="boite-corps"><p>Pour étudier la continuité en $a$ d'une fonction $f$ :</p>
+<ol><li>on calcule la limite de $f$ en $a$ pour $x&lt;a$ ;</li><li>on calcule la limite de $f$ en $a$ pour $x&gt;a$ ;</li><li>on compare les valeurs obtenues à $f(a)$ : si $\lim\limits_{\substack{x\to a\\ x&lt;a}}f(x) =\lim\limits_{\substack{x\to a\\ x&gt;a}}f(x)=f(a)$, alors $f$ est continue en $a$.</li></ol></div></section>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Fonction discontinue</span><div class="boite-corps"><p>La fonction $f$ définie sur $ℝ$ par</p>
+<div class="maths">\[
+\begin{cases}
+x^{2} & \text{si } x&lt;2\\
+3 & \text{si } x=2\\
+x^{2} & \text{si } x&gt;2
+\end{cases}
+\]</div>
+<div class="maths">\[
+\lim\limits_{\substack{x\to 2\\ x&lt;2}}f(x)=4
+\qquad\text{et}\qquad
+\lim\limits_{\substack{x\to 2\\ x&gt;2}}f(x)=4
+\quad\text{mais}\quad f(2)=3 .
+\]</div>
+<p>Donc $f$ n'est pas continue en $2$.</p></div></section>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Fonction continue</span><div class="boite-corps"><p>La fonction $f$ définie sur $ℝ$ par</p>
+<div class="maths">\[
+\begin{cases}
+x+6 & \text{si } x\leqslant 3\\
+x^{2} & \text{si } x&gt;3
+\end{cases}
+\]</div>
+<p>Étudions la continuité en $3$.</p>
+<div class="maths">\[
+\lim\limits_{\substack{x\to 3\\ x&lt;3}}f(x)=9
+\qquad\text{et}\qquad
+\lim\limits_{\substack{x\to 3\\ x&gt;3}}f(x)=9
+\quad\text{de plus}\quad f(3)=9 .
+\]</div>
+<p>On a $\lim\limits_{\substack{x\to 3\\ x&lt;3}}f(x) =\lim\limits_{\substack{x\to 3\\ x&gt;3}}f(x)=f(3)$, donc $f$ est continue en $3$.</p></div></section>
+<h3 id="s5-2"><span class="num-section">V.2</span> Opérations et fonctions continues</h3>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Dérivable implique continue</span><div class="boite-corps"><p>Toute fonction dérivable sur un intervalle $I$ est continue sur $I$.</p></div></section>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>On considère une fonction $f$ définie et dérivable sur un intervalle $I$ ; quels que soient $a$ et $x$ deux réels appartenant à $I$.</p>
+<p>Pour tout $x\neq a$, on a</p>
+<div class="maths">\[
+f(x)-f(a)=\frac{f(x)-f(a)}{x-a}\,(x-a).
+\]</div>
+<p>Or $\limx{a}x-a=0$ et $\limx{a}\dfrac{f(x)-f(a)}{x-a}=f'(a)$, car $f$ est dérivable sur $I$.</p>
+<p>Par produit, $\limx{a}\dfrac{f(x)-f(a)}{x-a}\,(x-a)=0$, donc $\limx{a}f(x)=f(a)$.</p>
+<p><strong>Conclusion.</strong>  Quel que soit $a\in I$, $f$ est continue en $a$, donc $f$ est continue sur $I$.</p></div></section>
+<p><strong>Remarque.</strong>  La réciproque est fausse : $f(x)=|x|$ est continue en $0$ mais n'est pas dérivable en $0$.</p>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Opérations sur les fonctions continues</span><div class="boite-corps"><ol><li>Les fonctions de référence (polynômes, valeur absolue, exponentielle, racine carrée, fonction inverse, fonction logarithme et fonction trigonométrique) sont continues sur leur intervalle de définition.</li><li>La somme et le produit de fonctions continues sur un intervalle $I$ sont continus sur cet intervalle.</li><li>Si $f$ et $g$ sont continues sur $I$ et si $g$ ne s'annule pas sur $I$, alors le quotient $\dfrac{f}{g}$ est continu sur $I$.</li><li>Si $f:I\to J$ et $g:J\toℝ$ sont continues, alors $g\circ f$ est continue sur $I$.</li></ol></div></section>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>les limites.</p>
+<p>Soient $a\in I$ ; si $\limx{a}f(x)=f(a)$ et $\limx{a}g(x)=g(a)$, alors</p>
+<div class="maths">\[
+\limx{a}f(x)+g(x)=f(a)+g(a)
+\qquad\text{et}\qquad
+\limx{a}f(x)\times g(x)=f(a)\times g(a).
+\]</div>
+<p>Et, pour $g(a)\neq 0$,</p>
+<div class="maths">\[
+\limx{a}\frac{f(x)}{g(x)}=\frac{f(a)}{g(a)} .
+\]</div>
+<p>Donc la somme et le produit de deux fonctions continues sont continus, et, pour le quotient, il faut ajouter la condition $g(a)\neq 0$.</p></div></section>
+<p><strong>Application.</strong>  Soit $f$ la fonction définie sur $[0\,;+\infty[$ par $f(x)=x^{3}+2x+\sqrt{x}$.</p>
+<p>$f$ est une somme de fonctions continues sur $[0\,;+\infty[$ : elle est donc continue sur $[0\,;+\infty[$.</p>
+<h2 id="s6"><span class="num-section">VI.</span> Théorème des valeurs intermédiaires</h2>
+<h3 id="s6-1"><span class="num-section">VI.1</span> Cas général</h3><section class="applet" id="applet-tvi">
+  <h3>Animation — le théorème des valeurs intermédiaires</h3>
+  <p class="applet-consigne">
+    On étudie $f(x)=(x+1)(x-1)(x-3)$, continue sur $\mathbb{R}$. Sur un intervalle donné, pour toute valeur $k$
+    comprise entre les valeurs de $f$ aux bornes, l'équation $f(x)=k$ a <strong>au moins une</strong> solution.
+    Faites varier $k$ et changez d'intervalle : le TVI garantit l'existence, pas le nombre de solutions.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="tv-svg" viewBox="0 0 560 380" role="img" aria-label="Théorème des valeurs intermédiaires">
+      <defs><clipPath id="tv-clip"><rect x="58" y="18" width="466" height="292"/></clipPath></defs>
+      <g id="tv-grid"></g>
+      <g clip-path="url(#tv-clip)">
+        <rect id="tv-domaine" x="0" y="18" width="0" height="292" fill="#f3f8fc"/>
+        <line id="tv-k" x1="58" y1="0" x2="524" y2="0" stroke="#1f8a4c" stroke-width="2" stroke-dasharray="8 5"/>
+        <polyline id="tv-courbe" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
+        <g id="tv-solutions"></g>
+      </g>
+      <g id="tv-axes"></g>
+      <g id="tv-labels"></g>
+      <text id="tv-lab-k" font-size="15" font-style="italic" font-weight="700" fill="#14663a" text-anchor="end">k</text>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="applet-choix">
+        <span>Intervalle :</span>
+        <button id="tv-mono" type="button" class="applet-btn petit actif">[0 ; 2]</button>
+        <button id="tv-nonmono" type="button" class="applet-btn petit">[−1,5 ; 3,5]</button>
+      </div>
+      <label>Valeur de k : <output id="tv-k-val">2,00</output>
+        <input id="tv-k-range" type="range" min="-4" max="4" step="0.02" value="2">
+      </label>
+      <button id="tv-play" type="button" class="applet-btn">Faire varier k</button>
+      <dl class="applet-lecture">
+        <dt>Nombre de solutions de f(x) = k</dt>
+        <dd id="tv-nb">1</dd>
+        <dt>Solution(s) approchée(s)</dt>
+        <dd id="tv-sol">2,00</dd>
+      </dl>
+      <p class="applet-note" id="tv-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#tv-svg{flex:0 0 470px;max-width:470px;width:470px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:215px;font-size:.9rem}
+.applet-choix{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:.7rem;color:#1b2733}
+.applet-btn.petit{font-size:.78rem;padding:.3rem .5rem;margin:0}
+.applet-btn.petit.actif{background:#0b5678;box-shadow:0 0 0 2px #9fc3d8 inset}
+@media (max-width:840px){
+  .applet-corps{flex-wrap:wrap}
+  #tv-svg{flex:1 1 auto;width:100%;max-width:100%}
+}
+</style>
+
+<script>
+(function () {
+  const L = 58, T = 18, W = 466, H = 292;
+  const X0 = -1.9, X1 = 3.9, Y0 = -4.4, Y1 = 4.4;   // fenêtre fixe couvrant les deux intervalles
+  const el = id => document.getElementById(id);
+  const dec = v => v.toFixed(2).replace('.', ',');
+
+  const f = x => (x + 1) * (x - 1) * (x - 3);
+  const px = x => L + (x - X0) / (X1 - X0) * W;
+  const py = y => T + H - (y - Y0) / (Y1 - Y0) * H;
+
+  let mono = true;                       // intervalle [0 ; 2] ou [-1,5 ; 3,5]
+  const borneA = () => (mono ? 0 : -1.5);
+  const borneB = () => (mono ? 2 : 3.5);
+
+  const range = el('tv-k-range');
+  const outK = el('tv-k-val'), outNb = el('tv-nb'), outSol = el('tv-sol'), note = el('tv-note');
+  const ligneK = el('tv-k'), courbe = el('tv-courbe'), gSol = el('tv-solutions'), labK = el('tv-lab-k'), dom = el('tv-domaine');
+
+  let g = '';
+  for (let x = -1.5; x <= 3.5; x += 0.5) g += '<line x1="' + px(x) + '" y1="' + T + '" x2="' + px(x) + '" y2="' + (T + H) + '" stroke="#f2f6fa"/>';
+  for (let y = -4; y <= 4; y += 1) g += '<line x1="' + L + '" y1="' + py(y) + '" x2="' + (L + W) + '" y2="' + py(y) + '" stroke="#f2f6fa"/>';
+  el('tv-grid').innerHTML = g;
+
+  el('tv-axes').innerHTML =
+    '<line x1="' + L + '" y1="' + py(0) + '" x2="' + (L + W) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<line x1="' + px(0) + '" y1="' + (T + H) + '" x2="' + px(0) + '" y2="' + (T - 6) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<text x="' + (L + W) + '" y="' + (py(0) - 10) + '" font-size="13" font-style="italic" fill="#33475b" text-anchor="end">x</text>' +
+    '<text x="' + (px(0) + 8) + '" y="' + (T - 2) + '" font-size="12" font-style="italic" fill="#33475b">y</text>';
+  let lab = '';
+  for (let x = -1; x <= 3; x++) lab += '<text x="' + px(x) + '" y="' + (py(0) + 17) + '" font-size="11" fill="#414f5c" text-anchor="middle">' + x + '</text>';
+  for (let y = -4; y <= 4; y += 2) lab += '<text x="' + (px(0) - 7) + '" y="' + (py(y) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + y + '</text>';
+  el('tv-labels').innerHTML = lab;
+
+  function trace() {
+    const pts = [];
+    for (let i = 0; i <= 300; i++) {
+      const x = X0 + (X1 - X0) * i / 300;
+      pts.push(px(x).toFixed(1) + ',' + Math.max(T - 10, Math.min(T + H + 10, py(f(x)))).toFixed(1));
+    }
+    courbe.setAttribute('points', pts.join(' '));
+  }
+
+  function solutions(k, a, b) {
+    const res = [], pas = 0.0002;
+    let prevX = a, prevD = f(a) - k;
+    for (let x = a + pas; x <= b + 1e-12; x += pas) {
+      const d = f(x) - k;
+      if (prevD === 0) { res.push(prevX); }
+      if (prevD * d < 0) {
+        // dichotomie de raffinement sur [prevX, x]
+        let lo = prevX, hi = x, dlo = prevD;
+        for (let i = 0; i < 60; i++) {
+          const mid = (lo + hi) / 2, dm = f(mid) - k;
+          if (dlo * dm < 0) { hi = mid; } else { lo = mid; dlo = dm; }
+        }
+        res.push((lo + hi) / 2);
+      }
+      prevX = x; prevD = d;
+    }
+    // fusion des doublons éventuels
+    const uniq = [];
+    res.forEach(r => { if (!uniq.some(u => Math.abs(u - r) < 1e-6)) uniq.push(r); });
+    return uniq.sort((p, q) => p - q);
+  }
+
+  function maj() {
+    const k = parseFloat(range.value);
+    const a = borneA(), b = borneB();
+    trace();
+
+    dom.setAttribute('x', px(a));
+    dom.setAttribute('width', Math.max(1, px(b) - px(a)));
+    ligneK.setAttribute('y1', py(k)); ligneK.setAttribute('y2', py(k));
+    labK.setAttribute('x', L - 8); labK.setAttribute('y', py(k) + 5);
+
+    const sols = solutions(k, a, b);
+    let html = '';
+    const noms = ['α₁', 'α₂', 'α₃', 'α₄'];
+    sols.forEach((x0, i) => {
+      html += '<line x1="' + px(x0) + '" y1="' + py(k) + '" x2="' + px(x0) + '" y2="' + py(0) + '" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="4 4"/>';
+      html += '<circle cx="' + px(x0) + '" cy="' + py(k) + '" r="6" fill="#c0392b"/>';
+      const dessus = f(x0) > 0;
+      html += '<text x="' + (px(x0) + 9) + '" y="' + (py(k) + (dessus ? -10 : 20)) + '" font-size="12" font-weight="700" fill="#a92e22">' +
+        (noms[i] || 'α' + (i + 1)) + '</text>';
+    });
+    gSol.innerHTML = html;
+
+    outK.textContent = dec(k);
+    outNb.textContent = sols.length;
+    outSol.textContent = sols.length ? sols.map(x0 => dec(x0)).join(' ; ') : 'aucune';
+    note.textContent = sols.length === 0
+      ? 'Aucune solution : k est hors des valeurs prises par f sur cet intervalle.'
+      : (sols.length === 1
+        ? 'Une seule solution : le TVI donne l’existence, et f est strictement monotone sur cet intervalle, d’où l’unicité.'
+        : sols.length + ' solutions : le TVI garantit seulement l’existence — f n’est pas monotone sur tout l’intervalle.');
+  }
+
+  el('tv-mono').addEventListener('click', () => {
+    mono = true; el('tv-mono').classList.add('actif'); el('tv-nonmono').classList.remove('actif'); maj();
+  });
+  el('tv-nonmono').addEventListener('click', () => {
+    mono = false; el('tv-nonmono').classList.add('actif'); el('tv-mono').classList.remove('actif'); maj();
+  });
+  range.addEventListener('input', maj);
+
+  const btn = el('tv-play');
+  let anim = null;
+  btn.addEventListener('click', () => {
+    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Faire varier k'; return; }
+    btn.textContent = 'Arrêter';
+    let k = -4, sens = 1; range.value = k; maj();
+    anim = setInterval(() => {
+      k += sens * 0.05;
+      if (k >= 4) { k = 4; sens = -1; }
+      if (k <= -4) { k = -4; sens = 1; }
+      range.value = k; maj();
+    }, 70);
+  });
+
+  maj();
+})();
+</script>
+
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Théorème des valeurs intermédiaires</span><div class="boite-corps"><p>Si $f$ est continue sur $[a\,;b]$, alors, pour tout réel $k$ compris entre $f(a)$ et $f(b)$, l'équation $f(x)=k$ admet <strong>au moins</strong> une solution dans $[a\,;b]$.</p>
+<p>Autrement dit, tout réel $k$ compris entre $f(a)$ et $f(b)$ admet <strong>au moins</strong> un antécédent par $f$ dans $[a\,;b]$.</p></div></section>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Solution de $\e^{x}=2$</span><div class="boite-corps"><p>Soit $f(x)=\e^{x}$ : montrer que $f(x)=2$ admet une solution dans $[0\,;1]$.</p></div></section>
+<p><strong>Correction.</strong></p>
+<ul><li>$f$ est continue ;</li><li>$f(0)=1$ et $f(1)=\e\approx 2{,}7$ : $2$ est une valeur intermédiaire.</li></ul>
+<p>D'après le théorème des valeurs intermédiaires, l'équation $f(x)=2$ admet au moins une solution dans $[0\,;1]$.</p>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Cas du changement de signe</span><div class="boite-corps"><p>Si $f$ est continue sur $[a\,;b]$ et $f(a)\times f(b)\leqslant 0$, l'équation $f(x)=0$ admet <strong>au moins</strong> une solution dans $[a\,;b]$.</p></div></section>
+<h3 id="s6-2"><span class="num-section">VI.2</span> Fonctions strictement monotones</h3>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Corollaire du TVI</span><div class="boite-corps"><p>Si $f$ est continue et <strong>strictement monotone</strong> sur $[a\,;b]$, alors, pour tout réel $k$ compris entre $f(a)$ et $f(b)$, l'équation $f(x)=k$ admet <strong>une unique</strong> solution dans $[a\,;b]$.</p></div></section>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Nombre de solutions de $f(x)=10$</span><div class="boite-corps"><p>Soit $f(x)=x^{3}-3x^{2}-1$ la fonction définie sur $ℝ$. Quel est le nombre de solutions de l'équation $f(x)=10$ sur $ℝ$ ?</p></div></section>
+<p><strong>Solution.</strong>  $f$ est une fonction polynôme : elle est donc définie, continue et dérivable sur $ℝ$.</p>
+<p>Pour tout $x\inℝ$, $f'(x)=3x^{2}-6x=3x(x-2)$.</p>
+<p>Dressons le tableau de variation de $f$ :</p>
+<figure class="figure-cours"><img src="img/terminale-spe-ch05-fig09.png" alt="figure 9 du cours"></figure>
+<p>Sur $]-\infty\,;2]$, le maximum de $f$ vaut $-1$, donc $f(x)=10$ n'a pas de solution sur cet intervalle.</p>
+<p>Sur $[2\,;+\infty[$, $f$ est <strong>continue et strictement croissante</strong> et $10$ est une valeur intermédiaire. D'après le corollaire du théorème des valeurs intermédiaires, il existe un unique $\alpha\in[2\,;+\infty[$ tel que $f(\alpha)=10$.</p>
+<p>Donc l'équation n'admet qu'une seule solution sur $ℝ$.</p>
+<h3 id="s6-3"><span class="num-section">VI.3</span> Dichotomie</h3><section class="applet" id="applet-dichotomie">
+  <h3>Animation — la méthode de dichotomie</h3>
+  <p class="applet-consigne">
+    On cherche l'unique solution de $f(x)=0$ sur $[0\,;1]$, avec $f(x)=x^3+x-1$ (continue et strictement croissante,
+    $f(0)<0$ et $f(1)>0$). À chaque étape, on coupe l'intervalle en deux et on garde la moitié où $f$ change de signe :
+    l'encadrement de $\alpha$ se resserre.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="di-svg" viewBox="0 0 560 360" role="img" aria-label="Méthode de dichotomie : encadrements successifs de la racine">
+      <defs><clipPath id="di-clip"><rect x="58" y="18" width="466" height="262"/></clipPath></defs>
+      <g id="di-grid"></g>
+      <g clip-path="url(#di-clip)">
+        <rect id="di-zone" x="0" y="18" width="0" height="262" fill="#fdeee1"/>
+        <line id="di-ak" x1="0" y1="18" x2="0" y2="280" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <line id="di-bk" x1="0" y1="18" x2="0" y2="280" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <line id="di-mk" x1="0" y1="18" x2="0" y2="280" stroke="#7d4bb3" stroke-width="1.4"/>
+        <polyline id="di-courbe" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
+        <circle id="di-alpha" r="5" fill="#1f8a4c"/>
+        <circle id="di-mpt" r="5.5" fill="#7d4bb3"/>
+      </g>
+      <g id="di-axes"></g>
+      <g id="di-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <label>Nombre d'étapes n : <output id="di-n-val">1</output>
+        <input id="di-n-range" type="range" min="0" max="12" step="1" value="1">
+      </label>
+      <button id="di-play" type="button" class="applet-btn">Enchaîner les étapes</button>
+      <dl class="applet-lecture">
+        <dt>Encadrement aₙ ≤ α ≤ bₙ</dt>
+        <dd id="di-enc">0,50 ≤ α ≤ 1,00</dd>
+        <dt>Amplitude bₙ − aₙ</dt>
+        <dd id="di-largeur">0,500</dd>
+        <dt>f(mₙ)</dt>
+        <dd id="di-fm">0,375</dd>
+      </dl>
+      <p class="applet-note" id="di-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#di-svg{flex:0 0 470px;max-width:470px;width:470px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:215px;font-size:.9rem}
+@media (max-width:840px){
+  .applet-corps{flex-wrap:wrap}
+  #di-svg{flex:1 1 auto;width:100%;max-width:100%}
+}
+</style>
+
+<script>
+(function () {
+  const L = 58, T = 18, W = 466, H = 262;
+  const X0 = -0.06, X1 = 1.06, Y0 = -1.35, Y1 = 1.35;
+  const el = id => document.getElementById(id);
+  const dec = v => v.toFixed(4).replace('.', ',');
+
+  const f = x => x * x * x + x - 1;
+  const px = x => L + (x - X0) / (X1 - X0) * W;
+  const py = y => T + H - (y - Y0) / (Y1 - Y0) * H;
+
+  const range = el('di-n-range');
+  const outN = el('di-n-val'), outEnc = el('di-enc'), outL = el('di-largeur'), outF = el('di-fm'), note = el('di-note');
+  const zone = el('di-zone'), ak = el('di-ak'), bk = el('di-bk'), mk = el('di-mk');
+  const courbe = el('di-courbe'), alpha = el('di-alpha'), mpt = el('di-mpt');
+
+  let g = '';
+  for (let x = 0; x <= 1.0001; x += 0.1) g += '<line x1="' + px(x) + '" y1="' + T + '" x2="' + px(x) + '" y2="' + (T + H) + '" stroke="#f2f6fa"/>';
+  for (let y = -1; y <= 1; y += 0.5) g += '<line x1="' + L + '" y1="' + py(y) + '" x2="' + (L + W) + '" y2="' + py(y) + '" stroke="#f2f6fa"/>';
+  el('di-grid').innerHTML = g;
+  el('di-axes').innerHTML =
+    '<line x1="' + L + '" y1="' + py(0) + '" x2="' + (L + W) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + L + '" y2="' + (T - 6) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<text x="' + (L + W) + '" y="' + (py(0) - 10) + '" font-size="13" font-style="italic" fill="#33475b" text-anchor="end">x</text>' +
+    '<text x="' + (L - 24) + '" y="' + (T + 10) + '" font-size="12" fill="#33475b">f(x)</text>';
+  let lab = '';
+  for (let x = 0; x <= 1.0001; x += 0.5) lab += '<text x="' + px(x) + '" y="' + (py(0) + 18) + '" font-size="11" fill="#414f5c" text-anchor="middle">' + x.toFixed(1).replace('.', ',') + '</text>';
+  el('di-labels').innerHTML = lab;
+
+  const pts = [];
+  for (let i = 0; i <= 240; i++) {
+    const x = 0 + 1 * i / 240;
+    pts.push(px(x).toFixed(1) + ',' + Math.max(T - 10, Math.min(T + H + 10, py(f(x)))).toFixed(1));
+  }
+  courbe.setAttribute('points', pts.join(' '));
+
+  // racine de référence (dichotomie poussée)
+  let ra = 0, rb = 1;
+  for (let i = 0; i < 60; i++) {
+    const m = (ra + rb) / 2;
+    if (f(ra) * f(m) <= 0) rb = m; else ra = m;
+  }
+  const ALPHA = (ra + rb) / 2;
+
+  function maj() {
+    const n = parseInt(range.value, 10);
+    let a = 0, b = 1, m = (a + b) / 2;
+    for (let i = 0; i < n; i++) {
+      m = (a + b) / 2;
+      if (f(a) * f(m) <= 0) b = m; else a = m;
+    }
+    m = (a + b) / 2;
+
+    zone.setAttribute('x', px(a));
+    zone.setAttribute('width', Math.max(1, px(b) - px(a)));
+    ak.setAttribute('x1', px(a)); ak.setAttribute('x2', px(a));
+    bk.setAttribute('x1', px(b)); bk.setAttribute('x2', px(b));
+    mk.setAttribute('x1', px(m)); mk.setAttribute('x2', px(m));
+    alpha.setAttribute('cx', px(ALPHA)); alpha.setAttribute('cy', py(0));
+    mpt.setAttribute('cx', px(m)); mpt.setAttribute('cy', py(f(m)));
+
+    outN.textContent = n;
+    outEnc.textContent = dec(a) + ' ≤ α ≤ ' + dec(b);
+    outL.textContent = dec(b - a);
+    outF.textContent = dec(f(m));
+    note.textContent = 'À l’étape ' + n + ', l’amplitude vaut ' + dec(b - a) +
+      ' = 1/2' + (n ? '^' + n : '') + ' : elle est divisée par 2 à chaque étape.';
+  }
+
+  range.addEventListener('input', maj);
+  const btn = el('di-play');
+  let anim = null;
+  btn.addEventListener('click', () => {
+    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Enchaîner les étapes'; return; }
+    btn.textContent = 'Arrêter';
+    let n = 0; range.value = n; maj();
+    anim = setInterval(() => {
+      n++;
+      if (n > 12) { clearInterval(anim); anim = null; btn.textContent = 'Enchaîner les étapes'; return; }
+      range.value = n; maj();
+    }, 500);
+  });
+
+  maj();
+})();
+</script>
+
+<p>Résolution algorithmique de $f(x)=0$.</p>
+<p>On identifie un intervalle où une solution existe grâce au TVI.</p>
+<p><strong>Le principe de dichotomie</strong> consiste à diviser l'intervalle en deux et à choisir la moitié de l'intervalle où la fonction change de signe, et à réitérer ce processus jusqu'à la précision demandée.</p>
+<pre class="verbatim">def dicho(a,b,p):
+    n=0
+    while b-a&gt;=10**(-p):
+        c=(a+b)/2
+        if f(a)*f(c)&lt;0:
+            b=c
+        else:
+            a=c
+        n+=1
+    return a,b,n</pre>
+  <p style="margin-top:2.5rem"><a href="../index.html#terminale-spe">← Retour au site</a></p>
+</main>
+<script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
+</body>
+</html>

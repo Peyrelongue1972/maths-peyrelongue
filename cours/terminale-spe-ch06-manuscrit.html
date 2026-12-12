@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre 6 : Fonction logarithme népérien — version cahier</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
+<style>
+.cours{max-width:900px;margin:0 auto;padding:1.2rem 1.3rem 3.5rem}
+.cours h1{font-size:1.75rem;margin:.4rem 0 .2rem}
+.cours .sous-titre{color:var(--doux);margin:0 0 1.6rem}
+.cours h2{font-size:1.35rem;margin:2.2rem 0 .8rem;padding-bottom:.35rem;
+  border-bottom:2px solid var(--couleur,#2b6cb0)}
+.cours h2 .num-section{color:var(--couleur,#2b6cb0)}
+.cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
+.cours p{margin:.65rem 0;text-align:justify}
+.cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
+.cours li{margin:.28rem 0}
+.boite{border-radius:12px;padding:.75rem .95rem;margin:1rem 0;border:1px solid var(--bord);
+  background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.06);border-left:6px solid var(--accent,#2b6cb0)}
+.boite-titre{font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:.78rem;
+  color:var(--accent,#2b6cb0)}
+.boite-sous-titre{font-weight:600;font-size:.95rem}
+.boite-corps{margin-top:.35rem}
+.boite-def{--accent:#2b6cb0;background:#f2f7fd}
+.boite-prop{--accent:#2f855a;background:#f1f9f4}
+.boite-ex{--accent:#718096;background:#f7f8fa}
+.boite-exo{--accent:#c05621;background:#fdf6f0}
+.boite-thm{--accent:#c53030;background:#fdf2f2}
+.boite-rem{--accent:#718096;background:#f7fafc}
+.boite-rappel{--accent:#805ad5;background:#f7f4fd}
+.boite-info{--accent:#2c7a7b;background:#f0f9f9}
+.boite-meth{--accent:#2b6cb0;background:#eef4fb}
+.boite-corr{--accent:#2f855a;background:#f1f9f4}
+.boite-preuve{--accent:#4a5568;background:#f8f9fb}
+.tableau{border-collapse:collapse;margin:.9rem auto;font-size:.97rem;width:auto}
+.tableau td{border:1px solid var(--bord);padding:.35rem .7rem;text-align:center;vertical-align:middle}
+.tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
+.tableau td.vide{border:none;background:transparent}
+.figure-cours{margin:1.1rem 0;text-align:center}
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
+  border-radius:10px;padding:6px}
+
+.figure-manquante{color:#b33;font-style:italic}
+.mini-fig{max-height:1.44rem;vertical-align:middle}
+.minipage{margin:.8rem 0}
+.verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
+a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
+a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
+.onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
+.onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
+.onglet.actif{background:var(--couleur,#2b6cb0);border-color:var(--couleur,#2b6cb0);color:#fff;font-weight:600}
+.sommaire{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:.8rem 1.1rem;
+  margin:1.2rem 0}
+.sommaire ol{margin:.3rem 0 .3rem 1.2rem}
+.sommaire a{color:var(--couleur,#2b6cb0);text-decoration:none}
+.sommaire a:hover{text-decoration:underline}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/cours-manuscrit.css">
+<script src="../assets/cours-manuscrit-embed.js"></script>
+</head>
+<body class="cahier" style="--couleur:#2b6cb0">
+<main class="cours">
+  <div class="cahier-entete"><span>Cahier de maths — Terminale spécialité</span><span>Chapitre 6 · Fonction ln</span></div>
+  <p><a href="../index.html#terminale-spe">← Retour au site</a></p>
+  <h1>Chapitre 6 : Fonction logarithme népérien</h1>
+  <p class="sous-titre">Terminale spécialité · Chapitre 6 — Fonction logarithme népérien · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Fonction logarithme népérien</span><a class="onglet" href="../pdf/terminale-spe/6-fonction-logarithme-neperien.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-spe/fiche-ap-exp-ln.pdf" target="_blank" rel="noopener">Fiche</a><a class="onglet" href="../pdf/terminale-spe/td01-logarithme.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-spe/td02-logarithme.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/terminale-spe/td-preparation-controle6-logarithme.pdf" target="_blank" rel="noopener">TD de préparation — Contrôle n°6</a><a class="onglet" href="../quiz/terminale-spe-6.html" target="_blank" rel="noopener">Quiz</a><a class="onglet onglet--classique" href="terminale-spe-ch06.html?classique=1">Version classique</a></nav>
+<nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Définition</a></li><li><a href="#s2">II Propriétés de la fonction logarithme népérien</a></li><li><a href="#s3">III Étude de la fonction logarithme népérien</a></li><li><a href="#s4">IV Études de fonctions contenant des logarithmes</a></li><li><a href="#s5">V Fonctions composées de la forme $\ln u$</a></li><li><a href="#s6">VI La fonction logarithme décimal</a></li></ol></nav>
+<p>L'objectif de ce chapitre est de construire la fonction logarithme népérien comme <em>fonction réciproque</em> de la fonction exponentielle, puis d'en étudier les propriétés algébriques, les variations et les applications.</p>
+<h2 id="s1"><span class="num-section">I.</span> Définition</h2>
+<h3 id="s1-1"><span class="num-section">I.1</span> Existence et unicité</h3>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Existence et unicité de la solution de $\e^x=a$</span><div class="boite-corps"><p>Pour tout réel $a$ de $]0\,;+\infty[$, l'équation $\e^x=a$ admet une <strong>unique</strong> solution dans $ℝ$.</p></div></section>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p><strong>Existence et unicité</strong>  La fonction $\exp$ est continue et strictement croissante sur $ℝ$, à valeurs dans $]0\,;+\infty[$. Donc, pour tout $a&gt;0$, d'après le corollaire du théorème des valeurs intermédiaires (version « monotonie »), il existe un unique réel $x$ tel que $\e^x=a$.</p></div></section>
+<figure class="figure-cours"><img src="img/terminale-spe-ch06-fig01.png" alt="figure 1 du cours"></figure>
+<h3 id="s1-2"><span class="num-section">I.2</span> Définition du logarithme népérien</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Logarithme népérien d'un réel strictement positif</span><div class="boite-corps"><p>On appelle <strong>logarithme népérien</strong> d'un réel strictement positif $a$ l'unique solution de l'équation $\e^x=a$. On la note $\ln a$.</p>
+<p>La <strong>fonction logarithme népérien</strong>, notée $\ln$, est la fonction</p>
+<div class="maths">\[
+\ln : \left]0\,;+\infty\right[ \longrightarrow ℝ,\qquad x\longmapsto \ln x.
+\]</div></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Conséquences immédiates de la définition</span><div class="boite-corps"><p>Pour tout réel $x&gt;0$ et tout réel $y$ :</p>
+<ol><li>$\ln x=y \iff x=\e^y$ ;</li><li>$\ln 1=0$,   $\ln \e=1$,   $\ln \dfrac{1}{\e}=-1$ ;</li><li>$\ln\left(\e^y\right)=y$ ;</li><li>$\e^{\ln x}=x$.</li></ol></div></section>
+<h3 id="s1-3"><span class="num-section">I.3</span> Remarques</h3>
+<section class="applet" id="applet-ln-exp-symetrie">
+  <h3>Animation — symétrie de $\ln$ et de $\exp$ par rapport à la droite $y=x$</h3>
+  <p class="applet-consigne">
+    Les courbes de $\exp$ et de $\ln$ sont <strong>symétriques par rapport à la droite</strong>
+    $y=x$ : c'est la traduction graphique du fait que ces fonctions sont <strong>réciproques</strong>
+    l'une de l'autre. Si $M\left(t\,;\mathrm{e}^{t}\right)$ est sur la courbe de $\exp$, alors
+    $M'\left(\mathrm{e}^{t}\,;t\right)$ est sur celle de $\ln$. Déplacez le curseur $t$.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="ls-svg" viewBox="0 0 480 480" role="img" aria-label="Courbes de exp et ln symétriques par rapport à la droite y égale x">
+      <defs><clipPath id="ls-clip"><rect x="40" y="40" width="400" height="400"/></clipPath></defs>
+      <rect x="40" y="40" width="400" height="400" fill="#fff" stroke="#e6edf3"/>
+      <g id="ls-grid"></g>
+      <g clip-path="url(#ls-clip)">
+        <line id="ls-bissectrice" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="7 5"/>
+        <polyline id="ls-exp" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
+        <polyline id="ls-ln" fill="none" stroke="#1f8a4c" stroke-width="2.8"/>
+        <path id="ls-chemin" d="" fill="none" stroke="#9aa8b6" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <line id="ls-perp" x1="0" y1="0" x2="0" y2="0" stroke="#b7791f" stroke-width="1.3" stroke-dasharray="5 4"/>
+        <circle id="ls-M" cx="0" cy="0" r="6" fill="#0f6f9c"/>
+        <circle id="ls-Mp" cx="0" cy="0" r="6" fill="#1f8a4c"/>
+      </g>
+      <g id="ls-axes"></g>
+      <g id="ls-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <div class="ligne-var">
+        <span class="lib">Paramètre t</span>
+        <input id="ls-tr" type="range" min="-1.8" max="2" step="0.05" value="1">
+        <output id="ls-tv">1,00</output>
+      </div>
+      <dl class="applet-lecture">
+        <dt>Point sur la courbe de $\exp$</dt>
+        <dd id="ls-pointM" style="color:#0b5678;font-weight:700">M(1,00 ; 2,72)</dd>
+        <dt>Point symétrique sur $\ln$</dt>
+        <dd id="ls-pointMp" style="color:#14663a;font-weight:700">M′(2,72 ; 1,00)</dd>
+        <dt>Vérification</dt>
+        <dd id="ls-verif">ln(2,72) = 1,00</dd>
+      </dl>
+      <p class="applet-note" id="ls-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#ls-svg{flex:0 0 420px;max-width:420px;width:420px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:245px;font-size:.9rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.ligne-var .lib{flex:0 0 40%;min-width:0;font-size:.82rem}
+.ligne-var input[type=range]{flex:0 0 42%;width:42%;min-width:0;margin:0}
+.ligne-var output{flex:0 0 44px;text-align:right;font-weight:700;color:#0f6f9c}
+@media (max-width:850px){.applet-corps{flex-wrap:wrap}#ls-svg{flex:1 1 auto;width:100%;max-width:100%}}
+</style>
+
+<script>
+(function () {
+  const XMIN = -2.5, XMAX = 7.5, PX0 = 40, PY0 = 440, U = 40;   // 40 px par unité, échelles égales
+  const el = id => document.getElementById(id);
+  const dec = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(2).replace('.', ','));
+  const px = x => PX0 + (x - XMIN) * U;
+  const py = y => PY0 - (y - XMIN) * U;
+
+  // grille
+  let g = '';
+  for (let i = Math.ceil(XMIN); i <= XMAX; i++) {
+    g += '<line x1="' + px(i) + '" y1="40" x2="' + px(i) + '" y2="440" stroke="#f2f6fa"/>';
+    g += '<line x1="40" y1="' + py(i) + '" x2="440" y2="' + py(i) + '" stroke="#f2f6fa"/>';
+  }
+  el('ls-grid').innerHTML = g;
+
+  el('ls-axes').innerHTML =
+    '<line x1="40" y1="' + py(0) + '" x2="452" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.6"/>' +
+    '<line x1="' + px(0) + '" y1="440" x2="' + px(0) + '" y2="32" stroke="#33475b" stroke-width="1.6"/>' +
+    '<text x="456" y="' + (py(0) - 8) + '" font-size="13" font-style="italic" fill="#33475b">x</text>' +
+    '<text x="' + (px(0) + 9) + '" y="38" font-size="13" font-style="italic" fill="#33475b">y</text>' +
+    '<text x="' + (px(0) - 8) + '" y="' + (py(0) + 17) + '" font-size="11" font-style="italic" fill="#33475b" text-anchor="end">O</text>';
+
+  let lab = '';
+  for (let i = Math.ceil(XMIN); i <= XMAX; i++) {
+    if (i === 0) continue;
+    lab += '<text x="' + px(i) + '" y="' + (py(0) + 15) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + i + '</text>';
+    lab += '<text x="' + (px(0) - 6) + '" y="' + (py(i) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + i + '</text>';
+  }
+  lab += '<text x="' + (px(5.6) + 6) + '" y="' + (py(5.6) - 10) + '" font-size="12" fill="#c0392b">y = x</text>' +
+         '<text x="' + (px(2.6) + 6) + '" y="' + (py(6.2)) + '" font-size="12" fill="#0f6f9c">y = eˣ</text>' +
+         '<text x="' + (px(4.2) + 6) + '" y="' + (py(1.15)) + '" font-size="12" fill="#1f8a4c">y = ln x</text>';
+  el('ls-labels').innerHTML = lab;
+
+  // bissectrice y = x
+  el('ls-bissectrice').setAttribute('x1', px(XMIN));
+  el('ls-bissectrice').setAttribute('y1', py(XMIN));
+  el('ls-bissectrice').setAttribute('x2', px(XMAX));
+  el('ls-bissectrice').setAttribute('y2', py(XMAX));
+
+  // courbes
+  const ptsExp = [];
+  for (let i = 0; i <= 300; i++) {
+    const x = XMIN + (2.02 - XMIN) * i / 300;
+    const y = Math.exp(x);
+    if (y > XMAX) break;
+    ptsExp.push(px(x).toFixed(1) + ',' + py(y).toFixed(1));
+  }
+  el('ls-exp').setAttribute('points', ptsExp.join(' '));
+
+  const ptsLn = [];
+  for (let i = 0; i <= 300; i++) {
+    const x = 0.002 + (XMAX - 0.002) * i / 300;
+    ptsLn.push(px(x).toFixed(1) + ',' + py(Math.log(x)).toFixed(1));
+  }
+  el('ls-ln').setAttribute('points', ptsLn.join(' '));
+
+  const tr = el('ls-tr'), tv = el('ls-tv');
+  const pointM = el('ls-pointM'), pointMp = el('ls-pointMp'), verif = el('ls-verif'), note = el('ls-note');
+
+  function maj() {
+    const t = parseFloat(tr.value);
+    const y = Math.exp(t);
+    tv.textContent = dec(t);
+
+    const M = [px(t), py(y)], Mp = [px(y), py(t)];
+    el('ls-M').setAttribute('cx', M[0]); el('ls-M').setAttribute('cy', M[1]);
+    el('ls-Mp').setAttribute('cx', Mp[0]); el('ls-Mp').setAttribute('cy', Mp[1]);
+
+    // chemin en escalier : M → (y ; y) → M′
+    el('ls-chemin').setAttribute('d',
+      'M ' + M[0] + ' ' + M[1] + ' L ' + px(y) + ' ' + py(y) + ' L ' + Mp[0] + ' ' + Mp[1]);
+
+    // segment perpendiculaire à y = x, qui joint M et M′
+    el('ls-perp').setAttribute('x1', M[0]); el('ls-perp').setAttribute('y1', M[1]);
+    el('ls-perp').setAttribute('x2', Mp[0]); el('ls-perp').setAttribute('y2', Mp[1]);
+
+    pointM.textContent = 'M(' + dec(t) + ' ; ' + dec(y) + ')';
+    pointMp.textContent = 'M′(' + dec(y) + ' ; ' + dec(t) + ')';
+    verif.textContent = 'ln(' + dec(y) + ') = ' + dec(t) + '   et   e^' + dec(t) + ' = ' + dec(y);
+
+    note.textContent = 'M est sur la courbe de exp (y = e^t), M′ sur celle de ln : leurs coordonnées sont ' +
+      'échangées, donc M′ est l’image de M par la symétrie d’axe y = x. Le segment orange qui les joint est ' +
+      'perpendiculaire à la droite y = x et son milieu est sur cette droite.';
+  }
+
+  tr.addEventListener('input', maj);
+  maj();
+})();
+</script>
+
+<ul><li>Les fonctions $\exp$ et $\ln$ sont des fonctions <strong>réciproques</strong> l'une de l'autre : leurs courbes représentatives sont <strong>symétriques par rapport à la droite d'équation</strong> $y=x$.</li><li>La fonction $\ln$ n'est définie que sur $]0\,;+\infty[$ : elle n'est ni définie en $0$, ni pour les réels négatifs. .</li></ul>
+<h2 id="s2"><span class="num-section">II.</span> Propriétés de la fonction logarithme népérien</h2>
+<h3 id="s2-1"><span class="num-section">II.1</span> Relation fonctionnelle</h3>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Relation fonctionnelle</span><div class="boite-corps"><p>Pour tous réels $a$ et $b$ strictement positifs,</p>
+<div class="maths">\[
+\ln(ab)=\ln a+\ln b.
+\]</div></div></section>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>On sait que pour tous réels $u$ et $v$, $\e^{u+v}=\e^u\times \e^v$. D'une part, par définition, $\e^{\ln(ab)}=ab$. D'autre part,</p>
+<div class="maths">\[
+\e^{\ln a+\ln b}=\e^{\ln a}\times \e^{\ln b}=a\times b=ab.
+\]</div>
+<p>Ainsi $\e^{\ln(ab)}=\e^{\ln a+\ln b}$. La fonction $\exp$ étant injective (deux réels ayant la même exponentielle sont égaux), on en déduit $\ln(ab)=\ln a+\ln b$.</p></div></section>
+<p><strong>Remarque.</strong>  Cette formule permet de <em>transformer un produit en somme</em>. C'est historiquement l'intérêt premier des logarithmes : celui qui aurait à effectuer $36\times 62$ appliquerait cette formule, soit</p>
+<div class="maths">\[
+\ln(36\times 62)=\ln 36+\ln 62\approx 3{,}5835+4{,}1271\approx 7{,}7107.
+\]</div>
+<p>L'addition étant beaucoup plus simple à effectuer que la multiplication, on trouve facilement $\ln(36\times 62)\approx 7{,}7107$. En cherchant dans la table le logarithme népérien égal à $7{,}7107$, on trouve $2232$, soit $36\times 62=2232$.</p>
+<div class="tableau-scroll"><table class="tableau tableau-horizontal"><tr><td>$x$</td><td>$1$</td><td>$2$</td><td>$3$</td><td>$\cdots$</td><td>$35$</td><td>$36$</td><td>$\cdots$</td><td>$62$</td><td>$\cdots$</td><td>$2231$</td><td>$2232$</td></tr><tr><td>$\ln(x)$</td><td>$0$</td><td>$0{,}6931$</td><td>$1{,}0986$</td><td>$\cdots$</td><td>$3{,}5553$</td><td>$3{,}5835$</td><td>$\cdots$</td><td>$4{,}1271$</td><td>$\cdots$</td><td>$7{,}7102$</td><td>$7{,}7107$</td></tr></table></div>
+<h3 id="s2-2"><span class="num-section">II.2</span> Conséquences</h3>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriétés algébriques</span><div class="boite-corps"><p>Pour tous réels $a$ et $b$ strictement positifs :</p>
+<ol><li>$\ln \dfrac{1}{a}=-\ln a$ ;</li><li>$\ln \dfrac{a}{b}=\ln a-\ln b$ ;</li><li>$\ln \sqrt{a}=\dfrac{1}{2}\ln a$ ;</li><li>$\ln\left(a^{n}\right)=n\ln a$ pour tout entier relatif $n$ ;</li><li>$\ln\left(a^{x}\right)=x\ln a$ pour tout réel $x$.</li></ol></div></section>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Simplifier une expression contenant des logarithmes</span><div class="boite-corps"><p>Simplifier les expressions suivantes :</p>
+<p>$
+A=\ln(3-\sqrt{5})+\ln(3+\sqrt{5}),\qquad
+B=3\ln 2+\ln 5-2\ln 3,\qquad
+C=\ln \e^{2}-\ln \frac{2}{\e}.
+$</p>
+<p><em>Corrigé.</em></p>
+<p> $A=\ln\Bigl((3-\sqrt{5})(3+\sqrt{5})\Bigr)=\ln(9-5)=\ln 4 \;(=2\ln 2)$/p>
+<p> $B=\ln 2^{3}+\ln 5-\ln 3^{2}=\ln\frac{2^{3}\times 5}{3^{2}}=\ln\frac{40}{9}$</p>
+<p> $C=2\ln \e-\left(\ln 2-\ln \e\right)=2-\ln 2+1=3-\ln 2$.</p>
+</section>
+<h3 id="s2-3"><span class="num-section">II.3</span> Équations et inéquations</h3>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Équations et inéquations</span><div class="boite-corps"><p>Pour tous réels $a$ et $b$ strictement positifs :</p>
+<ol><li>$\ln a=\ln b \iff a=b$ ;</li><li>$\ln a&lt;\ln b \iff a&lt;b$.</li></ol>
+<p>Ces équivalences traduisent la <em>stricte croissance</em> de la fonction $\ln$ (cf. section III).</p></div></section>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Résoudre une équation ou une inéquation</span><div class="boite-corps"><p>Résoudre, sur l'intervalle $I$ indiqué :</p>
+<ol><li>$\ln x=7$,   $I=\left]0\,;+\infty\right[$ ;</li><li>$\e^{x+5}=10$,   $I=ℝ$ ;</li><li>$3\ln x-4=8$,   $I=\left]0\,;+\infty\right[$ ;</li><li>$\ln(6x-1)\geqslant 2$,   $I=\left]\frac{1}{6}\,;+\infty\right[$ ;</li><li>$\e^{x}+5&gt;4\e^{x}$,   $I=ℝ$.</li></ol></div></section>
+<p><em>Corrigé.</em></p>
+<p><strong>a)</strong>  $\ln x=7 \iff \ln x=\ln \e^{7} \iff x=\e^{7}$, d'où $S=\left\{\e^{7}\right\}$.</p>
+<p><strong>b)</strong>
+$\e^{x+5}=10 \iff \e^{x+5}=\e^{\ln 10} \iff x+5=\ln 10 \iff x=\ln 10-5$,</p>
+<p>d'où $S=\left\{\ln 10-5\right\}$.</p>
+<p><strong>c)</strong>  $3\ln x-4=8 \iff 3\ln x=12 \iff \ln x=4 \iff x=\e^{4}$, d'où $S=\left\{\e^{4}\right\}$.</p>
+<p><strong>d)</strong> $\ln(6x-1)\geqslant 2 \iff \ln(6x-1)\geqslant \ln \e^{2}
+\iff 6x-1\geqslant \e^{2} \iff x\geqslant \frac{\e^{2}+1}{6}$,</p>
+<p>d'où $S=\left[\frac{\e^{2}+1}{6}\,;+\infty\right[$.</p>
+<p><strong>e)</strong> $\e^{x}+5&gt;4\e^{x} \iff \e^{x}-4\e^{x}&gt;-5 \iff -3\e^{x}&gt;-5
+\iff \e^{x}&lt;\frac{5}{3}
+\iff x&lt;\ln\frac{5}{3}$</p>
+<p>(on a divisé par $-3$ : le sens de l'inégalité change), d'où $S=\left]-\infty\,;\ln\frac{5}{3}\right[$.</p>
+<h2 id="s3"><span class="num-section">III.</span> Étude de la fonction logarithme népérien</h2>
+<h3 id="s3-1"><span class="num-section">III.1</span> Dérivabilité</h3>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Dérivée de la fonction $\ln$</span><div class="boite-corps"><p>La fonction logarithme népérien est dérivable sur $\left]0\,;+\infty\right[$ et</p>
+<div class="maths">\[
+\left(\ln x\right)'=\frac{1}{x}.
+\]</div></div></section>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>Soit la fonction $f$ définie sur $ℝ^{*+}$ par $f(x)=\exp(\ln x)$.<br> On remarque que $f(x)=\exp(\ln x)=x$. On dérive les deux membres de l'égalité :</p>
+<p>
+$\left(\exp(\ln x)\right)'=1
+\iff (\ln x)'\times\exp(\ln x)=1
+\iff (\ln x)'\times x=1$</p>
+<p>$ \iff (\ln x)'=\frac{1}{x}$.</p>
+
+</div></section>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Dériver une fonction contenant $\ln$</span><div class="boite-corps"><p>Dériver sur $\left]0\,;+\infty\right[$ la fonction $f$ définie par $f(x)=\dfrac{\ln x}{x}$.</p></div></section>
+<p>$f$ est de la forme $\dfrac{u}{v}$ avec $u(x)=\ln x$ (donc $u'(x)=\frac{1}{x}$) et $v(x)=x$ (donc $v'(x)=1$). Ainsi, pour tout $x&gt;0$,</p>
+<div class="maths">\[
+f'(x)=\frac{\frac{1}{x}\times x-\ln x\times 1}{x^{2}}
+     =\frac{1-\ln x}{x^{2}}.
+\]</div>
+<h3 id="s3-2"><span class="num-section">III.2</span> Variations</h3>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Sens de variation</span><div class="boite-corps"><p>La fonction logarithme népérien est <strong>strictement croissante</strong> sur $\left]0\,;+\infty\right[$.</p></div></section>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>Pour tout réel $x&gt;0$, $\left(\ln x\right)'=\dfrac{1}{x}&gt;0$. La dérivée étant strictement positive sur $\left]0\,;+\infty\right[$, la fonction $\ln$ y est strictement croissante.</p></div></section>
+<p>On dresse le tableau de variations de la fonction logarithme népérien :</p>
+<figure class="figure-cours"><img src="img/terminale-spe-ch06-fig03.png" alt="figure 3 du cours"></figure>
+<h3 id="s3-3"><span class="num-section">III.3</span> Limites aux bornes</h3>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Limites en $0$ et en $+\infty$</span><div class="boite-corps"><div class="maths">\[
+\lim_{x\to 0^{+}}\ln x=-\infty
+\qquad\text{et}\qquad
+\lim_{x\to +\infty}\ln x=+\infty .
+\]</div></div></section>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>La fonction $\ln$ est strictement croissante et $\ln\left(\e^{n}\right)=n$.<br></p>
+<p> $
+\forall A&gt;0,\quad \exists \mu=\e^A \quad \forall x\inℝ^{*+},\quad x&gt;\e^{A}\ \Rightarrow\ \ln x&gt;A$,</p>
+<p> d'où $\qquad \lim_{x\to+\infty}\ln x=+\infty$.</p>
+
+<p>Enfin, pour tout $x&gt;0$, $\ln\left(\frac{1}{x}\right)=-\ln x$. Lorsque $x\to 0^{+}$, on a $\frac{1}{x}\to+\infty$, donc $\ln\left(\frac{1}{x}\right)\to+\infty$, et par suite $\ln x\to-\infty$.</p></div></section>
+<h3 id="s3-4"><span class="num-section">III.4</span> Courbe représentative</h3>
+<p>Valeurs particulières : $\ln 1=0$ et $\ln \e=1$.</p>
+<figure class="figure-cours"><img src="img/terminale-spe-ch06-fig04.png" alt="figure 4 du cours"></figure>
+<h3 id="s3-5"><span class="num-section">III.5</span> Limites de croissances comparées</h3>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Croissances comparées</span><div class="boite-corps"><p>Pour tout réel $x&gt;0$,</p>
+<div class="maths">\[
+\lim_{x\to 0^{+}} x\ln x=0
+\qquad\text{et}\qquad
+\lim_{x\to +\infty}\frac{\ln x}{x}=0 .
+\]</div></div></section>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p><strong>En $0^{+}$.</strong>  On pose $X=\ln x$. Lorsque $x\to 0^{+}$, on a $X\to-\infty$ et $x=\e^{X}$. D'après la croissance comparée de l'exponentielle,</p>
+<div class="maths">\[
+\lim_{X\to-\infty}\e^{X}\times X=0.
+\]</div>
+<p>Ainsi</p>
+<div class="maths">\[\begin{aligned}
+\lim_{x\to 0^{+}}x\ln x
+&=\lim_{X\to -\infty}\e^{X}\times X\\
+&=0.
+\end{aligned}\]</div>
+<p><strong>En $+\infty$.</strong>  On pose de nouveau $X=\ln x$. Lorsque $x\to+\infty$, on a $X\to+\infty$ et $x=\e^{X}$. Ainsi</p>
+<div class="maths">\[\begin{aligned}
+\frac{\ln x}{x}
+&=\frac{X}{\e^{X}}\\
+&=X\e^{-X}.
+\end{aligned}\]</div>
+<p>De même, d'après la croissance comparée de l'exponentielle,</p>
+<div class="maths">\[
+\lim_{X\to+\infty}\frac{\e^{X}}{X}=+\infty,
+\qquad\text{donc}\qquad
+\lim_{X\to+\infty}\frac{X}{\e^{X}}=0.
+\]</div>
+<p>Par suite,</p>
+<div class="maths">\[
+\lim_{x\to +\infty}\frac{\ln x}{x}=0 .
+\]</div></div></section>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>En $0^{+}$, $x$ tend vers $0$ plus vite que $|\ln x|$ ne tend vers $+\infty$ ; en $+\infty$, $x$ croît plus vite que $\ln x$. Plus généralement, les puissances de $x$ l'emportent sur $\ln x$ en $+\infty$.</p></div></section>
+<h2 id="s4"><span class="num-section">IV.</span> Études de fonctions contenant des logarithmes</h2>
+<h3 id="s4-1"><span class="num-section">IV.1</span> Étudier les variations d'une fonction</h3>
+<p>Déterminer les variations de la fonction $f$ définie sur $\left]0\,;+\infty\right[$ par</p>
+<div class="maths">\[
+f(x)=3-x+2\ln x .
+\]</div>
+<p>Sur $\left]0\,;+\infty\right[$, on a</p>
+<div class="maths">\[
+f'(x)=-1+\frac{2}{x}=\frac{2-x}{x}.
+\]</div>
+<p>Comme $x&gt;0$, $f'(x)$ est du signe de $2-x$. La fonction $f$ est donc strictement croissante sur $\left]0\,;2\right]$ et strictement décroissante sur $\left[2\,;+\infty\right[$.</p>
+<p>On dresse le tableau de variations :</p>
+<figure class="figure-cours"><img src="img/terminale-spe-ch06-fig05.png" alt="figure 5 du cours"></figure>
+<p>On a $f(2)=3-2+2\ln 2=1+2\ln 2$.</p>
+<h3 id="s4-2"><span class="num-section">IV.2</span> Position relative de la courbe de $\ln$ et de la droite $y=x$</h3>
+<p>Étudier la position relative de la courbe de la fonction logarithme et de la droite d'équation $y=x$.</p>
+<p>On considère la fonction $g$ définie sur $\left]0\,;+\infty\right[$ par</p>
+<div class="maths">\[
+g(x)=x-\ln x .
+\]</div>
+<p>On a</p>
+<div class="maths">\[
+g'(x)=1-\frac{1}{x}=\frac{x-1}{x}.
+\]</div>
+<p>Comme $x&gt;0$, $g'(x)$ est du signe de $x-1$. On a également $g(1)=1-\ln 1=1$.</p>
+<p>On dresse ainsi le tableau de variations :</p>
+<figure class="figure-cours"><img src="img/terminale-spe-ch06-fig06.png" alt="figure 6 du cours"></figure>
+<p>On en déduit que, pour tout $x$ de $\left]0\,;+\infty\right[$, $g(x)=x-\ln x\geqslant 1&gt;0$, soit</p>
+<div class="maths">\[
+\ln x&lt;x .
+\]</div>
+<p>La courbe de la fonction $\ln$ est donc située <em>entièrement sous</em> la droite d'équation $y=x$.</p>
+<h2 id="s5"><span class="num-section">V.</span> Fonctions composées de la forme $\ln u$</h2>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Dérivée de $\ln u$ (admise)</span><div class="boite-corps"><p>Soit $u$ une fonction dérivable et <strong>strictement positive</strong> ($u&gt;0$) sur un intervalle $I$ de $ℝ$. La fonction</p>
+<div class="maths">\[
+f : x\longmapsto \ln\bigl(u(x)\bigr)
+\]</div>
+<p>est dérivable sur $I$ et</p>
+<div class="maths">\[
+f'(x)=\frac{u'(x)}{u(x)}.
+\]</div></div></section>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Dériver $\ln(x^{2}+1)$</span><div class="boite-corps"><p>Soit $f(x)=\ln\left(x^{2}+1\right)$. $f$ est de la forme $\ln\bigl(u(x)\bigr)$ avec $u(x)=x^{2}+1&gt;0$ sur $ℝ$.</p></div></section>
+<p>Pour calculer $f'(x)$, je calcule d'abord $u'(x)=2x$. On trouve alors</p>
+<div class="maths">\[
+f'(x)=\frac{2x}{x^{2}+1}.
+\]</div>
+<h2 id="s6"><span class="num-section">VI.</span> La fonction logarithme décimal</h2>
+<h3 id="s6-1"><span class="num-section">VI.1</span> Définition et propriétés algébriques</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction logarithme décimal</span><div class="boite-corps"><p>On appelle <strong>fonction logarithme décimal</strong> la fonction, notée $\log$, définie sur $\left]0\,;+\infty\right[$ par</p>
+<div class="maths">\[
+f : x\longmapsto \log x=\frac{\ln x}{\ln 10}.
+\]</div></div></section>
+<p>On en déduit immédiatement :</p>
+<div class="maths">\[
+\log 1=\frac{\ln 1}{\ln 10}=0,
+\qquad
+\log 10=\frac{\ln 10}{\ln 10}=1,
+\qquad
+\log\left(10^{k}\right)=k \quad (k\inℝ).
+\]</div>
+<p>La fonction $x\mapsto 10^{x}$ est la fonction réciproque de $\log$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriétés algébriques de $\log$</span><div class="boite-corps"><p>Pour tous réels $a&gt;0$ et $b&gt;0$ :</p>
+<ol><li>$\log(ab)=\log a+\log b$ ;</li><li>$\log\dfrac{a}{b}=\log a-\log b$ ;</li><li>$\log\left(a^{n}\right)=n\log a$ pour tout entier relatif $n$ ;</li><li>$\log\left(10^{x}\right)=x$ pour tout réel $x$.</li></ol></div></section>
+  <p style="margin-top:2.5rem"><a href="../index.html#terminale-spe">← Retour au site</a></p>
+</main>
+<script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
+</body>
+</html>

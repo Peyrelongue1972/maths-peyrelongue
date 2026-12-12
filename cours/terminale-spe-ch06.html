@@ -68,14 +68,14 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 .sommaire a{color:var(--couleur,#2b6cb0);text-decoration:none}
 .sommaire a:hover{text-decoration:underline}
 </style>
+<script src="../assets/vue-manuscrite.js"></script>
 </head>
 <body style="--couleur:#2b6cb0">
 <main class="cours">
   <p><a href="../index.html#terminale-spe">← Retour au site</a></p>
   <h1>Chapitre 6 : Fonction logarithme népérien</h1>
   <p class="sous-titre">Terminale spécialité · Chapitre 6 — Fonction logarithme népérien · cours de Frederik de Peyrelongue</p>
-<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Fonction logarithme népérien</span><a class="onglet" href="../pdf/terminale-spe/6-fonction-logarithme-neperien.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-spe/fiche-ap-exp-ln.pdf" target="_blank" rel="noopener">Fiche</a><a class="onglet" href="../pdf/terminale-spe/td01-logarithme.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-spe/td02-logarithme.pdf" target="_blank" rel="noopener">TD n°2</a>
-<a class="onglet" href="../pdf/terminale-spe/td-preparation-controle6-logarithme.pdf" target="_blank" rel="noopener">TD de préparation</a><a class="onglet" href="../quiz/terminale-spe-6.html" target="_blank" rel="noopener">Quiz</a></nav>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Fonction logarithme népérien</span><a class="onglet" href="../pdf/terminale-spe/6-fonction-logarithme-neperien.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-spe/fiche-ap-exp-ln.pdf" target="_blank" rel="noopener">Fiche</a><a class="onglet" href="../pdf/terminale-spe/td01-logarithme.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-spe/td02-logarithme.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/terminale-spe/td-preparation-controle6-logarithme.pdf" target="_blank" rel="noopener">TD de préparation — Contrôle n°6</a><a class="onglet" href="../quiz/terminale-spe-6.html" target="_blank" rel="noopener">Quiz</a><a class="onglet" href="terminale-spe-ch06-manuscrit.html">Version cahier</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Définition</a></li><li><a href="#s2">II Propriétés de la fonction logarithme népérien</a></li><li><a href="#s3">III Étude de la fonction logarithme népérien</a></li><li><a href="#s4">IV Études de fonctions contenant des logarithmes</a></li><li><a href="#s5">V Fonctions composées de la forme $\ln u$</a></li><li><a href="#s6">VI La fonction logarithme décimal</a></li></ol></nav>
 <p>L'objectif de ce chapitre est de construire la fonction logarithme népérien comme <em>fonction réciproque</em> de la fonction exponentielle, puis d'en étudier les propriétés algébriques, les variations et les applications.</p>
 <h2 id="s1"><span class="num-section">I.</span> Définition</h2>
@@ -254,10 +254,10 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <p>Ainsi $\e^{\ln(ab)}=\e^{\ln a+\ln b}$. La fonction $\exp$ étant injective (deux réels ayant la même exponentielle sont égaux), on en déduit $\ln(ab)=\ln a+\ln b$.</p></div></section>
 <p><strong>Remarque.</strong>  Cette formule permet de <em>transformer un produit en somme</em>. C'est historiquement l'intérêt premier des logarithmes : celui qui aurait à effectuer $36\times 62$ appliquerait cette formule, soit</p>
 <div class="maths">\[
-\log(36\times 62)=\log 36+\log 62\approx 1{,}5563+1{,}7924.
+\ln(36\times 62)=\ln 36+\ln 62\approx 3{,}5835+4{,}1271\approx 7{,}7107.
 \]</div>
-<p>L'addition étant beaucoup plus simple à effectuer que la multiplication, on trouve facilement $\log(36\times 62)\approx 3{,}3487$. En cherchant dans la table le logarithme égal à $3{,}3487$, on trouve $2232$, soit $36\times 62=2232$.</p>
-<table class="tableau"><tr><td>$x$</td><td>$\log(x)$</td></tr><tr><td>$1$</td><td>$0$</td></tr><tr><td>$2$</td><td>$0{,}3010$</td></tr><tr><td>$3$</td><td>$0{,}4771$</td></tr><tr><td>$\vdots$</td><td>$\vdots$</td></tr><tr><td>$35$</td><td>$1{,}5441$</td></tr><tr><td>$36$</td><td>$1{,}5563$</td></tr><tr><td>$\vdots$</td><td>$\vdots$</td></tr><tr><td>$62$</td><td>$1{,}7924$</td></tr><tr><td>$\vdots$</td><td>$\vdots$</td></tr><tr><td>$2231$</td><td>$3{,}3485$</td></tr><tr><td>$2232$</td><td>$3{,}3487$</td></tr><tr><td colspan="2" class="note-tableau"></td></tr></table>
+<p>L'addition étant beaucoup plus simple à effectuer que la multiplication, on trouve facilement $\ln(36\times 62)\approx 7{,}7107$. En cherchant dans la table le logarithme népérien égal à $7{,}7107$, on trouve $2232$, soit $36\times 62=2232$.</p>
+<div class="tableau-scroll"><table class="tableau tableau-horizontal"><tr><td>$x$</td><td>$1$</td><td>$2$</td><td>$3$</td><td>$\cdots$</td><td>$35$</td><td>$36$</td><td>$\cdots$</td><td>$62$</td><td>$\cdots$</td><td>$2231$</td><td>$2232$</td></tr><tr><td>$\ln(x)$</td><td>$0$</td><td>$0{,}6931$</td><td>$1{,}0986$</td><td>$\cdots$</td><td>$3{,}5553$</td><td>$3{,}5835$</td><td>$\cdots$</td><td>$4{,}1271$</td><td>$\cdots$</td><td>$7{,}7102$</td><td>$7{,}7107$</td></tr></table></div>
 <h3 id="s2-2"><span class="num-section">II.2</span> Conséquences</h3>
 <section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriétés algébriques</span><div class="boite-corps"><p>Pour tous réels $a$ et $b$ strictement positifs :</p>
 <ol><li>$\ln \dfrac{1}{a}=-\ln a$ ;</li><li>$\ln \dfrac{a}{b}=\ln a-\ln b$ ;</li><li>$\ln \sqrt{a}=\dfrac{1}{2}\ln a$ ;</li><li>$\ln\left(a^{n}\right)=n\ln a$ pour tout entier relatif $n$ ;</li><li>$\ln\left(a^{x}\right)=x\ln a$ pour tout réel $x$.</li></ol></div></section>
