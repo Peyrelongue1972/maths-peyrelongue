@@ -1,492 +1,171 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cours et exercices de mathématiques — Frederik de Peyrelongue</title>
-<meta name="description" content="Cours et exercices de mathématiques classés par niveau : Seconde, Première spécialité, Première STMG, Terminale spécialité, Terminale complémentaire, Terminale STMG, Maths expertes, Prépa à la prépa, AP Concours.">
-<link rel="stylesheet" href="assets/style.css?v=202611242222">
+<title>Cours de mathématiques — navigation par arborescence</title>
+<meta name="description" content="Parcours des cours de mathématiques par niveau et par chapitre, avec ouverture des pages au centre.">
+<script src="assets/acces.js"></script>
+<link rel="stylesheet" href="assets/index1.css">
+<script src="assets/index1-data.js" charset="utf-8" defer></script>
+<script src="assets/index1.js" charset="utf-8" defer></script>
 </head>
 <body>
 
-<header class="entete">
-  <div class="conteneur">
-    <h1>Cours et exercices de mathématiques</h1>
-    <p class="sous-titre">Frederik de Peyrelongue — 2025-2026</p>
-    <p class="compteur">93 chapitres · 9 niveaux</p>
-  </div>
-</header>
+<a class="skip-link" href="#stage">Aller au contenu</a>
 
-<nav class="barre" aria-label="Filtrer par niveau">
-  <div class="conteneur">
-    <label class="recherche">
-      <span class="sr-only">Rechercher un chapitre</span>
-      <input type="search" id="recherche" placeholder="Rechercher un chapitre…" autocomplete="off">
-    </label>
-    <div class="chips">
-      <button class="chip actif" data-niveau="tous">Tous</button>
-      <button class="chip" data-niveau="seconde" style="--couleur:#2b6cb0; --couleur-fonce:#2b6cb0; --sur-couleur:#fff">Seconde</button><button class="chip" data-niveau="premiere-spe" style="--couleur:#2f855a; --couleur-fonce:#2f855a; --sur-couleur:#fff">Première spécialité</button><button class="chip" data-niveau="premiere-stmg" style="--couleur:#2c7a7b; --couleur-fonce:#2c7a7b; --sur-couleur:#fff">Première STMG</button><button class="chip" data-niveau="terminale-spe" style="--couleur:#6b46c1; --couleur-fonce:#6b46c1; --sur-couleur:#fff">Terminale spécialité</button><button class="chip" data-niveau="terminale-complementaire" style="--couleur:#1a365d; --couleur-fonce:#1a365d; --sur-couleur:#fff">Terminale complémentaire</button><button class="chip" data-niveau="terminale-stmg" style="--couleur:#97266d; --couleur-fonce:#97266d; --sur-couleur:#fff">Terminale STMG</button><button class="chip" data-niveau="maths-expertes" style="--couleur:#FFD700; --couleur-fonce:#B8860B; --sur-couleur:#3F3000">Maths expertes</button><button class="chip" data-niveau="prepa-a-la-prepa" style="--couleur:#000000; --couleur-fonce:#000000; --sur-couleur:#fff">Prépa à la prépa</button><button class="chip" data-niveau="ap-concours" style="--couleur:#dd6b20; --couleur-fonce:#dd6b20; --sur-couleur:#fff">AP Concours</button>
+<div class="app-shell" id="appShell">
+
+  <aside class="sidebar" id="sidebar" aria-label="Arborescence des cours">
+    <div class="sidebar-head">
+      <a class="brand" href="#" id="brandLink" aria-label="Revenir à l'accueil">
+        <span class="brand-mark" aria-hidden="true">∑</span>
+        <span class="brand-copy">
+          <strong>Un stylo, un papier,</strong>
+		  <strong>au travail !</strong>
+          <small>Cours de mathématiques</small>
+        </span>
+      </a>
+      <button class="icon-btn close-sidebar" id="closeSidebar" type="button" aria-label="Fermer le menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
-  </div>
-</nav>
 
-<main class="conteneur">
+    <div class="search" role="search">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10.8" cy="10.8" r="6.6"/><path d="M15.6 15.6L21 21"/>
+      </svg>
+      <input type="search" id="search" placeholder="Rechercher un chapitre…" autocomplete="off" spellcheck="false" aria-label="Rechercher un chapitre">
+      <kbd aria-hidden="true">/</kbd>
+    </div>
 
-    <section class="niveau" id="seconde" style="--couleur:#2b6cb0; --couleur-fonce:#2b6cb0; --sur-couleur:#fff">
-      <header class="niveau-entete">
-        <h2>Seconde</h2>
-        <p>Programme de mathématiques de Seconde</p>
-      </header>
-      <div class="grille">
-      <article class="carte carte-titre" data-titre="les ensembles de nombres">
-        <span class="badge">1</span>
-        <h4><a href="cours/seconde-ch01.html">Les ensembles de nombres</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="reperage">
-        <span class="badge">2</span>
-        <h4><a href="cours/seconde-ch02.html">Repérage</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="generalites sur les fonctions">
-        <span class="badge">3</span>
-        <h4><a href="cours/seconde-ch03.html">Généralités sur les fonctions</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="les vecteurs">
-        <span class="badge">4</span>
-        <h4><a href="cours/seconde-ch04.html">Les vecteurs</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="la fonction affine">
-        <span class="badge">5</span>
-        <h4><a href="cours/seconde-ch05.html">La fonction affine</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="statistiques descriptives">
-        <span class="badge">6</span>
-        <h4><a href="cours/seconde-ch06.html">Statistiques descriptives</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="information chiffree">
-        <span class="badge">7</span>
-        <h4><a href="cours/seconde-ch07.html">Information chiffrée</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="calcul numerique">
-        <span class="badge">8</span>
-        <h4><a href="cours/seconde-ch08.html">Calcul numérique</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="les vecteurs avec coordonnees">
-        <span class="badge">9</span>
-        <h4><a href="cours/seconde-ch09.html">Les vecteurs avec coordonnées</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="etude de la fonction carre">
-        <span class="badge">10</span>
-        <h4><a href="cours/seconde-ch10.html">Étude de la fonction carré</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="probabilites">
-        <span class="badge">11</span>
-        <h4><a href="cours/seconde-ch11.html">Probabilités</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="equation de droite cartesienne">
-        <span class="badge">12</span>
-        <h4><a href="cours/seconde-ch12.html">Équation de droite cartésienne</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="les fonctions de reference">
-        <span class="badge">13</span>
-        <h4><a href="cours/seconde-ch13.html">Les fonctions de référence</a></h4>
-      </article>
-      </div>
-    </section>
-    <section class="niveau" id="premiere-spe" style="--couleur:#2f855a; --couleur-fonce:#2f855a; --sur-couleur:#fff">
-      <header class="niveau-entete">
-        <h2>Première spécialité</h2>
-        <p>Mathématiques — spécialité</p>
-      </header>
-      <div class="grille">
-      <article class="carte carte-titre" data-titre="fonction du second degre">
-        <span class="badge">1</span>
-        <h4><a href="cours/premiere-spe-ch01.html">Fonction du second degré</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="equation et inequation du second degre">
-        <span class="badge">2</span>
-        <h4><a href="cours/premiere-spe-ch02.html">Équation et inéquation du second degré</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="les suites generalites">
-        <span class="badge">3</span>
-        <h4><a href="cours/premiere-spe-ch03.html">Les suites généralités</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="nombre derive">
-        <span class="badge">4</span>
-        <h4><a href="cours/premiere-spe-ch04.html">Nombre dérivé</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="probabilites conditionnelles">
-        <span class="badge">5</span>
-        <h4><a href="cours/premiere-spe-ch05.html">Probabilités conditionnelles</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="trigonometrie">
-        <span class="badge">6</span>
-        <h4><a href="cours/premiere-spe-ch06.html">Trigonométrie</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="suites arithmetiques et geometriques">
-        <span class="badge">7</span>
-        <h4><a href="cours/premiere-spe-ch07.html">Suites arithmétiques et géométriques</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="application de la derivation">
-        <span class="badge">8</span>
-        <h4><a href="cours/premiere-spe-ch08.html">Application de la dérivation</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="fonction exponentielle">
-        <span class="badge">9</span>
-        <h4><a href="cours/premiere-spe-ch09.html">Fonction exponentielle</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="produit scalaire">
-        <span class="badge">10</span>
-        <h4><a href="cours/premiere-spe-ch10.html">Produit scalaire</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="fonction circulaire">
-        <span class="badge">11</span>
-        <h4><a href="cours/premiere-spe-ch11.html">Fonction circulaire</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="geometrie">
-        <span class="badge">12</span>
-        <h4><a href="cours/premiere-spe-ch12.html">Géométrie</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="variables aleatoires">
-        <span class="badge">13</span>
-        <h4><a href="cours/premiere-spe-ch13.html">Variables aléatoires</a></h4>
-      </article>
-      <article class="carte carte-large carte-titre" data-titre="evaluation 2025/2026">
-        <span class="badge">14</span>
-        <h4><a href="cours/premiere-spe-evaluations.html">Évaluation 2025/2026</a></h4>
-      </article>
-      <article class="carte carte-large carte-titre" data-titre="automatismes">
-        <span class="badge">A</span>
-        <h4><a href="cours/premiere-spe-automatismes.html">Automatismes</a></h4>
-      </article>
-      </div>
-    </section>
-    <section class="niveau" id="premiere-stmg" style="--couleur:#2c7a7b; --couleur-fonce:#2c7a7b; --sur-couleur:#fff">
-      <header class="niveau-entete">
-        <h2>Première STMG</h2>
-        <p>Série STMG — première</p>
-      </header>
-      <div class="grille">
-      <article class="carte carte-titre" data-titre="les suites numeriques">
-        <span class="badge">1</span>
-        <h4><a href="cours/premiere-stmg-ch01.html">Les suites numériques</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="suites arithmetiques et geometriques">
-        <span class="badge">2</span>
-        <h4><a href="cours/premiere-stmg-ch02.html">Suites arithmétiques et géométriques</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="generalites sur les fonctions">
-        <span class="badge">3</span>
-        <h4><a href="cours/premiere-stmg-ch03.html">Généralités sur les fonctions</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="le second degre">
-        <span class="badge">4</span>
-        <h4><a href="cours/premiere-stmg-ch04.html">Le second degré</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="fonction polynome de degre 3">
-        <span class="badge">5</span>
-        <h4><a href="cours/premiere-stmg-ch05.html">Fonction polynôme de degré 3</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="derivation">
-        <span class="badge">6</span>
-        <h4><a href="cours/premiere-stmg-ch06.html">Dérivation</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="frequences et probabilites conditionnelles">
-        <span class="badge">7</span>
-        <h4><a href="cours/premiere-stmg-ch07.html">Fréquences et probabilités conditionnelles</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="probabilite et variable aleatoire">
-        <span class="badge">8</span>
-        <h4><a href="cours/premiere-stmg-ch08.html">Probabilité et variable aléatoire</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="automatismes">
-        <span class="badge">9</span>
-        <h4><a href="cours/premiere-stmg-automatismes-quiz.html">Automatismes</a></h4>
-      </article>
-      <article class="carte carte-large carte-titre" data-titre="sujets type eam">
-        <span class="badge">10</span>
-        <h4><a href="cours/premiere-stmg-ch10.html">Sujets type EAM</a></h4>
-      </article>
-      <article class="carte carte-large carte-titre" data-titre="evaluation 2026/2027">
-        <span class="badge">11</span>
-        <h4><a href="cours/premiere-stmg-evaluations.html">Évaluation 2026/2027</a></h4>
-      </article>
-      </div>
-    </section>
-    <section class="niveau" id="terminale-spe" style="--couleur:#6b46c1; --couleur-fonce:#6b46c1; --sur-couleur:#fff">
-      <header class="niveau-entete">
-        <h2>Terminale spécialité</h2>
-        <p>Mathématiques — spécialité</p>
-      </header>
-      <div class="grille">
-      <article class="carte carte-titre" data-titre="le principe de recurrence">
-        <span class="badge">1</span>
-        <h4><a href="cours/terminale-spe-ch01.html">Le principe de récurrence</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="complement sur la derivation">
-        <span class="badge">2</span>
-        <h4><a href="cours/terminale-spe-ch02.html">Complément sur la dérivation</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="limite d'une suite">
-        <span class="badge">3</span>
-        <h4><a href="cours/terminale-spe-ch03.html">Limite d'une suite</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="probabilites conditionnelles et loi binomiale">
-        <span class="badge">4</span>
-        <h4><a href="cours/terminale-spe-ch04.html">Probabilités conditionnelles et loi binomiale</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="limite et continuite">
-        <span class="badge">5</span>
-        <h4><a href="cours/terminale-spe-ch05.html">Limite et continuité</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="fonction logarithme neperien">
-        <span class="badge">6</span>
-        <h4><a href="cours/terminale-spe-ch06.html">Fonction logarithme népérien</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="primitives">
-        <span class="badge">7</span>
-        <h4><a href="cours/terminale-spe-ch07.html">Primitives</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="equations differentielles">
-        <span class="badge">8</span>
-        <h4><a href="cours/terminale-spe-ch08.html">Équations différentielles</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="theoreme de convergence">
-        <span class="badge">9</span>
-        <h4><a href="cours/terminale-spe-ch09.html">Théorème de convergence</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="geometrie dans l'espace">
-        <span class="badge">10</span>
-        <h4><a href="cours/terminale-spe-ch10.html">Géométrie dans l'espace</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="combinatoire et denombrement">
-        <span class="badge">11</span>
-        <h4><a href="cours/terminale-spe-ch11.html">Combinatoire et dénombrement</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="fonction circulaire">
-        <span class="badge">12</span>
-        <h4><a href="cours/terminale-spe-ch12.html">Fonction circulaire</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="geometrie analytique dans l'espace">
-        <span class="badge">13</span>
-        <h4><a href="cours/terminale-spe-ch13.html">Géométrie analytique dans l'espace</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="calcul integral">
-        <span class="badge">14</span>
-        <h4><a href="cours/terminale-spe-ch14.html">Calcul intégral</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="somme de variables aleatoires">
-        <span class="badge">15</span>
-        <h4><a href="cours/terminale-spe-ch15.html">Somme de variables aléatoires</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="concentration et loi des grands nombres">
-        <span class="badge">16</span>
-        <h4><a href="cours/terminale-spe-ch16.html">Concentration et loi des grands nombres</a></h4>
-      </article>
-      <article class="carte carte-large carte-titre" data-titre="evaluation 2026/2027">
-        <span class="badge">17</span>
-        <h4><a href="cours/terminale-spe-evaluations.html">Évaluation 2026/2027</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="grand oral">
-        <span class="badge">18</span>
-        <h4><a href="cours/terminale-spe-grand-oral.html">Grand Oral</a></h4>
-      </article>
-      </div>
-    </section>
-    <section class="niveau" id="terminale-complementaire" style="--couleur:#1a365d; --couleur-fonce:#1a365d; --sur-couleur:#fff">
-      <header class="niveau-entete">
-        <h2>Terminale complémentaire</h2>
-        <p>Mathématiques complémentaires</p>
-      </header>
-      <div class="grille">
-      <article class="carte carte-titre" data-titre="les suites numeriques">
-        <span class="badge">1</span>
-        <h4><a href="cours/terminale-complementaire-ch01.html">Les suites numériques</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="les fonctions - limites">
-        <span class="badge">2</span>
-        <h4><a href="cours/terminale-complementaire-ch02.html">Les fonctions - limites</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="probabilites conditionnelles">
-        <span class="badge">3</span>
-        <h4><a href="cours/terminale-complementaire-ch03.html">Probabilités conditionnelles</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="continuite et convexite">
-        <span class="badge">4</span>
-        <h4><a href="cours/terminale-complementaire-ch04.html">Continuité et convexité</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="logarithme neperien">
-        <span class="badge">5</span>
-        <h4><a href="cours/terminale-complementaire-ch05.html">Logarithme népérien</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="statistique a deux variables">
-        <span class="badge">6</span>
-        <h4><a href="cours/terminale-complementaire-ch06.html">Statistique à deux variables</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="equations differentielles">
-        <span class="badge">7</span>
-        <h4><a href="cours/terminale-complementaire-ch07.html">Équations différentielles</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="lois discretes">
-        <span class="badge">8</span>
-        <h4><a href="cours/terminale-complementaire-ch08.html">Lois discrètes</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="integration">
-        <span class="badge">9</span>
-        <h4><a href="cours/terminale-complementaire-ch09.html">Intégration</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="variables aleatoires continues">
-        <span class="badge">10</span>
-        <h4><a href="cours/terminale-complementaire-ch10.html">Variables aléatoires continues</a></h4>
-      </article>
-      <article class="carte carte-large carte-titre" data-titre="evaluation 2026/2027">
-        <span class="badge">11</span>
-        <h4><a href="cours/terminale-complementaire-evaluations.html">Évaluation 2026/2027</a></h4>
-      </article>
-      </div>
-    </section>
-    <section class="niveau" id="terminale-stmg" style="--couleur:#97266d; --couleur-fonce:#97266d; --sur-couleur:#fff">
-      <header class="niveau-entete">
-        <h2>Terminale STMG</h2>
-        <p>Série STMG — terminale</p>
-      </header>
-      <div class="grille">
-      <article class="carte carte-titre" data-titre="suites et sommes">
-        <span class="badge">1</span>
-        <h4><a href="cours/terminale-stmg-ch01.html">Suites et sommes</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="fonction inverse">
-        <span class="badge">2</span>
-        <h4><a href="cours/terminale-stmg-ch02.html">Fonction inverse</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="probabilites conditionnelles">
-        <span class="badge">3</span>
-        <h4><a href="cours/terminale-stmg-ch03.html">Probabilités conditionnelles</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="exponentielle de base a">
-        <span class="badge">4</span>
-        <h4><a href="cours/terminale-stmg-ch04.html">Exponentielle de base a</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="fonction exponentielle">
-        <span class="badge">5</span>
-        <h4><a href="cours/terminale-stmg-ch05.html">Fonction exponentielle</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="logarithme decimal">
-        <span class="badge">6</span>
-        <h4><a href="cours/terminale-stmg-ch06.html">Logarithme décimal</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="variables aleatoires">
-        <span class="badge">7</span>
-        <h4><a href="cours/terminale-stmg-ch07.html">Variables aléatoires</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="loi binomiale">
-        <span class="badge">8</span>
-        <h4><a href="cours/terminale-stmg-ch08.html">Loi binomiale</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="statistique a deux variables">
-        <span class="badge">9</span>
-        <h4><a href="cours/terminale-stmg-ch09.html">Statistique à deux variables</a></h4>
-      </article>
-      <article class="carte carte-large carte-titre" data-titre="evaluation 2026/2027">
-        <span class="badge">10</span>
-        <h4><a href="cours/terminale-stmg-evaluations.html">Évaluation 2026/2027</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="cout de revient">
-        <span class="badge">11</span>
-        <h4><a href="cours/terminale-stmg-ch11.html">Coût de revient</a></h4>
-      </article>
-      </div>
-    </section>
-    <section class="niveau" id="maths-expertes" style="--couleur:#FFD700; --couleur-fonce:#B8860B; --sur-couleur:#3F3000">
-      <header class="niveau-entete">
-        <h2>Maths expertes</h2>
-        <p>Option mathématiques expertes</p>
-      </header>
-      <div class="grille">
-      <article class="carte carte-titre" data-titre="nombres complexes (algebrique)">
-        <span class="badge">1</span>
-        <h4><a href="cours/maths-expertes-ch01.html">Nombres complexes (algébrique)</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="arithmetique (partie i)">
-        <span class="badge">2</span>
-        <h4><a href="cours/maths-expertes-ch02.html">Arithmétique (partie I)</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="nombres complexes applications">
-        <span class="badge">3</span>
-        <h4><a href="cours/maths-expertes-ch03.html">Nombres complexes applications</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="les matrices">
-        <span class="badge">4</span>
-        <h4><a href="cours/maths-expertes-ch04.html">Les matrices</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="nombres complexes et geometrie">
-        <span class="badge">5</span>
-        <h4><a href="cours/maths-expertes-ch05.html">Nombres complexes et géométrie</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="nombres premiers">
-        <span class="badge">6</span>
-        <h4><a href="cours/maths-expertes-ch06.html">Nombres premiers</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="les graphes">
-        <span class="badge">7</span>
-        <h4><a href="cours/maths-expertes-ch07.html">Les graphes</a></h4>
-      </article>
-      </div>
-    </section>
-    <section class="niveau" id="prepa-a-la-prepa" style="--couleur:#000000; --couleur-fonce:#000000; --sur-couleur:#fff">
-      <header class="niveau-entete">
-        <h2>Prépa à la prépa</h2>
-        <p>Consolidation avant l'entrée en classe préparatoire</p>
-      </header>
-      <div class="grille">
-      <article class="carte carte-titre" data-titre="les coniques">
-        <span class="badge">1</span>
-        <h4><a href="cours/prepa-a-la-prepa-ch01.html">Les coniques</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="applications et ensembles">
-        <span class="badge">2</span>
-        <h4><a href="cours/prepa-a-la-prepa-ch02.html">Applications et ensembles</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="convergence des suites reelles">
-        <span class="badge">3</span>
-        <h4><a href="cours/prepa-a-la-prepa-ch03.html">Convergence des suites réelles</a></h4>
-      </article>
-      </div>
-    </section>
-    <section class="niveau" id="ap-concours" style="--couleur:#dd6b20; --couleur-fonce:#dd6b20; --sur-couleur:#fff">
-      <header class="niveau-entete">
-        <h2>AP Concours</h2>
-        <p>Ateliers de préparation aux concours</p>
-      </header>
-      <div class="grille">
-      <article class="carte carte-titre" data-titre="algebre & arithmetique">
-        <span class="badge">1</span>
-        <h4><a href="cours/ap-concours-hub-01.html">Algèbre & Arithmétique</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="geometrie">
-        <span class="badge">2</span>
-        <h4><a href="cours/ap-concours-hub-02.html">Géométrie</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="logique">
-        <span class="badge">3</span>
-        <h4><a href="cours/ap-concours-hub-03.html">Logique</a></h4>
-      </article>
-      <article class="carte carte-titre" data-titre="combinatoire & probabilites">
-        <span class="badge">4</span>
-        <h4><a href="cours/ap-concours-hub-04.html">Combinatoire & Probabilités</a></h4>
-      </article>
-      </div>
-    </section>
-  <p id="vide" class="vide" hidden>Aucun chapitre ne correspond à cette recherche.</p>
-</main>
+    <div class="tree-meta" id="treeMeta">
+      <span><strong id="levelCount">9</strong> niveaux</span>
+      <span><strong id="chapterCount">93</strong> chapitres</span>
+    </div>
 
-<footer class="pied">
-  <div class="conteneur">
-    <p>Frederik de Peyrelongue ·  · 2025-2026</p>
-    <p class="petit">Les fichiers sont au format PDF ; ils s'ouvrent dans un nouvel onglet.</p>
-  </div>
-</footer>
+    <nav class="tree" id="tree" aria-label="Niveaux et chapitres"></nav>
 
-<script src="assets/app.js"></script>
-<script src="assets/acces.js"></script>
+    <div class="sidebar-foot">
+      <span class="foot-year"><span class="live-dot"></span> 2025–2026</span>
+      <a href="index-classique.html">Vue classique <span aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <main class="workspace">
+
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Fil d'Ariane">
+        <span class="crumb-current">Catalogue</span>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="pager" aria-label="Navigation entre chapitres">
+          <button class="icon-btn" id="prevBtn" type="button" title="Chapitre précédent (Alt + ←)" aria-label="Chapitre précédent" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button class="icon-btn" id="nextBtn" type="button" title="Chapitre suivant (Alt + →)" aria-label="Chapitre suivant" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <span class="badge" id="viewerBadge" hidden>HTML</span>
+        <button class="icon-btn" id="reloadBtn" type="button" aria-label="Recharger la page" title="Recharger la page" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg>
+        </button>
+
+        <a class="btn btn-ghost open-external" id="openExternal" href="#" target="_blank" rel="noopener" hidden>
+          <span class="btn-label">Ouvrir</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+        </a>
+
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Changer de thème" title="Changer de thème">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="stage" id="stage" tabindex="-1">
+
+      <section class="welcome" id="welcome">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Espace de travail</span>
+        <h1>Le cours, <em>sans perdre le fil.</em></h1>
+        <p class="lead">Parcourez les niveaux dans l’arborescence, puis ouvrez un chapitre. La page s’affiche ici, avec la navigation toujours à portée de main.</p>
+
+        <div class="welcome-actions">
+          <button class="btn btn-primary" id="startBtn" type="button">
+            Parcourir les chapitres
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <a class="btn btn-ghost" href="index-classique.html">
+            Catalogue classique
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+          </a>
+        </div>
+
+        <section class="quick" id="quick" aria-labelledby="quickTitle">
+          <div class="quick-head">
+            <h2 id="quickTitle">Pour commencer</h2>
+            <span id="quickCount">3 suggestions</span>
+          </div>
+          <div class="quick-grid" id="quickGrid"></div>
+        </section>
+
+        <div class="keyhints" aria-label="Raccourcis clavier">
+          <span><kbd>/</kbd> rechercher</span>
+          <span><kbd>Alt</kbd><kbd>←</kbd><kbd>→</kbd> changer de chapitre</span>
+          <span><kbd>Échap</kbd> fermer</span>
+        </div>
+      </section>
+
+      <section class="viewer" id="viewer" hidden>
+        <header class="viewer-head" hidden aria-hidden="true">
+          <div class="viewer-heading">
+            <span class="viewer-kicker" id="viewerKicker">Niveau</span>
+            <h1 id="viewerTitle">Chapitre</h1>
+          </div>
+        </header>
+
+        <div class="frame-shell" id="frameShell">
+          <div class="loader" id="loader" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <p>Chargement du chapitre…</p>
+          </div>
+
+          <iframe id="frame" title="Contenu du chapitre" src="about:blank" allowfullscreen></iframe>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <span class="empty-mark" aria-hidden="true">∅</span>
+            <h2>Cette page n’est pas encore disponible.</h2>
+            <p id="emptyText">Le chapitre est bien référencé, mais le fichier HTML correspondant n’a pas encore été généré.</p>
+            <div class="empty-actions">
+              <button class="btn btn-primary" id="retryBtn" type="button">Réessayer</button>
+              <a class="btn btn-ghost" href="index-classique.html">Voir le catalogue classique</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </section>
+
+    <footer class="statusbar" aria-live="polite">
+      <span class="status-left"><span class="status-dot" id="statusDot"></span><span id="statusText">Prêt</span></span>
+      <code id="statusPath">index.html</code>
+    </footer>
+
+  </main>
+</div>
+
+<noscript>
+  <p class="noscript">Cette page a besoin de JavaScript pour afficher l’arborescence et charger les chapitres.</p>
+</noscript>
+
 </body>
 </html>
