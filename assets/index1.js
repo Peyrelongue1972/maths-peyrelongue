@@ -285,7 +285,6 @@
         html { scroll-behavior: smooth; }
         body { background: #fff; }
         main.cours > p:first-child { display: none !important; }
-        main.cours { padding-left: clamp(1rem, 3vw, 3rem) !important; padding-right: clamp(1rem, 3vw, 3rem) !important; }
       `;
 
       doc.querySelectorAll('main.cours > p').forEach(paragraph => {
