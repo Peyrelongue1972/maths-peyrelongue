@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre 6 : Trigonométrie — version cahier</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "ii": "{\\mathrm{i}}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
+<style>
+.cours{max-width:900px;margin:0 auto;padding:1.2rem 1.3rem 3.5rem}
+.cours h1{font-size:1.75rem;margin:.4rem 0 .2rem}
+.cours .sous-titre{color:var(--doux);margin:0 0 1.6rem}
+.cours h2{font-size:1.35rem;margin:2.2rem 0 .8rem;padding-bottom:.35rem;
+  border-bottom:2px solid var(--couleur,#2b6cb0)}
+.cours h2 .num-section{color:var(--couleur,#2b6cb0)}
+.cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
+.cours p{margin:.65rem 0;text-align:justify}
+.cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
+.cours li{margin:.28rem 0}
+.boite{border-radius:12px;padding:.75rem .95rem;margin:1rem 0;border:1px solid var(--bord);
+  background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.06);border-left:6px solid var(--accent,#2b6cb0)}
+.boite-titre{font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:.78rem;
+  color:var(--accent,#2b6cb0)}
+.boite-sous-titre{font-weight:600;font-size:.95rem}
+.boite-corps{margin-top:.35rem}
+.boite-def{--accent:#2b6cb0;background:#f2f7fd}
+.boite-prop{--accent:#2f855a;background:#f1f9f4}
+.boite-ex{--accent:#718096;background:#f7f8fa}
+.boite-exo{--accent:#c05621;background:#fdf6f0}
+.boite-thm{--accent:#c53030;background:#fdf2f2}
+.boite-rem{--accent:#718096;background:#f7fafc}
+.boite-rappel{--accent:#805ad5;background:#f7f4fd}
+.boite-info{--accent:#2c7a7b;background:#f0f9f9}
+.boite-meth{--accent:#2b6cb0;background:#eef4fb}
+.boite-corr{--accent:#2f855a;background:#f1f9f4}
+.boite-preuve{--accent:#4a5568;background:#f8f9fb}
+.tableau{border-collapse:collapse;margin:.9rem auto;font-size:.97rem;width:auto}
+.tableau td{border:1px solid var(--bord);padding:.35rem .7rem;text-align:center;vertical-align:middle}
+.tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
+.tableau td.vide{border:none;background:transparent}
+.figure-cours{margin:1.1rem 0;text-align:center}
+.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
+  border-radius:10px;padding:6px}
+.maths{overflow-x:auto;margin:.9rem 0}
+.figure-manquante{color:#b33;font-style:italic}
+.mini-fig{max-height:1.44rem;vertical-align:middle}
+.minipage{margin:.8rem 0}
+.verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
+a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
+a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
+.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
+.onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
+.onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
+.onglet.actif{background:var(--couleur,#2b6cb0);border-color:var(--couleur,#2b6cb0);color:#fff;font-weight:600}
+.sommaire{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:.8rem 1.1rem;
+  margin:1.2rem 0}
+.sommaire ol{margin:.3rem 0 .3rem 1.2rem}
+.sommaire a{color:var(--couleur,#2b6cb0);text-decoration:none}
+.sommaire a:hover{text-decoration:underline}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/cours-manuscrit.css">
+<script src="../assets/cours-manuscrit-embed.js"></script>
+</head>
+<body class="cahier" style="--couleur:#2b6cb0">
+<main class="cours">
+  <div class="cahier-entete"><span>Cahier de maths</span><span>Version manuscrite</span></div>
+  <p><a href="../index.html#premiere-spe">← Retour au site</a></p>
+  <h1>Chapitre 6 : Trigonométrie</h1>
+  <p class="sous-titre">Première spécialité · Chapitre 6 - Trigonométrie · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Trigonométrie</span><a class="onglet" href="../pdf/premiere-spe/6-trigonometrie.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/premiere-spe/td01-cercle-trigonometrique.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/premiere-spe/td02-trigonometrie.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/premiere-spe/td03-equations-inequations-trigo.pdf" target="_blank" rel="noopener">TD n°3</a><a class="onglet" href="../quiz/premiere-spe-6.html" target="_blank" rel="noopener">Quiz</a><a class="onglet onglet--classique" href="premiere-spe-ch06.html?classique=1">Version classique</a></nav>
+<nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Le cercle trigonométrique</a></li><li><a href="#s2">II Enroulement de la droite autour du cercle trigonométrique</a></li><li><a href="#s3">III Angle en radian</a></li><li><a href="#s4">IV Cosinus et sinus</a></li><li><a href="#s5">V Propriétés</a></li><li><a href="#s6">VI Équations trigonométriques</a></li></ol></nav>
+<h2 id="s1"><span class="num-section">I.</span> Le cercle trigonométrique</h2>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Cercle trigonométrique</span><div class="boite-corps"><p>Le <strong>cercle trigonométrique</strong> de centre $O$ est un cercle qui a pour rayon $1$ et qui est muni d'un <strong>sens direct</strong> : le sens inverse des aiguilles d'une montre.</p>
+<ul><li>le sens <strong>direct</strong> (ou positif ou trigonométrique) est contraire au sens de rotation des aiguilles d'une montre ;</li><li>le sens <strong>indirect</strong> (ou négatif) est le sens de rotation des aiguilles d'une montre.</li></ul>
+<p>Le point $J$ est placé pour que $\widehat{IOJ}$ soit positif comme sur la figure ci-contre.</p></div></section>
+<figure class="figure-cours"><img src="img/premiere-spe-ch06-fig01.png" alt="figure 1 du cours"></figure>
+<p><strong>Remarque :</strong> l'arc $IJ$ inclus dans le secteur angulaire saillant $\widehat{IOJ}$ (coloré en violet) est parcouru dans le sens positif.</p>
+<h2 id="s2"><span class="num-section">II.</span> Enroulement de la droite autour du cercle trigonométrique</h2><section class="applet" id="applet-enroulement">
+  <h3>Animation — enroulement de la droite des réels sur le cercle</h3>
+  <p class="applet-consigne">
+    La droite des réels $d$ est tangente au cercle en $I(1\,;0)$. On enroule cette droite sur le cercle :
+    au point d'abscisse $x$ de la droite correspond le point $M$ du cercle tel que la longueur de l'arc
+    $\overset{\frown}{IM}$ vaille $|x|$ — on obtient ainsi l'angle de mesure $x$ radians.
+    Faites varier $x$ entre $-\pi$ et $+\pi$ : le point de la droite « s'enroule » sur le cercle.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="en-svg" viewBox="0 0 660 400" role="img" aria-label="Enroulement de la droite des réels sur le cercle trigonométrique">
+      <g id="en-grid"></g>
+      <g id="en-axes"></g>
+      <circle id="en-cercle" cx="230" cy="205" r="118" fill="none" stroke="#33475b" stroke-width="2.2"/>
+      <line id="en-droite" x1="0" y1="0" x2="0" y2="0" stroke="#1f8a4c" stroke-width="2.4"/>
+      <path id="en-arc" fill="none" stroke="#c0392b" stroke-width="3"/>
+      <text x="230" y="205" font-size="13" fill="#33475b" text-anchor="middle" dominant-baseline="middle">O</text>
+      <circle id="en-I" cx="348" cy="205" r="4.5" fill="#33475b"/>
+      <text x="358" y="222" font-size="13" font-style="italic" fill="#33475b">I</text>
+      <circle id="en-M" r="6.5" fill="#c0392b"/>
+      <path id="en-fleche" fill="none" stroke="#e08a2e" stroke-width="2" stroke-dasharray="5 4"/>
+      <polygon id="en-fleche-tete" fill="#e08a2e"/>
+      <circle id="en-P" r="6.5" fill="#1f8a4c"/>
+      <text id="en-lab-d" x="0" y="0" font-size="15" font-style="italic" fill="#1f8a4c">d</text>
+      <text id="en-lab-x" x="0" y="0" font-size="14" font-weight="700" fill="#14663a" text-anchor="start"></text>
+      <line id="en-tick-p" x1="0" y1="0" x2="0" y2="0" stroke="#1f8a4c" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <line id="en-rayon" x1="230" y1="205" x2="0" y2="0" stroke="#9aa8b6" stroke-width="1.2" stroke-dasharray="4 4"/>
+    </svg>
+
+    <div class="applet-panneau">
+      <label>Mesure de l'angle x (radians) : <output id="en-x-val">0,79</output>
+        <input id="en-x-range" type="range" min="-3.1416" max="3.1416" step="0.0087" value="0.7854">
+      </label>
+      <button id="en-play" type="button" class="applet-btn">Enrouler / dérouler</button>
+      <dl class="applet-lecture">
+        <dt>Valeur exacte</dt>
+        <dd id="en-frac">π/4</dd>
+        <dt>Longueur de l'arc IM</dt>
+        <dd id="en-arcv">0,79</dd>
+      </dl>
+      <p class="applet-note" id="en-note">Au point d'abscisse $x$ de la droite correspond un unique point du cercle : l'enroulement est le passage de la droite au cercle.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .applet{border:1px solid #cdd8e2;border-radius:14px;padding:1rem 1.1rem;margin:1.6rem 0;background:#fbfdff}
+  .applet h3{margin:.1rem 0 .5rem;color:#0f6f9c;font-size:1.05rem}
+  .applet-consigne{margin:.2rem 0 .9rem;color:#1b2733;font-size:.95rem}
+  .applet-corps{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start}
+  #en-svg{flex:1 1 430px;min-width:320px;max-width:660px;width:100%;height:auto;background:#fff;border-radius:10px}
+  .applet-panneau{flex:0 1 240px;min-width:220px;font-size:.9rem}
+  .applet-panneau label{display:block;margin-bottom:.75rem;color:#1b2733}
+  .applet-panneau input[type=range]{width:100%;margin-top:.25rem}
+  .applet-panneau output{font-weight:700;color:#0f6f9c}
+  .applet-btn{margin:.2rem 0 .8rem;padding:.45rem .8rem;border:0;border-radius:9px;background:#0f6f9c;color:#fff;
+    font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
+  .applet-btn:hover{background:#0b5678}
+  .applet-lecture{margin:0;display:grid;grid-template-columns:1fr;gap:.15rem}
+  .applet-lecture dt{color:#414f5c;font-size:.8rem;text-transform:uppercase;letter-spacing:.02em}
+  .applet-lecture dd{margin:0 0 .5rem;font-weight:700;font-size:1.02rem;color:#141414}
+  .applet-note{color:#414f5c;font-size:.82rem;margin:.4rem 0 0}
+</style>
+
+<script>
+(function () {
+  const CX = 230, CY = 205, R = 118;
+  const K = 0.62;                       // mise à l'échelle de la droite (hauteur = x·R·K)
+  const XD = CX + R;                    // abscisse de la tangente d
+  const el = id => document.getElementById(id);
+  const svg = el('en-svg'), arc = el('en-arc');
+  const ptM = el('en-M'), ptP = el('en-P'), rayon = el('en-rayon');
+  const labX = el('en-lab-x'), labD = el('en-lab-d');
+  const range = el('en-x-range'), outX = el('en-x-val');
+  const outFrac = el('en-frac'), outArc = el('en-arcv'), note = el('en-note');
+
+  const PI = Math.PI;
+  const dec = v => v.toFixed(2).replace('.', ',');
+  const multiples = [[-1, '−π'], [1, 'π'], [-1 / 2, '−π/2'], [1 / 2, 'π/2'], [-1 / 3, '−π/3'], [1 / 3, 'π/3'],
+                     [-1 / 4, '−π/4'], [1 / 4, 'π/4'], [-2 / 3, '−2π/3'], [2 / 3, '2π/3'], [3 / 4, '3π/4'],
+                     [-3 / 4, '−3π/4'], [5 / 6, '5π/6'], [-5 / 6, '−5π/6'], [0, '0']];
+  function exact(x) {
+    for (const [k, lab] of multiples) if (Math.abs(x - k * PI) < 0.02) return lab;
+    return dec(x) + ' rad';
+  }
+
+  // grille + axes
+  let g = '';
+  for (let i = -4; i <= 4; i++) {
+    g += '<line x1="' + (CX + i * 30) + '" y1="20" x2="' + (CX + i * 30) + '" y2="390" stroke="#f2f6fa"/>';
+    g += '<line x1="40" y1="' + (CY + i * 30) + '" x2="640" y2="' + (CY + i * 30) + '" stroke="#f2f6fa"/>';
+  }
+  el('en-grid').innerHTML = g;
+  el('en-axes').innerHTML =
+    '<line x1="60" y1="' + CY + '" x2="640" y2="' + CY + '" stroke="#33475b" stroke-width="1.4"/>' +
+    '<line x1="' + CX + '" y1="30" x2="' + CX + '" y2="380" stroke="#33475b" stroke-width="1.4"/>' +
+    '<polygon points="640,' + CY + ' 631,' + (CY - 4) + ' 631,' + (CY + 4) + '" fill="#33475b"/>' +
+    '<polygon points="' + CX + ',30 ' + (CX - 4) + ',39 ' + (CX + 4) + ',39" fill="#33475b"/>';
+
+  function maj() {
+    const x = parseFloat(range.value);
+    const cx = Math.cos(x), sx = Math.sin(x);
+
+    // point P sur la droite des réels (enroulée depuis I)
+    const yP = CY - x * R * K;
+    const xP = XD;
+    el('en-droite').setAttribute('x1', xP);
+    el('en-droite').setAttribute('y1', 20);
+    el('en-droite').setAttribute('x2', xP);
+    el('en-droite').setAttribute('y2', 390);
+    ptP.setAttribute('cx', xP); ptP.setAttribute('cy', yP);
+    labD.setAttribute('x', xP + 8); labD.setAttribute('y', 32);
+    // valeur de x affichée à droite de la droite d, à hauteur du point
+    labX.setAttribute('x', xP + 16);
+    labX.setAttribute('y', yP + 5);
+    labX.textContent = 'x = ' + exact(x);
+    const tick = el('en-tick-p');
+    tick.setAttribute('x1', xP); tick.setAttribute('y1', yP);
+    tick.setAttribute('x2', xP + 12); tick.setAttribute('y2', yP);
+
+    // point M sur le cercle
+    const xM = CX + R * cx, yM = CY - R * sx;
+    ptM.setAttribute('cx', xM); ptM.setAttribute('cy', yM);
+    rayon.setAttribute('x2', xM); rayon.setAttribute('y2', yM);
+
+    // arc de I vers M (sens trigonométrique si x > 0)
+    const grand = Math.abs(x) > PI ? 1 : 0;
+    const sweep = x >= 0 ? 0 : 1;
+    arc.setAttribute('d', 'M ' + (CX + R) + ' ' + CY + ' A ' + R + ' ' + R + ' 0 ' + grand + ' ' + sweep + ' ' + xM.toFixed(1) + ' ' + yM.toFixed(1));
+
+    // flèche courbe du point P (droite) vers le point M (cercle)
+    const fleche = el('en-fleche'), tete = el('en-fleche-tete');
+    const mx = (xP + xM) / 2, my = (yP + yM) / 2;
+    const dx = xM - xP, dy = yM - yP;
+    const norme = Math.hypot(dx, dy) || 1;
+    // contrôle décalé perpendiculairement, pour une courbure douce
+    const cx1 = mx - dy / norme * 38, cy1 = my + dx / norme * 38;
+    // on arrête la courbe à 9 px de M pour laisser la place à la pointe
+    const ux = (xM - cx1) / Math.hypot(xM - cx1, yM - cy1), uy = (yM - cy1) / Math.hypot(xM - cx1, yM - cy1);
+    const finX = xM - ux * 10, finY = yM - uy * 10;
+    fleche.setAttribute('d', 'M ' + xP.toFixed(1) + ' ' + yP.toFixed(1) +
+      ' Q ' + cx1.toFixed(1) + ' ' + cy1.toFixed(1) + ' ' + finX.toFixed(1) + ' ' + finY.toFixed(1));
+    const px1 = xM - ux * 10, py1 = yM - uy * 10;
+    const pxPerp = -uy, pyPerp = ux;
+    tete.setAttribute('points',
+      xM.toFixed(1) + ',' + yM.toFixed(1) + ' ' +
+      (px1 + pxPerp * 5).toFixed(1) + ',' + (py1 + pyPerp * 5).toFixed(1) + ' ' +
+      (px1 - pxPerp * 5).toFixed(1) + ',' + (py1 - pyPerp * 5).toFixed(1));
+
+    outX.textContent = dec(x);
+    outFrac.textContent = exact(x);
+    outArc.textContent = Math.abs(x).toFixed(2).replace('.', ',');
+
+    note.textContent = (Math.abs(x) === PI)
+      ? 'x = π : la droite a été enroulée sur un demi-tour, le point M est en (−1 ; 0).'
+      : (Math.abs(x) < 0.02 ? 'x = 0 : les deux points sont en I, l’arc est nul.'
+        : 'La longueur de l’arc IM (rouge) est égale à |x| : c’est la définition de la mesure en radians.');
+  }
+
+  range.addEventListener('input', maj);
+  const btn = el('en-play');
+  let anim = null;
+  btn.addEventListener('click', () => {
+    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Enrouler / dérouler'; return; }
+    btn.textContent = 'Arrêter';
+    let sens = 1, x = -PI;
+    range.value = x; maj();
+    anim = setInterval(() => {
+      x += sens * 0.06;
+      if (x >= PI) { x = PI; sens = -1; }
+      if (x <= -PI) { x = -PI; sens = 1; }
+      range.value = x; maj();
+    }, 60);
+  });
+
+  maj();
+})();
+</script>
+
+
+<p>À chaque nombre réel $x$ de la droite numérique, on associe un unique point $M$ du cercle trigonométrique, que l'on appelle <strong>point image</strong>.</p>
+<figure class="figure-cours"><img src="img/premiere-spe-ch06-fig02.png" alt="figure 2 du cours"></figure>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span><div class="boite-corps"><ul><li>La mesure d'angle d'un tour est $2\pi$ (la circonférence d'un cercle unité).</li><li>Deux nombres réels $x$ et $x'$ de la droite numérique ont le même point image sur $\mathcal{C}$ <strong>si et seulement si</strong> $x=x'+k\times 2\pi$ avec $k\inℤ$.</li><li>Chaque angle possède une infinité de mesures (en radians) qui diffèrent d'un multiple de $2\pi$.</li></ul></div></section>
+<p><strong>Preuve :</strong> l'idée de la démonstration repose sur le fait que le périmètre du cercle trigonométrique a pour longueur $2\pi$. Pour tout point $M$ du cercle, on peut alors calculer la longueur de l'arc $\overset{\frown}{IM}$ ou bien « parcourir » plusieurs fois le cercle jusqu'à revenir au point $M$. La longueur « parcourue » sera donc augmentée de $2\pi$ à chaque tour. En parcourant le cercle dans le sens indirect, on obtient les valeurs négatives.</p>
+<p><strong>Remarque :</strong> on dit que $x$ et $x'$ sont égaux à $2\pi$ près, ou modulo $2\pi$.</p>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Trois nombres, un même point image</span><div class="boite-corps"><p>En remarquant que</p>
+<div class="maths">\[
+\pi=3\pi-1\times 2\pi=-5\pi+3\times 2\pi,
+\]</div>
+<p>on en déduit que $\pi$, $3\pi$ et $-5\pi$ ont le même point image sur le cercle trigonométrique : le point de coordonnées $(-1\,;0)$.</p></div></section>
+<h2 id="s3"><span class="num-section">III.</span> Angle en radian</h2>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Radian</span><div class="boite-corps"><p>On considère le cercle trigonométrique $\mathcal{C}$.</p>
+<p>Le <strong>radian</strong> est la mesure d'un angle au centre qui intercepte sur $\mathcal{C}$ un arc de longueur $1$.</p>
+<p>Le radian est noté rad.</p></div></section>
+<figure class="figure-cours"><img src="img/premiere-spe-ch06-fig03.png" alt="figure 3 du cours"></figure>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Proportionnalité</span><div class="boite-corps"><p>Les mesures en radians sont proportionnelles aux mesures en degrés. D'où le tableau de proportionnalité :</p></div></section>
+<table class="tableau"><tr><td>Angle en degré</td><td>$0$</td><td>$30$</td><td>$45$</td><td>$60$</td><td>$90$</td><td>$180$</td><td>$270$</td><td>$360$</td></tr><tr><td>Angle en radian</td><td>$0$</td><td>$\dfrac{\pi}{6}$</td><td>$\dfrac{\pi}{4}$</td><td>$\dfrac{\pi}{3}$</td><td>$\dfrac{\pi}{2}$</td><td>$\pi$</td><td>$\dfrac{3\pi}{2}$</td><td>$2\pi$</td></tr></table>
+<p><strong>Soient $M(y)$ et $N(x)$, deux points du cercle trigonométrique associés aux nombres réels $x$ et $y$.</strong></p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Mesure d'un angle</span><div class="boite-corps"><p>Pour tous nombres réels $x$ et $y$, l'angle $\widehat{MON}$ mesure $(y-x)$ radian(s).</p></div></section>
+<p><strong>Remarque :</strong> ce n'est pas la seule mesure de cet angle.</p>
+<p>Tout point du cercle trigonométrique est l'image d'une infinité de nombres réels. Si $x$ est l'un d'entre eux, les autres nombres réels sont de la forme $x+2k\pi$, où $k\inℤ$.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Mesures d'un angle orienté</span><div class="boite-corps"><p>Quels que soient les nombres réels $x$ et $y$, les mesures de l'angle $\widehat{MON}$ sont :</p>
+<div class="maths">\[
+(y-x)+2k\pi \text{ radian(s)} .
+\]</div>
+<p>On note</p>
+<div class="maths">\[
+\left(\overrightarrow{OM}\,;\overrightarrow{ON}\right)=y-x+2k\pi,
+\ k\inℤ,
+\]</div>
+<p>ou encore</p>
+<div class="maths">\[
+\left(\overrightarrow{OM}\,;\overrightarrow{ON}\right)=y-x \bmod (2\pi) .
+\]</div></div></section>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Angles de même image</span><div class="boite-corps"><p>Les angles $\dfrac{\pi}{3}$ ; $\dfrac{7\pi}{3}$ ; $\dfrac{13\pi}{3}$ et tous les angles de la forme $\dfrac{\pi}{3}+2k\pi$ ont même image sur $\mathcal{C}$.</p></div></section>
+<h3 id="s3-1"><span class="num-section">III.1</span> Mesure principale d'un angle</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Mesure principale</span><div class="boite-corps"><p>Parmi toutes les mesures d'un angle orienté, il en existe une et une seule qui appartient à l'intervalle $\left]-\pi\,;\pi\right]$ : elle s'appelle la <strong>mesure principale</strong> de cet angle.</p></div></section>
+<h2 id="s4"><span class="num-section">IV.</span> Cosinus et sinus</h2>
+<h3 id="s4-1"><span class="num-section">IV.1</span> Définition et propriété</h3><section class="applet" id="applet-cos-sin">
+  <h3>Animation — cosinus et sinus d'un réel $x$</h3>
+  <p class="applet-consigne">
+    Le point $M$ est le point du cercle trigonométrique associé au réel $x$. Son projeté sur l'axe des abscisses
+    a pour abscisse $\cos x$, son projeté sur l'axe des ordonnées a pour ordonnée $\sin x$.
+    Faites varier $x$ dans $]-\pi\,;\pi]$ pour voir les deux projections se déplacer.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="cs-svg" viewBox="0 0 620 420" role="img" aria-label="Cosinus et sinus du réel x sur le cercle trigonométrique">
+      <g id="cs-grid"></g>
+      <g id="cs-axes"></g>
+      <circle cx="290" cy="215" r="150" fill="none" stroke="#33475b" stroke-width="2.2"/>
+      <path id="cs-angle" fill="none" stroke="#0f6f9c" stroke-width="2.4"/>
+      <text id="cs-lab-angle" font-size="15" font-weight="700" font-style="italic" fill="#0f6f9c" text-anchor="middle">x</text>
+      <line id="cs-rayon" x1="290" y1="215" x2="0" y2="0" stroke="#c0392b" stroke-width="2"/>
+      <line id="cs-cos" x1="290" y1="215" x2="0" y2="0" stroke="#1f8a4c" stroke-width="3.4"/>
+      <line id="cs-sin" x1="290" y1="215" x2="0" y2="0" stroke="#c0392b" stroke-width="3.4"/>
+      <line id="cs-tiretx" x1="0" y1="0" x2="0" y2="0" stroke="#1f8a4c" stroke-width="1.4" stroke-dasharray="5 5"/>
+      <line id="cs-tirety" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="5 5"/>
+      <circle id="cs-M" r="7" fill="#c0392b"/>
+      <circle id="cs-Hx" r="4.5" fill="#1f8a4c"/>
+      <circle id="cs-Hy" r="4.5" fill="#c0392b"/>
+      <text x="290" y="215" font-size="14" fill="#33475b" text-anchor="middle" dominant-baseline="middle">O</text>
+      <text id="cs-lab-cos" font-size="15" font-weight="700" fill="#14663a" text-anchor="middle">cos x</text>
+      <text id="cs-lab-sin" font-size="15" font-weight="700" fill="#a92e22" text-anchor="middle">sin x</text>
+      <text id="cs-lab-M" font-size="15" font-style="italic" fill="#33475b" text-anchor="start">M</text>
+      <text x="452" y="402" font-size="14" font-style="italic" fill="#33475b">x</text>
+      <text x="300" y="26" font-size="14" font-style="italic" fill="#33475b">y</text>
+    </svg>
+
+    <div class="applet-panneau">
+      <label>Réel x (radians) : <output id="cs-x-val">0,79</output>
+        <input id="cs-x-range" type="range" min="-3.1416" max="3.1416" step="0.0087" value="0.7854">
+      </label>
+      <button id="cs-play" type="button" class="applet-btn">Faire tourner M</button>
+      <dl class="applet-lecture">
+        <dt>Valeur exacte de x</dt>
+        <dd id="cs-frac">π/4</dd>
+        <dt>cos x</dt>
+        <dd id="cs-cosv">0,707</dd>
+        <dt>sin x</dt>
+        <dd id="cs-sinv">0,707</dd>
+      </dl>
+      <p class="applet-note" id="cs-note">L'abscisse du projeté de $M$ sur $(Ox)$ vaut $\cos x$ ; l'ordonnée de son projeté sur $(Oy)$ vaut $\sin x$.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .applet{border:1px solid #cdd8e2;border-radius:14px;padding:1rem 1.1rem;margin:1.6rem 0;background:#fbfdff}
+  .applet h3{margin:.1rem 0 .5rem;color:#0f6f9c;font-size:1.05rem}
+  .applet-consigne{margin:.2rem 0 .9rem;color:#1b2733;font-size:.95rem}
+  .applet-corps{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start}
+  #cs-svg{flex:1 1 420px;min-width:320px;max-width:620px;width:100%;height:auto;background:#fff;border-radius:10px}
+  .applet-panneau{flex:0 1 240px;min-width:220px;font-size:.9rem}
+  .applet-panneau label{display:block;margin-bottom:.75rem;color:#1b2733}
+  .applet-panneau input[type=range]{width:100%;margin-top:.25rem}
+  .applet-panneau output{font-weight:700;color:#0f6f9c}
+  .applet-btn{margin:.2rem 0 .8rem;padding:.45rem .8rem;border:0;border-radius:9px;background:#0f6f9c;color:#fff;
+    font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
+  .applet-btn:hover{background:#0b5678}
+  .applet-lecture{margin:0;display:grid;grid-template-columns:1fr;gap:.15rem}
+  .applet-lecture dt{color:#414f5c;font-size:.8rem;text-transform:uppercase;letter-spacing:.02em}
+  .applet-lecture dd{margin:0 0 .5rem;font-weight:700;font-size:1.02rem;color:#141414}
+  .applet-note{color:#414f5c;font-size:.82rem;margin:.4rem 0 0}
+</style>
+
+<script>
+(function () {
+  const CX = 290, CY = 215, R = 150;
+  const el = id => document.getElementById(id);
+  const PI = Math.PI;
+  const dec = v => v.toFixed(3).replace('.', ',');
+
+  const range = el('cs-x-range'), outX = el('cs-x-val');
+  const outFrac = el('cs-frac'), outCos = el('cs-cosv'), outSin = el('cs-sinv'), note = el('cs-note');
+  const M = el('cs-M'), Hx = el('cs-Hx'), Hy = el('cs-Hy');
+  const rayon = el('cs-rayon'), segCos = el('cs-cos'), segSin = el('cs-sin');
+  const tiretx = el('cs-tiretx'), tirety = el('cs-tirety');
+  const labCos = el('cs-lab-cos'), labSin = el('cs-lab-sin'), labM = el('cs-lab-M');
+
+  const remarquables = [[-1, '−π'], [1, 'π'], [-1 / 2, '−π/2'], [1 / 2, 'π/2'], [-1 / 3, '−π/3'],
+                        [1 / 3, 'π/3'], [-1 / 4, '−π/4'], [1 / 4, 'π/4'], [-2 / 3, '−2π/3'], [2 / 3, '2π/3'],
+                        [3 / 4, '3π/4'], [-3 / 4, '−3π/4'], [5 / 6, '5π/6'], [-5 / 6, '−5π/6'], [0, '0']];
+  function exact(x) {
+    for (const [k, lab] of remarquables) if (Math.abs(x - k * PI) < 0.02) return lab;
+    return dec(x) + ' rad';
+  }
+
+  // grille
+  let g = '';
+  for (let i = -3; i <= 3; i++) {
+    const d = i * R / 2;
+    g += '<line x1="' + (CX + d) + '" y1="20" x2="' + (CX + d) + '" y2="410" stroke="#f2f6fa"/>';
+    g += '<line x1="60" y1="' + (CY - d) + '" x2="520" y2="' + (CY - d) + '" stroke="#f2f6fa"/>';
+  }
+  el('cs-grid').innerHTML = g;
+  el('cs-axes').innerHTML =
+    '<line x1="80" y1="' + CY + '" x2="520" y2="' + CY + '" stroke="#33475b" stroke-width="1.6"/>' +
+    '<line x1="' + CX + '" y1="20" x2="' + CX + '" y2="410" stroke="#33475b" stroke-width="1.6"/>' +
+    '<polygon points="520,' + CY + ' 510,' + (CY - 5) + ' 510,' + (CY + 5) + '" fill="#33475b"/>' +
+    '<polygon points="' + CX + ',20 ' + (CX - 5) + ',30 ' + (CX + 5) + ',30" fill="#33475b"/>';
+
+  function maj() {
+    const x = parseFloat(range.value);
+    const c = Math.cos(x), s = Math.sin(x);
+    const mx = CX + R * c, my = CY - R * s;
+
+    M.setAttribute('cx', mx); M.setAttribute('cy', my);
+    labM.setAttribute('x', mx + 12); labM.setAttribute('y', my + 5);
+
+    rayon.setAttribute('x2', mx); rayon.setAttribute('y2', my);
+
+    // projection sur (Ox) : segment de O à Hx
+    Hx.setAttribute('cx', mx); Hx.setAttribute('cy', CY);
+    segCos.setAttribute('x1', CX); segCos.setAttribute('y1', CY);
+    segCos.setAttribute('x2', mx); segCos.setAttribute('y2', CY);
+    // projection sur (Oy) : segment de O à Hy
+    Hy.setAttribute('cx', CX); Hy.setAttribute('cy', my);
+    segSin.setAttribute('x1', CX); segSin.setAttribute('y1', CY);
+    segSin.setAttribute('x2', CX); segSin.setAttribute('y2', my);
+
+    // pointillés de M vers les axes
+    tiretx.setAttribute('x1', mx); tiretx.setAttribute('y1', my);
+    tiretx.setAttribute('x2', mx); tiretx.setAttribute('y2', CY);
+    tirety.setAttribute('x1', mx); tirety.setAttribute('y1', my);
+    tirety.setAttribute('x2', CX); tirety.setAttribute('y2', my);
+
+    // étiquettes
+    labCos.setAttribute('x', (CX + mx) / 2);
+    labCos.setAttribute('y', CY + (s >= 0 ? 24 : -12));
+    labSin.setAttribute('x', CX + (c >= 0 ? -34 : 34));
+    labSin.setAttribute('y', (CY + my) / 2 + 5);
+
+    // marquage de l'angle x en O
+    const angle = el('cs-angle'), labAngle = el('cs-lab-angle');
+    const rAng = 46;
+    const a1 = 0, a2 = x;
+    const p1x = CX + rAng * Math.cos(a1), p1y = CY - rAng * Math.sin(a1);
+    const p2x = CX + rAng * Math.cos(a2), p2y = CY - rAng * Math.sin(a2);
+    const grand = Math.abs(x) > Math.PI ? 1 : 0;
+    const balayage = x >= 0 ? 0 : 1;
+    if (Math.abs(x) < 0.03) {
+      angle.setAttribute('d', '');
+    } else {
+      angle.setAttribute('d', 'M ' + p1x.toFixed(1) + ' ' + p1y.toFixed(1) +
+        ' A ' + rAng + ' ' + rAng + ' 0 ' + grand + ' ' + balayage + ' ' + p2x.toFixed(1) + ' ' + p2y.toFixed(1));
+    }
+    const milieu = x / 2;
+    labAngle.setAttribute('x', (CX + (rAng + 16) * Math.cos(milieu)).toFixed(1));
+    labAngle.setAttribute('y', (CY - (rAng + 16) * Math.sin(milieu) + 5).toFixed(1));
+
+    outX.textContent = dec(x);
+    outFrac.textContent = exact(x);
+    outCos.textContent = dec(c);
+    outSin.textContent = dec(s);
+
+    note.textContent = (Math.abs(Math.abs(x) - PI) < 0.02)
+      ? 'x = π (ou −π) : M est en (−1 ; 0), donc cos x = −1 et sin x = 0.'
+      : 'Le segment vert porte cos x, le segment rouge porte sin x ; ils sont les projections de M sur les axes.';
+  }
+
+  range.addEventListener('input', maj);
+  const btn = el('cs-play');
+  let anim = null;
+  btn.addEventListener('click', () => {
+    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Faire tourner M'; return; }
+    btn.textContent = 'Arrêter';
+    let x = -PI;
+    range.value = x; maj();
+    anim = setInterval(() => {
+      x = Math.min(PI, x + 0.05);
+      range.value = x; maj();
+      if (x >= PI) { clearInterval(anim); anim = null; btn.textContent = 'Faire tourner M'; }
+    }, 55);
+  });
+
+  maj();
+})();
+</script>
+
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Cosinus et sinus</span><div class="boite-corps"><p>On considère un réel $x$ ayant pour point image le point $M$ sur le cercle trigonométrique.</p>
+<ul><li>L'abscisse du point $M$ est appelée <strong>cosinus</strong> de $x$. On la note $\cos(x)$.</li><li>L'ordonnée du point $M$ est appelée <strong>sinus</strong> de $x$. On la note $\sin(x)$.</li></ul></div></section>
+<figure class="figure-cours"></figure>
+<p><strong>Remarque :</strong> cette notion généralise la notion vue au collège. En effet, on note $A$ le projeté de $M$ sur l'axe des abscisses et $B$ le projeté de $M$ sur l'axe des ordonnées. Le triangle $OAM$ est rectangle, et on a</p>
+<div class="maths">\[
+\cos(x)=\frac{\text{côté adjacent}}{\text{hypoténuse}}
+=\frac{OA}{OM}=\frac{OA}{1}=OA=\text{abscisse de } M
+\]</div>
+<div class="maths">\[
+\sin(x)=\frac{\text{côté opposé}}{\text{hypoténuse}}
+=\frac{OB}{OM}=\frac{OB}{1}=OB=\text{ordonnée de } M
+\]</div>
+<p><strong>Remarque :</strong></p>
+<ul><li>L'abscisse et l'ordonnée de $M$ sont comprises entre $-1$ et $1$, car $M$ est sur le cercle trigonométrique : on en déduit que le sinus et le cosinus sont compris entre $-1$ et $1$.</li><li>Le triangle $OAM$ est rectangle : on peut appliquer Pythagore et on en déduit que $\sin^{2}(x)+\cos^{2}(x)=1$.</li></ul>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span><div class="boite-corps"><p>Pour tout $x$ réel,</p>
+<div class="maths">\[
+-1\leqslant\sin(x)\leqslant 1
+\qquad
+-1\leqslant\cos(x)\leqslant 1
+\qquad
+\sin^{2}(x)+\cos^{2}(x)=1 .
+\]</div></div></section>
+<h3 id="s4-2"><span class="num-section">IV.2</span> Tableau des valeurs à connaître</h3>
+<table class="tableau"><tr><td>angle</td><td>$0$</td><td>$\dfrac{\pi}{6}$</td><td>$\dfrac{\pi}{4}$</td><td>$\dfrac{\pi}{3}$</td><td>$\dfrac{\pi}{2}$</td><td>$\pi$</td><td>$\dfrac{3\pi}{2}$</td><td>$2\pi$</td></tr><tr><td>$\cos(x)$</td><td>$1$</td><td>$\dfrac{\sqrt{3}}{2}$</td><td>$\dfrac{\sqrt{2}}{2}$</td><td>$\dfrac{1}{2}$</td><td>$0$</td><td>$-1$</td><td>$0$</td><td>$1$</td></tr><tr><td>$\sin(x)$</td><td>$0$</td><td>$\dfrac{1}{2}$</td><td>$\dfrac{\sqrt{2}}{2}$</td><td>$\dfrac{\sqrt{3}}{2}$</td><td>$1$</td><td>$0$</td><td>$-1$</td><td>$0$</td></tr></table>
+<figure class="figure-cours"><img src="img/premiere-spe-ch06-fig05.png" alt="figure 5 du cours"></figure>
+<h2 id="s5"><span class="num-section">V.</span> Propriétés</h2>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span><div class="boite-corps"><table class="tableau"><tr><td>$\cos(-x)=\cos x$</td><td>$\sin(-x)=-\sin x$</td></tr><tr><td>$\cos(\pi-x)=-\cos x$</td><td>$\sin(\pi-x)=\sin x$</td></tr><tr><td>$\cos(\pi+x)=-\cos x$</td><td>$\sin(\pi+x)=-\sin x$</td></tr></table></div></section>
+<p><strong>Justification :</strong></p>
+<figure class="figure-cours"><img src="img/premiere-spe-ch06-fig06.png" alt="figure 6 du cours"></figure>
+<ul><li>Les angles de mesures $x$ et $-x$ sont symétriques par rapport à l'axe des abscisses. Par symétrie, on en déduit que : $\cos(-x)=\cos x$ et $\sin(-x)=-\sin x$.</li><li>Les angles de mesures $x$ et $\pi-x$ sont symétriques par rapport à l'axe des ordonnées. Par symétrie, on en déduit que : $\cos(\pi-x)=-\cos x$ et $\sin(\pi-x)=\sin x$.</li><li>Les angles de mesures $x$ et $\pi+x$ sont symétriques par rapport à l'origine. Par symétrie, on en déduit que : $\cos(\pi+x)=-\cos x$ et $\sin(\pi+x)=-\sin x$.</li></ul>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span><div class="boite-corps"><table class="tableau"><tr><td>$\cos\left(\dfrac{\pi}{2}-x\right)=\sin x$</td><td>$\sin\left(\dfrac{\pi}{2}-x\right)=\cos x$</td></tr><tr><td>$\cos\left(\dfrac{\pi}{2}+x\right)=-\sin x$</td><td>$\sin\left(\dfrac{\pi}{2}+x\right)=\cos x$</td></tr><tr><td>$\cos(x+2\pi)=\cos x$</td><td>$\sin(x+2\pi)=\sin x$</td></tr></table></div></section>
+
+<section class="applet" id="applet-angles-associes">
+  <h3>Animation — angles associés et symétries du cercle trigonométrique</h3>
+  <p class="applet-consigne">
+    Le point $M$ est placé sur le cercle trigonométrique à l'angle $x$, avec $x\in\left[-\pi\,;\pi\right]$.
+    Choisissez la position du point $M'$ : chaque choix correspond à une <strong>transformation
+    géométrique</strong> du plan, et donne deux égalités entre cosinus et sinus.
+  </p>
+
+  <div class="applet-corps">
+    <div class="aa-gauche">
+      <svg id="aa-svg" viewBox="0 0 340 340" role="img" aria-label="Cercle trigonométrique, point M et point M' associé">
+        <circle cx="170" cy="170" r="110" fill="#fff" stroke="#9aa8b6" stroke-width="1.4"/>
+        <g id="aa-symetrie"></g>
+        <line x1="40" y1="170" x2="306" y2="170" stroke="#33475b" stroke-width="1.5"/>
+        <line x1="170" y1="330" x2="170" y2="34" stroke="#33475b" stroke-width="1.5"/>
+        <text x="310" y="186" font-size="12" font-style="italic" fill="#33475b">x</text>
+        <text x="176" y="34" font-size="12" font-style="italic" fill="#33475b">y</text>
+        <path id="aa-arc-x" d="" fill="none" stroke="#0f6f9c" stroke-width="2.4"/>
+        <path id="aa-arc-xp" d="" fill="none" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="5 4"/>
+        <line id="aa-seg" x1="0" y1="0" x2="0" y2="0" stroke="#8a9aa8" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <line id="aa-projx" x1="0" y1="0" x2="0" y2="0" stroke="#1f8a4c" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <line id="aa-projy" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <circle id="aa-M" cx="0" cy="0" r="6" fill="#0f6f9c"/>
+        <circle id="aa-Mp" cx="0" cy="0" r="6" fill="#c0392b"/>
+        <text id="aa-M-lab" x="0" y="0" font-size="13" font-style="italic" fill="#0f6f9c">M</text>
+        <text id="aa-Mp-lab" x="0" y="0" font-size="13" font-style="italic" fill="#c0392b">M′</text>
+        <circle cx="170" cy="170" r="3" fill="#33475b"/>
+        <text x="150" y="186" font-size="12" font-style="italic" fill="#33475b">O</text>
+      </svg>
+    </div>
+
+    <div class="aa-droite">
+      <div class="aa-choix">
+        <label><input type="radio" name="aa-cas" value="0" checked> M′ = M(−x) <span class="aa-axe">symétrie / (Ox)</span></label>
+        <label><input type="radio" name="aa-cas" value="1"> M′ = M(π − x) <span class="aa-axe">symétrie / (Oy)</span></label>
+        <label><input type="radio" name="aa-cas" value="2"> M′ = M(x + π) <span class="aa-axe">symétrie centrale de centre O</span></label>
+        <label><input type="radio" name="aa-cas" value="3"> M′ = M(π/2 − x) <span class="aa-axe">symétrie / (d) : y = x</span></label>
+      </div>
+
+      <div class="ligne-var">
+        <span class="lib">Angle x</span>
+        <input id="aa-xr" type="range" min="-3.1416" max="3.1416" step="0.01" value="0.8">
+        <output id="aa-xv">0,25π</output>
+      </div>
+
+      <dl class="applet-lecture">
+        <dt>Point $M$</dt>
+        <dd id="aa-M-val" style="color:#0b5678;font-weight:700">M : cos x = 0,70 ; sin x = 0,72</dd>
+        <dt>Point $M'$</dt>
+        <dd id="aa-Mp-val" style="color:#a92e22;font-weight:700">M′ : cos x′ = 0,70 ; sin x′ = −0,72</dd>
+      </dl>
+
+      <p class="applet-note" id="aa-egalites"></p>
+      <p class="applet-note" id="aa-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start}
+.aa-gauche{flex:0 0 320px;max-width:320px}
+#aa-svg{width:320px;height:auto;background:#fff;border-radius:10px;display:block}
+.aa-droite{flex:1 1 260px;min-width:250px;font-size:.9rem}
+.aa-choix{display:grid;gap:.2rem;margin-bottom:.6rem;font-size:.86rem}
+.aa-choix label{display:flex;gap:.4rem;align-items:baseline}
+.aa-axe{color:#5b6770;font-size:.78rem}
+.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.ligne-var .lib{flex:0 0 22%;font-size:.85rem}
+.ligne-var input[type=range]{flex:0 0 58%;width:58%;min-width:0}
+.ligne-var output{flex:0 0 54px;text-align:right;font-weight:700;color:#0f6f9c}
+.applet-lecture{display:grid;grid-template-columns:auto 1fr;gap:.15rem .5rem;margin:.3rem 0 .5rem}
+.applet-lecture dt{font-weight:600;color:#33475b;font-size:.85rem}
+.applet-lecture dd{margin:0}
+#aa-egalites{background:#f7fafc;border:1px solid var(--bord);border-radius:8px;padding:.5rem .6rem;font-size:.88rem}
+@media (max-width:700px){.aa-gauche{flex:1 1 100%;max-width:100%}#aa-svg{width:100%}}
+</style>
+
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const PI = Math.PI, CX = 170, CY = 170, R = 110;
+  const dec = v => (Math.abs(v) < 5e-3 ? "0" : v.toFixed(2).replace('.', ','));
+  const enPi = v => {
+    const q = v / PI;
+    return (Math.abs(q) < 5e-3 ? "0" : (Math.abs(Math.abs(q) - 1) < 5e-3 ? (q < 0 ? "−π" : "π")
+      : q.toFixed(2).replace('.', ',') + "π"));
+  };
+  const px = a => CX + R * Math.cos(a), py = a => CY - R * Math.sin(a);
+
+  const CAS = [
+    {    // M'(-x)
+      nom: "M(−x)",
+      f: x => -x,
+      sym: "axe",
+      egalites: (x, xp) => [
+        "cos(−x) = cos x  →  " + dec(Math.cos(xp)) + " = " + dec(Math.cos(x)),
+        "sin(−x) = −sin x  →  " + dec(Math.sin(xp)) + " = −(" + dec(Math.sin(x)) + ")"
+      ],
+      note: "Les angles x et −x sont symétriques par rapport à l'axe des abscisses : les cosinus sont égaux, les sinus opposés."
+    },
+    {    // M'(π - x)
+      nom: "M(π − x)",
+      f: x => PI - x,
+      sym: "axeY",
+      egalites: (x, xp) => [
+        "cos(π − x) = −cos x  →  " + dec(Math.cos(xp)) + " = −(" + dec(Math.cos(x)) + ")",
+        "sin(π − x) = sin x  →  " + dec(Math.sin(xp)) + " = " + dec(Math.sin(x))
+      ],
+      note: "Les angles x et π − x sont symétriques par rapport à l'axe des ordonnées : les sinus sont égaux, les cosinus opposés."
+    },
+    {    // M'(x + π)
+      nom: "M(x + π)",
+      f: x => x + PI,
+      sym: "centre",
+      egalites: (x, xp) => [
+        "cos(x + π) = −cos x  →  " + dec(Math.cos(xp)) + " = −(" + dec(Math.cos(x)) + ")",
+        "sin(x + π) = −sin x  →  " + dec(Math.sin(xp)) + " = −(" + dec(Math.sin(x)) + ")"
+      ],
+      note: "Les angles x et x + π sont symétriques par rapport au centre O : cosinus et sinus sont tous deux opposés."
+    },
+    {    // M'(π/2 - x)
+      nom: "M(π/2 − x)",
+      f: x => PI / 2 - x,
+      sym: "bissectrice",
+      egalites: (x, xp) => [
+        "cos(π/2 − x) = sin x  →  " + dec(Math.cos(xp)) + " = " + dec(Math.sin(x)),
+        "sin(π/2 − x) = cos x  →  " + dec(Math.sin(xp)) + " = " + dec(Math.cos(x))
+      ],
+      note: "Les angles x et π/2 − x sont symétriques par rapport à la droite (d) : y = x : cosinus et sinus sont échangés."
+    }
+  ];
+
+  function arcDe(a, couleur) {
+    if (Math.abs(a) < 1e-4) return "";
+    const ax = px(a), ay = py(a);
+    const grand = Math.abs(a) > PI ? 1 : 0;
+    const sens = a > 0 ? 0 : 1;
+    return "M " + CX + " " + CY + " L " + (CX + R) + " " + CY + " A " + R + " " + R + " 0 " + grand + " " + sens + " " + ax + " " + ay;
+  }
+
+  const xr = el('aa-xr');
+  const xv = el('aa-xv');
+  const mVal = el('aa-M-val'), mpVal = el('aa-Mp-val');
+  const egal = el('aa-egalites'), note = el('aa-note');
+
+  function casChoisi() {
+    const coché = document.querySelector('input[name="aa-cas"]:checked');
+    return CAS[parseInt(coché.value, 10)];
+  }
+
+  function maj() {
+    const x = parseFloat(xr.value);
+    const cas = casChoisi();
+    const xp = cas.f(x);
+    xv.textContent = enPi(x);
+
+    // symétrie mise en évidence
+    let sym = '';
+    if (cas.sym === "axe") {
+      sym = '<line x1="55" y1="170" x2="285" y2="170" stroke="#1f8a4c" stroke-width="3" opacity="0.5"/>';
+    } else if (cas.sym === "axeY") {
+      sym = '<line x1="170" y1="55" x2="170" y2="285" stroke="#1f8a4c" stroke-width="3" opacity="0.5"/>';
+    } else if (cas.sym === "centre") {
+      sym = '<circle cx="170" cy="170" r="6" fill="#1f8a4c" opacity="0.55"/>';
+    } else {
+      sym = '<line x1="' + (CX - 78) + '" y1="' + (CY + 78) + '" x2="' + (CX + 78) + '" y2="' + (CY - 78) +
+            '" stroke="#1f8a4c" stroke-width="3" opacity="0.5"/>';
+    }
+    el('aa-symetrie').innerHTML = sym;
+
+    // arcs
+    el('aa-arc-x').setAttribute('d', arcDe(x));
+    el('aa-arc-xp').setAttribute('d', arcDe(xp));
+
+    // points et projections
+    const Mx = px(x), My = py(x), Px = px(xp), Py = py(xp);
+    el('aa-M').setAttribute('cx', Mx); el('aa-M').setAttribute('cy', My);
+    el('aa-Mp').setAttribute('cx', Px); el('aa-Mp').setAttribute('cy', Py);
+    el('aa-seg').setAttribute('x1', Mx); el('aa-seg').setAttribute('y1', My);
+    el('aa-seg').setAttribute('x2', Px); el('aa-seg').setAttribute('y2', Py);
+    el('aa-projx').setAttribute('x1', Mx); el('aa-projx').setAttribute('y1', My);
+    el('aa-projx').setAttribute('x2', Mx); el('aa-projx').setAttribute('y2', CY);
+    el('aa-projy').setAttribute('x1', Mx); el('aa-projy').setAttribute('y1', My);
+    el('aa-projy').setAttribute('x2', CX); el('aa-projy').setAttribute('y2', My);
+    el('aa-M-lab').setAttribute('x', Mx + 9); el('aa-M-lab').setAttribute('y', My - 9);
+    el('aa-Mp-lab').setAttribute('x', Px + 9); el('aa-Mp-lab').setAttribute('y', Py - 9);
+
+    mVal.textContent = "M : cos x = " + dec(Math.cos(x)) + " ; sin x = " + dec(Math.sin(x));
+    mpVal.textContent = "M′ : cos x′ = " + dec(Math.cos(xp)) + " ; sin x′ = " + dec(Math.sin(xp));
+
+    const lignes = cas.egalites(x, xp);
+    egal.innerHTML = "<strong>" + cas.nom + "</strong><br>" + lignes.join("<br>") +
+      "<br><span style=\"color:#5b6770\">x = " + enPi(x) + " et x′ = " + enPi(xp) + "</span>";
+    note.textContent = cas.note;
+  }
+
+  document.querySelectorAll('input[name="aa-cas"]').forEach(r => r.addEventListener('change', maj));
+  xr.addEventListener('input', maj);
+  maj();
+})();
+</script>
+<h2 id="s6"><span class="num-section">VI.</span> Équations trigonométriques</h2>
+<h3 id="s6-1"><span class="num-section">VI.1</span> Équations de la forme $\cos x=a$, $a\inℝ$</h3>
+<p><strong>1<sup>er</sup> cas : $|a|&gt;1$.</strong> Pas de solution, car, pour tout $x$, $-1\leqslant\cos(x)\leqslant 1$.</p>
+<p><strong>2<sup>ème</sup> cas : $-1&lt;a&lt;1$.</strong> Deux solutions dans l'intervalle $\left]-\pi\,;\pi\right]$ :</p>
+<div class="maths">\[
+x=\arccos(a) \quad\text{ou}\quad x=-\arccos(a),
+\]</div>
+<p>et, dans $ℝ$, les solutions sont l'ensemble</p>
+<div class="maths">\[
+S=\{\arccos(a)+2k\pi\,;\ -\arccos(a)+2k\pi,\ \text{avec } k\inℤ\} .
+\]</div>
+<p><strong>3<sup>ème</sup> cas : $a=1$.</strong> Une unique solution dans $\left]-\pi\,;\pi\right]$ : $x=0$, et, dans $ℝ$, les solutions sont l'ensemble</p>
+<div class="maths">\[
+S=\{2k\pi,\ \text{avec } k\inℤ\} .
+\]</div>
+<p><strong>4<sup>ème</sup> cas : $a=-1$.</strong> Une unique solution $x=\pi$ dans $\left]-\pi\,;\pi\right]$, et, dans $ℝ$, les solutions sont l'ensemble</p>
+<div class="maths">\[
+S=\{\pi+2k\pi,\ \text{avec } k\inℤ\} .
+\]</div>
+<h3 id="s6-2"><span class="num-section">VI.2</span> Équations de la forme $\sin x=a$, $a\inℝ$</h3>
+<p><strong>1<sup>er</sup> cas : $|a|&gt;1$.</strong> Pas de solution, car, pour tout $x$, $-1\leqslant\sin(x)\leqslant 1$.</p>
+<p><strong>2<sup>ème</sup> cas : $-1&lt;a&lt;1$.</strong> Deux solutions dans l'intervalle $\left]-\pi\,;\pi\right]$ :</p>
+<div class="maths">\[
+x=\arcsin(a) \quad\text{ou}\quad x=\pi-\arcsin(a),
+\]</div>
+<p>et, dans $ℝ$, les solutions sont l'ensemble</p>
+<div class="maths">\[
+S=\{\arcsin(a)+2k\pi\,;\ \pi-\arcsin(a)+2k\pi,\ \text{avec } k\inℤ\} .
+\]</div>
+<p><strong>3<sup>ème</sup> cas : $a=1$.</strong> Une unique solution dans $\left]-\pi\,;\pi\right]$ : $x=\dfrac{\pi}{2}$, et, dans $ℝ$, les solutions sont l'ensemble</p>
+<div class="maths">\[
+S=\left\{\frac{\pi}{2}+2k\pi,\ \text{avec } k\inℤ\right\} .
+\]</div>
+<p><strong>4<sup>ème</sup> cas : $a=-1$.</strong> Une unique solution $x=-\dfrac{\pi}{2}$ dans $\left]-\pi\,;\pi\right]$, et, dans $ℝ$, les solutions sont l'ensemble</p>
+<div class="maths">\[
+S=\left\{-\frac{\pi}{2}+2k\pi,\ \text{avec } k\inℤ\right\} .
+\]</div>
+<h3 id="s6-3"><span class="num-section">VI.3</span> Équations de la forme $\cos x=\cos(a)$, $a\inℝ$</h3>
+<p>Alors</p>
+<div class="maths">\[
+x=a+2k\pi \quad\text{ou}\quad x=-a+2k'\pi,
+\quad\text{avec } k,k'\inℤ .
+\]</div>
+<p>Soit $S$ l'ensemble des solutions de l'équation $\cos x=\cos a$, alors</p>
+<div class="maths">\[
+S=\{a+2k\pi\,;\ -a+2k'\pi\,;\ k\inℤ\,;\ k'\inℤ\} .
+\]</div>
+<h3 id="s6-4"><span class="num-section">VI.4</span> Équations de la forme $\sin x=\sin(a)$, $a\inℝ$</h3>
+<p>Alors</p>
+<div class="maths">\[
+x=a+2k\pi \quad\text{ou}\quad x=\pi-a+2k'\pi,
+\quad\text{avec } k,k'\inℤ .
+\]</div>
+<p>Soit $S$ l'ensemble des solutions de l'équation $\sin x=\sin a$, alors</p>
+<div class="maths">\[
+S=\{a+2k\pi\,;\ \pi-a+2k'\pi\,;\ k\inℤ\,;\ k'\inℤ\} .
+\]</div>
+  <p style="margin-top:2.5rem"><a href="../index.html#premiere-spe">← Retour au site</a></p>
+</main>
+<script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
+</body>
+</html>

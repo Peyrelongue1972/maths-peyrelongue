@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre VI : Dérivation — version cahier</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
+<style>
+.cours{max-width:900px;margin:0 auto;padding:1.2rem 1.3rem 3.5rem}
+.cours h1{font-size:1.75rem;margin:.4rem 0 .2rem}
+.cours .sous-titre{color:var(--doux);margin:0 0 1.6rem}
+.cours h2{font-size:1.35rem;margin:2.2rem 0 .8rem;padding-bottom:.35rem;
+  border-bottom:2px solid var(--couleur,#2b6cb0)}
+.cours h2 .num-section{color:var(--couleur,#2b6cb0)}
+.cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
+.cours p{margin:.65rem 0;text-align:justify}
+.cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
+.cours li{margin:.28rem 0}
+.boite{border-radius:12px;padding:.75rem .95rem;margin:1rem 0;border:1px solid var(--bord);
+  background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.06);border-left:6px solid var(--accent,#2b6cb0)}
+.boite-titre{font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:.78rem;
+  color:var(--accent,#2b6cb0)}
+.boite-sous-titre{font-weight:600;font-size:.95rem}
+.boite-corps{margin-top:.35rem}
+.boite-def{--accent:#2b6cb0;background:#f2f7fd}
+.boite-prop{--accent:#2f855a;background:#f1f9f4}
+.boite-ex{--accent:#718096;background:#f7f8fa}
+.boite-exo{--accent:#c05621;background:#fdf6f0}
+.boite-thm{--accent:#c53030;background:#fdf2f2}
+.boite-rem{--accent:#718096;background:#f7fafc}
+.boite-rappel{--accent:#805ad5;background:#f7f4fd}
+.boite-info{--accent:#2c7a7b;background:#f0f9f9}
+.boite-meth{--accent:#2b6cb0;background:#eef4fb}
+.boite-corr{--accent:#2f855a;background:#f1f9f4}
+.boite-preuve{--accent:#4a5568;background:#f8f9fb}
+.tableau{border-collapse:collapse;margin:.9rem auto;font-size:.97rem;width:auto}
+.tableau td{border:1px solid var(--bord);padding:.35rem .7rem;text-align:center;vertical-align:middle}
+.tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
+.tableau td.vide{border:none;background:transparent}
+.figure-cours{margin:1.1rem 0;text-align:center}
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
+  border-radius:10px;padding:6px}
+.maths{overflow-x:auto;margin:.9rem 0}
+.figure-manquante{color:#b33;font-style:italic}
+.mini-fig{max-height:1.44rem;vertical-align:middle}
+.minipage{margin:.8rem 0}
+.verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
+a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
+a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
+.onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
+.onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
+.onglet.actif{background:var(--couleur,#2b6cb0);border-color:var(--couleur,#2b6cb0);color:#fff;font-weight:600}
+.sommaire{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:.8rem 1.1rem;
+  margin:1.2rem 0}
+.sommaire ol{margin:.3rem 0 .3rem 1.2rem}
+.sommaire a{color:var(--couleur,#2b6cb0);text-decoration:none}
+.sommaire a:hover{text-decoration:underline}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/cours-manuscrit.css">
+<script src="../assets/cours-manuscrit-embed.js"></script>
+</head>
+<body class="cahier" style="--couleur:#2b6cb0">
+<main class="cours">
+  <div class="cahier-entete"><span>Cahier de maths</span><span>Version manuscrite</span></div>
+  <p><a href="../index.html#premiere-stmg">← Retour au site</a></p>
+  <h1>Chapitre VI : Dérivation</h1>
+  <p class="sous-titre">Première STMG · Dérivation · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Dérivation</span><a class="onglet" href="../pdf/premiere-stmg/vi-derivation.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/premiere-stmg/td01-nombre-derive-et-tangente.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/premiere-stmg/td02-application-derivation.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/premiere-stmg/td03-derivation.pdf" target="_blank" rel="noopener">TD n°3</a><a class="onglet" href="../quiz/premiere-stmg-6.html" target="_blank" rel="noopener">Quiz</a><a class="onglet onglet--classique" href="premiere-stmg-ch06.html?classique=1">Version classique</a></nav>
+<nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Nombre dérivé et tangente</a></li><li><a href="#s2">II Tangente à une courbe en un point</a></li><li><a href="#s3">III Dérivation sur un intervalle – fonction dérivée</a></li><li><a href="#s4">IV Opérations sur les fonctions dérivables</a></li><li><a href="#s5">V Application de la dérivation</a></li></ol></nav>
+<h2 id="s1"><span class="num-section">I.</span> Nombre dérivé et tangente</h2><section class="applet" id="applet-tangente-stmg">
+  <h3>Animation — de la sécante à la tangente</h3>
+  <p class="applet-consigne">
+    On reprend $f(x)=\dfrac{x^3}{2}-\dfrac{3x}{2}$. Le <strong>taux d'accroissement</strong> entre $a$ et $a+h$
+    est la pente de la <strong>sécante</strong> $(AB)$. Quand $h$ tend vers $0$, la sécante tend vers la
+    <strong>tangente</strong> en $A$ : sa pente est le <strong>nombre dérivé</strong> $f'(a)$.
+  </p>
+
+  <div class="applet-corps">
+    <svg id="tg-svg" viewBox="0 0 520 400" role="img" aria-label="De la sécante à la tangente">
+      <defs><clipPath id="tg-clip"><rect x="52" y="18" width="440" height="354"/></clipPath></defs>
+      <g id="tg-grid"></g>
+      <g clip-path="url(#tg-clip)">
+        <line id="tg-tan" x1="0" y1="0" x2="0" y2="0" stroke="#7d4bb3" stroke-width="2.2" stroke-dasharray="8 5"/>
+        <polyline id="tg-courbe" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
+        <line id="tg-sec" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="2.2"/>
+        <line id="tg-h" x1="0" y1="0" x2="0" y2="0" stroke="#e08a2e" stroke-width="2"/>
+        <line id="tg-dy" x1="0" y1="0" x2="0" y2="0" stroke="#e08a2e" stroke-width="2"/>
+        <circle id="tg-A" r="6" fill="#2e8b57"/>
+        <circle id="tg-B" r="6" fill="#c0392b"/>
+      </g>
+      <g id="tg-axes"></g>
+      <g id="tg-labels"></g>
+    </svg>
+
+    <div class="applet-panneau">
+      <label>Abscisse du point A : <output id="tg-a">0,80</output>
+        <input id="tg-a-range" type="range" min="-1.8" max="1.8" step="0.05" value="0.8">
+      </label>
+      <label>Écart h : <output id="tg-h-val">1,00</output>
+        <input id="tg-h-range" type="range" min="0" max="3" step="0.05" value="1">
+      </label>
+      <button id="tg-play" type="button" class="applet-btn">Faire tendre h vers 0</button>
+      <dl class="applet-lecture">
+        <dt>Taux d'accroissement</dt>
+        <dd id="tg-taux">—</dd>
+        <dt>Pente de la tangente f′(a)</dt>
+        <dd id="tg-der">—</dd>
+        <dt>Écart sécante − tangente</dt>
+        <dd id="tg-ecart">—</dd>
+      </dl>
+      <p class="applet-note" id="tg-note"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
+#tg-svg{flex:0 0 430px;max-width:430px;width:430px;height:auto;background:#fff;border-radius:10px}
+.applet-panneau{flex:1 1 auto;min-width:215px;font-size:.9rem}
+@media (max-width:840px){
+  .applet-corps{flex-wrap:wrap}
+  #tg-svg{flex:1 1 auto;width:100%;max-width:100%}
+}
+</style>
+
+<script>
+(function () {
+  const L = 52, T = 18, W = 440, H = 354;
+  const X0 = -2.6, X1 = 2.6, Y0 = -2.6, Y1 = 2.6;
+  const el = id => document.getElementById(id);
+  const dec = v => (Math.abs(v) < 0.005 ? '0' : v.toFixed(2).replace('.', ','));
+
+  const f = x => x * x * x / 2 - 3 * x / 2;
+  const df = x => 3 * x * x / 2 - 1.5;
+  const px = x => L + (x - X0) / (X1 - X0) * W;
+  const py = y => T + H - (y - Y0) / (Y1 - Y0) * H;
+
+  let g = '';
+  for (let x = -2; x <= 2; x++) g += '<line x1="' + px(x) + '" y1="' + T + '" x2="' + px(x) + '" y2="' + (T + H) + '" stroke="#f4f7fa"/>';
+  for (let y = -2; y <= 2; y++) g += '<line x1="' + L + '" y1="' + py(y) + '" x2="' + (L + W) + '" y2="' + py(y) + '" stroke="#f4f7fa"/>';
+  el('tg-grid').innerHTML = g;
+  el('tg-axes').innerHTML =
+    '<line x1="' + L + '" y1="' + py(0) + '" x2="' + (L + W) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<line x1="' + px(0) + '" y1="' + (T + H) + '" x2="' + px(0) + '" y2="' + (T - 6) + '" stroke="#33475b" stroke-width="1.5"/>' +
+    '<text x="' + (L + W) + '" y="' + (py(0) - 8) + '" font-size="13" font-style="italic" fill="#33475b" text-anchor="end">x</text>' +
+    '<text x="' + (px(0) + 8) + '" y="' + (T) + '" font-size="13" font-style="italic" fill="#33475b">y</text>' +
+    '<text x="' + (px(0) - 8) + '" y="' + (py(0) + 18) + '" font-size="12" font-style="italic" fill="#33475b" text-anchor="end">O</text>';
+  let lab = '';
+  for (let x = -2; x <= 2; x++) if (x !== 0) lab += '<text x="' + px(x) + '" y="' + (py(0) + 17) + '" font-size="11" fill="#414f5c" text-anchor="middle">' + x + '</text>';
+  for (let y = -2; y <= 2; y++) if (y !== 0) lab += '<text x="' + (px(0) - 6) + '" y="' + (py(y) + 4) + '" font-size="11" fill="#414f5c" text-anchor="end">' + y + '</text>';
+  el('tg-labels').innerHTML = lab;
+
+  const pts = [];
+  for (let i = 0; i <= 240; i++) {
+    const x = X0 + (X1 - X0) * i / 240;
+    pts.push(px(x).toFixed(1) + ',' + py(f(x)).toFixed(1));
+  }
+  el('tg-courbe').setAttribute('points', pts.join(' '));
+
+  const rangeA = el('tg-a-range'), rangeH = el('tg-h-range');
+  const outA = el('tg-a'), outH = el('tg-h-val');
+  const outT = el('tg-taux'), outD = el('tg-der'), outE = el('tg-ecart'), note = el('tg-note');
+  const sec = el('tg-sec'), tan = el('tg-tan'), segH = el('tg-h'), segDy = el('tg-dy');
+  const pA = el('tg-A'), pB = el('tg-B');
+
+  function maj() {
+    const a = parseFloat(rangeA.value);
+    const hChoisi = parseFloat(rangeH.value);
+    const h = Math.max(hChoisi, 0.01);
+    const fa = f(a), fb = f(a + h);
+    const taux = (fb - fa) / h, penteT = df(a);
+
+    pA.setAttribute('cx', px(a)); pA.setAttribute('cy', py(fa));
+    pB.setAttribute('cx', px(a + h)); pB.setAttribute('cy', py(fb));
+
+    const s1 = taux * (X0 - a) + fa, s2 = taux * (X1 - a) + fa;
+    sec.setAttribute('x1', px(X0)); sec.setAttribute('y1', py(s1));
+    sec.setAttribute('x2', px(X1)); sec.setAttribute('y2', py(s2));
+
+    const t1 = penteT * (X0 - a) + fa, t2 = penteT * (X1 - a) + fa;
+    tan.setAttribute('x1', px(X0)); tan.setAttribute('y1', py(t1));
+    tan.setAttribute('x2', px(X1)); tan.setAttribute('y2', py(t2));
+
+    segH.setAttribute('x1', px(a)); segH.setAttribute('y1', py(fa));
+    segH.setAttribute('x2', px(a + h)); segH.setAttribute('y2', py(fa));
+    segDy.setAttribute('x1', px(a + h)); segDy.setAttribute('y1', py(fa));
+    segDy.setAttribute('x2', px(a + h)); segDy.setAttribute('y2', py(fb));
+
+    outA.textContent = dec(a);
+    outH.textContent = dec(hChoisi);
+    outT.textContent = dec(taux);
+    outD.textContent = dec(penteT);
+    outE.textContent = dec(Math.abs(taux - penteT));
+
+    note.textContent = (hChoisi === 0)
+      ? 'h = 0 : B est confondu avec A, le taux n’est pas défini — mais la tangente, elle, existe en A.'
+      : (hChoisi <= 0.05
+        ? 'h très petit : la sécante (rouge) est presque confondue avec la tangente (violet pointillé). Le taux tend vers f′(a) = ' + dec(penteT) + '.'
+        : 'La sécante (rouge) et la tangente (violet pointillé) sont d’autant plus proches que h est petit : leur écart de pente vaut |taux − f′(a)|.');
+  }
+
+  [rangeA, rangeH].forEach(r => r.addEventListener('input', maj));
+
+  const btn = el('tg-play');
+  let anim = null;
+  btn.addEventListener('click', () => {
+    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Faire tendre h vers 0'; return; }
+    btn.textContent = 'Arrêter';
+    let h = 3; rangeH.value = h; maj();
+    anim = setInterval(() => {
+      h = Math.max(0, +(h - 0.05).toFixed(2));
+      rangeH.value = h; maj();
+      if (h <= 0) { clearInterval(anim); anim = null; btn.textContent = 'Faire tendre h vers 0'; }
+    }, 80);
+  });
+
+  maj();
+})();
+</script>
+
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Sécante et tangente</span><div class="boite-corps"><p>On appelle <strong>sécante</strong> à la courbe $\mathcal{C}$ la droite passant par le point $A$ et par un autre point $M$ de la courbe $\mathcal{C}$.</p>
+<p>Lorsque $M$ se rapproche du point $A$, la position limite des sécantes $(AM)$ est une droite : cette droite est appelée <strong>tangente</strong> à la courbe au point $A$.</p></div></section>
+<p>Le <strong>coefficient directeur</strong> de la sécante correspond au <strong>taux d'accroissement</strong> $\dfrac{f(x_{M})-f(x_{A})}{x_{M}-x_{A}}$ ; et la limite de ce taux d'accroissement, lorsque le point $M$ se rapproche du point $A$, correspond au coefficient directeur de la <strong>tangente</strong>.</p>
+<figure class="figure-cours"><img src="img/premiere-stmg-ch06-fig01.png" alt="figure 1 du cours" style="width:15%;max-width:15%;height:auto"></figure>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Nombre dérivé</span><div class="boite-corps"><p>On dit que $f$ est <strong>dérivable en « $a$ »</strong> si le taux d'accroissement $\dfrac{f(a+h)-f(a)}{h}$ tend vers un nombre réel lorsque $h$ tend vers $0$. Ce nombre est appelé <strong>nombre dérivé</strong> de $f$ en $a$ et est noté $f'(a)$. (Ce nombre est le coefficient directeur de la tangente.)</p>
+<p>On écrit alors</p>
+<div class="maths">\[
+f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h} .
+\]</div></div></section>
+<h2 id="s2"><span class="num-section">II.</span> Tangente à une courbe en un point</h2>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Tangente</span><div class="boite-corps"><p>Soit $a$ un réel et $f$ une fonction dérivable en $a$. On appelle <strong>tangente</strong> à la courbe représentative de $f$ au point $A$ d'abscisse $a$ la droite passant par le point de coordonnées $\bigl(a\,;f(a)\bigr)$ et de coefficient directeur $f'(a)$.</p></div></section>
+<figure class="figure-cours"><img src="img/premiere-stmg-ch06-fig02.png" alt="figure 2 du cours"></figure>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Équation de la tangente</span><div class="boite-corps"><p>L'équation de la droite tangente à $\mathcal{C}$ au point $A$ est :</p>
+<div class="maths">\[
+T : y=f'(a)(x-a)+f(a) .
+\]</div></div></section>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Tangente en $A(2\,;5)$</span><div class="boite-corps"><p>Soit $f$ une fonction et $\mathcal{C}$ sa courbe représentative dans un repère. On sait que $A(2\,;5)$ est un point de $\mathcal{C}$ et que $f$ est dérivable en $2$ avec $f'(2)=4$.</p>
+<p>La tangente à la courbe $\mathcal{C}$ en $A$ est la droite $T$ d'équation :</p>
+<div class="maths">\[
+T : y=f'(2)(x-2)+f(2)=4(x-2)+5=4x-3 .
+\]</div></div></section>
+<h2 id="s3"><span class="num-section">III.</span> Dérivation sur un intervalle – fonction dérivée</h2>
+<h3 id="s3-1">3.1  Définition</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction dérivée</span><div class="boite-corps"><p>Soit $f$ une fonction définie sur un intervalle $I$ de $ℝ$. Si, pour tout $a$ de $I$, $f$ est dérivable en $a$, on dit que $f$ est <strong>dérivable sur $I$</strong>. La fonction qui, à tout $x$ de $I$, associe le nombre dérivé de $f$ sur $x$, est appelée <strong>fonction dérivée</strong> de $f$ et est notée $f'$.</p>
+<div class="maths">\[
+f' : x\longmapsto f'(x)
+\]</div></div></section>
+<h3 id="s3-2">Exemple : fonction dérivée de la fonction affine $f(x)=mx+p$</h3>
+<p>Soit $x$ un nombre réel quelconque.</p>
+<p>Le taux d'accroissement entre $x$ et $x+h$ est</p>
+<div class="maths">\[
+\Delta f[x\,;x+h]=\frac{f(x+h)-f(x)}{h}
+=\frac{m(x+h)+p-(mx+p)}{h}=\frac{mh}{h}=m .
+\]</div>
+<p>Le taux d'accroissement de la fonction affine entre $x$ et $x+h$ est égal au coefficient directeur « $m$ » pour toutes les valeurs de $h$, et donc notamment quand $h$ devient très petit : il est constant, égal à « $m$ ».</p>
+<p>Donc</p>
+<div class="maths">\[
+f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}=m \quad\text{pour tout } x \text{ réel.}
+\]</div>
+<p><strong>Exemple :</strong> $f(x)=5x+3$, alors $f'(x)=5$ pour tout nombre réel $x$.</p>
+<h3 id="s3-3">3.2  Fonctions dérivées des fonctions usuelles</h3>
+<table class="tableau"><tr><td>fonction définie et dérivable sur :</td><td>fonction $f$ définie par :</td><td>fonction dérivée $f'$ définie par :</td></tr><tr><td>$ℝ$</td><td>$f(x)=k$</td><td>$f'(x)=0$</td></tr><tr><td>$ℝ$</td><td>$f(x)=ax+b$</td><td>$a$</td></tr><tr><td>$ℝ$</td><td>$f(x)=x^{n}$ ($n$ entier $n\geqslant 1$)</td><td>$f'(x)=nx^{n-1}$</td></tr></table>
+<p><strong>Exemple :</strong></p>
+<div class="maths">\[\begin{aligned}
+f(x)&=x^{2} & \text{alors}\quad f'(x)&=2x\\
+g(x)&=x^{3} & \text{alors}\quad g'(x)&=3x^{2}
+\end{aligned}\]</div>
+<div class="maths">\[
+h(x)=-7x+3 \quad\text{alors}\quad h'(x)=-7
+\qquad\qquad
+u(x)=5 \quad\text{alors}\quad u'(x)=0
+\]</div>
+<h2 id="s4"><span class="num-section">IV.</span> Opérations sur les fonctions dérivables</h2>
+<p>$u$ et $v$ sont deux fonctions dérivables sur un intervalle $I$.</p>
+<table class="tableau"><tr><td></td><td>fonction $f$ définie par :</td><td>fonction dérivée $f'$ :</td></tr><tr><td>Produit d'une fonction par un réel $k$</td><td>$ku$</td><td>$ku'$</td></tr><tr><td>Somme</td><td>$u+v$</td><td>$u'+v'$</td></tr></table>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Produit par une constante</span><div class="boite-corps"><p>Soit $u$ une fonction dérivable sur un même intervalle $I$ de $ℝ$, et $k$ une constante : alors $f=k\,u$ est dérivable sur $I$ et</p>
+<div class="maths">\[
+f'=k\,u' .
+\]</div></div></section>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$f(x)=3x^{7}$</span><div class="boite-corps"><p>Soit $f$ la fonction définie sur $ℝ$ par $f(x)=3x^{7}$.</p>
+<p>La fonction $f=k\,u$ avec $u(x)=x^{7}$ et $k=3$.</p>
+<p>La fonction $u$ est dérivable sur $ℝ$, avec $u'(x)=7x^{6}$.</p>
+<p>Donc $f$ est dérivable et $f'=ku'$, donc</p>
+<div class="maths">\[
+f'(x)=3\times 7x^{6}=21x^{6} .
+\]</div></div></section>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$f(x)=x^{2}+5x+3$</span><div class="boite-corps"><p>$f(x)=x^{2}+5x+3$ :</p>
+<div class="maths">\[
+f=u+v \quad\text{avec}\quad u(x)=x^{2} \quad\text{et}\quad v(x)=5x+3 .
+\]</div>
+<div class="maths">\[
+u'(x)=2x \qquad\text{et}\qquad v'(x)=5 .
+\]</div>
+<p>Donc $f'=u'+v'$ et</p>
+<div class="maths">\[
+f'(x)=2x+5 .
+\]</div></div></section>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$g(x)=x^{3}-2x^{2}+3x+5$</span><div class="boite-corps"><p>$g(x)=x^{3}-2x^{2}+3x+5$ :</p>
+<div class="maths">\[
+g=u+v+w \quad\text{avec}\quad u(x)=x^{3},\quad v(x)=-2x^{2}
+\quad\text{et}\quad w(x)=3x+5 .
+\]</div>
+<div class="maths">\[
+u'(x)=3x^{2},\qquad v'(x)=-2\times 2x=-4x
+\qquad\text{et}\qquad w'(x)=3 .
+\]</div>
+<p>Donc $f'=u'+v'+w'$ et</p>
+<div class="maths">\[
+f'(x)=3x^{2}-4x+3 .
+\]</div></div></section>
+<h2 id="s5"><span class="num-section">V.</span> Application de la dérivation</h2>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Signe de la dérivée et sens de variation</span><div class="boite-corps"><p>Soit $f$ une fonction définie sur un ensemble $D$ et $I$ un intervalle de $D$.</p>
+<ol><li>Si, pour tout réel $x$ appartenant à $I$, $f'(x)\geqslant 0$, alors $f$ est <strong>croissante</strong> sur $I$.</li><li>Si, pour tout réel $x$ appartenant à $I$, $f'(x)\leqslant 0$, alors $f$ est <strong>décroissante</strong> sur $I$.</li></ol></div></section>
+<p>L'étude des variations d'une fonction permet de déterminer ses extremums éventuels.</p>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$f(x)=x^{2}-2x-1$ sur $[-1\,;2]$</span><div class="boite-corps"><p>Soit $f$ la fonction définie sur l'intervalle $[-1\,;2]$ par $f(x)=x^{2}-2x-1$.</p>
+<p>Pour étudier les variations de $f$, on étudie le signe de $f'(x)$.</p>
+<p>Pour tout réel $x$, $f'(x)=2x-2$.</p>
+<p>$f'(x)\geqslant 0$ équivaut à $2x-2\geqslant 0$, donc à $2x\geqslant 2$, soit $x\geqslant 1$.</p>
+<p>On en déduit le signe de $f'(x)$ sur l'intervalle $[-1\,;2]$, puis les variations de la fonction $f$.</p>
+<figure class="figure-cours"><img src="img/premiere-stmg-ch06-fig03.png" alt="figure 3 du cours"></figure>
+<p>La fonction $f$ admet un minimum en $1$. Ce minimum est égal à $-2$.</p></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriété réciproque</span><div class="boite-corps"><p>Soit $f$ une fonction définie sur un ensemble $D$ et $I$ un intervalle de $D$.</p>
+<ol><li>Si $f$ est croissante sur $I$, alors, pour tout réel $x$ de $I$, $f'(x)\geqslant 0$.</li><li>Si $f$ est décroissante sur $I$, alors, pour tout réel $x$ de $I$, $f'(x)\leqslant 0$.</li></ol></div></section>
+<p><strong>Remarque :</strong> lorsqu'une fonction $f$ est croissante (respectivement décroissante) sur un intervalle $I$, le taux de variation de $f$ entre $a$ et $a+h$ (deux réels de $I$) est positif (respectivement négatif).</p>
+  <p style="margin-top:2.5rem"><a href="../index.html#premiere-stmg">← Retour au site</a></p>
+</main>
+<script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
+</body>
+</html>
