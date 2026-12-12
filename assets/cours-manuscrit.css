@@ -41,10 +41,10 @@ body.cahier{
   position:relative;
   max-width:1020px;
   margin:0 auto;
-  padding:48px 58px 78px 98px;
+  padding:44px 52px 72px 88px;
   background-color:var(--papier);
   background-image:
-    linear-gradient(90deg, transparent 0 79px, var(--marge) 79px 80px, transparent 80px),
+    linear-gradient(90deg, transparent 0 69px, var(--marge) 69px 70px, transparent 70px),
     repeating-linear-gradient(180deg, transparent 0 31px, var(--regle) 31px 32px);
   background-size:100% 100%, 100% 32px;
   border:1px solid var(--papier-bord);
@@ -362,10 +362,10 @@ mjx-container{color:var(--encre)!important;font-size:1.02em!important}
 @media (max-width:760px){
   body.cahier{padding:0;font-size:17px;background:#fbf6e8}
   .cours{
-    max-width:none;margin:0;padding:28px 18px 46px 52px;
+    max-width:none;margin:0;padding:24px 14px 44px 44px;
     background-color:var(--papier);
     background-image:
-      linear-gradient(90deg, transparent 0 37px, var(--marge) 37px 38px, transparent 38px),
+      linear-gradient(90deg, transparent 0 31px, var(--marge) 31px 32px, transparent 32px),
       repeating-linear-gradient(180deg, transparent 0 27px, var(--regle) 27px 28px);
     background-size:100% 100%, 100% 28px;
     border:0;border-radius:0;box-shadow:none;
