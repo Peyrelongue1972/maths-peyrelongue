@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Les suites numériques</title>
+<title>Chapitre 1 : Les suites numériques — Terminale complémentaire</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
@@ -48,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -57,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -68,13 +68,14 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 .sommaire a{color:var(--couleur,#2b6cb0);text-decoration:none}
 .sommaire a:hover{text-decoration:underline}
 </style>
+<script src="../assets/vue-manuscrite.js"></script>
 </head>
 <body style="--couleur:#2b6cb0">
 <main class="cours">
   <p><a href="../index.html#terminale-complementaire">← Retour au site</a></p>
-  <h1>Les suites numériques</h1>
-  <p class="sous-titre">Terminale complémentaire · Les suites numériques · cours de Frederik de Peyrelongue</p>
-<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Les suites numériques</span><a class="onglet" href="../pdf/terminale-complementaire/1-les-suites-numeriques.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-complementaire/td01-suites-arithmetiques-et-geometriques.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-complementaire/td01-limites-de-suites-geometriques.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/terminale-complementaire/td03-limites-de-suites.pdf" target="_blank" rel="noopener">TD n°3</a><a class="onglet" href="../quiz/terminale-complementaire-1.html" target="_blank" rel="noopener">Quiz</a></nav>
+  <h1>Chapitre 1 : Les suites numériques</h1>
+  <p class="sous-titre">Terminale complémentaire · Chapitre 1 : Les suites numériques · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Chapitre 1 : Les suites numériques</span><a class="onglet" href="../pdf/terminale-complementaire/1-les-suites-numeriques.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-complementaire/td01-suites-arithmetiques-et-geometriques.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-complementaire/td01-limites-de-suites-geometriques.pdf" target="_blank" rel="noopener">TD n°2</a><a class="onglet" href="../pdf/terminale-complementaire/td03-limites-de-suites.pdf" target="_blank" rel="noopener">TD n°3</a><a class="onglet" href="../quiz/terminale-complementaire-1.html" target="_blank" rel="noopener">Quiz</a><a class="onglet" href="terminale-complementaire-ch01-manuscrit.html">Version cahier</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Rappel</a></li><li><a href="#s2">II Limite d'une suite</a></li><li><a href="#s3">III Opérations sur les limites</a></li><li><a href="#s4">IV Limites et comparaison</a></li><li><a href="#s5">V Limite des suites géométriques</a></li><li><a href="#s6">VI Suites arithmético-géométriques</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Rappel</h2>
 <h3 id="s1-1"><span class="num-section">I.1</span> Suites arithmétiques</h3>
@@ -254,145 +255,6 @@ n^{2}-5n+1=n^{2}\left(1-\frac{5n}{n^{2}}+\frac{1}{n^{2}}\right)
 \]</div>
 <p>Donc, comme limite d'un produit : $\limn n^{2}\left(1-\dfrac{5}{n}+\dfrac{1}{n^{2}}\right)=+\infty$.</p>
 <p>Soit : $\limn n^{2}-5n+1=+\infty$.</p>
-
-<section class="applet" id="applet-binomiale-stmg">
-  <h3>Animation — loi binomiale $\mathcal{B}(n\,;p)$</h3>
-  <p class="applet-consigne">
-    Si $X$ suit la loi binomiale de paramètres $n$ et $p$, alors
-    $\prob(X=k)=\dbinom{n}{k}p^{k}(1-p)^{n-k}$ pour $k=0,1,\dots,n$.
-    Faites varier $n$ (de 2 à 20) et $p$ (de 0 à 1) : les probabilités se répartissent en « cloche »
-    autour de l'espérance $E(X)=np$.
-  </p>
-
-  <div class="applet-corps">
-    <svg id="bn-svg" viewBox="0 0 520 400" role="img" aria-label="Diagramme en bâtons de la loi binomiale">
-      <g id="bn-axes"></g>
-      <g id="bn-bars"></g>
-      <g id="bn-labels"></g>
-      <line id="bn-moyenne" x1="0" y1="0" x2="0" y2="0" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>
-      <text id="bn-moyenne-txt" x="0" y="0" font-size="12" fill="#a92e22" text-anchor="middle"></text>
-    </svg>
-
-    <div class="applet-panneau">
-      <div class="ligne-var">
-        <span class="lib">Nombre d'épreuves n</span>
-        <input id="bn-nr" type="range" min="2" max="20" step="1" value="10">
-        <output id="bn-nv">10</output>
-      </div>
-      <div class="ligne-var">
-        <span class="lib">Probabilité p</span>
-        <input id="bn-pr" type="range" min="0" max="1" step="0.02" value="0.12">
-        <output id="bn-pv">0,12</output>
-      </div>
-      <button id="bn-exemple" type="button" class="applet-btn petit">Revenir à l'exemple (n = 10 ; p = 0,12)</button>
-      <dl class="applet-lecture">
-        <dt>Espérance $E(X)=np$</dt>
-        <dd id="bn-esperance" style="color:#a92e22">E(X) = 1,20</dd>
-        <dt>Écart type $\sigma(X)$</dt>
-        <dd id="bn-ecart" style="color:#0f6f9c">σ(X) ≈ 1,03</dd>
-        <dt>Probabilité maximale</dt>
-        <dd id="bn-max" style="font-weight:800">P(X = 1) ≈ 0,38</dd>
-      </dl>
-      <p class="applet-note" id="bn-note"></p>
-    </div>
-  </div>
-</section>
-
-<style>
-.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
-#bn-svg{flex:0 0 470px;max-width:470px;width:470px;height:auto;background:#fff;border-radius:10px}
-.applet-panneau{flex:1 1 auto;min-width:235px;font-size:.9rem}
-.applet-btn.petit{font-size:.78rem;padding:.3rem .5rem;margin:.1rem 0 .6rem}
-.ligne-var{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
-.ligne-var .lib{flex:0 0 46%;font-size:.85rem;color:#1b2733}
-.ligne-var input[type=range]{flex:1 1 auto;min-width:70px;margin:0}
-.ligne-var output{flex:0 0 40px;text-align:right;font-weight:700;color:#0f6f9c}
-@media (max-width:860px){.applet-corps{flex-wrap:wrap}#bn-svg{flex:1 1 auto;width:100%;max-width:100%}}
-</style>
-
-<script>
-(function () {
-  const L = 52, T = 22, W = 430, H = 320;
-  const el = id => document.getElementById(id);
-  const dec = v => (v < 0.001 ? v.toFixed(4).replace('.', ',') : v.toFixed(3).replace('.', ','));
-  const cnpk = (n, k) => {
-    let c = 1;
-    for (let i = 0; i < k; i++) c = c * (n - i) / (i + 1);
-    return c;
-  };
-  const binom = (n, k, p) => cnpk(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k);
-
-  function maj() {
-    const n = parseInt(el('bn-nr').value, 10);
-    const p = parseFloat(el('bn-pr').value);
-    el('bn-nv').textContent = n;
-    el('bn-pv').textContent = p.toFixed(2).replace('.', ',');
-
-    const probs = [];
-    for (let k = 0; k <= n; k++) probs.push(binom(n, k, p));
-    const pmax = Math.max.apply(null, probs) || 1e-6;
-
-    const px = k => L + (n === 1 ? W / 2 : (k / n) * W);
-    const py = v => T + H - (v / pmax) * H;
-
-    // axes
-    el('bn-axes').innerHTML =
-      '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + (L + W + 12) + '" y2="' + (T + H) + '" stroke="#33475b" stroke-width="1.6"/>' +
-      '<line x1="' + L + '" y1="' + (T + H) + '" x2="' + L + '" y2="' + (T - 8) + '" stroke="#33475b" stroke-width="1.6"/>' +
-      '<text x="' + (L + W + 14) + '" y="' + (T + H + 18) + '" font-size="13" font-style="italic" fill="#33475b">k</text>' +
-      '<text x="' + (L - 10) + '" y="' + (T + 10) + '" font-size="12" fill="#33475b" text-anchor="end">P(X=k)</text>';
-
-    // bâtons
-    let bars = '', labels = '';
-    const largeur = Math.max(4, Math.min(28, W / (n + 1) - 4));
-    for (let k = 0; k <= n; k++) {
-      const x = px(k) - largeur / 2;
-      const h = (probs[k] / pmax) * H;
-      bars += '<rect x="' + x + '" y="' + (T + H - h) + '" width="' + largeur + '" height="' + Math.max(0.8, h) +
-        '" fill="' + (Math.abs(probs[k] - pmax) < 1e-12 ? '#c0392b' : 'rgba(15,111,156,0.55)') + '" rx="2"/>';
-      if (n <= 12 || k % 2 === 0) {
-        labels += '<text x="' + px(k) + '" y="' + (T + H + 16) + '" font-size="10" fill="#414f5c" text-anchor="middle">' + k + '</text>';
-      }
-    }
-    el('bn-bars').innerHTML = bars;
-
-    // espérance
-    const ex = n * p, ecart = Math.sqrt(n * p * (1 - p));
-    const xm = px(ex);
-    el('bn-moyenne').setAttribute('x1', xm); el('bn-moyenne').setAttribute('y1', T);
-    el('bn-moyenne').setAttribute('x2', xm); el('bn-moyenne').setAttribute('y2', T + H);
-    const mt = el('bn-moyenne-txt');
-    mt.setAttribute('x', xm); mt.setAttribute('y', T - 6);
-    mt.textContent = 'E(X) = ' + ex.toFixed(2).replace('.', ',');
-    el('bn-labels').innerHTML = labels;
-
-    // probabilité maximale
-    let kmax = 0;
-    for (let k = 1; k <= n; k++) if (probs[k] > probs[kmax]) kmax = k;
-    el('bn-esperance').textContent = 'E(X) = ' + ex.toFixed(2).replace('.', ',');
-    el('bn-ecart').textContent = 'σ(X) ≈ ' + ecart.toFixed(2).replace('.', ',');
-    el('bn-max').textContent = 'P(X = ' + kmax + ') ≈ ' + dec(probs[kmax]);
-
-    let commentaire;
-    if (p === 0) commentaire = 'p = 0 : aucun succès possible, X = 0 avec une probabilité 1.';
-    else if (p === 1) commentaire = 'p = 1 : tous les essais réussissent, X = n avec une probabilité 1.';
-    else if (Math.abs(p - 0.5) < 1e-9) commentaire = 'p = 0,5 : la loi est symétrique, le maximum est au centre.';
-    else if (p < 0.5) commentaire = 'p < 0,5 : la distribution est concentrée vers la gauche (peu de succès en moyenne).';
-    else commentaire = 'p > 0,5 : la distribution est concentrée vers la droite (beaucoup de succès en moyenne).';
-    el('bn-note').textContent = commentaire + ' L’espérance E(X) = np = ' + ex.toFixed(2).replace('.', ',') +
-      ' est le « centre » de la distribution ; l’écart type mesure son étalement.';
-  }
-
-  el('bn-nr').addEventListener('input', maj);
-  el('bn-pr').addEventListener('input', maj);
-  el('bn-exemple').addEventListener('click', () => {
-    el('bn-nr').value = 10;
-    el('bn-pr').value = 0.12;
-    maj();
-  });
-  maj();
-})();
-</script>
 <h2 id="s4"><span class="num-section">IV.</span> Limites et comparaison</h2>
 <h3 id="s4-1"><span class="num-section">IV.1</span> Théorèmes de comparaison</h3>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Théorème de compraison 1</span><div class="boite-corps"><p>Soit deux suites $(u_{n})$ et $(v_{n})$.</p>
@@ -488,187 +350,7 @@ S_{n}=u_{0}\frac{1-q^{n+1}}{1-q}=\frac{u_{0}}{1-q}\left(1-q^{n+1}\right) .
 \limn S_{n}=\frac{u_{0}}{1-q} .
 \]</div></div></section>
 <h2 id="s6"><span class="num-section">VI.</span> Suites arithmético-géométriques</h2>
-<h3 id="s6-1"><span class="num-section">VI.1</span> Définition</h3><section class="applet" id="applet-tvi">
-  <h3>Animation — le théorème des valeurs intermédiaires</h3>
-  <p class="applet-consigne">
-    On étudie $f(x)=(x+1)(x-1)(x-3)$, continue sur $\mathbb{R}$. Sur un intervalle donné, pour toute valeur $k$
-    comprise entre les valeurs de $f$ aux bornes, l'équation $f(x)=k$ a <strong>au moins une</strong> solution.
-    Faites varier $k$ et changez d'intervalle : le TVI garantit l'existence, pas le nombre de solutions.
-  </p>
-
-  <div class="applet-corps">
-    <svg id="tv-svg" viewBox="0 0 560 380" role="img" aria-label="Théorème des valeurs intermédiaires">
-      <defs><clipPath id="tv-clip"><rect x="58" y="18" width="466" height="292"/></clipPath></defs>
-      <g id="tv-grid"></g>
-      <g clip-path="url(#tv-clip)">
-        <rect id="tv-domaine" x="0" y="18" width="0" height="292" fill="#f3f8fc"/>
-        <line id="tv-k" x1="58" y1="0" x2="524" y2="0" stroke="#1f8a4c" stroke-width="2" stroke-dasharray="8 5"/>
-        <polyline id="tv-courbe" fill="none" stroke="#0f6f9c" stroke-width="2.8"/>
-        <g id="tv-solutions"></g>
-      </g>
-      <g id="tv-axes"></g>
-      <g id="tv-labels"></g>
-      <text id="tv-lab-k" font-size="15" font-style="italic" font-weight="700" fill="#14663a" text-anchor="end">k</text>
-    </svg>
-
-    <div class="applet-panneau">
-      <div class="applet-choix">
-        <span>Intervalle :</span>
-        <button id="tv-mono" type="button" class="applet-btn petit actif">[0 ; 2]</button>
-        <button id="tv-nonmono" type="button" class="applet-btn petit">[−1,5 ; 3,5]</button>
-      </div>
-      <label>Valeur de k : <output id="tv-k-val">2,00</output>
-        <input id="tv-k-range" type="range" min="-4" max="4" step="0.02" value="2">
-      </label>
-      <button id="tv-play" type="button" class="applet-btn">Faire varier k</button>
-      <dl class="applet-lecture">
-        <dt>Nombre de solutions de f(x) = k</dt>
-        <dd id="tv-nb">1</dd>
-        <dt>Solution(s) approchée(s)</dt>
-        <dd id="tv-sol">2,00</dd>
-      </dl>
-      <p class="applet-note" id="tv-note"></p>
-    </div>
-  </div>
-</section>
-
-<style>
-.applet-corps{display:flex;gap:1.1rem;flex-wrap:nowrap;align-items:flex-start}
-#tv-svg{flex:0 0 470px;max-width:470px;width:470px;height:auto;background:#fff;border-radius:10px}
-.applet-panneau{flex:1 1 auto;min-width:215px;font-size:.9rem}
-.applet-choix{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:.7rem;color:#1b2733}
-.applet-btn.petit{font-size:.78rem;padding:.3rem .5rem;margin:0}
-.applet-btn.petit.actif{background:#0b5678;box-shadow:0 0 0 2px #9fc3d8 inset}
-@media (max-width:840px){
-  .applet-corps{flex-wrap:wrap}
-  #tv-svg{flex:1 1 auto;width:100%;max-width:100%}
-}
-</style>
-
-<script>
-(function () {
-  const L = 58, T = 18, W = 466, H = 292;
-  const X0 = -1.9, X1 = 3.9, Y0 = -4.4, Y1 = 4.4;   // fenêtre fixe couvrant les deux intervalles
-  const el = id => document.getElementById(id);
-  const dec = v => v.toFixed(2).replace('.', ',');
-
-  const f = x => (x + 1) * (x - 1) * (x - 3);
-  const px = x => L + (x - X0) / (X1 - X0) * W;
-  const py = y => T + H - (y - Y0) / (Y1 - Y0) * H;
-
-  let mono = true;                       // intervalle [0 ; 2] ou [-1,5 ; 3,5]
-  const borneA = () => (mono ? 0 : -1.5);
-  const borneB = () => (mono ? 2 : 3.5);
-
-  const range = el('tv-k-range');
-  const outK = el('tv-k-val'), outNb = el('tv-nb'), outSol = el('tv-sol'), note = el('tv-note');
-  const ligneK = el('tv-k'), courbe = el('tv-courbe'), gSol = el('tv-solutions'), labK = el('tv-lab-k'), dom = el('tv-domaine');
-
-  let g = '';
-  for (let x = -1.5; x <= 3.5; x += 0.5) g += '<line x1="' + px(x) + '" y1="' + T + '" x2="' + px(x) + '" y2="' + (T + H) + '" stroke="#f2f6fa"/>';
-  for (let y = -4; y <= 4; y += 1) g += '<line x1="' + L + '" y1="' + py(y) + '" x2="' + (L + W) + '" y2="' + py(y) + '" stroke="#f2f6fa"/>';
-  el('tv-grid').innerHTML = g;
-
-  el('tv-axes').innerHTML =
-    '<line x1="' + L + '" y1="' + py(0) + '" x2="' + (L + W) + '" y2="' + py(0) + '" stroke="#33475b" stroke-width="1.5"/>' +
-    '<line x1="' + px(0) + '" y1="' + (T + H) + '" x2="' + px(0) + '" y2="' + (T - 6) + '" stroke="#33475b" stroke-width="1.5"/>' +
-    '<text x="' + (L + W) + '" y="' + (py(0) - 10) + '" font-size="13" font-style="italic" fill="#33475b" text-anchor="end">x</text>' +
-    '<text x="' + (px(0) + 8) + '" y="' + (T - 2) + '" font-size="12" font-style="italic" fill="#33475b">y</text>';
-  let lab = '';
-  for (let x = -1; x <= 3; x++) lab += '<text x="' + px(x) + '" y="' + (py(0) + 17) + '" font-size="11" fill="#414f5c" text-anchor="middle">' + x + '</text>';
-  for (let y = -4; y <= 4; y += 2) lab += '<text x="' + (px(0) - 7) + '" y="' + (py(y) + 4) + '" font-size="10" fill="#414f5c" text-anchor="end">' + y + '</text>';
-  el('tv-labels').innerHTML = lab;
-
-  function trace() {
-    const pts = [];
-    for (let i = 0; i <= 300; i++) {
-      const x = X0 + (X1 - X0) * i / 300;
-      pts.push(px(x).toFixed(1) + ',' + Math.max(T - 10, Math.min(T + H + 10, py(f(x)))).toFixed(1));
-    }
-    courbe.setAttribute('points', pts.join(' '));
-  }
-
-  function solutions(k, a, b) {
-    const res = [], pas = 0.0002;
-    let prevX = a, prevD = f(a) - k;
-    for (let x = a + pas; x <= b + 1e-12; x += pas) {
-      const d = f(x) - k;
-      if (prevD === 0) { res.push(prevX); }
-      if (prevD * d < 0) {
-        // dichotomie de raffinement sur [prevX, x]
-        let lo = prevX, hi = x, dlo = prevD;
-        for (let i = 0; i < 60; i++) {
-          const mid = (lo + hi) / 2, dm = f(mid) - k;
-          if (dlo * dm < 0) { hi = mid; } else { lo = mid; dlo = dm; }
-        }
-        res.push((lo + hi) / 2);
-      }
-      prevX = x; prevD = d;
-    }
-    // fusion des doublons éventuels
-    const uniq = [];
-    res.forEach(r => { if (!uniq.some(u => Math.abs(u - r) < 1e-6)) uniq.push(r); });
-    return uniq.sort((p, q) => p - q);
-  }
-
-  function maj() {
-    const k = parseFloat(range.value);
-    const a = borneA(), b = borneB();
-    trace();
-
-    dom.setAttribute('x', px(a));
-    dom.setAttribute('width', Math.max(1, px(b) - px(a)));
-    ligneK.setAttribute('y1', py(k)); ligneK.setAttribute('y2', py(k));
-    labK.setAttribute('x', L - 8); labK.setAttribute('y', py(k) + 5);
-
-    const sols = solutions(k, a, b);
-    let html = '';
-    const noms = ['α₁', 'α₂', 'α₃', 'α₄'];
-    sols.forEach((x0, i) => {
-      html += '<line x1="' + px(x0) + '" y1="' + py(k) + '" x2="' + px(x0) + '" y2="' + py(0) + '" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="4 4"/>';
-      html += '<circle cx="' + px(x0) + '" cy="' + py(k) + '" r="6" fill="#c0392b"/>';
-      const dessus = f(x0) > 0;
-      html += '<text x="' + (px(x0) + 9) + '" y="' + (py(k) + (dessus ? -10 : 20)) + '" font-size="12" font-weight="700" fill="#a92e22">' +
-        (noms[i] || 'α' + (i + 1)) + '</text>';
-    });
-    gSol.innerHTML = html;
-
-    outK.textContent = dec(k);
-    outNb.textContent = sols.length;
-    outSol.textContent = sols.length ? sols.map(x0 => dec(x0)).join(' ; ') : 'aucune';
-    note.textContent = sols.length === 0
-      ? 'Aucune solution : k est hors des valeurs prises par f sur cet intervalle.'
-      : (sols.length === 1
-        ? 'Une seule solution : le TVI donne l’existence, et f est strictement monotone sur cet intervalle, d’où l’unicité.'
-        : sols.length + ' solutions : le TVI garantit seulement l’existence — f n’est pas monotone sur tout l’intervalle.');
-  }
-
-  el('tv-mono').addEventListener('click', () => {
-    mono = true; el('tv-mono').classList.add('actif'); el('tv-nonmono').classList.remove('actif'); maj();
-  });
-  el('tv-nonmono').addEventListener('click', () => {
-    mono = false; el('tv-nonmono').classList.add('actif'); el('tv-mono').classList.remove('actif'); maj();
-  });
-  range.addEventListener('input', maj);
-
-  const btn = el('tv-play');
-  let anim = null;
-  btn.addEventListener('click', () => {
-    if (anim) { clearInterval(anim); anim = null; btn.textContent = 'Faire varier k'; return; }
-    btn.textContent = 'Arrêter';
-    let k = -4, sens = 1; range.value = k; maj();
-    anim = setInterval(() => {
-      k += sens * 0.05;
-      if (k >= 4) { k = 4; sens = -1; }
-      if (k <= -4) { k = -4; sens = 1; }
-      range.value = k; maj();
-    }, 70);
-  });
-
-  maj();
-})();
-</script>
-
+<h3 id="s6-1"><span class="num-section">VI.1</span> Définition</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Suite arithmético-géométrique</span><div class="boite-corps"><p>Une suite <strong>arithmético-géométrique</strong> est une suite $(u_{n})$ définie par la donnée du premier terme $u_{0}$ et de la relation de récurrence :</p>
 <div class="maths">\[
 \forall n\inℕ,\quad u_{n+1}=a\times u_{n}+b,

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapitre 11 : Lois discrètes</title>
+<title>Chapitre 8 : Lois discrètes — Terminale complémentaire</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
@@ -48,7 +48,7 @@
 .tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
 .tableau td.vide{border:none;background:transparent}
 .figure-cours{margin:1.1rem 0;text-align:center}
-.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
+.figure-cours img{max-width:30%;height:auto;background:#fff;border:1px solid var(--bord);
   border-radius:10px;padding:6px}
 .maths{overflow-x:auto;margin:.9rem 0}
 .figure-manquante{color:#b33;font-style:italic}
@@ -57,7 +57,7 @@
 .verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
 a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
 a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
-.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.img-cours{max-width:30%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
 .onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
 .onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
 .onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
@@ -68,13 +68,14 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 .sommaire a{color:var(--couleur,#2b6cb0);text-decoration:none}
 .sommaire a:hover{text-decoration:underline}
 </style>
+<script src="../assets/vue-manuscrite.js"></script>
 </head>
 <body style="--couleur:#2b6cb0">
 <main class="cours">
   <p><a href="../index.html#terminale-complementaire">← Retour au site</a></p>
-  <h1>Chapitre 11 : Lois discrètes</h1>
-  <p class="sous-titre">Terminale complémentaire · Lois discrètes · cours de Frederik de Peyrelongue</p>
-<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Lois discrètes</span><a class="onglet" href="../pdf/terminale-complementaire/8-lois-discretes.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-complementaire/td01-loi-binomiale.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../quiz/terminale-complementaire-8.html" target="_blank" rel="noopener">Quiz</a></nav>
+  <h1>Chapitre 8 : Lois discrètes</h1>
+  <p class="sous-titre">Terminale complémentaire · Chapitre 8 : Lois discrètes · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Chapitre 8 : Lois discrètes</span><a class="onglet" href="../pdf/terminale-complementaire/8-lois-discretes.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-complementaire/td01-loi-binomiale.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../quiz/terminale-complementaire-8.html" target="_blank" rel="noopener">Quiz</a><a class="onglet" href="terminale-complementaire-ch08-manuscrit.html">Version cahier</a></nav>
 <nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Variable aléatoire et loi de probabilité</a></li><li><a href="#s2">II Loi uniforme et loi de Bernoulli</a></li><li><a href="#s3">III Schéma de Bernoulli et loi binomiale</a></li><li><a href="#s4">IV Loi géométrique</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Variable aléatoire et loi de probabilité</h2>
 <h3 id="s1-1"><span class="num-section">I.1</span> Variable aléatoire</h3>
@@ -154,48 +155,6 @@ V(X)=p(1-p)\bigl[p+1-p\bigr]=p(1-p) .
 \]</div></div></section>
 <h2 id="s3"><span class="num-section">III.</span> Schéma de Bernoulli et loi binomiale</h2>
 <h3 id="s3-1"><span class="num-section">III.1</span> Schéma de Bernoulli</h3>
-<p>On considère une expérience aléatoire qui consiste à <strong>répéter $n$ fois une même épreuve de Bernoulli</strong> (épreuve à deux issues : $S$ succès et $\overline{S}$ échec). On note $p=\prob(S)$ et $\prob(\overline{S})$.</p>
-<p>Lorsque cette épreuve est répétée de <strong>manière identique et indépendante</strong>, on obtient un <strong>schéma de Bernoulli de paramètre $n$ et $p$</strong>.</p>
-<p>À ce schéma de Bernoulli, on associe une variable aléatoire $X$ qui compte les succès.</p>
-<figure class="figure-cours"><img src="img/terminale-complementaire-ch08-fig01.png" alt="figure 1 du cours"></figure>
-<p><strong>Formule de calcul de $\prob(X=k)$</strong></p>
-<p>Avec pour $k$ succès parmi $n$ tirages, on a aussi $(n-k)$ échecs : il y a plusieurs chemins réalisant cet événement. La probabilité sur une branche avec uniquement $k$ succès est de $p^{k}(1-p)^{n-k}$. Il faut ensuite dénombrer (compter) les branches avec uniquement $k$ succès.</p>
-<figure class="figure-cours"><img src="img/terminale-complementaire-ch08-fig02.png" alt="figure 2 du cours"></figure>
-<h3 id="s3-2"><span class="num-section">III.2</span> Coefficients binomiaux</h3>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Coefficient binomial</span><div class="boite-corps"><p>On représente à l'aide d'un arbre de probabilité un schéma de Bernoulli constitué de $n$ épreuves. Pour tout entier $k$ avec $0\leqslant k\leqslant n$, le nombre de chemins réalisant $k$ succès est noté $\dbinom{n}{k}$.</p>
-<p>La notation $\dbinom{n}{k}$ se lit « $k$ parmi $n$ ». Ces nombres sont appelés <strong>coefficients binomiaux</strong>. La formule de calcul n'est pas au programme.</p></div></section>
-<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriétés</span><div class="boite-corps"><p>Pour tout entier $n\geqslant 1$ :</p>
-<ul><li>$\dbinom{n}{0}=\dbinom{n}{n}=1$ ;</li><li>pour tout entier $k$ avec $0\leqslant k\leqslant n$, $\dbinom{n}{k}=\dbinom{n}{n-k}$ (par symétrie).</li></ul></div></section>
-<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>et un seul chemin qui réalise $n$ succès.</p>
-<p>Il y a autant de chemins sur l'arbre qui réalisent $k$ succès que de chemins qui réalisent $k$ échecs, c'est-à-dire $n-k$ succès.</p></div></section>
-<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Formule de Pascal (admise)</span><div class="boite-corps"><p>Pour tous entiers naturels $n$ et $k$ tels que $n\geqslant 1$ et $0\leqslant k\leqslant n-1$ :</p>
-<div class="maths">\[
-\binom{n}{k}+\binom{n}{k+1}=\binom{n+1}{k+1}.
-\]</div></div></section>
-<p><strong>Application : le triangle de Pascal.</strong></p>
-<section class="boite boite-info"><p>$\dbinom{n}{k}$ est le coefficient binomial qui compte le nombre de chemins pour avoir $k$ succès.</p>
-<p>Le triangle de Pascal permet de calculer les coefficients binomiaux.</p>
-<table class="tableau"><tr><td>$n$</td><td>Triangle</td><td>$\binom{n}{0}$</td><td>$\binom{n}{1}$</td><td>$\binom{n}{2}$</td><td>$\binom{n}{3}$</td><td>$\binom{n}{4}$</td><td>$\binom{n}{5}$</td></tr><tr><td>$1$</td><td>$1\quad 1$</td><td>$1$</td><td>$1$</td><td></td><td></td><td></td><td></td></tr><tr><td>$2$</td><td>$1\quad 2\quad 1$</td><td>$1$</td><td>$2$</td><td>$1$</td><td></td><td></td><td></td></tr><tr><td>$3$</td><td>$1\quad 3\quad 3\quad 1$</td><td>$1$</td><td>$3$</td><td>$3$</td><td>$1$</td><td></td><td></td></tr><tr><td>$4$</td><td>$1\quad 4\quad 6\quad 4\quad 1$</td><td>$1$</td><td>$4$</td><td>$6$</td><td>$4$</td><td>$1$</td><td></td></tr><tr><td>$5$</td><td>$1\quad 5\quad 10\quad 10\quad 5\quad 1$</td><td>$1$</td><td>$5$</td><td>$10$</td><td>$10$</td><td>$5$</td><td>$1$</td></tr><tr><td class="vide"></td><td colspan="7" class="note-tableau"></td></tr></table></section>
-<h3 id="s3-3"><span class="num-section">III.3</span> La loi binomiale</h3>
-<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Loi binomiale</span><div class="boite-corps"><p>La variable aléatoire $X$ qui compte les succès dans un schéma de Bernoulli de paramètre $n$ et $p$ suit la <strong>loi binomiale de paramètres $n$ et $p$</strong>, notée $\mathcal{B}(n\,;p)$.</p>
-<p>La variable aléatoire $X$ prend des valeurs entières entre $0$ et $n$ et</p>
-<div class="maths">\[
-\prob(X=k)=\binom{n}{k}p^{k}(1-p)^{n-k}.
-\]</div></div></section>
-<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Calcul d'une probabilité</span><div class="boite-corps"><p>$n=5$, $k=3$, $p=0{,}1$ :</p>
-<div class="maths">\[\begin{aligned}
-\prob(X=3)&=\binom{5}{3}p^{3}(1-p)^{5-3}=10\,p^{3}(1-p)^{2}\\
-&=10\times 0{,}1^{3}\times(0{,}9)^{2}=0{,}0081 .
-\end{aligned}\]</div></div></section>
-<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Espérance, variance, écart-type (admises)</span><div class="boite-corps"><p>$X$ est une variable aléatoire qui suit la loi binomiale de paramètres $n$ et $p$.</p>
-<div class="maths">\[
-E(X)=np,
-\qquad
-V(X)=np(1-p),
-\qquad
-\sigma(X)=\sqrt{np(1-p)} .
-\]</div></div></section>
-
 <section class="applet" id="applet-binomiale-stmg">
   <h3>Animation — loi binomiale $\mathcal{B}(n\,;p)$</h3>
   <p class="applet-consigne">
@@ -334,6 +293,48 @@ V(X)=np(1-p),
   maj();
 })();
 </script>
+
+<p>On considère une expérience aléatoire qui consiste à <strong>répéter $n$ fois une même épreuve de Bernoulli</strong> (épreuve à deux issues : $S$ succès et $\overline{S}$ échec). On note $p=\prob(S)$ et $\prob(\overline{S})$.</p>
+<p>Lorsque cette épreuve est répétée de <strong>manière identique et indépendante</strong>, on obtient un <strong>schéma de Bernoulli de paramètre $n$ et $p$</strong>.</p>
+<p>À ce schéma de Bernoulli, on associe une variable aléatoire $X$ qui compte les succès.</p>
+<figure class="figure-cours"><img src="img/terminale-complementaire-ch08-fig01.png" alt="figure 1 du cours"></figure>
+<p><strong>Formule de calcul de $\prob(X=k)$</strong></p>
+<p>Avec pour $k$ succès parmi $n$ tirages, on a aussi $(n-k)$ échecs : il y a plusieurs chemins réalisant cet événement. La probabilité sur une branche avec uniquement $k$ succès est de $p^{k}(1-p)^{n-k}$. Il faut ensuite dénombrer (compter) les branches avec uniquement $k$ succès.</p>
+<figure class="figure-cours"><img src="img/terminale-complementaire-ch08-fig02.png" alt="figure 2 du cours"></figure>
+<h3 id="s3-2"><span class="num-section">III.2</span> Coefficients binomiaux</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Coefficient binomial</span><div class="boite-corps"><p>On représente à l'aide d'un arbre de probabilité un schéma de Bernoulli constitué de $n$ épreuves. Pour tout entier $k$ avec $0\leqslant k\leqslant n$, le nombre de chemins réalisant $k$ succès est noté $\dbinom{n}{k}$.</p>
+<p>La notation $\dbinom{n}{k}$ se lit « $k$ parmi $n$ ». Ces nombres sont appelés <strong>coefficients binomiaux</strong>. La formule de calcul n'est pas au programme.</p></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriétés</span><div class="boite-corps"><p>Pour tout entier $n\geqslant 1$ :</p>
+<ul><li>$\dbinom{n}{0}=\dbinom{n}{n}=1$ ;</li><li>pour tout entier $k$ avec $0\leqslant k\leqslant n$, $\dbinom{n}{k}=\dbinom{n}{n-k}$ (par symétrie).</li></ul></div></section>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>et un seul chemin qui réalise $n$ succès.</p>
+<p>Il y a autant de chemins sur l'arbre qui réalisent $k$ succès que de chemins qui réalisent $k$ échecs, c'est-à-dire $n-k$ succès.</p></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Formule de Pascal (admise)</span><div class="boite-corps"><p>Pour tous entiers naturels $n$ et $k$ tels que $n\geqslant 1$ et $0\leqslant k\leqslant n-1$ :</p>
+<div class="maths">\[
+\binom{n}{k}+\binom{n}{k+1}=\binom{n+1}{k+1}.
+\]</div></div></section>
+<p><strong>Application : le triangle de Pascal.</strong></p>
+<section class="boite boite-info"><p>$\dbinom{n}{k}$ est le coefficient binomial qui compte le nombre de chemins pour avoir $k$ succès.</p>
+<p>Le triangle de Pascal permet de calculer les coefficients binomiaux.</p>
+<table class="tableau"><tr><td>$n$</td><td>Triangle</td><td>$\binom{n}{0}$</td><td>$\binom{n}{1}$</td><td>$\binom{n}{2}$</td><td>$\binom{n}{3}$</td><td>$\binom{n}{4}$</td><td>$\binom{n}{5}$</td></tr><tr><td>$1$</td><td>$1\quad 1$</td><td>$1$</td><td>$1$</td><td></td><td></td><td></td><td></td></tr><tr><td>$2$</td><td>$1\quad 2\quad 1$</td><td>$1$</td><td>$2$</td><td>$1$</td><td></td><td></td><td></td></tr><tr><td>$3$</td><td>$1\quad 3\quad 3\quad 1$</td><td>$1$</td><td>$3$</td><td>$3$</td><td>$1$</td><td></td><td></td></tr><tr><td>$4$</td><td>$1\quad 4\quad 6\quad 4\quad 1$</td><td>$1$</td><td>$4$</td><td>$6$</td><td>$4$</td><td>$1$</td><td></td></tr><tr><td>$5$</td><td>$1\quad 5\quad 10\quad 10\quad 5\quad 1$</td><td>$1$</td><td>$5$</td><td>$10$</td><td>$10$</td><td>$5$</td><td>$1$</td></tr><tr><td class="vide"></td><td colspan="7" class="note-tableau"></td></tr></table></section>
+<h3 id="s3-3"><span class="num-section">III.3</span> La loi binomiale</h3>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Loi binomiale</span><div class="boite-corps"><p>La variable aléatoire $X$ qui compte les succès dans un schéma de Bernoulli de paramètre $n$ et $p$ suit la <strong>loi binomiale de paramètres $n$ et $p$</strong>, notée $\mathcal{B}(n\,;p)$.</p>
+<p>La variable aléatoire $X$ prend des valeurs entières entre $0$ et $n$ et</p>
+<div class="maths">\[
+\prob(X=k)=\binom{n}{k}p^{k}(1-p)^{n-k}.
+\]</div></div></section>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Calcul d'une probabilité</span><div class="boite-corps"><p>$n=5$, $k=3$, $p=0{,}1$ :</p>
+<div class="maths">\[\begin{aligned}
+\prob(X=3)&=\binom{5}{3}p^{3}(1-p)^{5-3}=10\,p^{3}(1-p)^{2}\\
+&=10\times 0{,}1^{3}\times(0{,}9)^{2}=0{,}0081 .
+\end{aligned}\]</div></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Espérance, variance, écart-type (admises)</span><div class="boite-corps"><p>$X$ est une variable aléatoire qui suit la loi binomiale de paramètres $n$ et $p$.</p>
+<div class="maths">\[
+E(X)=np,
+\qquad
+V(X)=np(1-p),
+\qquad
+\sigma(X)=\sqrt{np(1-p)} .
+\]</div></div></section>
 <h2 id="s4"><span class="num-section">IV.</span> Loi géométrique</h2>
 <h3 id="s4-1"><span class="num-section">IV.1</span> Définition</h3>
 <section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Loi géométrique</span><div class="boite-corps"><p>On répète une épreuve de Bernoulli dont la probabilité de succès est $p$. $X$ est la variable aléatoire qui compte le nombre d'épreuves nécessaires pour avoir le premier succès.</p>
