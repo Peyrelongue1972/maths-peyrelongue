@@ -332,7 +332,7 @@ x & \text{si } x\in E\setminus B
 <ul><li>Soit $n\inℕ$. On dit que $E$ est de <strong>cardinal</strong> $n$ si $E$ est en bijection avec $\left[\![1\,;n\right]\!]$. Un tel $n$ est nécessairement unique.</li><li>On dit que $E$ est <strong>fini</strong> s'il est de cardinal $n$ pour un certain $n\inℕ$. On dit que $E$ est <strong>infini</strong> s'il n'est pas fini.</li></ul></div></section>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Proposition</span><div class="boite-corps"><p>Soient $E$ un ensemble fini et $A$ une partie de $E$. Alors $A$ est un ensemble fini et $\mathrm{Card}(A)\leqslant\mathrm{Card}(E)$.</p></div></section>
 <p><strong>Preuve.</strong> On va d'abord montrer le résultat par récurrence dans le cas où $E=\left[\![1\,;n\right]\!]$, puis on passera au cas général.</p>
-<p><strong>1\ier{} cas : $E=\left[\![1\,;n\right]\!]$ et $A$ une partie de $E$.</strong></p>
+<p><strong>1<sup>er</sup> cas : $E=\left[\![1\,;n\right]\!]$ et $A$ une partie de $E$.</strong></p>
 <p>Pour $n=0$, $E$ est vide et la seule partie de l'ensemble vide est l'ensemble vide, donc $A$ est vide et $\mathrm{card}(A)=0$. Donc la propriété est vérifiée au rang $0$.</p>
 <p>On suppose la propriété vraie au rang $n$ pour $E=\left[\![1\,;n\right]\!]$ ; montrons la propriété au rang $n+1$.</p>
 <p>Donc $E=\left[\![1\,;n+1\right]\!]$ et soit $A$ une partie de $E$. On définit l'ensemble $B=A\setminus\{n\}$ donc $B\subset\left[\![1\,;n\right]\!]$. On peut appliquer l'hypothèse de récurrence à l'ensemble $B$ et $\mathrm{card}(B)\leqslant n$.</p>
@@ -345,7 +345,7 @@ p+1 & \text{si } x=n
 \end{cases}
 \]</div>
 <p>Donc $A$ est en bijection avec $\left[\![1\,;p+1\right]\!]$ et $A$ est donc fini et $\mathrm{card}(A)=p+1\leqslant n+1$.</p>
-<p><strong>2\ieme{} cas : le cas général.</strong> On note $n=\mathrm{card}(E)$ et on considère une bijection $\psi$ de $E$ dans $\left[\![1\,;n\right]\!]$. Si $A$ est une partie de $E$, alors $\psi(A)$ est une partie de $\left[\![1\,;n\right]\!]$. Donc l'ensemble $\psi(A)$ va être en bijection avec $\left[\![1\,;p\right]\!]$ pour un certain $p\inℕ$ tel que $p\leqslant n$. Donc $A$ est en bijection avec $\psi(A)$ et $\psi(A)$ est en bijection avec $\left[\![1\,;p\right]\!]$ donc $A$ est en bijection avec $\left[\![1\,;p\right]\!]$. Cela prouve que $A$ est fini de cardinal $p\leqslant n$.</p>
+<p><strong>2<sup>e</sup> cas : le cas général.</strong> On note $n=\mathrm{card}(E)$ et on considère une bijection $\psi$ de $E$ dans $\left[\![1\,;n\right]\!]$. Si $A$ est une partie de $E$, alors $\psi(A)$ est une partie de $\left[\![1\,;n\right]\!]$. Donc l'ensemble $\psi(A)$ va être en bijection avec $\left[\![1\,;p\right]\!]$ pour un certain $p\inℕ$ tel que $p\leqslant n$. Donc $A$ est en bijection avec $\psi(A)$ et $\psi(A)$ est en bijection avec $\left[\![1\,;p\right]\!]$ donc $A$ est en bijection avec $\left[\![1\,;p\right]\!]$. Cela prouve que $A$ est fini de cardinal $p\leqslant n$.</p>
 <section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Proposition : cardinal d'une union disjointe</span><div class="boite-corps"><p>Soient $F$ et $G$ deux ensembles finis disjoints. Alors $F\cup G$ est fini et</p>
 <div class="maths">\[
 \mathrm{Card}(F\cup G)=\mathrm{Card}(F)+\mathrm{Card}(G) .
