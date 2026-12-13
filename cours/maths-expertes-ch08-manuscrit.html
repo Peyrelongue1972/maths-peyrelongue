@@ -1,0 +1,365 @@
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre 8 : Géométrie du plan d'Argand-Cauchy — version cahier</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "ii": "{\\mathrm{i}}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
+<style>
+.cours{max-width:900px;margin:0 auto;padding:1.2rem 1.3rem 3.5rem}
+.cours h1{font-size:1.75rem;margin:.4rem 0 .2rem}
+.cours .sous-titre{color:var(--doux);margin:0 0 1.6rem}
+.cours h2{font-size:1.35rem;margin:2.2rem 0 .8rem;padding-bottom:.35rem;
+  border-bottom:2px solid var(--couleur,#2b6cb0)}
+.cours h2 .num-section{color:var(--couleur,#2b6cb0)}
+.cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
+.cours p{margin:.65rem 0;text-align:justify}
+.cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
+.cours li{margin:.28rem 0}
+.boite{border-radius:12px;padding:.75rem .95rem;margin:1rem 0;border:1px solid var(--bord);
+  background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.06);border-left:6px solid var(--accent,#2b6cb0)}
+.boite-titre{font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:.78rem;
+  color:var(--accent,#2b6cb0)}
+.boite-sous-titre{font-weight:600;font-size:.95rem}
+.boite-corps{margin-top:.35rem}
+.boite-def{--accent:#2b6cb0;background:#f2f7fd}
+.boite-prop{--accent:#2f855a;background:#f1f9f4}
+.boite-ex{--accent:#718096;background:#f7f8fa}
+.boite-exo{--accent:#c05621;background:#fdf6f0}
+.boite-thm{--accent:#c53030;background:#fdf2f2}
+.boite-rem{--accent:#718096;background:#f7fafc}
+.boite-rappel{--accent:#805ad5;background:#f7f4fd}
+.boite-info{--accent:#2c7a7b;background:#f0f9f9}
+.boite-meth{--accent:#2b6cb0;background:#eef4fb}
+.boite-corr{--accent:#2f855a;background:#f1f9f4}
+.boite-preuve{--accent:#4a5568;background:#f8f9fb}
+.tableau{border-collapse:collapse;margin:.9rem auto;font-size:.97rem;width:auto}
+.tableau td{border:1px solid var(--bord);padding:.35rem .7rem;text-align:center;vertical-align:middle}
+.tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
+.tableau td.vide{border:none;background:transparent}
+.figure-cours{margin:1.1rem 0;text-align:center}
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
+  border-radius:10px;padding:6px}
+.maths{overflow-x:auto;margin:.9rem 0}
+.figure-manquante{color:#b33;font-style:italic}
+.mini-fig{max-height:1.44rem;vertical-align:middle}
+.minipage{margin:.8rem 0}
+.verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
+a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
+a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
+.onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
+.onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
+.onglet.actif{background:var(--couleur,#2b6cb0);border-color:var(--couleur,#2b6cb0);color:#fff;font-weight:600}
+.sommaire{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:.8rem 1.1rem;
+  margin:1.2rem 0}
+.sommaire ol{margin:.3rem 0 .3rem 1.2rem}
+.sommaire a{color:var(--couleur,#2b6cb0);text-decoration:none}
+.sommaire a:hover{text-decoration:underline}
+
+.theoreme-illustre{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(220px,1fr);gap:1.2rem;align-items:stretch;margin:1rem 0}
+.theoreme-illustre--large{grid-template-columns:minmax(0,1.2fr) minmax(280px,1.2fr)}
+.theoreme-illustre .minipage{margin:0;display:flex;flex-direction:column;justify-content:center}
+.theoreme-illustre .minipage:last-child{gap:.35rem}
+.theoreme-illustre .figure-cours{width:100%;height:auto;margin:0;padding:0;border:0;background:transparent;box-shadow:none;display:flex;align-items:center;justify-content:center}
+.theoreme-illustre .figure-cours img{width:100%;height:auto;max-width:100%;padding:0;border:0;background:transparent}
+.theoreme-illustre .figure-cours:only-of-type{height:100%}
+.theoreme-illustre .figure-cours:only-of-type img{height:100%;width:auto;max-width:100%;object-fit:contain}
+@media(max-width:760px){
+  .theoreme-illustre, .theoreme-illustre--large{grid-template-columns:1fr}
+  .theoreme-illustre .figure-cours, .theoreme-illustre .figure-cours:only-of-type{height:auto}
+  .theoreme-illustre .figure-cours img, .theoreme-illustre .figure-cours:only-of-type img{height:auto;max-width:75%}
+}
+</style>
+<script src="../assets/vue-manuscrite.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/cours-manuscrit.css">
+<script src="../assets/cours-manuscrit-embed.js"></script>
+</head>
+<body class="cahier" style="--couleur:#2b6cb0">
+<main class="cours">
+  <div class="cahier-entete"><span>Cahier de maths — Maths expertes</span><span>Version manuscrite</span></div>
+  <p><a href="../index.html#maths-expertes">← Retour au site</a></p>
+  <h1>Chapitre 8 : Géométrie du plan d'Argand-Cauchy</h1>
+  <p class="sous-titre">Maths expertes · Chapitre 8 : Géométrie du plan d'Argand-Cauchy · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Chapitre 8 : Géométrie du plan d'Argand-Cauchy</span><a class="onglet" href="../pdf/maths-expertes/8-geometrie-plan-argand-cauchy.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet onglet--classique" href="maths-expertes-ch08.html?classique=1">Version classique</a></nav>
+<nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Le corps des nombres complexes et le plan d'Argand-Cauchy</a></li><li><a href="#s2">II Démonstrations des théorèmes classiques</a></li></ol></nav>
+<p>Ce chapitre montre comment les nombres complexes permettent de démontrer les grands théorèmes classiques de géométrie du plan. L'idée directrice est simple : à chaque point du plan on associe un nombre complexe, et les propriétés géométriques se traduisent alors en propriétés algébriques. Les démonstrations deviennent des calculs, souvent plus courts et toujours vérifiables.</p>
+<h2 id="s1"><span class="num-section">I.</span> Le corps des nombres complexes et le plan d'Argand-Cauchy</h2>
+<h3 id="s1-1"><span class="num-section">I.1</span> Définition de $ℂ$</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Le corps des nombres complexes</span><div class="boite-corps"><p>On munit l'ensemble $ℝ^2$ de l'addition terme à terme et de la multiplication définie par</p>
+<div class="maths">\[
+(a,b)\times(c,d)=(ac-bd\,;\,ad+bc).
+\]</div>
+<p>Muni de ces deux opérations, $ℝ^2$ est un corps, noté $ℂ$, et appelé <strong>corps des nombres complexes</strong>.</p>
+<p>En notant $\ii=(0,1)$, tout nombre complexe s'écrit de manière unique</p>
+<div class="maths">\[
+z=a+\ii b,\qquad a,b\inℝ.
+\]</div>
+<p>Le réel $a$ est la <strong>partie réelle</strong> de $z$, notée $\Re(z)$, et $b$ sa <strong>partie imaginaire</strong>, notée $\Im(z)$.</p></div></section>
+<p>On vérifie que $\ii^2=-1$. Le nombre $z=a-\ii b$ est le <strong>conjugué</strong> de $z=a+\ii b$. Le <strong>module</strong> de $z$ est</p>
+<div class="maths">\[
+|z|=\sqrt{z\overline z}=\sqrt{a^2+b^2}.
+\]</div>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriétés algébriques</span><div class="boite-corps"><p>Pour tous $z,z'\inℂ$ :</p>
+<ol><li>$z+z'=\overline z+\overline{z'}$ et $\overline{zz'}=\overline z\,\overline{z'}$ ;</li><li>$z\overline z=|z|^2$ ;</li><li>$|zz'|=|z|\,|z'|$ et, si $z\neq0$, $\left|\dfrac1z\right|=\dfrac1{|z|}$ ;</li><li>$z\inℝ\Longleftrightarrow z=\overline z$ ;</li><li>$z\in\iiℝ\Longleftrightarrow z=-\overline z$ ;</li><li>si $z\neq0$, $z^{-1}=\dfrac{\overline z}{|z|^2}$.</li></ol></div></section>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>Ces propriétés se déduisent de la définition $z=a+\ii b$ et des règles de calcul dans $ℝ$. Par exemple,</p>
+<div class="maths">\[
+z\overline z=(a+\ii b)(a-\ii b)=a^2+b^2=|z|^2.
+\]</div>
+<p>Les autres s'obtiennent de la même manière.</p></div></section>
+<h3 id="s1-2"><span class="num-section">I.2</span> Le plan d'Argand-Cauchy</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Plan d'Argand-Cauchy</span><div class="boite-corps"><p>Le plan est muni d'un repère orthonormé direct $(O;\vec u,\vec v)$. À tout point $M$ de coordonnées $(x;y)$ on associe le nombre complexe</p>
+<div class="maths">\[
+z=x+\ii y.
+\]</div>
+<p>Ce nombre est l'<strong>affixe</strong> de $M$, et l'on note $M(z)$. Le plan ainsi identifié à $ℂ$ est appelé <strong>plan d'Argand-Cauchy</strong>.</p></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Lecture géométrique des opérations</span><div class="boite-corps"><p>Soient $A(a)$, $B(b)$ et $M(z)$ des points du plan d'Argand-Cauchy.</p>
+<ol><li>Le vecteur $\overrightarrow{AB}$ a pour affixe $b-a$.</li><li>La distance $AB$ vaut $|b-a|$.</li><li>Le milieu de $[AB]$ a pour affixe $\dfrac{a+b}{2}$.</li><li>Le barycentre de $(A,\alpha),(B,\beta)$ avec $\alpha+\beta\neq0$ a pour affixe $\dfrac{\alpha a+\beta b}{\alpha+\beta}$.</li><li>Si $A\neq B$, l'angle orienté $\left(\overrightarrow{AB},\overrightarrow{AC}\right)$ a pour mesure $\arg\left(\dfrac{c-a}{b-a}\right)$.</li></ol></div></section>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>Le point 1 vient de la relation de Chasles : $\overrightarrow{AB}=\overrightarrow{OB}-\overrightarrow{OA}$. Le point 2 est le théorème de Pythagore dans le repère orthonormé. Les points 3 et 4 sont des calculs de coordonnées. Pour le point 5, la multiplication par $c-a$ fait tourner et dilate le vecteur d'affixe $b-a$ ; le quotient mesure donc l'angle et le rapport de longueurs.</p></div></section>
+<h3 id="s1-3"><span class="num-section">I.3</span> Critères géométriques fondamentaux</h3>
+<div class="theoreme-illustre"><div class="minipage"><section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Alignement, orthogonalité et cocyclicité</span><div class="boite-corps"><p>Soient $A(a)$, $B(b)$, $C(c)$ trois points distincts.</p>
+<ol><li><p>$A,B,C$ sont alignés si et seulement si</p>
+<div class="maths">        \[
+        \frac{b-a}{c-a}\inℝ.
+        \]</div></li><li><p>Les droites $(AB)$ et $(AC)$ sont perpendiculaires si et seulement si</p>
+<div class="maths">        \[
+        \frac{b-a}{c-a}\in\iiℝ.
+        \]</div></li><li><p>Quatre points $A(a),B(b),C(c),D(d)$ sont cocycliques ou alignés si et seulement si le quotient</p>
+<div class="maths">        \[
+        \frac{(a-b)(c-d)}{(a-d)(c-b)}
+        \]</div>
+<p>est réel.</p></li></ol></div></section></div>
+<div class="minipage">
+<figure class="figure-cours"><img src="img/maths-expertes-ch08-fig01.png" alt="figure 1 du cours"></figure>
+
+<figure class="figure-cours"><img src="img/maths-expertes-ch08-fig02.png" alt="figure 2 du cours"></figure>
+</div>
+</div><section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>Le point 1 traduit le fait que les vecteurs $\overrightarrow{AC}$ et $\overrightarrow{AB}$ sont colinéaires : leur quotient est réel.</p>
+<p>Le point 2 traduit l'orthogonalité : le quotient est imaginaire pur.</p>
+<p>Pour le point 3, le quotient est réel si et seulement si les angles $\widehat{ADB}$ et $\widehat{ACB}$ sont égaux ou supplémentaires, ce qui caractérise les points cocycliques ou alignés.</p></div></section>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>Dans la pratique, on choisit souvent l'origine au centre du cercle circonscrit et l'on normalise le rayon à $1$. Les affixes des sommets vérifient alors $|a|=|b|=|c|=1$, ce qui simplifie considérablement les calculs.</p></div></section>
+<h2 id="s2"><span class="num-section">II.</span> Démonstrations des théorèmes classiques</h2>
+<h3 id="s2-1"><span class="num-section">II.1</span> Théorème de Pythagore et sa réciproque</h3>
+<div class="theoreme-illustre"><div class="minipage"><section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Pythagore et sa réciproque</span><div class="boite-corps"><p>Soient $A,B,C$ trois points distincts. Le triangle $ABC$ est rectangle en $A$ si et seulement si</p>
+<div class="maths">\[
+AB^2+AC^2=BC^2.
+\]</div></div></section></div>
+<div class="minipage">
+<figure class="figure-cours"><img src="img/maths-expertes-ch08-fig03.png" alt="figure 3 du cours"></figure>
+</div>
+</div><section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>Notons $a,b,c$ les affixes de $A,B,C$ et posons</p>
+<div class="maths">\[
+u=b-a,\qquad v=c-a.
+\]</div>
+<p>Alors</p>
+<div class="maths">\[
+BC^2=|c-b|^2=|v-u|^2=|u|^2+|v|^2-2\Re(u\overline v),
+\]</div>
+<p>tandis que</p>
+<div class="maths">\[
+AB^2+AC^2=|u|^2+|v|^2.
+\]</div>
+<p>Ainsi,</p>
+<div class="maths">\[
+AB^2+AC^2=BC^2
+\Longleftrightarrow
+\Re(u\overline v)=0.
+\]</div>
+<p>Or, comme $u\neq0$,</p>
+<div class="maths">\[
+\Re(u\overline v)=|u|^2\Re\left(\frac vu\right).
+\]</div>
+<p>La condition est donc équivalente à $\Re\left(\dfrac vu\right)=0$, c'est-à-dire à $\dfrac vu\in\iiℝ$. D'après le critère d'orthogonalité, cela signifie exactement que $(AB)\perp(AC)$.</p>
+<p>La réciproque est la même équivalence lue dans l'autre sens : si le triangle est rectangle en $A$, alors $\Re(u\overline v)=0$, donc $AB^2+AC^2=BC^2$.</p></div></section>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Le triangle $3$–$4$–$5$</span><div class="boite-corps"><p>Prenons les points</p>
+<div class="maths">\[
+A(0),\qquad B(3),\qquad C(4\ii).
+\]</div>
+<p>Leurs affixes sont respectivement $a=0$, $b=3$ et $c=4\ii$. Les longueurs des côtés sont alors</p>
+<div class="maths">\[
+AB=|b-a|=|3-0|=3,
+\qquad
+AC=|c-a|=|4\ii|=4,
+\]</div>
+<p>et</p>
+<div class="maths">\[
+BC=|c-b|=|4\ii-3|=\sqrt{(-3)^2+4^2}=\sqrt{9+16}=5.
+\]</div>
+<p>On vérifie bien</p>
+<div class="maths">\[
+AB^2+AC^2=3^2+4^2=9+16=25=5^2=BC^2.
+\]</div>
+<p>Le triangle $ABC$ est donc rectangle en $A$.</p></div></section>
+<h3 id="s2-2"><span class="num-section">II.2</span> Théorème de Thalès et sa réciproque</h3>
+<div class="theoreme-illustre"><div class="minipage"><section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Thalès et sa réciproque</span><div class="boite-corps"><p>Soient $A,B,C$ trois points non alignés. Soient $M\in(AB)$ et $N\in(AC)$.</p>
+<ol><li><p>Si $(MN)\parallel(BC)$, alors</p>
+<div class="maths">        \[
+        \frac{AM}{AB}=\frac{AN}{AC}.
+        \]</div></li><li>Réciproquement, si $\dfrac{AM}{AB}=\dfrac{AN}{AC}$ avec $M\in[AB]$ et $N\in[AC]$, alors $(MN)\parallel(BC)$.</li></ol></div></section></div>
+<div class="minipage">
+<figure class="figure-cours"><img src="img/maths-expertes-ch08-fig04.png" alt="figure 4 du cours"></figure>
+</div>
+</div><section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>Notons $a,b,c,m,n$ les affixes de $A,B,C,M,N$ et posons</p>
+<div class="maths">\[
+u=b-a,\qquad v=c-a.
+\]</div>
+<p>Comme $M\in(AB)$ et $N\in(AC)$, il existe des réels $t$ et $s$ tels que</p>
+<div class="maths">\[
+m=a+tu,\qquad n=a+sv.
+\]</div>
+<p><strong>Sens direct.</strong> Si $(MN)\parallel(BC)$, alors le vecteur $\overrightarrow{MN}$ est colinéaire à $\overrightarrow{BC}$, d'affixe $v-u$. Or</p>
+<div class="maths">\[
+n-m=sv-tu.
+\]</div>
+<p>Dans la base $(u,v)$, le vecteur $v-u$ a pour coordonnées $(-1,1)$. La colinéarité entraîne donc $s=t$. Ainsi</p>
+<div class="maths">\[
+AM=|t|\,AB,\qquad AN=|t|\,AC,
+\]</div>
+<p>d'où l'égalité des rapports.</p>
+<p><strong>Réciproque.</strong> Si les rapports sont égaux, alors $|t|=|s|$. Comme $M$ et $N$ sont sur les segments $[AB]$ et $[AC]$, $t=s$. Par conséquent,</p>
+<div class="maths">\[
+n-m=t(v-u)=t(c-b),
+\]</div>
+<p>donc $\overrightarrow{MN}=t\overrightarrow{BC}$ et $(MN)\parallel(BC)$.</p></div></section>
+<h3 id="s2-3"><span class="num-section">II.3</span> Théorème de la médiane</h3>
+<div class="theoreme-illustre"><div class="minipage"><section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Théorème de la médiane</span><div class="boite-corps"><p>Soit $ABC$ un triangle et $I$ le milieu de $[BC]$. Alors</p>
+<div class="maths">\[
+AB^2+AC^2=2AI^2+\frac12 BC^2.
+\]</div></div></section></div>
+<div class="minipage">
+<figure class="figure-cours"><img src="img/maths-expertes-ch08-fig05.png" alt="figure 5 du cours"></figure>
+</div>
+</div><section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>Notons $a,b,c$ les affixes de $A,B,C$. Le milieu $I$ a pour affixe</p>
+<div class="maths">\[
+i=\frac{b+c}{2}.
+\]</div>
+<p>Posons $u=b-a$ et $v=c-a$. Alors</p>
+<div class="maths">\[
+AB^2+AC^2=|u|^2+|v|^2.
+\]</div>
+<p>D'autre part,</p>
+<div class="maths">\[
+2AI^2=2\left|\frac{b+c}{2}-a\right|^2
+=2\left|\frac{u+v}{2}\right|^2
+=\frac{|u+v|^2}{2},
+\]</div>
+<p>et</p>
+<div class="maths">\[
+\frac12 BC^2=\frac12|c-b|^2=\frac12|v-u|^2.
+\]</div>
+<p>On utilise l'identité du parallélogramme</p>
+<div class="maths">\[
+|u+v|^2+|u-v|^2=2|u|^2+2|v|^2.
+\]</div>
+<p>Il vient</p>
+<div class="maths">\[
+2AI^2+\frac12 BC^2
+=\frac{|u+v|^2+|v-u|^2}{2}
+=|u|^2+|v|^2
+=AB^2+AC^2.
+\]</div></div></section>
+<h3 id="s2-4"><span class="num-section">II.4</span> Droites concourantes d'un triangle</h3>
+<div class="theoreme-illustre theoreme-illustre--large"><div class="minipage"><section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Concourance des droites remarquables</span><div class="boite-corps"><p>Dans un triangle $ABC$ :</p>
+<ol><li>les médiatrices des trois côtés sont concourantes au centre du cercle circonscrit ;</li><li>les trois médianes sont concourantes au centre de gravité $G$ ;</li><li>les trois hauteurs sont concourantes à l'orthocentre $H$.</li></ol></div></section></div>
+<div class="minipage">
+<figure class="figure-cours"><img src="img/maths-expertes-ch08-fig06.png" alt="figure 6 du cours"></figure>
+</div>
+</div><section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p><strong>Médiatrices.</strong> La médiatrice de $[AB]$ est l'ensemble des points $M(z)$ tels que $|z-a|=|z-b|$. Les médiatrices de $[AB]$ et $[AC]$ se coupent en un point $O$ qui vérifie $|o-a|=|o-b|=|o-c|$. Ce point est donc aussi sur la médiatrice de $[BC]$ : les trois médiatrices sont concourantes en $O$, centre du cercle circonscrit.</p>
+<p>On choisit alors $O$ pour origine et l'on note $R$ le rayon du cercle circonscrit. En divisant toutes les affixes par $R$, on peut supposer $R=1$. Ainsi</p>
+<div class="maths">\[
+|a|=|b|=|c|=1.
+\]</div>
+<p><strong>Médianes.</strong> Posons</p>
+<div class="maths">\[
+g=\frac{a+b+c}{3}.
+\]</div>
+<p>Le milieu de $[BC]$ a pour affixe $\dfrac{b+c}{2}$, et</p>
+<div class="maths">\[
+g=\frac13 a+\frac23\cdot\frac{b+c}{2}.
+\]</div>
+<p>Ainsi $G$ appartient à la médiane issue de $A$. Par symétrie, $G$ appartient aussi aux deux autres médianes : les médianes sont concourantes en $G$.</p>
+<p><strong>Hauteurs.</strong> Posons</p>
+<div class="maths">\[
+h=a+b+c.
+\]</div>
+<p>Montrons que $(AH)\perp(BC)$. Le vecteur $\overrightarrow{AH}$ a pour affixe $h-a=b+c$, et $\overrightarrow{BC}$ a pour affixe $c-b$. Or</p>
+<div class="maths">\[
+\overline{\frac{b+c}{c-b}}
+=\frac{\frac1b+\frac1c}{\frac1c-\frac1b}
+=\frac{b+c}{b-c}
+=-\frac{b+c}{c-b}.
+\]</div>
+<p>Le quotient $\dfrac{b+c}{c-b}$ est donc imaginaire pur : les droites $(AH)$ et $(BC)$ sont perpendiculaires. De même, $(BH)\perp(AC)$ et $(CH)\perp(AB)$. Les trois hauteurs sont donc concourantes en $H$.</p></div></section>
+<h3 id="s2-5"><span class="num-section">II.5</span> Alignement de l'orthocentre, du centre de gravité et du centre du cercle circonscrit</h3>
+<div class="theoreme-illustre theoreme-illustre--large"><div class="minipage"><section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Droite d'Euler</span><div class="boite-corps"><p>Dans un triangle $ABC$, le centre du cercle circonscrit $O$, le centre de gravité $G$ et l'orthocentre $H$ sont alignés, et</p>
+<div class="maths">\[
+\overrightarrow{OH}=3\overrightarrow{OG}.
+\]</div>
+<p>Sur la figure : en rouge les deux hauteurs, en bleu les deux médianes, en orange les deux médiatrices ; en vert la droite d'Euler.</p></div></section></div>
+<div class="minipage">
+<figure class="figure-cours"><img src="img/maths-expertes-ch08-fig07.png" alt="figure 7 du cours"></figure>
+</div>
+</div><section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>On reprend les notations de la preuve précédente : $O$ est l'origine, $R=1$,</p>
+<div class="maths">\[
+g=\frac{a+b+c}{3}
+\qquad\text{et}\qquad
+h=a+b+c.
+\]</div>
+<p>Ainsi</p>
+<div class="maths">\[
+h=3g.
+\]</div>
+<p>Les points d'affixes $0$, $g$ et $h$ sont donc alignés, puisque $h$ est un multiple réel de $g$. En particulier, $O$, $G$ et $H$ sont alignés, et</p>
+<div class="maths">\[
+\overrightarrow{OH}=3\overrightarrow{OG}.
+\]</div></div></section>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>Si le triangle est équilatéral, les points $O$, $G$ et $H$ sont confondus. Si le triangle est rectangle, l'orthocentre est le sommet de l'angle droit et le centre du cercle circonscrit est le milieu de l'hypoténuse : la droite d'Euler est alors la médiane issue de l'angle droit.</p></div></section>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Vérification sur un triangle</span><div class="boite-corps"><p>Plaçons-nous sur le cercle unité avec</p>
+<div class="maths">\[
+a=1,\qquad b=\mathrm{e}^{2\ii\pi/3},\qquad c=\mathrm{e}^{4\ii\pi/3}.
+\]</div>
+<p>Le triangle est équilatéral. On obtient</p>
+<div class="maths">\[
+g=\frac{1+\mathrm{e}^{2\ii\pi/3}+\mathrm{e}^{4\ii\pi/3}}{3}=0
+\quad\text{et}\quad
+h=1+\mathrm{e}^{2\ii\pi/3}+\mathrm{e}^{4\ii\pi/3}=0.
+\]</div>
+<p>Ainsi $O=G=H$, ce qui est cohérent avec le cas équilatéral.</p></div></section>
+  <p style="margin-top:2.5rem"><a href="../index.html#maths-expertes">← Retour au site</a></p>
+</main>
+<script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
+</body>
+</html>

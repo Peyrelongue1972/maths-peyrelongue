@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapitre 3 : Nombres complexes Applications</title>
+<title>Chapitre 3 : Polynômes complexes</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   window.MathJax = {
@@ -73,10 +73,10 @@ a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
 <body style="--couleur:#2b6cb0">
 <main class="cours">
   <p><a href="../index.html#maths-expertes">← Retour au site</a></p>
-  <h1>Chapitre 3 : Nombres complexes Applications</h1>
-  <p class="sous-titre">Maths expertes · Chapitre 3 - Nombres complexes applications · cours de Frederik de Peyrelongue</p>
-<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Nombres complexes applications</span><a class="onglet" href="../pdf/maths-expertes/Chapitre_III_Nombre_complexe_II.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/maths-expertes/fiche-methode-racines.pdf" target="_blank" rel="noopener">Fiche méthode</a><a class="onglet" href="../pdf/maths-expertes/td01-polynomes-complexes.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../quiz/maths-expertes-3.html" target="_blank" rel="noopener">Quiz</a><a class="onglet" href="maths-expertes-ch03-manuscrit.html">Version cahier</a></nav>
-<nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Équations polynomiales de degré supérieur à 2</a></li><li><a href="#s2">II Polynômes dans $ℂ$</a></li><li><a href="#s3">III Géométrie</a></li></ol></nav>
+  <h1>Chapitre 3 : Polynômes complexes</h1>
+  <p class="sous-titre">Maths expertes · Chapitre 3 : Polynômes complexes · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Chapitre 3 : Polynômes complexes</span><a class="onglet" href="../pdf/maths-expertes/Chapitre_III_Polynomes_complexes.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/maths-expertes/fiche-methode-racines.pdf" target="_blank" rel="noopener">Fiche méthode</a><a class="onglet" href="../pdf/maths-expertes/td01-polynomes-complexes.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="maths-expertes-ch03-manuscrit.html">Version cahier</a></nav>
+<nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Équations polynomiales de degré supérieur à 2</a></li><li><a href="#s2">II Polynômes dans $ℂ$</a></li></ol></nav>
 <h2 id="s1"><span class="num-section">I.</span> Équations polynomiales de degré supérieur à 2</h2>
 <p>Dans cette partie, $a$, $b$ et $c$ désignent trois nombres réels avec $a\neq 0$, et $z$ est un nombre complexe. On cherche à résoudre dans $ℂ$ l'équation</p>
 <div class="maths">\[
@@ -303,74 +303,6 @@ U_{n}=\left\{\e^{i\frac{2k\pi}{n}},\ k\inℤ \text{ et } 0\leqslant k\leqslant n
 \right\} .
 \]</div></div></section>
 <p><strong>Remarque :</strong> les éléments de $U_{n}$ sont de module $1$ ; ainsi, un point du plan d'affixe $u_{k}$ est situé sur le cercle unité centré à l'origine du repère.</p>
-<h2 id="s3"><span class="num-section">III.</span> Géométrie</h2>
-<p>Le plan est muni d'un repère orthonormé direct $(O,\vec{u},\vec{v})$, nommé <strong>plan complexe</strong>.</p>
-<p>Remarque : sens direct $(\vec{u},\vec{v})=\dfrac{\pi}{2}+2k\pi$.</p>
-<h3 id="s3-1"><span class="num-section">III.1</span> Affixe d'un point et affixe d'un vecteur</h3>
-<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Affixe</span><div class="boite-corps"><p>Soit $M$ le point du plan de coordonnées $(x\,;y)$.</p>
-<ol><li>On appelle <strong>affixe de $M$</strong> le nombre complexe $z$ défini par $z=x+iy$.</li><li>On appelle <strong>affixe du vecteur</strong> $\overrightarrow{OM}$ le nombre complexe $z$.</li><li>Un vecteur $\vec{w}$ a pour affixe $z$ lorsque $\vec{w}=\overrightarrow{OM}$, où $M$ est le point d'affixe $z$.</li></ol></div></section>
-<figure class="figure-cours"><img src="img/maths-expertes-ch03-fig01.png" alt="figure 1 du cours"></figure>
-<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Trois affixes</span><div class="boite-corps"><p>Les points $U$, $V$ et $A$ ont pour affixes respectives $z_{U}=1$, $z_{V}=i$ et $z_{A}=-2+i$.</p></div></section>
-<p><strong>Remarque :</strong> un nombre complexe $z=x+iy$ peut représenter indifféremment un point $M(x\,;y)$ ou un vecteur $\vec{w}(x\,;y)$.</p>
-<p>L'axe des abscisses est appelé axe des réels et l'axe des ordonnées est appelé axe des imaginaires purs.</p>
-<h3 id="s3-2"><span class="num-section">III.2</span> Propriétés</h3>
-<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Affixes de somme et de produit par un réel</span><div class="boite-corps"><p>Soient $\vec{v_{1}}$ et $\vec{v_{2}}$ deux vecteurs du plan complexe d'affixes respectives $z_{1}$ et $z_{2}$.</p>
-<ol><li>Le vecteur $\vec{v_{1}}+\vec{v_{2}}$ a pour affixe $z_{1}+z_{2}$.</li><li>Soit $\lambda\inℝ$ : alors le vecteur $\lambda\vec{v_{1}}$ a pour affixe $\lambda z_{1}$.</li></ol></div></section>
-<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>formes algébriques sont données par $z_{1}=x_{1}+iy_{1}$ et $z_{2}=x_{2}+iy_{2}$. Ainsi</p>
-<div class="maths">\[
-\vec{v_{1}}\begin{pmatrix}x_{1}\\y_{1}\end{pmatrix}
-\qquad\text{et}\qquad
-\vec{v_{2}}\begin{pmatrix}x_{2}\\y_{2}\end{pmatrix} .
-\]</div>
-<p>Le vecteur $\vec{v_{1}}+\vec{v_{2}}$ a pour coordonnées $\begin{pmatrix}x_{1}+x_{2}\\y_{1}+y_{2}\end{pmatrix}$, donc</p>
-<div class="maths">\[
-z_{\vec{v_{1}}+\vec{v_{2}}}=x_{1}+x_{2}+i(y_{1}+y_{2})=z_{1}+z_{2} .
-\]</div>
-<p>Soit $\lambda\inℝ$ : alors le vecteur $\lambda\vec{v_{1}}$ a pour coordonnées $\begin{pmatrix}\lambda x_{1}\\\lambda y_{1}\end{pmatrix}$, donc pour affixe $z_{\lambda\vec{v_{1}}}=\lambda x_{1}+i\lambda y_{1}=\lambda z_{1}$.</p></div></section>
-<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">$5\vec{v_{1}}-\vec{v_{2}}$</span><div class="boite-corps"><p>Soient $\vec{v_{1}}$ et $\vec{v_{2}}$ deux vecteurs du plan complexe d'affixe respective $z_{1}=i+5$ et $z_{2}=1-i$.</p>
-<p>Le vecteur $5\vec{v_{1}}-\vec{v_{2}}$ a pour affixe $5z_{1}-z_{2}=24+6i$.</p></div></section>
-<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Vecteur $\overrightarrow{AB}$ et milieu</span><div class="boite-corps"><p>Soient $A$ et $B$ deux points du plan complexe d'affixe respective $z_{A}$ et $z_{B}$.</p>
-<ol><li>Le vecteur $\overrightarrow{AB}$ a pour affixe $z_{B}-z_{A}$.</li><li>Le point $I$ d'affixe $z_{I}$ est le milieu de $[AB]$ si, et seulement si, $z_{I}=\dfrac{z_{A}+z_{B}}{2}$.</li></ol></div></section>
-<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p>ont pour affixes respectives $z_{A}$ et $z_{B}$.</p>
-<p>D'après la relation de Chasles, $\overrightarrow{AB}=\overrightarrow{AO}+\overrightarrow{OB} =-\overrightarrow{OA}+\overrightarrow{OB}$, d'où $z_{\overrightarrow{AB}}=z_{B}-z_{A}$.</p>
-<p>$I$ est milieu de $[AB]\iff \overrightarrow{AI}=\overrightarrow{IB} \iff z_{I}-z_{A}=z_{B}-z_{I}\iff z_{I}=\dfrac{z_{A}+z_{B}}{2}$.</p></div></section>
-<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Milieu et vecteur</span><div class="boite-corps"><p>Soient $A$ et $B$ deux points du plan complexe d'affixe respective $z_{A}=2-3i$ et $z_{B}=-1+4i$.</p>
-<p>Alors le vecteur $\overrightarrow{AB}$ a pour affixe $z_{B}-z_{A}=-1+4i-2+3i=-3+7i$.</p>
-<p>Et $I$ milieu de $[AB]$ a pour affixe $z_{I}=\dfrac{z_{A}+z_{B}}{2}=\dfrac{1+i}{2}$.</p></div></section>
-<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Point $D$ tel que $\overrightarrow{AD}=3\overrightarrow{AB}</span><div class="boite-corps"><p>-\overrightarrow{BC}$}{exo:AD} Soient $A$, $B$ et $C$ trois points du plan complexe d'affixe respective $z_{A}=5-2i$, $z_{B}=-1-i$ et $z_{C}=3+4i$. Déterminer l'affixe du point $D$ tel que</p>
-<div class="maths">\[
-\overrightarrow{AD}=3\overrightarrow{AB}-\overrightarrow{BC} .
-\]</div></div></section>
-<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Distance</span><div class="boite-corps"><p>Soient $A$ et $B$ deux points du plan complexe d'affixe respective $z_{A}$ et $z_{B}$. La distance $AB$ est égale à</p>
-<div class="maths">\[
-AB=|z_{B}-z_{A}| .
-\]</div></div></section>
-<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><div class="maths">\[\begin{aligned}
-|z_{B}-z_{A}|&=\left|x_{B}+iy_{B}-(x_{A}+iy_{A})\right|
-=\left|(x_{B}-x_{A})+i(y_{B}-y_{A})\right|\\
-&=\sqrt{(x_{B}-x_{A})^{2}+(y_{B}-y_{A})^{2}}=AB .
-\end{aligned}\]</div></div></section>
-<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Médiatrice et cercle</span><div class="boite-corps"><p>Soient $A$ et $B$ deux points du plan complexe d'affixe respective $z_{A}$ et $z_{B}$.</p>
-<ol><li>L'ensemble $(E_{1})$ des points $M$ du plan d'affixe $z$ vérifiant $|z-z_{A}|=|z-z_{B}|$ est la médiatrice de $[AB]$.</li><li>Soit $R\inℝ^{+}$ : alors l'ensemble $(E_{2})$ des points $M$ du plan d'affixe $z$ vérifiant $|z-z_{A}|=R$ est le cercle de centre $A$ et de rayon $R$.</li></ol></div></section>
-<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><ol><li>$M\in E_{1}\iff |z-z_{A}|=|z-z_{B}|\iff AM=MB\iff M$ appartient à la médiatrice de $[AB]$.</li><li>$M\in E_{2}\iff |z-z_{A}|=R\iff AM=R\iff M$ appartient au cercle de centre $A$ et de rayon $R$.</li></ol></div></section>
-<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Angles</span><div class="boite-corps"><p>Soient $A$, $B$ et $C$ trois points deux à deux distincts d'affixe respective $z_{A}$, $z_{B}$ et $z_{C}$.</p>
-<ol><li>$\left(\vec{u}\,;\overrightarrow{AB}\right) =\argz(z_{B}-z_{A})+2k\pi$ avec $k\inℤ$ ;</li><li>$\left(\overrightarrow{AB}\,;\overrightarrow{AC}\right) =\argz\left(\dfrac{z_{C}-z_{A}}{z_{B}-z_{A}}\right)+2k\pi$.</li></ol></div></section>
-<p><strong>Rappel :</strong> soit $z$ un nombre complexe non nul de point image $M$ dans le plan complexe $(O,\vec{u},\vec{v})$ ; l'argument de $z$, noté $\argz(z)$, correspond à l'angle orienté $\left(\vec{u}\,;\overrightarrow{OM}\right)$ :</p>
-<ol><li>$\argz(-z)=\argz(z)+\pi$  $[2\pi]$ et $\argz(\overline{z})=-\argz(z)$  $[2\pi]$ ;</li><li>$z$ est un nombre réel si, et seulement si, $\argz(z)\equiv 0$  $[2\pi]$ ou $\pi$  $[2\pi]$ ;</li><li>$z$ est imaginaire pur si, et seulement si, $\argz(z)\equiv\dfrac{\pi}{2}$ $[2\pi]$ ou $-\dfrac{\pi}{2}$  $[2\pi]$ ;</li><li>$\argz\left(\dfrac{z}{z'}\right)\equiv\argz(z)-\argz(z')$  $[2\pi]$.</li></ol>
-<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><ol><li><p>$\overrightarrow{AB}$ a pour affixe $z_{B}-z_{A}$. On considère le point $M$ d'affixe $z_{B}-z_{A}$.</p>
-<p>Alors $\overrightarrow{OM}=\overrightarrow{AB}$, donc $\left(\vec{u}\,;\overrightarrow{AB}\right) =\left(\vec{u}\,;\overrightarrow{OM}\right)$  $[2\pi]$, or $\left(\vec{u}\,;\overrightarrow{OM}\right)=\argz(z_{M})+2k\pi =\argz(z_{B}-z_{A})+2k\pi$. D'où le résultat.</p></li><li><p>D'après la relation de Chasles sur les angles orientés, on a :</p>
-<div class="maths">\[\begin{aligned}        
-        \left(\overrightarrow{AB}\,;\overrightarrow{AC}\right)
-        &=\left(\overrightarrow{AB}\,;\vec{u}\right)
-        +\left(\vec{u}\,;\overrightarrow{AC}\right)\\
-        &=-\left(\vec{u}\,;\overrightarrow{AB}\right)
-        +\left(\vec{u}\,;\overrightarrow{AC}\right)
-        \equiv\argz(z_{C}-z_{A})-\argz(z_{B}-z_{A})\\
-        &\equiv\argz\left(\frac{z_{C}-z_{A}}{z_{B}-z_{A}}\right) \ [2\pi] .
-        \end{aligned}\]</div></li></ol></div></section>
-<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Nature du triangle $ABC$</span><div class="boite-corps"><p>Soient $A$, $B$ et $C$ trois points d'affixe respective $a=-1-i$, $b=3$ et $c=-2+3i$. Déterminer la nature du triangle $ABC$.</p></div></section>
-<p>En calculant le nombre complexe $\dfrac{b-a}{c-a}$, on peut conclure rapidement :</p>
-<ul><li>si le module est $1$, alors $AB=AC$ ;</li><li>si l'argument est $0$ modulo $\pi$, alors les points sont alignés ;</li><li>si l'argument est $\pm\dfrac{\pi}{2}$  $[2\pi]$, les droites $(AB)$ et $(AC)$ sont perpendiculaires.</li></ul>
   <p style="margin-top:2.5rem"><a href="../index.html#maths-expertes">← Retour au site</a></p>
 </main>
 <script src="../assets/acces.js"></script>
