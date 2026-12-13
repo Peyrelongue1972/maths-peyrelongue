@@ -1,6 +1,6 @@
-﻿window.CATALOG = {
+window.CATALOG = {
   "source": "index.html",
-  "total": 93,
+  "total": 97,
   "knownAvailable": [
     "cours/seconde-ch01.html",
     "cours/seconde-ch02.html",
@@ -94,7 +94,11 @@
     "cours/ap-concours-hub-01.html",
     "cours/ap-concours-hub-02.html",
     "cours/ap-concours-hub-03.html",
-    "cours/ap-concours-hub-04.html"
+    "cours/ap-concours-hub-04.html",
+    "cours/prepa-a-la-prepa-ch04.html",
+    "cours/maths-expertes-ch08.html",
+    "cours/prepa-a-la-prepa-ch05.html",
+    "cours/prepa-a-la-prepa-ch06.html"
   ],
   "niveaux": [
     {
@@ -627,7 +631,7 @@
       "chapitres": [
         {
           "num": "1",
-          "titre": "Nombres complexes (algébrique)",
+          "titre": "Polynômes complexes",
           "href": "cours/maths-expertes-ch01.html",
           "id": "maths-expertes-ch01"
         },
@@ -639,7 +643,7 @@
         },
         {
           "num": "3",
-          "titre": "Nombres complexes applications",
+          "titre": "Polynômes complexes",
           "href": "cours/maths-expertes-ch03.html",
           "id": "maths-expertes-ch03"
         },
@@ -666,6 +670,12 @@
           "titre": "Les graphes",
           "href": "cours/maths-expertes-ch07.html",
           "id": "maths-expertes-ch07"
+        },
+        {
+          "num": "8",
+          "titre": "Géométrie du plan d'Argand-Cauchy",
+          "href": "cours/maths-expertes-ch08.html",
+          "id": "maths-expertes-ch08"
         }
       ]
     },
@@ -683,15 +693,33 @@
         },
         {
           "num": "2",
-          "titre": "Applications et ensembles",
+          "titre": "Logique et raisonnements",
           "href": "cours/prepa-a-la-prepa-ch02.html",
           "id": "prepa-a-la-prepa-ch02"
         },
         {
           "num": "3",
-          "titre": "Convergence des suites réelles",
+          "titre": "Applications et ensembles",
           "href": "cours/prepa-a-la-prepa-ch03.html",
           "id": "prepa-a-la-prepa-ch03"
+        },
+        {
+          "num": "4",
+          "titre": "Convergence des suites réelles",
+          "href": "cours/prepa-a-la-prepa-ch04.html",
+          "id": "prepa-a-la-prepa-ch04"
+        },
+        {
+          "num": "5",
+          "titre": "Notion de groupe",
+          "href": "cours/prepa-a-la-prepa-ch05.html",
+          "id": "prepa-a-la-prepa-ch05"
+        },
+        {
+          "num": "6",
+          "titre": "Anneaux et corps",
+          "href": "cours/prepa-a-la-prepa-ch06.html",
+          "id": "prepa-a-la-prepa-ch06"
         }
       ]
     },
