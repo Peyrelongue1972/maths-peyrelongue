@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre 6 : Anneaux et corps — version cahier</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "GL": "{\\operatorname{GL}}", "SO": "{\\operatorname{SO}}", "OO": "{\\operatorname{O}}", "Ker": "{\\operatorname{Ker}}", "Ima": "{\\operatorname{Im}}", "Gr": "{\\operatorname{Gr}}", "Id": "{\\operatorname{Id}}", "pgcd": "{\\operatorname{pgcd}}", "ppcm": "{\\operatorname{ppcm}}", "Card": "{\\operatorname{Card}}", "Vect": "{\\operatorname{Vect}}", "degp": "{\\operatorname{deg}}", "K": "{\\mathbb{K}}", "U": "{\\mathbb{U}}", "Mn": "{\\mathcal{M}}", "LL": "{\\mathcal{L}}", "FF": "{\\mathcal{F}}", "seg": ["{\\llbracket #1\\,,#2\\rrbracket}", 2], "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
+<style>
+.cours{max-width:900px;margin:0 auto;padding:1.2rem 1.3rem 3.5rem}
+.cours h1{font-size:1.75rem;margin:.4rem 0 .2rem}
+.cours .sous-titre{color:var(--doux);margin:0 0 1.6rem}
+.cours h2{font-size:1.35rem;margin:2.2rem 0 .8rem;padding-bottom:.35rem;
+  border-bottom:2px solid var(--couleur,#2b6cb0)}
+.cours h2 .num-section{color:var(--couleur,#2b6cb0)}
+.cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
+.cours p{margin:.65rem 0;text-align:justify}
+.cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
+.cours li{margin:.28rem 0}
+.boite{border-radius:12px;padding:.75rem .95rem;margin:1rem 0;border:1px solid var(--bord);
+  background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.06);border-left:6px solid var(--accent,#2b6cb0)}
+.boite-titre{font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:.78rem;
+  color:var(--accent,#2b6cb0)}
+.boite-sous-titre{font-weight:600;font-size:.95rem}
+.boite-corps{margin-top:.35rem}
+.boite-def{--accent:#2b6cb0;background:#f2f7fd}
+.boite-prop{--accent:#2f855a;background:#f1f9f4}
+.boite-ex{--accent:#718096;background:#f7f8fa}
+.boite-exo{--accent:#c05621;background:#fdf6f0}
+.boite-thm{--accent:#c53030;background:#fdf2f2}
+.boite-rem{--accent:#718096;background:#f7fafc}
+.boite-rappel{--accent:#805ad5;background:#f7f4fd}
+.boite-info{--accent:#2c7a7b;background:#f0f9f9}
+.boite-meth{--accent:#2b6cb0;background:#eef4fb}
+.boite-corr{--accent:#2f855a;background:#f1f9f4}
+.boite-preuve{--accent:#4a5568;background:#f8f9fb}
+.tableau{border-collapse:collapse;margin:.9rem auto;font-size:.97rem;width:auto}
+.tableau td{border:1px solid var(--bord);padding:.35rem .7rem;text-align:center;vertical-align:middle}
+.tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
+.tableau td.vide{border:none;background:transparent}
+.figure-cours{margin:1.1rem 0;text-align:center}
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
+  border-radius:10px;padding:6px}
+.maths{overflow-x:auto;margin:.9rem 0}
+.figure-manquante{color:#b33;font-style:italic}
+.mini-fig{max-height:1.44rem;vertical-align:middle}
+.minipage{margin:.8rem 0}
+.verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
+a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
+a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
+.onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
+.onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
+.onglet.actif{background:var(--couleur,#2b6cb0);border-color:var(--couleur,#2b6cb0);color:#fff;font-weight:600}
+.sommaire{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:.8rem 1.1rem;
+  margin:1.2rem 0}
+.sommaire ol{margin:.3rem 0 .3rem 1.2rem}
+.sommaire a{color:var(--couleur,#2b6cb0);text-decoration:none}
+.sommaire a:hover{text-decoration:underline}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/cours-manuscrit.css">
+<script src="../assets/cours-manuscrit-embed.js"></script>
+</head>
+<body class="cahier" style="--couleur:#2b6cb0">
+<main class="cours">
+  <div class="cahier-entete"><span>Cahier de maths</span><span>Version manuscrite</span></div>
+  <p><a href="../index.html#prepa-a-la-prepa">← Retour au site</a></p>
+  <h1>Chapitre 6 : Anneaux et corps</h1>
+  <p class="sous-titre">Prépa à la prépa · Chapitre 6 - Anneaux et corps · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Anneaux et corps</span><a class="onglet" href="../pdf/prepa-a-la-prepa/6-anneaux-et-corps.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet onglet--classique" href="prepa-a-la-prepa-ch06.html?classique=1">Version classique</a></nav>
+<nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Anneaux, sous-anneaux, morphismes d'anneaux</a></li><li><a href="#s2">II Idéaux d'un anneau commutatif</a></li><li><a href="#s3">III Exemples</a></li></ol></nav>
+<h2 id="s1"><span class="num-section">I.</span> Anneaux, sous-anneaux, morphismes d'anneaux</h2>
+<h3 id="s1-1"><span class="num-section">I.1</span> Structure d'anneau</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Anneau</span><div class="boite-corps"><p>Un <strong>anneau</strong> est un triplet $(A,+,\times)$ où $A$ est un ensemble non vide, $+$ et $\times$ deux lois de composition internes vérifiant les axiomes suivants :</p>
+<ul><li>$(A,+)$ est un groupe commutatif (le neutre est noté $0_{A}$) ;</li><li>$\times$ est associative et distributive par rapport à $+$ ;</li><li>un élément de $A$ (noté $1_{A}$), distinct de $0_{A}$, est neutre pour $\times$.</li></ul></div></section>
+<p>Un anneau $(A,+,\times)$ est dit <strong>commutatif</strong> lorsque la loi $\times$ est commutative.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Sous-anneau</span><div class="boite-corps"><p>Une partie $B$ d'un anneau $(A,+,\times)$ est un <strong>sous-anneau</strong> de $A$ lorsque $(B,+,\times)$ est un anneau. Il faut et il suffit pour cela que $(B,+)$ soit un sous-groupe de $(A,+)$, que $B$ soit stable par $\times$ et contienne $1_{A}$.</p></div></section>
+<p>Remarquons que la distributivité de $\times$ par rapport à $+$ et l'associativité de $\times$ sont obtenues directement dès que l'on a la stabilité par produit et par somme.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Caractérisation des sous-anneaux</span><div class="boite-corps"><p>$B$ est un sous-anneau de $A$ si et seulement si :</p>
+<ul><li>$B\neq\varnothing$ et $B\subset A$ ;</li><li>$\forall(x,y)\in B^{2}$, $x-y\in B$ et $x\times y\in B$ ;</li><li>$1_{A}\in B$.</li></ul></div></section>
+<p><strong>Preuve.</strong> <em>Sens direct</em> : si $B$ est un sous-anneau de $A$, alors $(B,+,\times)$ est un anneau ; en particulier $(B,+)$ est un sous-groupe de $(A,+)$, donc $B$ est non vide et stable par différence. La stabilité par $\times$ vient de ce que $\times$ est une loi interne de $B$, et $1_{A}$ est le neutre de $\times$ dans $B$ : donc $1_{A}\in B$.</p>
+<p><em>Sens réciproque</em> : supposons les trois conditions vérifiées. Comme $B$ est non vide et stable par différence, $(B,+)$ est un sous-groupe de $(A,+)$ (caractérisation $3)$ des sous-groupes) : c'est donc un groupe commutatif, de neutre $0_{A}$. La loi $\times$ est interne à $B$, associative sur $B$ car elle l'est sur $A$, et distributive par rapport à $+$ sur $B$ car elle l'est sur $A$. Enfin $1_{A}\in B$ est neutre pour $\times$ dans $B$, et $1_{A}\neq0_{A}$ puisque cette inégalité est vraie dans $A$. Ainsi $(B,+,\times)$ vérifie les axiomes d'un anneau : $B$ est un sous-anneau de $A$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Anneau produit (propriété et définition)</span><div class="boite-corps"><p>Si $(A,+,\times)$ et $(B,+,\times)$ sont des anneaux, on munit leur produit cartésien $A\times B$ des lois suivantes :</p>
+<div class="maths">\[
+\begin{array}{rcl}
++:(A\times B)^{2}&\longrightarrow&A\times B\\
+\left((a,b),(a',b')\right)&\longmapsto&\left(a+a'\,;\,b+b'\right)
+\end{array}
+\qquad
+\begin{array}{rcl}
+\times:(A\times B)^{2}&\longrightarrow&A\times B\\
+\left((a,b),(a',b')\right)&\longmapsto&\left(a\times a'\,;\,b\times b'\right)
+\end{array}
+\]</div>
+<p>Muni de ces lois, $A\times B$ est un anneau (nommé <strong>anneau produit</strong>), son neutre additif est $\left(0_{A},0_{B}\right)$, son neutre multiplicatif $\left(1_{A},1_{B}\right)$.</p></div></section>
+<p><strong>Preuve.</strong> Les calculs se font composante par composante ; on détaille les points délicats.</p>
+<p><em>$(A\times B,+)$ est un groupe commutatif</em> : pour tous $(a,b)$, $(a',b')$, $(a'',b'')$,</p>
+<div class="maths">\[
+\left((a,b)+(a',b')\right)+(a'',b'')
+=\left((a+a')+a''\,;\,(b+b')+b''\right)
+=\left(a+(a'+a'')\,;\,b+(b'+b'')\right),
+\]</div>
+<p>et de même pour la commutativité ; le neutre est $\left(0_{A},0_{B}\right)$ et l'opposé de $(a,b)$ est $(-a,-b)$.</p>
+<p><em>$\times$ est associative</em> :</p>
+<div class="maths">\[
+\left((a,b)\times(a',b')\right)\times(a'',b'')
+=\left(aa'a''\,;\,bb'b''\right)
+=(a,b)\times\left((a',b')\times(a'',b'')\right).
+\]</div>
+<p><em>Distributivité</em> : d'une part</p>
+<div class="maths">\[
+(a,b)\times\left((a',b')+(a'',b'')\right)
+=(a,b)\times\left(a'+a''\,;\,b'+b''\right)
+=\left(a(a'+a'')\,;\,b(b'+b'')\right),
+\]</div>
+<p>d'autre part</p>
+<div class="maths">\[
+(a,b)\times(a',b')+(a,b)\times(a'',b'')
+=\left(aa'+aa''\,;\,bb'+bb''\right),
+\]</div>
+<p>et ces deux éléments sont égaux par distributivité dans $A$ et dans $B$.</p>
+<p><em>Neutre multiplicatif</em> : pour tout $(a,b)\in A\times B$,</p>
+<div class="maths">\[
+(a,b)\times\left(1_{A},1_{B}\right)=\left(a\times1_{A}\,;\,b\times1_{B}\right)=(a,b),
+\]</div>
+<p>et de même à gauche. Enfin $\left(1_{A},1_{B}\right)\neq\left(0_{A},0_{B}\right)$ car $1_{A}\neq0_{A}$.</p>
+<p>Ainsi $A\times B$ est un anneau.</p>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>On généralise au produit fini d'anneaux : si $(A_{i})_{i\in I}$ est une famille finie d'anneaux, alors $\prod_{i\in I}A_{i}$ est un anneau, muni des lois composante par composante.</p></div></section>
+<h3 id="s1-2"><span class="num-section">I.2</span> Morphismes d'anneaux</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Morphisme d'anneaux</span><div class="boite-corps"><p>Si $(A,+,\times)$ et $(B,+,\times)$ sont des anneaux et si $\varphi:A\to B$ est une application, $\varphi$ est un <strong>morphisme d'anneaux</strong> si et seulement si :</p>
+<ul><li>$\forall(a,b)\in A^{2}$, $\varphi(a+b)=\varphi(a)+\varphi(b)$ ;</li><li>$\forall(a,b)\in A^{2}$, $\varphi(a\times b)=\varphi(a)\times\varphi(b)$ ;</li><li>$\varphi\left(1_{A}\right)=1_{B}$.</li></ul></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Composée de morphismes d'anneaux</span><div class="boite-corps"><p>La composée de deux morphismes d'anneaux est un morphisme d'anneaux.</p></div></section>
+<p><strong>Preuve.</strong> Soient $\varphi:A\to B$ et $\psi:B\to C$ deux morphismes d'anneaux. Pour tous $a,b\in A$,</p>
+<div class="maths">\[
+(\psi\circ\varphi)(a+b)=\psi\left(\varphi(a+b)\right)
+=\psi\left(\varphi(a)+\varphi(b)\right)
+=\psi\left(\varphi(a)\right)+\psi\left(\varphi(b)\right)
+=(\psi\circ\varphi)(a)+(\psi\circ\varphi)(b),
+\]</div>
+<p>et l'on procède de même pour le produit. Enfin $(\psi\circ\varphi)\left(1_{A}\right)=\psi\left(1_{B}\right)=1_{C}$. Donc $\psi\circ\varphi$ est un morphisme d'anneaux.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Isomorphisme d'anneaux (propriété et définition)</span><div class="boite-corps"><p>La bijection réciproque d'un morphisme d'anneaux bijectif est un morphisme d'anneaux. On parle alors d'<strong>isomorphisme d'anneaux</strong>.</p></div></section>
+<p><strong>Preuve.</strong> Soit $\varphi:A\to B$ un morphisme d'anneaux bijectif et soit $\psi=\varphi^{-1}:B\to A$. Soient $u,v\in B$ ; comme $\varphi$ est bijective, il existe $a,b\in A$ uniques tels que $u=\varphi(a)$ et $v=\varphi(b)$, et $\psi(u)=a$, $\psi(v)=b$. Alors</p>
+<div class="maths">\[
+\varphi(a+b)=\varphi(a)+\varphi(b)=u+v
+\quad\text{donc}\quad
+\psi(u+v)=a+b=\psi(u)+\psi(v),
+\]</div>
+<div class="maths">\[
+\varphi(a\times b)=\varphi(a)\times\varphi(b)=u\times v
+\quad\text{donc}\quad
+\psi(u\times v)=a\times b=\psi(u)\times\psi(v),
+\]</div>
+<p>et $\psi\left(1_{B}\right)=1_{A}$ car $\varphi\left(1_{A}\right)=1_{B}$. Ainsi $\psi$ est un morphisme d'anneaux : c'est un isomorphisme.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Images de sous-anneaux</span><div class="boite-corps"><p>Si $A$ et $B$ sont des anneaux, si $\varphi:A\to B$ est un morphisme d'anneaux, alors :</p>
+<ul><li>l'image directe par $\varphi$ d'un sous-anneau de $A$ est un sous-anneau de $B$ ;</li><li>en particulier, $\Ima(\varphi)=\varphi(A)$ est un sous-anneau de $B$ ;</li><li>l'image réciproque par $\varphi$ d'un sous-anneau de $B$ est un sous-anneau de $A$.</li></ul></div></section>
+<p><strong>Preuve.</strong> <em>Image directe</em> : soit $B_{0}$ un sous-anneau de $A$. Alors $\varphi\left(B_{0}\right)$ est non vide et</p>
+<ul><li>pour $u=\varphi(x)$ et $v=\varphi(y)$ avec $x,y\in B_{0}$, $u-v=\varphi(x)-\varphi(y)=\varphi(x-y)\in\varphi\left(B_{0}\right)$ car $x-y\in B_{0}$ ;</li><li>$u\times v=\varphi(x)\times\varphi(y)=\varphi(x\times y)\in\varphi\left(B_{0}\right)$ car $x\times y\in B_{0}$ ;</li><li>$1_{B}=\varphi\left(1_{A}\right)\in\varphi\left(B_{0}\right)$ car $1_{A}\in B_{0}$.</li></ul>
+<p>D'après la caractérisation des sous-anneaux, $\varphi\left(B_{0}\right)$ est un sous-anneau de $B$.</p>
+<p><em>Cas particulier</em> : en prenant $B_{0}=A$, on obtient que $\Ima(\varphi)=\varphi(A)$ est un sous-anneau de $B$.</p>
+<p><em>Image réciproque</em> : soit $B_{0}$ un sous-anneau de $B$. L'ensemble $\varphi^{-1}\left(B_{0}\right)$ contient $1_{A}$ car $\varphi\left(1_{A}\right)=1_{B}\in B_{0}$ ; il est donc non vide. Pour $x,y\in\varphi^{-1}\left(B_{0}\right)$,</p>
+<div class="maths">\[
+\varphi(x-y)=\varphi(x)-\varphi(y)\in B_{0}
+\qquad\text{et}\qquad
+\varphi(x\times y)=\varphi(x)\times\varphi(y)\in B_{0},
+\]</div>
+<p>donc $x-y\in\varphi^{-1}\left(B_{0}\right)$ et $x\times y\in\varphi^{-1}\left(B_{0}\right)$. D'après la caractérisation, $\varphi^{-1}\left(B_{0}\right)$ est un sous-anneau de $A$.</p>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>[title={Attention}] Si $B$ est un anneau, $\left\{0_{B}\right\}$ n'est <em>pas</em> un sous-anneau de $B$ (il ne contient pas $1_{B}$, distinct de $0_{B}$), et $\Ker(\varphi)=\varphi^{-1}\left(\left\{0_{B}\right\}\right)$ n'est <em>pas</em> un sous-anneau de $A$ : ce n'est qu'un sous-groupe du groupe $(A,+)$.</p></div></section>
+<h3 id="s1-3"><span class="num-section">I.3</span> Éléments inversibles, diviseurs de zéro</h3>
+<p>Dans toute la suite, $(A,+,\times)$ est un anneau.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Élément inversible</span><div class="boite-corps"><p>$a\in A$ est un <strong>élément inversible</strong> lorsque :</p>
+<div class="maths">\[
+\exists b\in A\ \big/\ a\times b=b\times a=1_{A} .
+\]</div></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Le groupe des unités</span><div class="boite-corps"><p>L'ensemble $A^{\times}$ des éléments de $A$ inversibles pour la loi $\times$ (aussi appelés <strong>unités</strong> de $A$) est un groupe muni de la loi $\times$.</p></div></section>
+<p><strong>Preuve.</strong> <em>Stabilité</em> : soient $a,b\in A^{\times}$, d'inverses respectifs $a'$ et $b'$. Alors</p>
+<div class="maths">\[
+(a\times b)\times\left(b'\times a'\right)=a\times\left(b\times b'\right)\times a'
+=a\times1_{A}\times a'=a\times a'=1_{A},
+\]</div>
+<p>et de même $\left(b'\times a'\right)\times(a\times b)=1_{A}$. Donc $a\times b$ est inversible, d'inverse $b'\times a'$.</p>
+<p><em>Neutre</em> : $1_{A}$ est inversible, d'inverse lui-même, donc $1_{A}\in A^{\times}$.</p>
+<p><em>Associativité</em> : elle est héritée de $A$.</p>
+<p><em>Inverse</em> : si $a\in A^{\times}$ d'inverse $a'$, alors $a'$ est inversible d'inverse $a$, donc $a'\in A^{\times}$.</p>
+<p>Ainsi $A^{\times}$ est une partie non vide et stable de $A$, la loi $\times$ y est associative, elle admet $1_{A}$ pour neutre et tout élément y admet un symétrique : $\left(A^{\times},\times\right)$ est un groupe.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Diviseur de zéro</span><div class="boite-corps"><p>Si $(A,+,\times)$ est un anneau, un élément $a$ est dit <strong>diviseur de zéro</strong> dans $A$ si et seulement si :</p>
+<div class="maths">\[
+a\neq0_{A}\ \text{et}\ \exists b\in A,\ b\neq0_{A}\ \big/\ a\times b=0_{A}
+\quad\text{(diviseur de zéro à gauche)}
+\]</div>
+<div class="maths">\[
+\text{et}\quad
+\exists b'\in A,\ b'\neq0_{A}\ \big/\ b'\times a=0_{A}
+\quad\text{(diviseur de zéro à droite)}.
+\]</div></div></section>
+<p>$A^{\times}$, $\left\{0_{A}\right\}$ et l'ensemble des diviseurs de zéro sont trois ensembles disjoints.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Anneau intègre</span><div class="boite-corps"><p>$A$ est dit <strong>intègre</strong> si c'est un anneau commutatif dans lequel aucun élément n'est diviseur de zéro. Dans un anneau intègre :</p>
+<div class="maths">\[
+a\times b=0_{A}\iff a=0_{A}\ \text{ou}\ b=0_{A}.
+\]</div></div></section>
+<h3 id="s1-4"><span class="num-section">I.4</span> Corps, sous-corps</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Corps</span><div class="boite-corps"><p>On appelle <strong>corps</strong> tout anneau commutatif $(K,+,\times)$ pour lequel $K^{\times}=K^{*}=K\setminus\{0\}$.</p></div></section>
+<ul><li>Dans un corps $K$, l'inverse de $x\neq0$ sera noté $\dfrac{1}{x}$.</li><li>Si $K$ est un corps, alors $K$ est un anneau intègre.</li></ul>
+<h3 id="s1-5"><span class="num-section">I.5</span> Rappels de calculs dans les anneaux</h3>
+<p>Dans toute la suite, $(A,+,\times)$ est un anneau.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Formule du binôme</span><div class="boite-corps"><p>Si $(x,y)\in A^{2}$ et $xy=yx$, si $n\inℕ^{*}$ alors :</p>
+<div class="maths">\[
+(x+y)^{n}=\sum_{k=0}^{n}\binom{n}{k}x^{k}y^{n-k}.
+\]</div></div></section>
+<p><strong>Preuve.</strong> On procède par récurrence sur $n\inℕ^{*}$. Pour $n=1$, la formule s'écrit $x+y=x+y$.</p>
+<p>Supposons la formule vraie au rang $n$. Alors</p>
+<div class="maths">\[
+(x+y)^{n+1}=(x+y)^{n}(x+y)
+=\left(\sum_{k=0}^{n}\binom{n}{k}x^{k}y^{n-k}\right)(x+y)
+=\sum_{k=0}^{n}\binom{n}{k}x^{k}y^{n-k}x+\sum_{k=0}^{n}\binom{n}{k}x^{k}y^{n-k}y .
+\]</div>
+<p>Comme $xy=yx$, on a $y^{n-k}x=xy^{n-k}$, donc $x^{k}y^{n-k}x=x^{k+1}y^{n-k}$ et $x^{k}y^{n-k}y=x^{k}y^{n-k+1}$. Il vient</p>
+<div class="maths">\[
+(x+y)^{n+1}=\sum_{k=0}^{n}\binom{n}{k}x^{k+1}y^{n-k}+\sum_{k=0}^{n}\binom{n}{k}x^{k}y^{n+1-k}.
+\]</div>
+<p>Dans la première somme, on pose $j=k+1$ : $\sum_{k=0}^{n}\binom{n}{k}x^{k+1}y^{n-k}=\sum_{j=1}^{n+1}\binom{n}{j-1}x^{j}y^{n+1-j}$.</p>
+<p>En regroupant les termes de même degré, on obtient donc</p>
+<div class="maths">\[
+(x+y)^{n+1}=x^{n+1}+\sum_{j=1}^{n}\left[\binom{n}{j-1}+\binom{n}{j}\right]x^{j}y^{n+1-j}
++y^{n+1}.
+\]</div>
+<p>D'après la formule de Pascal, $\binom{n}{j-1}+\binom{n}{j}=\binom{n+1}{j}$, d'où</p>
+<div class="maths">\[
+(x+y)^{n+1}=\sum_{j=0}^{n+1}\binom{n+1}{j}x^{j}y^{n+1-j},
+\]</div>
+<p>ce qui est la formule au rang $n+1$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Différence de deux puissances</span><div class="boite-corps"><p>Si $(x,y)\in A^{2}$ et $xy=yx$, si $n\inℕ^{*}$ alors :</p>
+<div class="maths">\[
+x^{n}-y^{n}=(x-y)\left(\sum_{k=0}^{n-1}x^{k}y^{n-1-k}\right).
+\]</div></div></section>
+<p><strong>Preuve.</strong> On développe :</p>
+<div class="maths">\[
+(x-y)\left(\sum_{k=0}^{n-1}x^{k}y^{n-1-k}\right)
+=\sum_{k=0}^{n-1}x^{k+1}y^{n-1-k}-\sum_{k=0}^{n-1}x^{k}y^{n-k}.
+\]</div>
+<p>Dans la première somme, les termes sont</p>
+<div class="maths">\[
+x^{1}y^{n-1},\ x^{2}y^{n-2},\ \dots,\ x^{n}y^{0},
+\]</div>
+<p>dans la seconde,</p>
+<div class="maths">\[
+x^{0}y^{n},\ x^{1}y^{n-1},\ \dots,\ x^{n-1}y^{1}.
+\]</div>
+<p>Les termes d'indices $1$ à $n-1$ sont communs aux deux sommes et s'annulent deux à deux ; il ne reste donc que le premier terme de la première somme et le dernier de la seconde :</p>
+<div class="maths">\[
+x^{n}-y^{n}.
+\]</div>
+<p>La commutativité $xy=yx$ n'est pas nécessaire ici : le télescopage précédent n'utilise que la distributivité, et la formule est vraie dans tout anneau.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Somme géométrique dans un corps</span><div class="boite-corps"><p>Si $A$ est un corps, si $x\neq1$ et $n\inℕ^{*}$ alors :</p>
+<div class="maths">\[
+\sum_{k=0}^{n-1}x^{k}=\frac{1-x^{n}}{1-x}.
+\]</div></div></section>
+<p><strong>Preuve.</strong> D'après la propriété précédente appliquée avec $y=1$ (et $x\times1=1\times x$),</p>
+<div class="maths">\[
+x^{n}-1=(x-1)\left(\sum_{k=0}^{n-1}x^{k}\right).
+\]</div>
+<p>Comme $A$ est un corps et $x\neq1$, l'élément $1-x$ est non nul, donc inversible ; en multipliant l'égalité $x^{n}-1=(x-1)\sum_{k=0}^{n-1}x^{k}$ par l'inverse de $x-1$, qui est $-\left(1-x\right)^{-1}$, on obtient</p>
+<div class="maths">\[
+\sum_{k=0}^{n-1}x^{k}=\frac{x^{n}-1}{x-1}=\frac{1-x^{n}}{1-x}.
+\]</div>
+<h3 id="s1-6"><span class="num-section">I.6</span> Exemples</h3>
+<ul><li>$(ℤ,+,\times)$ est un anneau intègre, son groupe des unités est $\left(\{-1,1\},\times\right)$.</li><li>$(ℝ,+,\times)$, $(ℂ,+,\times)$ sont des corps. Dans la suite, $\K$ désigne un sous-corps de $ℂ$.</li><li>$\left(\Mn_{n}(\K),+,\times\right)$ est un anneau non commutatif et possédant des diviseurs de $0$, son groupe des unités est $\GL_{n}(\K)$.</li><li>$(\K[X],+,\times)$ est un anneau intègre, son groupe des unités est $\K\setminus\{0\}=\left\{P \big/\ \degp(P)=0\right\}$.</li><li>$\left(\K^{ℕ},+,\times\right)$ est un anneau commutatif non intègre.</li><li>Si $I$ est un intervalle de $ℝ$ non vide et non réduit à un point, $\left(\FF(I,\K),+,\times\right)$ est un anneau commutatif non intègre.</li></ul>
+<h2 id="s2"><span class="num-section">II.</span> Idéaux d'un anneau commutatif</h2>
+<p>Dans toute cette partie, $(A,+,\times)$ est un anneau commutatif, $A^{\times}$ est le groupe des éléments inversibles de l'anneau $A$.</p>
+<h3 id="s2-1"><span class="num-section">II.1</span> Définition</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Idéal</span><div class="boite-corps"><p>Une partie $I$ de $A$ est un <strong>idéal</strong> de $A$ lorsque :</p>
+<ul><li>$(I,+)$ est un sous-groupe de $(A,+)$ ;</li><li>$\forall(a,x)\in A\times I$, $a\times x\in I$.</li></ul></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Caractérisation des idéaux</span><div class="boite-corps"><p>$I\subset A$ est un idéal si et seulement si :</p>
+<ul><li>$I\neq\varnothing$ ;</li><li>$\forall(a,x,y)\in A\times I\times I$, $x-y\in I$ et $a\times x\in I$.</li></ul></div></section>
+<p><strong>Preuve.</strong> <em>Sens direct</em> : si $I$ est un idéal, alors $(I,+)$ est un sous-groupe de $(A,+)$, donc $I$ est non vide et stable par différence ; la seconde condition est l'axiome des idéaux.</p>
+<p><em>Sens réciproque</em> : si $I$ est non vide et stable par différence, alors $(I,+)$ est un sous-groupe de $(A,+)$ (caractérisation $3)$ des sous-groupes). La seconde condition fournit exactement la stabilité de $I$ par multiplication par un élément de $A$ : $I$ est donc un idéal de $A$.</p>
+<p>$\left\{0_{A}\right\}$ et $A$ sont deux idéaux de $A$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">L'idéal $bA$</span><div class="boite-corps"><p>Si $b\in A$, alors $bA=\left\{b\times a,\ a\in A\right\}$ est un idéal de $A$.</p></div></section>
+<p><strong>Preuve.</strong> <em>Non vide</em> : $b\times0_{A}=0_{A}\in bA$.</p>
+<p><em>Stable par différence</em> : pour $x=b\times a$ et $y=b\times a'$ avec $a,a'\in A$,</p>
+<div class="maths">\[
+x-y=b\times a-b\times a'=b\times\left(a-a'\right)\in bA .
+\]</div>
+<p><em>Stable par multiplication par un élément de $A$</em> : pour $a\in A$ et $x=b\times c\in bA$,</p>
+<div class="maths">\[
+a\times x=a\times b\times c=b\times(a\times c)\in bA
+\]</div>
+<p>(la commutativité de $A$ est utilisée ici ; sans elle, $bA$ n'est qu'un idéal à gauche).</p>
+<p>D'après la caractérisation, $bA$ est un idéal de $A$.</p>
+<h3 id="s2-2"><span class="num-section">II.2</span> Propriétés</h3>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Idéal engendré par une unité</span><div class="boite-corps"><p>Soit $I$ un idéal de $A$ : $A=I\iff1_{A}\in I\iff I\cap A^{\times}\neq\varnothing$.</p></div></section>
+<p><strong>Preuve.</strong> <em>$A=I\Rightarrow1_{A}\in I$</em> : c'est immédiat puisque $1_{A}\in A$.</p>
+<p><em>$1_{A}\in I\Rightarrow A=I$</em> : on a toujours $I\subset A$. Si $1_{A}\in I$, alors pour tout $a\in A$, $a=a\times1_{A}\in I$ d'après l'axiome des idéaux, donc $A\subset I$, et finalement $A=I$.</p>
+<p><em>$A=I\Rightarrow I\cap A^{\times}\neq\varnothing$</em> : $1_{A}\in A^{\times}$ et $1_{A}\in A=I$, donc $1_{A}\in I\cap A^{\times}$.</p>
+<p><em>$I\cap A^{\times}\neq\varnothing\Rightarrow A=I$</em> : soit $u\in I\cap A^{\times}$. Alors $u$ est inversible dans $A$ et $u\in I$ ; comme $u^{-1}\in A$ et que $I$ est un idéal, $1_{A}=u^{-1}\times u\in I$. D'après le point précédent, $A=I$.</p>
+<p>Les trois assertions sont donc équivalentes.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Images d'idéaux par un morphisme</span><div class="boite-corps"><p>Si $A$ et $B$ sont deux anneaux commutatifs, et si $\varphi:A\to B$ est un morphisme d'anneaux :</p>
+<ul><li>pour tout idéal $I$ de $A$, $\varphi(I)$ est un idéal de $\varphi(A)$ (mais pas en général un idéal de $B$) ;</li><li>pour tout idéal $J$ de $B$, $\varphi^{-1}(J)$ est un idéal de $A$. En particulier, puisque $\left\{0_{B}\right\}$ est un idéal de $B$, $\Ker(\varphi)$ est un idéal de $A$.</li></ul></div></section>
+<p><strong>Preuve.</strong> <em>Image directe</em> : soit $I$ un idéal de $A$. L'ensemble $\varphi(I)$ est non vide ($\varphi\left(0_{A}\right)=0_{B}$). Soient $u=\varphi(x)$ et $v=\varphi(y)$ avec $x,y\in I$ :</p>
+<div class="maths">\[
+u-v=\varphi(x-y)\in\varphi(I)
+\]</div>
+<p>car $x-y\in I$. Enfin, soit $\beta\in\varphi(A)$ : il existe $a\in A$ tel que $\beta=\varphi(a)$, et alors $\beta\times u=\varphi(a)\times\varphi(x)=\varphi(a\times x)\in\varphi(I)$ car $a\times x\in I$. Ainsi $\varphi(I)$ est un idéal de $\varphi(A)$.</p>
+<p><em>Ce n'est pas un idéal de $B$ en général</em> : prenons $A=ℤ$, $B=ℚ$, $\varphi$ l'inclusion et $I=ℤ$, qui est un idéal de $ℤ$. Alors $\varphi(I)=ℤ$ n'est pas un idéal de $ℚ$ : en effet $\dfrac{1}{2}\inℚ$, $1\inℤ$ et $\dfrac{1}{2}\times1=\dfrac{1}{2}\notinℤ$.</p>
+<p><em>Image réciproque</em> : soit $J$ un idéal de $B$. L'ensemble $\varphi^{-1}(J)$ contient $0_{A}$ car $\varphi\left(0_{A}\right)=0_{B}\in J$. Pour $x,y\in\varphi^{-1}(J)$ et $a\in A$,</p>
+<div class="maths">\[
+\varphi(x-y)=\varphi(x)-\varphi(y)\in J
+\qquad\text{et}\qquad
+\varphi(a\times x)=\varphi(a)\times\varphi(x)\in J
+\]</div>
+<p>car $\varphi(x),\varphi(y)\in J$ et $J$ est un idéal. Donc $x-y\in\varphi^{-1}(J)$ et $a\times x\in\varphi^{-1}(J)$ : c'est un idéal de $A$.</p>
+<p><em>Cas particulier</em> : $\Ker(\varphi)=\varphi^{-1}\left(\left\{0_{B}\right\}\right)$ est un idéal de $A$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Intersection d'idéaux</span><div class="boite-corps"><p>L'intersection d'une famille quelconque d'idéaux de $A$ est un idéal de $A$.</p></div></section>
+<p><strong>Preuve.</strong> Soit $(I_{i})_{i\in I}$ une famille d'idéaux de $A$ et $J=\bigcap_{i\in I}I_{i}$ (si $I$ est vide, $J=A$, qui est un idéal). Pour tout $i$, $0_{A}\in I_{i}$, donc $0_{A}\in J$ et $J\neq\varnothing$.</p>
+<p>Soient $x,y\in J$ et $a\in A$. Pour tout $i\in I$, $x,y\in I_{i}$ et $I_{i}$ est un idéal, donc $x-y\in I_{i}$ et $a\times x\in I_{i}$. Ces propriétés étant vraies pour tout $i$, on a $x-y\in J$ et $a\times x\in J$. D'après la caractérisation, $J$ est un idéal de $A$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Idéal engendré par une partie (propriété et définition)</span><div class="boite-corps"><p>Si $P$ est une partie de l'anneau $A$, il existe un plus petit idéal de $A$ contenant $P$ ; on le nomme <strong>idéal engendré par $P$</strong>, on le note $\Id(P)$ : il s'agit de l'intersection de tous les idéaux de $A$ contenant $P$.</p></div></section>
+<p><strong>Preuve.</strong> La famille des idéaux de $A$ contenant $P$ est non vide : elle contient $A$ lui-même. Soit $J=\bigcap_{I\supset P}I$ l'intersection de ces idéaux. D'après la propriété précédente, $J$ est un idéal de $A$ ; de plus, tout idéal $I$ contenant $P$ contient $J$ par définition de l'intersection, donc $P\subset J$. Ainsi $J$ est un idéal contenant $P$ et inclus dans tout idéal contenant $P$ : c'est le plus petit d'entre eux.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Idéal principal (propriété et définition)</span><div class="boite-corps"><p>Lorsque $P$ est un singleton $\{b\}$, l'idéal engendré par $b$ est dit <strong>principal</strong> et $\Id(b)=bA$.</p></div></section>
+<p><strong>Preuve.</strong> On a vu que $bA$ est un idéal de $A$ ; il contient $b=b\times1_{A}$. Soit $J$ un idéal de $A$ contenant $b$ : pour tout $a\in A$, $b\times a\in J$, donc $bA\subset J$. Ainsi $bA$ est un idéal contenant $b$ et inclus dans tout idéal contenant $b$ : c'est le plus petit, d'où $\Id(b)=bA$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Somme de deux idéaux</span><div class="boite-corps"><p>Si $I$ et $J$ sont deux idéaux de $A$, $I+J$ est un idéal de $A$.</p></div></section>
+<p><strong>Preuve.</strong> Rappelons que $I+J=\left\{x+y \big/\ x\in I,\ y\in J\right\}$. Cet ensemble contient $0_{A}=0_{A}+0_{A}$.</p>
+<p>Soient $u=x+y$ et $v=x'+y'$ avec $x,x'\in I$ et $y,y'\in J$ ; alors $u-v=\left(x-x'\right)+\left(y-y'\right)\in I+J$ car $x-x'\in I$ et $y-y'\in J$.</p>
+<p>Enfin, pour $a\in A$, $a\times u=a\times x+a\times y\in I+J$ car $a\times x\in I$ et $a\times y\in J$. D'après la caractérisation, $I+J$ est un idéal de $A$.</p>
+<h3 id="s2-3"><span class="num-section">II.3</span> Relation de divisibilité dans un anneau intègre</h3>
+<p>Dans toute cette partie, $(A,+,\times)$ est un anneau intègre (et donc commutatif).</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Relation de divisibilité</span><div class="boite-corps"><p>La <strong>relation de divisibilité</strong> est définie dans $A\setminus\{0\}$ par :</p>
+<div class="maths">\[
+\forall(a,b)\in\left(A\setminus\{0\}\right)^{2},\qquad
+a\mid b\iff\exists c\in A\setminus\{0\}\ ;\ b=a\times c .
+\]</div></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Caractérisation de la divisibilité</span><div class="boite-corps"><div class="maths">\[
+\forall(a,b)\in\left(A\setminus\{0\}\right)^{2},\qquad a\mid b\iff bA\subset aA .
+\]</div></div></section>
+<p><strong>Preuve.</strong> <em>Sens direct</em> : si $a\mid b$, il existe $c\in A\setminus\{0\}$ tel que $b=a\times c$. Pour tout $x\in A$, $b\times x=a\times(c\times x)\in aA$, donc $bA\subset aA$.</p>
+<p><em>Sens réciproque</em> : si $bA\subset aA$, alors $b=b\times1_{A}\in bA\subset aA$, donc il existe $c\in A$ tel que $b=a\times c$. Comme $a$ et $b$ sont non nuls et que $A$ est intègre, $c\neq0$ : ainsi $a\mid b$.</p>
+<ul><li>La relation de divisibilité est réflexive et transitive.</li><li>$\forall(a,b)\in\left(A\setminus\{0\}\right)^{2}$, $a\mid b$ et $b\mid a\iff\exists u\in A^{\times}\ ;\ b=a\times u$.</li></ul>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Éléments associés</span><div class="boite-corps"><p>Deux éléments $a$ et $b$ de $A$ sont dits <strong>associés</strong> lorsque :</p>
+<div class="maths">\[
+\exists u\in A^{\times}\ \big/\ b=a\times u .
+\]</div></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Divisibilité et associés</span><div class="boite-corps"><p>On a donc, pour $(a,b)\in\left(A\setminus\{0\}\right)^{2}$ : $a\mid b$ et $b\mid a\iff aA=bA\iff a$ et $b$ sont associés.</p></div></section>
+<p><strong>Preuve.</strong> <em>Les deux premières assertions sont équivalentes</em> : d'après la caractérisation, $a\mid b$ équivaut à $bA\subset aA$ et $b\mid a$ équivaut à $aA\subset bA$ ; les deux ensemble équivalent donc à $aA=bA$.</p>
+<p><em>$aA=bA\Rightarrow$ associés</em> : si $aA=bA$, alors $a\in bA$ et $b\in aA$, donc il existe $c,c'\in A$ tels que $a=b\times c$ et $b=a\times c'$. Alors $a=a\times c\times c'$, c'est-à-dire $a\times\left(1_{A}-c\times c'\right)=0_{A}$ ; comme $a\neq0_{A}$ et que $A$ est intègre, $c\times c'=1_{A}$. Ainsi $c$ est inversible, d'inverse $c'$, et $a=b\times c$ avec $c\in A^{\times}$ : $a$ et $b$ sont associés.</p>
+<p><em>associés $\Rightarrow aA=bA$</em> : si $b=a\times u$ avec $u\in A^{\times}$, alors $bA\subset aA$, et $a=b\times u^{-1}$ donne $aA\subset bA$ ; d'où l'égalité.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Élément irréductible</span><div class="boite-corps"><p>Un élément $a$ de $A$, non inversible, est dit <strong>irréductible</strong> lorsque ses seuls diviseurs sont ses associés et les inversibles de $A$.</p></div></section>
+<h2 id="s3"><span class="num-section">III.</span> Exemples</h2>
+<h3 id="s3-1"><span class="num-section">III.1</span> L'anneau $(ℤ,+,\times)$</h3>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">L'anneau $(ℤ,+,\times)$</span><div class="boite-corps"><p>$(ℤ,+,\times)$ est un anneau intègre. Le groupe des inversibles est $\{-1,1\}$. Les associés d'un entier $k\neq0$ sont donc $k$ et $-k$.</p></div></section>
+<p><strong>Preuve.</strong> $(ℤ,+,\times)$ est un anneau commutatif et $1\neq0$.</p>
+<p><em>Intégrité</em> : soient $a,b\inℤ$ tels que $a\times b=0$. Alors $|a\times b|=|a|\times|b|=0$ ; comme $|a|$ et $|b|$ sont des entiers positifs ou nuls dont le produit est nul, l'un des deux est nul, c'est-à-dire $a=0$ ou $b=0$. Aucun élément de $ℤ$ n'est donc diviseur de zéro.</p>
+<p><em>Groupe des inversibles</em> : soit $a\inℤ$ inversible, d'inverse $b\inℤ$ ; alors $a\times b=1$, donc $|a|\times|b|=1$ avec $|a|,|b|\inℕ$, ce qui impose $|a|=|b|=1$. Ainsi $a=\pm1$, et réciproquement $1$ et $-1$ sont inversibles (d'inverse eux-mêmes).</p>
+<p><em>Associés</em> : les inversibles de $ℤ$ étant $1$ et $-1$, les associés d'un entier $k\neq0$ sont $k\times1=k$ et $k\times(-1)=-k$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Division euclidienne</span><div class="boite-corps"><div class="maths">\[
+\forall(a,b)\inℤ\timesℕ^{*},\qquad
+\exists!(q,r)\inℤ^{2}\ \big|\ a=bq+r\ \text{et}\ 0\leqslant r&lt;b .
+\]</div></div></section>
+<p><strong>Preuve.</strong> <em>Existence</em> : considérons l'ensemble $E=\left\{a-bq \big/\ q\inℤ\right\}\capℕ$. Il est non vide : pour $q=-(|a|+1)$, on a $a-bq=a+b\left(|a|+1\right)\geqslant a+|a|+1&gt;0$ puisque $b\geqslant1$. C'est une partie non vide de $ℕ$, elle admet donc un plus petit élément $r$ ; il s'écrit $r=a-bq$ pour un certain $q\inℤ$. Si $r\geqslant b$, alors $r-b=a-b(q+1)\in E$ et $r-b&lt;r$, ce qui contredit la minimalité de $r$. Donc $0\leqslant r&lt;b$.</p>
+<p><em>Unicité</em> : supposons $a=bq+r=bq'+r'$ avec $0\leqslant r,r'&lt;b$. Alors $b\left(q-q'\right)=r'-r$, donc $b$ divise $r'-r$ ; or $|r'-r|&lt;b$. Le seul multiple de $b$ appartenant à $]-b,b[$ est $0$, donc $r'=r$, puis $q=q'$ car $b\neq0$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Idéaux de $(ℤ,+,\times)$</span><div class="boite-corps"><p>Les idéaux de l'anneau $(ℤ,+,\times)$ sont les $nℤ$ où $n\inℕ$.</p></div></section>
+<p><strong>Preuve.</strong> <em>Les $nℤ$ sont des idéaux</em> : on a vu que $nℤ$ est un sous-groupe de $(ℤ,+)$ ; il est de plus stable par multiplication par un entier : si $x=pn\in nℤ$ et $a\inℤ$, alors $a\times x=(ap)n\in nℤ$.</p>
+<p><em>Réciproquement</em> : soit $I$ un idéal de $ℤ$. Alors $(I,+)$ est un sous-groupe de $(ℤ,+)$, donc $I=nℤ$ avec $n\inℕ$ d'après le théorème sur les sous-groupes de $(ℤ,+)$ (chapitre 5).</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">PGCD et PPCM de deux entiers</span><div class="boite-corps"><p>Si $a$ et $b$ sont des entiers non nuls :</p>
+<ul><li>l'idéal $aℤ\cap bℤ$ est $mℤ$ où $m$ est le <strong>ppcm</strong> positif de $a$ et $b$ ;</li><li>relation de Bézout : si $d=\pgcd(a,b)$, $\exists(u,v)\inℤ^{2}\ \big|\ au+bv=d$ ;</li><li>l'idéal $aℤ+bℤ$ est $dℤ$ où $d$ est le <strong>pgcd</strong> positif de $a$ et $b$ ;</li><li><p>théorème de Bézout : si $(a,b)\in\left(ℤ^{*}\right)^{2}$,</p>
+<div class="maths">        \[
+        \pgcd(a,b)=1\iff aℤ+bℤ=ℤ\iff\exists(u,v)\inℤ^{2}\ \big|\ au+bv=1 ;
+        \]</div></li><li>lemme de Gauss : si $(a,b,c)\in\left(ℤ^{*}\right)^{3}$, si $a\mid bc$ et $\pgcd(a,b)=1$, alors $a\mid c$.</li></ul></div></section>
+<p><strong>Preuve.</strong> <em>L'idéal $aℤ+bℤ$ est un idéal</em> (somme de deux idéaux), donc il s'écrit $dℤ$ avec $d\inℕ$ d'après la propriété sur les idéaux de $ℤ$. Comme $a\neq0$, on a $a\in aℤ\subset aℤ+bℤ=dℤ$, donc $d\neq0$ et $d\geqslant1$.</p>
+<p><em>$d$ est le pgcd de $a$ et $b$</em> : on a $a\in dℤ$ et $b\in dℤ$, donc $d\mid a$ et $d\mid b$. Soit $k\inℕ^{*}$ un diviseur commun de $a$ et $b$ : alors $aℤ\subset kℤ$ et $bℤ\subset kℤ$, donc $aℤ+bℤ\subset kℤ$, c'est-à-dire $dℤ\subset kℤ$, d'où $k\mid d$ et en particulier $k\leqslant d$. Ainsi $d$ est le plus grand des diviseurs communs positifs : c'est $\pgcd(a,b)$.</p>
+<p><em>Relation de Bézout</em> : puisque $d\in dℤ=aℤ+bℤ$, il existe $u,v\inℤ$ tels que $d=au+bv$.</p>
+<p><em>Théorème de Bézout</em> : $\pgcd(a,b)=1\iff d=1\iff dℤ=ℤ\iff aℤ+bℤ=ℤ$. Par ailleurs, l'existence de $(u,v)\inℤ^{2}$ avec $au+bv=1$ équivaut à $1\in aℤ+bℤ=dℤ$, c'est-à-dire à $d=1$.</p>
+<p><em>Intersection</em> : $aℤ\cap bℤ$ est un idéal, donc de la forme $mℤ$ avec $m\inℕ$. Comme $ab\in aℤ\cap bℤ$ et $ab\neq0$, on a $m\neq0$, donc $m\geqslant1$. L'inclusion $mℤ\subset aℤ$ donne $a\mid m$, et de même $b\mid m$ : $m$ est un multiple commun positif de $a$ et $b$. Soit $M&gt;0$ un multiple commun ; alors $a\mid M$ donne $Mℤ\subset aℤ$ et $b\mid M$ donne $Mℤ\subset bℤ$, d'où $Mℤ\subset mℤ$, c'est-à-dire $m\mid M$ et donc $m\leqslant M$. Ainsi $m$ est le plus petit des multiples communs positifs : c'est le ppcm de $a$ et $b$.</p>
+<p><em>Lemme de Gauss</em> : $\pgcd(a,b)=1$, donc il existe $u,v\inℤ$ avec $au+bv=1$. En multipliant par $c$ : $a(uc)+b(vc)=c$. Or $a$ divise $a(uc)$ et $a$ divise $bc$ donc $b(vc)$ ; par conséquent $a$ divise la somme $a(uc)+b(vc)=c$.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">PGCD de $n\geqslant2$ entiers</span><div class="boite-corps"><p>Soit $n\inℕ$, $n\geqslant2$. Soit $a_{1},a_{2},\dots,a_{n}$ $n$ entiers relatifs non tous nuls. On appelle <strong>pgcd</strong> de la famille $\left(a_{1},a_{2},\dots,a_{n}\right)$ l'unique entier naturel $d$ tel que l'idéal $a_{1}ℤ+a_{2}ℤ+\cdots+a_{n}ℤ$ soit $dℤ$.</p></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Caractérisation du PGCD</span><div class="boite-corps"><p>Soit $a_{1},a_{2},\dots,a_{n}$ $n$ entiers relatifs non tous nuls et $d$ le PGCD de cette famille. Alors $d=\max\left\{k\inℕ^{*} \big/\ k\ \text{divise tous les}\ a_{i}\right\}$.</p></div></section>
+<p><strong>Preuve.</strong> Notons $I=a_{1}ℤ+\cdots+a_{n}ℤ=dℤ$. Cet idéal est non nul (si $a_{i}\neq0$, alors $|a_{i}|\in I$), donc $d\geqslant1$.</p>
+<p>Soit $k\inℕ^{*}$. Alors $k$ divise tous les $a_{i}$ si et seulement si $a_{i}ℤ\subset kℤ$ pour tout $i$, c'est-à-dire $I\subset kℤ$, ce qui équivaut encore à $dℤ\subset kℤ$, c'est-à-dire à $k\mid d$.</p>
+<p>L'ensemble des diviseurs communs positifs des $a_{i}$ est donc l'ensemble des diviseurs positifs de $d$, dont le plus grand élément est $d$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Relation de Bézout</span><div class="boite-corps"><p>Soit $a_{1},a_{2},\dots,a_{n}$ $n$ entiers relatifs non tous nuls et $d$ leur PGCD. Alors il existe $\left(u_{1},u_{2},\dots,u_{n}\right)\inℤ^{n}$ tels que</p>
+<div class="maths">\[
+d=a_{1}u_{1}+a_{2}u_{2}+\cdots+a_{n}u_{n}.
+\]</div></div></section>
+<p><strong>Preuve.</strong> Par définition, $d\in dℤ=a_{1}ℤ+\cdots+a_{n}ℤ$ ; il existe donc des entiers $u_{1},\dots,u_{n}$ tels que $d=a_{1}u_{1}+\cdots+a_{n}u_{n}$.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Nombres premiers entre eux</span><div class="boite-corps"><p>Soit $a_{1},a_{2},\dots,a_{n}$ $n$ entiers relatifs non tous nuls. On dit que ces entiers sont <strong>premiers entre eux (dans leur ensemble)</strong> si leur PGCD est $1$.</p></div></section>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Bézout</span><div class="boite-corps"><p>Soit $a_{1},a_{2},\dots,a_{n}$ $n$ entiers relatifs non tous nuls.</p>
+<p>Alors $a_{1},a_{2},\dots,a_{n}$ sont premiers entre eux si et seulement s'il existe $n$ entiers relatifs $\left(u_{1},u_{2},\dots,u_{n}\right)$ tels que</p>
+<div class="maths">\[
+1=a_{1}u_{1}+a_{2}u_{2}+\cdots+a_{n}u_{n}.
+\]</div></div></section>
+<p><strong>Preuve.</strong> <em>Sens direct</em> : si les $a_{i}$ sont premiers entre eux, leur PGCD vaut $1$ et la relation de Bézout fournit $1=a_{1}u_{1}+\cdots+a_{n}u_{n}$.</p>
+<p><em>Sens réciproque</em> : supposons qu'il existe $u_{1},\dots,u_{n}\inℤ$ tels que $a_{1}u_{1}+\cdots+a_{n}u_{n}=1$. Soit $d$ le PGCD des $a_{i}$ : $d$ divise chaque $a_{i}$, donc $d$ divise $a_{1}u_{1}+\cdots+a_{n}u_{n}=1$, d'où $d=1$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Irréductibles de $ℤ$</span><div class="boite-corps"><p>Les irréductibles de $ℤ$ sont les nombres premiers et leurs opposés.</p></div></section>
+<p><strong>Preuve.</strong> <em>Tout nombre premier $p$ est irréductible dans $ℤ$</em> : $p$ n'est pas inversible. Soit $p=ab$ avec $a,b\inℤ$. Comme $p$ est premier, $p\mid a$ ou $p\mid b$. Si $p\mid a$, il existe $c\inℤ$ tel que $a=pc$, d'où $p=pcb$ et, en simplifiant par $p\neq0$, $1=cb$ : ainsi $b=\pm1$ est inversible et $a=\pm p$ est associé à $p$. De même si $p\mid b$. Les seuls diviseurs de $p$ sont donc ses associés et les inversibles ; le même raisonnement vaut pour $-p$.</p>
+<p><em>Réciproquement, tout irréductible de $ℤ$ est un nombre premier ou son opposé</em> : soit $a$ un irréductible de $ℤ$. Montrons d'abord que $a$ est premier au sens de la divisibilité : si $a\mid bc$ avec $b,c\inℤ$, supposons $a\nmid b$ et $a\nmid c$. Soit $g=\pgcd(a,b)$ ; $g$ divise $a$ et, comme $a$ est irréductible, $g$ est inversible ou associé à $a$. Or $g$ n'est pas associé à $a$ car $a\nmid b$ ; donc $g=\pm1$, c'est-à-dire que $a$ et $b$ sont premiers entre eux. Le lemme de Gauss, appliqué à $a\mid bc$ et $\pgcd(a,b)=1$, donne alors $a\mid c$ : contradiction. Ainsi $a$ est premier.</p>
+<p>Enfin, si $a$ est premier (non inversible et vérifiant $a\mid bc\Rightarrow a\mid b$ ou $a\mid c$), alors $|a|\neq0,1$ et, si $|a|=uv$ avec $u,v\inℕ^{*}$, on a $a\mid|a|=uv$, donc $a\mid u$ ou $a\mid v$, ce qui impose $u=|a|$ ou $v=|a|$ ; ainsi $|a|$ n'a pas d'autre diviseur positif que $1$ et $|a|$ : c'est un nombre premier, et $a=\pm|a|$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Décomposition en facteurs premiers</span><div class="boite-corps"><p>Tout entier naturel $n\geqslant2$ admet une décomposition en facteurs premiers de la forme $n=p_{1}^{k_{1}}\dots p_{r}^{k_{r}}$ où les $p_{i}$ sont des nombres premiers deux à deux distincts et les $k_{i}$ des entiers naturels non nuls.</p></div></section>
+<p><strong>Preuve.</strong> On procède par récurrence forte sur $n\geqslant2$. Si $n$ est premier, alors $n=n^{1}$ convient. Sinon, $n$ n'est pas irréductible : il s'écrit $n=ab$ avec $1&lt;a\leqslant b&lt;n$. Par hypothèse de récurrence, $a$ et $b$ admettent une décomposition en facteurs premiers ; en multipliant ces deux décompositions et en regroupant les facteurs premiers égaux, on obtient une décomposition de $n=p_{1}^{k_{1}}\dots p_{r}^{k_{r}}$ avec des $p_{i}$ deux à deux distincts et $k_{i}\geqslant1$.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Valuation $p$-adique</span><div class="boite-corps"><p>Si $n\inℤ\setminus\{0\}$ et $p$ est un nombre premier, on appelle <strong>valuation $p$-adique de $n$</strong> le plus grand entier $k$ tel que $p^{k}$ divise $n$. On la note $v_{p}(n)$ et, pour $|n|\geqslant2$, il s'agit de la puissance de $p$ dans la décomposition de $|n|$ en facteurs premiers.</p></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">PGCD et PPCM par les valuations</span><div class="boite-corps"><p>Si $n=\prod_{i=1}^{r}p_{i}^{k_{i}}$ et $q=\prod_{i=1}^{r}p_{i}^{l_{i}}$ avec, $\forall i$, $k_{i}\inℕ$ et $l_{i}\inℕ$, alors :</p>
+<div class="maths">\[
+\pgcd(n,q)=\prod_{i=1}^{r}p_{i}^{\min(k_{i},l_{i})}
+\qquad\text{et}\qquad
+\ppcm(n,q)=\prod_{i=1}^{r}p_{i}^{\max(k_{i},l_{i})}.
+\]</div></div></section>
+<p><strong>Preuve.</strong> Posons $d=\prod_{i=1}^{r}p_{i}^{\min(k_{i},l_{i})}$.</p>
+<p><em>$d$ divise $n$ et $q$</em> : pour tout $i$, $\min(k_{i},l_{i})\leqslant k_{i}$ et $\leqslant l_{i}$, donc $d\mid n$ et $d\mid q$.</p>
+<p><em>Tout diviseur commun divise $d$</em> : soit $c$ un diviseur commun de $n$ et $q$. Écrivons $c=\prod_{j}q_{j}^{m_{j}}$ sa décomposition en facteurs premiers. Chaque $q_{j}$ divise $n$, donc est l'un des $p_{i}$ ; notons $m_{i}$ l'exposant de $p_{i}$ dans $c$ (éventuellement nul). Comme $c\mid n$ et $c\mid q$, on a $m_{i}\leqslant k_{i}$ et $m_{i}\leqslant l_{i}$, donc $m_{i}\leqslant\min(k_{i},l_{i})$ et par suite $c\mid d$.</p>
+<p>Ainsi $d$ est le plus grand diviseur commun positif : $d=\pgcd(n,q)$.</p>
+<p><em>Pour le ppcm</em> : posons $m=\prod_{i}p_{i}^{\max(k_{i},l_{i})}$. Alors $n\mid m$ et $q\mid m$, donc $m$ est un multiple commun. Si $M$ est un multiple commun non nul, tout $p_{i}$ apparaît dans $M$ avec un exposant supérieur ou égal à $k_{i}$ et à $l_{i}$, donc à $\max(k_{i},l_{i})$ : ainsi $m\mid M$ et $m\leqslant M$. Donc $m=\ppcm(n,q)$.</p>
+<h3 id="s3-2"><span class="num-section">III.2</span> L'anneau $(\K[X],+,\times)$</h3>
+<p>$\K$ est un sous-corps de $ℂ$. On rappelle les propriétés de $\K[X]$ vues en MPSI.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">L'anneau $\K[X]$</span><div class="boite-corps"><p>$(\K[X],+,\times)$ est un anneau intègre. Le groupe des inversibles est $\K\setminus\{0\}$. Les associés d'un polynôme $P\neq0$ sont donc les polynômes $\mu P$ où $\mu$ est un scalaire non nul.</p></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Division euclidienne</span><div class="boite-corps"><div class="maths">\[
+\forall(A,B)\in\K[X]\times\left(\K[X]\setminus\{0\}\right),\qquad
+\exists!(Q,R)\in\K[X]^{2}\ \big|\ A=BQ+R\ \text{et}\ \degp(R)&lt;\degp(B).
+\]</div></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Idéaux de l'anneau des polynômes</span><div class="boite-corps"><p>Tout idéal $I$ de $\K[X]$ est principal, c'est-à-dire : $\exists P\in\K[X]\ \big/\ I=P\K[X]$.</p>
+<p>Plus précisément, si $I$ est un idéal de $\K[X]$ non réduit à $\{0\}$ :</p>
+<ul><li>il existe un unique polynôme $P$ unitaire tel que $I=P\K[X]$ ; $P$ est caractérisé par : $P\in I$, $P$ unitaire, $\degp(P)=\min_{Q\in I\setminus\{0\}}\left\{\degp(Q)\right\}$ ;</li><li>les générateurs de $I$ sont les polynômes $\alpha P$ où $\alpha\in\K$ et $\alpha\neq0$.</li></ul></div></section>
+<p><strong>Preuve.</strong> <em>Existence</em> : si $I=\{0\}$, alors $I=0\cdot\K[X]$ et $I$ est principal. Sinon, l'ensemble $E=\left\{\degp(Q) \big/\ Q\in I\setminus\{0\}\right\}$ est une partie non vide de $ℕ$ : elle admet un plus petit élément $\delta$. Soit $P\in I$ de degré $\delta$. Pour tout $A\in I$, la division euclidienne de $A$ par $P$ s'écrit $A=PQ+R$ avec $\degp(R)&lt;\degp(P)$ ; comme $R=A-PQ\in I$, si $R\neq0$ on aurait $\degp(R)\in E$ et $\degp(R)&lt;\delta$, ce qui contredit la minimalité de $\delta$. Donc $R=0$ et $A=PQ\in P\K[X]$. Ainsi $I=P\K[X]$ (l'inclusion réciproque est immédiate).</p>
+<p><em>Polynôme unitaire</em> : si $\lambda$ est le coefficient dominant de $P$, alors $\lambda\neq0$ est inversible dans le corps $\K$ ; le polynôme $P'=\lambda^{-1}P$ est unitaire et vérifie $P'\K[X]=P\K[X]=I$. On peut donc choisir un générateur unitaire.</p>
+<p><em>Unicité</em> : si $P$ et $Q$ sont unitaires et $P\K[X]=Q\K[X]$, alors $P\in Q\K[X]$ et $Q\in P\K[X]$, donc $Q\mid P$ et $P\mid Q$ : il existe $\mu\in\K^{*}$ tel que $Q=\mu P$. Comme $P$ et $Q$ sont unitaires, $\mu=1$ et $P=Q$.</p>
+<p><em>Caractérisation et générateurs</em> : le polynôme $P$ construit ci-dessus est dans $I$, unitaire, et de degré minimal parmi les éléments non nuls de $I$ ; les générateurs de $I$ sont les polynômes $Q\in I$ tels que $I=Q\K[X]$, c'est-à-dire les $Q$ associés à $P$, soit les $\alpha P$ avec $\alpha\in\K^{*}$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">PGCD et PPCM de deux polynômes</span><div class="boite-corps"><p>Si $A$ et $B$ sont deux polynômes non nuls :</p>
+<ul><li>le <strong>ppcm</strong> (unitaire) de $A$ et $B$ est l'unique polynôme $M$ unitaire tel que $A\K[X]\cap B\K[X]=M\K[X]$ ;</li><li>relation de Bézout : si $D=\pgcd(A,B)$, $\exists(U,V)\in\K[X]^{2}\ \big|\ AU+BV=D$ ;</li><li>le <strong>pgcd</strong> (unitaire) de $A$ et $B$ est l'unique polynôme $D$ unitaire tel que $A\K[X]+B\K[X]=D\K[X]$ ;</li><li>le pgcd (unitaire) de $A_{1},A_{2},\dots$ et $A_{n}$ est l'unique polynôme $D$ unitaire tel que $A_{1}\K[X]+A_{2}\K[X]+\cdots+A_{n}\K[X]=D\K[X]$ ;</li><li>théorème de Bézout : $A$ et $B$ sont premiers entre eux si et seulement si $A\K[X]+B\K[X]=\K[X]$, si et seulement si $\exists(U,V)\in\K[X]^{2}\ \big|\ AU+BV=1$ ;</li><li>théorème de Gauss : si $A$ et $B$ sont premiers entre eux et $A$ divise $BC$, alors $A$ divise $C$ ;</li><li>deux polynômes $A$ et $B$ sont premiers entre eux si et seulement si $A$ et $B$ n'ont pas de racine commune dans $ℂ$.</li></ul></div></section>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">PGCD de $n\geqslant2$ polynômes</span><div class="boite-corps"><p>Soit $n\inℕ$, $n\geqslant2$. Soit $P_{1},P_{2},\dots,P_{n}$ $n$ polynômes non tous nuls.</p>
+<p>On appelle <strong>PGCD</strong> de la famille $\left(P_{1},P_{2},\dots,P_{n}\right)$ l'unique polynôme unitaire engendrant l'idéal $P_{1}\K[X]+P_{2}\K[X]+\cdots+P_{n}\K[X]$.</p></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Caractérisation du PGCD</span><div class="boite-corps"><p>Soit $P_{1},P_{2},\dots,P_{n}$ $n$ polynômes non tous nuls et $D$ le PGCD de cette famille. Alors $D$ est le polynôme unitaire de plus grand degré divisant tous les $P_{i}$.</p>
+<p>Plus précisément, si $Q$ est un polynôme divisant tous les $P_{i}$ alors $Q$ divise également $D$.</p></div></section>
+<p><strong>Preuve.</strong> Notons $I=P_{1}\K[X]+\cdots+P_{n}\K[X]=D\K[X]$. Les $P_{i}$ appartiennent à $I=D\K[X]$, donc $D\mid P_{i}$ pour tout $i$ : $D$ est un diviseur commun des $P_{i}$.</p>
+<p>Soit $Q$ un polynôme divisant tous les $P_{i}$ : pour tout $i$, $P_{i}=QA_{i}$. Tout élément de $I$ s'écrit $\sum P_{i}U_{i}=Q\sum A_{i}U_{i}\in Q\K[X]$, donc $I\subset Q\K[X]$ ; en particulier $D\in Q\K[X]$ et $Q\mid D$. Ainsi tout diviseur commun divise $D$ : $D$ est de degré maximal parmi les diviseurs communs. Comme $D$ est unitaire, il est bien déterminé.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Relation de Bézout</span><div class="boite-corps"><p>Soit $P_{1},P_{2},\dots,P_{n}$ $n$ polynômes non tous nuls et $D$ leur PGCD. Alors il existe $\left(U_{1},U_{2},\dots,U_{n}\right)\in\left(\K[X]\right)^{n}$ tels que</p>
+<div class="maths">\[
+D=P_{1}U_{1}+P_{2}U_{2}+\cdots+P_{n}U_{n}.
+\]</div></div></section>
+<p><strong>Preuve.</strong> Par définition, $D\in D\K[X]=P_{1}\K[X]+\cdots+P_{n}\K[X]$ : il existe donc des polynômes $U_{1},\dots,U_{n}$ tels que $D=P_{1}U_{1}+\cdots+P_{n}U_{n}$.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Polynômes premiers entre eux</span><div class="boite-corps"><p>Soit $P_{1},P_{2},\dots,P_{n}$ $n$ polynômes non tous nuls. On dit que ces polynômes sont <strong>premiers entre eux (dans leur ensemble)</strong> si leur PGCD est $1$.</p></div></section>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Bézout</span><div class="boite-corps"><p>Soit $P_{1},P_{2},\dots,P_{n}$ $n$ polynômes non tous nuls.</p>
+<p>Alors $P_{1},P_{2},\dots,P_{n}$ sont premiers entre eux si et seulement s'il existe $n$ polynômes $\left(U_{1},U_{2},\dots,U_{n}\right)\in\left(\K[X]\right)^{n}$ tels que</p>
+<div class="maths">\[
+1=P_{1}U_{1}+P_{2}U_{2}+\cdots+P_{n}U_{n}.
+\]</div></div></section>
+<p><strong>Preuve.</strong> <em>Sens direct</em> : si les $P_{i}$ sont premiers entre eux, $D=1$ et la relation de Bézout fournit $1=P_{1}U_{1}+\cdots+P_{n}U_{n}$.</p>
+<p><em>Sens réciproque</em> : supposons $1=P_{1}U_{1}+\cdots+P_{n}U_{n}$. Soit $D$ le PGCD des $P_{i}$ : $D$ divise chaque $P_{i}$, donc $D$ divise $P_{1}U_{1}+\cdots+P_{n}U_{n}=1$. Un polynôme unitaire divisant $1$ est égal à $1$, donc $D=1$.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Polynômes irréductibles</span><div class="boite-corps"><p>Soit $\K$ un sous-corps de $ℂ$. Soit $P\in\K[X]$. On dit que $P$ est <strong>irréductible</strong> dans $\K[X]$ s'il est non constant et que ses seuls diviseurs sont les polynômes qui lui sont associés et les polynômes constants non nuls.</p></div></section>
+<p>On retrouve la définition d'un élément irréductible dans un anneau intègre.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Caractérisation des polynômes irréductibles</span><div class="boite-corps"><p>Soit $P\in\K[X]$ non constant. Alors $P$ est irréductible si et seulement si, pour tout couple $(A,B)\in\left(\K[X]\right)^{2}$, si $A\times B=P$ alors $A$ ou $B$ est un polynôme constant.</p></div></section>
+<p><strong>Preuve.</strong> <em>Sens direct</em> : supposons $P$ irréductible et $P=AB$. Alors $A$ divise $P$ ; comme $P$ est irréductible, $A$ est associé à $P$ ou $A$ est constant non nul. Dans le premier cas $B$ est constant (produit d'un associé de $P$ et de $P$), dans le second $A$ est constant.</p>
+<p><em>Sens réciproque</em> : si la condition est vérifiée et si $P=AB$, alors $A$ ou $B$ est constant ; supposons $A$ constant : $A\in\K^{*}$ est inversible et $P$ et $B$ sont associés. Donc tout diviseur de $P$ est inversible ou associé à $P$ : $P$ est irréductible.</p>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span><div class="boite-corps"><p>Tout polynôme de degré $1$ est irréductible : en prenant la caractérisation, si $A\times B$ est un polynôme de degré $1$, entre $A$ et $B$ il y en a un de degré $1$ et l'autre de degré $0$.</p></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Irréductibles unitaires distincts</span><div class="boite-corps"><p>Deux polynômes irréductibles unitaires distincts sont premiers entre eux.</p></div></section>
+<p><strong>Preuve.</strong> Soient $P\neq Q$ deux polynômes irréductibles unitaires. Soit $D$ leur PGCD, choisi unitaire ; $D$ divise $P$ et, comme $P$ est irréductible, $D$ est constant non nul ou associé à $P$. Comme $D$ est unitaire, $D=1$ ou $D=P$.</p>
+<p>Si $D=P$, alors $P$ divise $Q$ ; $Q$ étant irréductible, $P$ est associé à $Q$, donc $P=\lambda Q$ avec $\lambda\in\K^{*}$ ; l'unicité de la forme unitaire donne $\lambda=1$ et $P=Q$, ce qui est exclu. Donc $D=1$ : $P$ et $Q$ sont premiers entre eux.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Irréductibles de $ℂ[X]$</span><div class="boite-corps"><p>Les irréductibles de $ℂ[X]$ sont les polynômes de degré $1$.</p></div></section>
+<p><strong>Preuve.</strong> <em>Un polynôme de degré $1$ est irréductible</em> : c'est l'exemple ci-dessus.</p>
+<p><em>Réciproquement</em> : soit $P$ un irréductible de $ℂ[X]$. Il est non constant. D'après le théorème de d'Alembert-Gauss, $P$ admet une racine $a\inℂ$, donc $P=(X-a)Q$ avec $\degp(Q)=\degp(P)-1$. La caractérisation des irréductibles impose que $X-a$ ou $Q$ soit constant ; $X-a$ ne l'est pas, donc $Q$ est constant et $\degp(P)=1$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Irréductibles de $ℝ[X]$</span><div class="boite-corps"><p>Les irréductibles de $ℝ[X]$ sont les polynômes de degré $1$ et les polynômes de degré $2$ sans racines réelles (i.e. dont le discriminant est strictement négatif).</p></div></section>
+<p><strong>Preuve.</strong> <em>Les polynômes de degré $1$ sont irréductibles</em> : c'est l'exemple ci-dessus.</p>
+<p><em>Les polynômes de degré $2$ à discriminant strictement négatif sont irréductibles</em> : soit $P$ de degré $2$ sans racine réelle. S'il s'écrivait $P=AB$ avec $A$ et $B$ non constants, alors $\degp(A)=\degp(B)=1$ et $P$ aurait une racine réelle (celle de $A$ ou de $B$) : contradiction.</p>
+<p><em>Réciproquement</em> : soit $P$ un irréductible de $ℝ[X]$. Il est non constant et n'a pas de racine réelle (sinon $P=(X-a)Q$ avec $Q$ non constant dès que $\degp(P)\geqslant2$, ce qui contredirait l'irréductibilité). Un polynôme réel de degré impair possède une racine réelle (ses limites en $\pm\infty$ sont de signes opposés), donc $\degp(P)$ est pair ; comme $P$ n'est pas constant et n'admet aucune décomposition en deux facteurs non constants, $\degp(P)=2$ avec un discriminant strictement négatif.</p>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>Par contre, les irréductibles de $ℚ[X]$ sont plus difficiles à obtenir. Par exemple on peut montrer que $X^{3}-X+1$ est irréductible dans $ℚ[X]$. Il existe d'ailleurs des polynômes irréductibles dans $ℚ[X]$ de degré aussi grand que souhaité.</p></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Décomposition en facteurs irréductibles</span><div class="boite-corps"><p>Tout polynôme $P$ de $\K[X]$, non constant, admet une décomposition en facteurs irréductibles de la forme $P=\mu P_{1}^{k_{1}}\dots P_{r}^{k_{r}}$ où $\mu$ est un scalaire, les $P_{i}$ des polynômes unitaires irréductibles deux à deux distincts et les $k_{i}$ des entiers naturels non nuls. Cette décomposition est unique à l'ordre près des facteurs.</p></div></section>
+<p><strong>Preuve.</strong> <em>Existence</em> : on procède par récurrence forte sur le degré de $P$. Si $P$ est irréductible, on écrit $P=\mu P_{1}$ où $\mu$ est son coefficient dominant et $P_{1}=\mu^{-1}P$ est unitaire irréductible. Sinon, $P=AB$ avec $A$ et $B$ non constants, donc de degrés strictement inférieurs à celui de $P$ ; par hypothèse de récurrence, $A$ et $B$ se factorisent, et en multipliant les deux factorisations puis en regroupant les facteurs irréductibles égaux, on obtient la forme annoncée (on multiplie les scalaires et l'on rend les facteurs unitaires).</p>
+<p><em>Unicité</em> : on commence par un lemme d'Euclide, conséquence du théorème de Bézout : si $P$ est irréductible, si $P\mid AB$ et $P\nmid A$, alors $P\mid B$. En effet, $P$ et $A$ ne sont pas premiers entre eux (leur PGCD divise $P$, n'est pas $1$ car $P\nmid A$, donc vaut $P$) ; par Bézout, $PU+AV=1$, d'où $B=PUB+AVB$ : comme $P$ divise $PUB$ et $AB$ (donc $AVB$), $P$ divise $B$.</p>
+<p>Supposons alors $P=\mu P_{1}^{k_{1}}\dots P_{r}^{k_{r}}=\nu Q_{1}^{l_{1}}\dots Q_{s}^{l_{s}}$ avec des facteurs unitaires irréductibles. En comparant les coefficients dominants, $\mu=\nu$. Le polynôme $P_{1}$ divise le produit $Q_{1}^{l_{1}}\dots Q_{s}^{l_{s}}$ ; par le lemme d'Euclide appliqué $l_{1}+\cdots+l_{s}$ fois, $P_{1}$ divise l'un des $Q_{j}$. Ces deux polynômes sont unitaires irréductibles et associés, donc égaux. En simplifiant $P_{1}$ dans les deux membres (possible car $\K[X]$ est intègre), on conclut par récurrence sur le nombre total de facteurs.</p>
+<h3 id="s3-3"><span class="num-section">III.3</span> L'anneau $(ℤ/nℤ,+,\times)$</h3>
+<p>Dans ce qui suit, $n$ est un entier, $n\geqslant2$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Compatibilité avec la multiplication</span><div class="boite-corps"><p>La relation de congruence modulo $n$ est compatible avec la multiplication des entiers :</p>
+<div class="maths">\[
+\forall(a,b,c,d)\inℤ^{4},\qquad
+a\equiv b \bmod(n)\ \text{et}\ c\equiv d \bmod(n)
+\Longrightarrow (a\times c)\equiv(b\times d) \bmod(n).
+\]</div></div></section>
+<p><strong>Preuve.</strong> Supposons $a\equiv b \bmod(n)$ et $c\equiv d \bmod(n)$ : il existe $p,q\inℤ$ tels que $b-a=pn$ et $d-c=qn$. Alors</p>
+<div class="maths">\[
+bd-ac=bd-bc+bc-ac=b(d-c)+c(b-a)=bqn+cpn=(bq+cp)n\in nℤ,
+\]</div>
+<p>donc $ac\equiv bd \bmod(n)$.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">La multiplication dans $ℤ/nℤ$</span><div class="boite-corps"><p>On définit une loi de composition interne $\times$ dans l'ensemble $ℤ/nℤ$ en posant :</p>
+<div class="maths">\[
+\forall\left(\overline{a},\overline{b}\right)\in\left(ℤ/nℤ\right)^{2},\qquad
+\overline{a}\times\overline{b}=\overline{a\times b}.
+\]</div></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">L'anneau $(ℤ/nℤ,+,\times)$</span><div class="boite-corps"><p>$(ℤ/nℤ,+,\times)$ est un anneau commutatif, son élément neutre multiplicatif est $\overline{1}$.</p></div></section>
+<p><strong>Preuve.</strong> <em>La loi est bien définie</em> : c'est la compatibilité de la congruence avec la multiplication ; si $\overline{a}=\overline{a'}$ et $\overline{b}=\overline{b'}$, alors $a\equiv a'$ et $b\equiv b' \bmod(n)$, donc $ab\equiv a'b' \bmod(n)$, c'est-à-dire $\overline{ab}=\overline{a'b'}$.</p>
+<p><em>Associativité et commutativité</em> : pour tous $a,b,c\inℤ$,</p>
+<div class="maths">\[
+\left(\overline{a}\times\overline{b}\right)\times\overline{c}
+=\overline{ab}\times\overline{c}=\overline{(ab)c}=\overline{a(bc)}
+=\overline{a}\times\overline{bc}=\overline{a}\times\left(\overline{b}\times\overline{c}\right),
+\]</div>
+<p>et de même $\overline{a}\times\overline{b}=\overline{ab}=\overline{ba}=\overline{b}\times\overline{a}$.</p>
+<p><em>Neutre</em> : pour tout $a\inℤ$, $\overline{a}\times\overline{1}=\overline{a\times1}=\overline{a} =\overline{1\times a}=\overline{1}\times\overline{a}$. De plus $\overline{1}\neq\overline{0}$ car $n\geqslant2$ et $n$ ne divise pas $1$.</p>
+<p><em>Distributivité</em> : pour tous $a,b,c\inℤ$,</p>
+<div class="maths">\[
+\overline{a}\times\left(\overline{b}+\overline{c}\right)
+=\overline{a}\times\overline{b+c}=\overline{a(b+c)}=\overline{ab+ac}
+=\overline{ab}+\overline{ac}
+=\overline{a}\times\overline{b}+\overline{a}\times\overline{c},
+\]</div>
+<p>et de même à droite.</p>
+<p>Muni de $+$ (dont on sait que $(ℤ/nℤ,+)$ est un groupe commutatif) et de cette loi $\times$, l'ensemble $ℤ/nℤ$ est donc un anneau commutatif.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Restes chinois</span><div class="boite-corps"><p>Si $m$ et $n$ sont des entiers premiers entre eux, si, pour tout $k\inℤ$, on note $\overline{k}^{(n)}$, $\overline{k}^{(m)}$ et $\overline{k}$ les classes de $k$ modulo respectivement $n$, $m$ et $nm$, alors</p>
+<div class="maths">\[
+\phi:\begin{array}[t]{rcl}
+ℤ/mnℤ&\longrightarrow&ℤ/mℤ\timesℤ/nℤ\\
+\overline{k}&\longmapsto&\left(\overline{k}^{(n)},\overline{k}^{(m)}\right)
+\end{array}
+\]</div>
+<p>est un isomorphisme d'anneaux.</p></div></section>
+<p><strong>Preuve.</strong> <em>L'application est bien définie</em> : si $\overline{k}=\overline{k'}$, alors $mn\mid k-k'$, donc $m\mid k-k'$ et $n\mid k-k'$, c'est-à-dire $\overline{k}^{(n)}=\overline{k'}^{(n)}$ et $\overline{k}^{(m)}=\overline{k'}^{(m)}$.</p>
+<p><em>C'est un morphisme d'anneaux</em> : pour tous $k,l\inℤ$, la classe de $k+l$ modulo $m$ est $\overline{k}^{(n)}+\overline{l}^{(n)}$ et de même modulo $n$, d'où</p>
+<div class="maths">\[
+\phi\left(\overline{k}+\overline{l}\right)=\phi\left(\overline{k+l}\right)
+=\left(\overline{k}^{(n)}+\overline{l}^{(n)}\,;\,\overline{k}^{(m)}+\overline{l}^{(m)}\right)=\phi\left(\overline{k}\right)+\phi\left(\overline{l}\right).
+\]</div>
+<p>On procède de même pour le produit, et $\phi\left(\overline{1}\right)=\left(\overline{1}^{(n)},\overline{1}^{(m)}\right)$ est bien le neutre multiplicatif de l'anneau produit.</p>
+<p><em>Injectivité</em> : soit $\overline{k}$ tel que $\phi\left(\overline{k}\right)=\left(\overline{0}^{(n)},\overline{0}^{(m)}\right)$. Alors $m\mid k$ et $n\mid k$ ; comme $m$ et $n$ sont premiers entre eux, le lemme de Gauss donne $mn\mid k$, c'est-à-dire $\overline{k}=\overline{0}$. Ainsi $\Ker\phi=\left\{\overline{0}\right\}$ et $\phi$ est injective.</p>
+<p><em>Surjectivité</em> : $\phi$ est une injection de l'ensemble fini $ℤ/mnℤ$, de cardinal $mn$, dans $ℤ/mℤ\timesℤ/nℤ$, de cardinal $mn$. Une injection entre ensembles finis de même cardinal est une bijection : $\phi$ est donc surjective.</p>
+<p>$\phi$ est un morphisme bijectif, donc un isomorphisme d'anneaux.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Généralisation du théorème chinois</span><div class="boite-corps"><p>Si $m_{1},m_{2},\dots,m_{p}$ sont $p$ entiers premiers entre eux $2$ à $2$, si, pour tout $k\inℤ$, on note $\overline{k}^{(m_{j})}$ la classe de $k$ modulo $m_{j}$ et $\overline{k}$ la classe de $k$ modulo $m_{1}m_{2}\dots m_{p}$, alors</p>
+<div class="maths">\[
+\phi:\begin{array}[t]{rcl}
+ℤ/m_{1}m_{2}\dots m_{p}ℤ&\longrightarrow&ℤ/m_{1}ℤ\timesℤ/m_{2}ℤ\times\cdots\timesℤ/m_{p}ℤ\\
+\overline{k}&\longmapsto&\left(\overline{k}^{(m_{1})},\overline{k}^{(m_{2})},\dots,\overline{k}^{(m_{p})}\right)
+\end{array}
+\]</div>
+<p>est un isomorphisme d'anneaux.</p></div></section>
+<p><strong>Preuve.</strong> On procède par récurrence sur $p\geqslant1$. Pour $p=1$, l'application est l'identité ; pour $p=2$, c'est le théorème chinois. Supposons le résultat vrai au rang $p-1$ et soit $M=m_{1}\dots m_{p-1}$ ; comme les $m_{j}$ sont premiers entre eux deux à deux, $M$ et $m_{p}$ sont premiers entre eux. Le théorème chinois appliqué à $M$ et $m_{p}$ fournit un isomorphisme</p>
+<div class="maths">\[
+ℤ/Mm_{p}ℤ\longrightarrowℤ/Mℤ\timesℤ/m_{p}ℤ,
+\]</div>
+<p>et l'hypothèse de récurrence fournit un isomorphisme $ℤ/Mℤ\toℤ/m_{1}ℤ\times\cdots\timesℤ/m_{p-1}ℤ$. En composant, on obtient l'isomorphisme annoncé.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Systèmes de congruences</span><div class="boite-corps"><p>Si $m$ et $n$ sont des entiers premiers entre eux, si $a$ et $b$ sont des entiers, le système de congruences</p>
+<div class="maths">\[
+\begin{cases}
+x\equiv a \bmod m\\
+x\equiv b \bmod n
+\end{cases}
+\]</div>
+<p>a des solutions. Si $x_{0}$ est l'une d'elles, les autres solutions sont les entiers $x_{0}+kmn$ où $k\inℤ$.</p></div></section>
+<p><strong>Preuve.</strong> Le théorème chinois affirme que l'application $\phi:ℤ/mnℤ\toℤ/mℤ\timesℤ/nℤ$ est bijective ; il existe donc une unique classe $\overline{x_{0}}$ telle que $\phi\left(\overline{x_{0}}\right)=\left(\overline{a}^{(n)},\overline{b}^{(m)}\right)$, c'est-à-dire telle que $x_{0}\equiv a \bmod m$ et $x_{0}\equiv b \bmod n$.</p>
+<p>Un entier $x$ est solution si et seulement si $\phi\left(\overline{x}\right) =\left(\overline{a}^{(n)},\overline{b}^{(m)}\right)=\phi\left(\overline{x_{0}}\right)$, c'est-à-dire $\overline{x}=\overline{x_{0}}$ par injectivité, soit encore $x\equiv x_{0} \bmod(mn)$. Les solutions sont donc exactement les entiers $x_{0}+kmn$, $k\inℤ$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Éléments inversibles de $ℤ/nℤ$</span><div class="boite-corps"><p>Les éléments inversibles (ou unités) de l'anneau $(ℤ/nℤ,+,\times)$ sont les $\overline{k}$ où $k$ est un entier premier avec $n$ (ce sont aussi les générateurs du groupe cyclique $(ℤ/nℤ,+)$).</p></div></section>
+<p><strong>Preuve.</strong> Soit $k\inℤ$. Alors</p>
+<div class="maths">\[
+\overline{k}\ \text{est inversible}
+\iff \exists\overline{m}\inℤ/nℤ,\ \overline{k}\times\overline{m}=\overline{1}
+\iff \exists m\inℤ,\ km\equiv1 \bmod(n)
+\]</div>
+<div class="maths">\[
+\iff \exists(m,v)\inℤ^{2},\ km+vn=1
+\iff k\wedge n=1,
+\]</div>
+<p>la dernière équivalence étant le théorème de Bézout dans $ℤ$. L'ensemble des unités de $ℤ/nℤ$ est donc $\left\{\overline{k} \big/\ k\wedge n=1\right\}$, qui est aussi, d'après le paragraphe sur les générateurs de $(ℤ/nℤ,+)$, l'ensemble des générateurs de ce groupe cyclique.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Intégrité et primalité de $n$</span><div class="boite-corps"><p>Pour $n$ entier, $n\geqslant2$,</p>
+<div class="maths">\[
+ℤ/nℤ\ \text{est intègre}\iffℤ/nℤ\ \text{est un corps}\iff n\ \text{est un nombre premier}.
+\]</div>
+<p>Dans le cas où $p$ est un nombre premier, on note $\mathbb{F}_{p}$ le corps $ℤ/pℤ$.</p></div></section>
+<p><strong>Preuve.</strong> <em>Si $n$ est premier, $ℤ/nℤ$ est un corps</em> : soit $\overline{a}\inℤ/nℤ$ non nul, c'est-à-dire $n\nmid a$. Comme $n$ est premier, $a\wedge n=1$, donc $\overline{a}$ est inversible d'après la propriété précédente. Tout élément non nul est donc inversible : $ℤ/nℤ$ est un corps.</p>
+<p><em>Un corps est intègre</em> : si $K$ est un corps et si $a\times b=0_{K}$ avec $a\neq0_{K}$, alors en multipliant par $a^{-1}$ on obtient $b=0_{K}$. C'est le résultat admis au paragraphe sur les corps.</p>
+<p><em>Si $ℤ/nℤ$ est intègre, alors $n$ est premier</em> : supposons que $n$ ne soit pas premier. Comme $n\geqslant2$, il s'écrit $n=ab$ avec $1&lt;a\leqslant b&lt;n$. Alors $n\nmid a$ et $n\nmid b$, donc $\overline{a}\neq\overline{0}$ et $\overline{b}\neq\overline{0}$ ; pourtant</p>
+<div class="maths">\[
+\overline{a}\times\overline{b}=\overline{ab}=\overline{n}=\overline{0},
+\]</div>
+<p>ce qui contredit l'intégrité de $ℤ/nℤ$. Donc $n$ est premier.</p>
+<p>On a ainsi démontré les trois implications, donc les trois équivalences.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Fonction indicatrice d'Euler</span><div class="boite-corps"><p>La <strong>fonction indicatrice d'Euler</strong> est $\varphi$ définie sur $ℕ^{*}$ par $\varphi(1)=1$ et, pour $n\geqslant2$, $\varphi(n)$ est le cardinal du groupe des inversibles de l'anneau $ℤ/nℤ$ :</p>
+<div class="maths">\[
+\varphi(n)=\Card\left\{k\in\seg{1}{n},\ k\wedge n=1\right\}.
+\]</div></div></section>
+<p>Cette définition coïncide avec celle donnée plus haut (le nombre de générateurs du groupe cyclique $(ℤ/nℤ,+)$), puisque les unités de $ℤ/nℤ$ sont exactement les générateurs de $(ℤ/nℤ,+)$.</p>
+<ul><li>Si $p$ est un nombre premier, $\varphi(p)=p-1$.</li><li>Si $p$ est un nombre premier et $k\inℕ^{*}$, $\varphi\left(p^{k}\right)=(p-1)p^{k-1}$.</li></ul>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Multiplicativité de l'indicatrice d'Euler</span><div class="boite-corps"><p>Si $m$ et $n$ sont des entiers premiers entre eux, alors $\varphi(mn)=\varphi(m)\varphi(n)$ (on dit que $\varphi$ est <strong>multiplicative</strong>).</p></div></section>
+<p><strong>Preuve.</strong> Comme $m$ et $n$ sont premiers entre eux, le théorème chinois fournit un isomorphisme d'anneaux $\phi:ℤ/mnℤ\toℤ/mℤ\timesℤ/nℤ$, $\overline{k}\mapsto\left(\overline{k}^{(n)},\overline{k}^{(m)}\right)$.</p>
+<p>Montrons que $\phi$ induit une bijection entre les unités de $ℤ/mnℤ$ et celles de l'anneau produit $ℤ/mℤ\timesℤ/nℤ$.</p>
+<ul><li>Si $\overline{k}$ est inversible dans $ℤ/mnℤ$, d'inverse $\overline{l}$, alors $\phi\left(\overline{k}\right)\times\phi\left(\overline{l}\right) =\phi\left(\overline{k}\times\overline{l}\right)=\phi\left(\overline{1}\right) =\left(\overline{1}^{(n)},\overline{1}^{(m)}\right)$, donc $\phi\left(\overline{k}\right)$ est inversible.</li><li>Réciproquement, si $\phi\left(\overline{k}\right)$ est inversible d'inverse $\left(\overline{u}^{(n)},\overline{v}^{(m)}\right)$, soit $\overline{h}$ l'antécédent de $\left(\overline{u}^{(n)},\overline{v}^{(m)}\right)$ par $\phi$ (bijective). Alors $\phi\left(\overline{k}\times\overline{h}\right)=\left(\overline{1}^{(n)},\overline{1}^{(m)}\right) =\phi\left(\overline{1}\right)$, donc $\overline{k}\times\overline{h}=\overline{1}$ par injectivité : $\overline{k}$ est inversible.</li></ul>
+<p>Ainsi $\phi$ réalise une bijection $\left(ℤ/mnℤ\right)^{\times}\to\left(ℤ/mℤ\right)^{\times}\times\left(ℤ/nℤ\right)^{\times}$.</p>
+<p>Un couple $\left(\overline{k}^{(n)},\overline{k}^{(m)}\right)$ est inversible dans l'anneau produit si et seulement si $\overline{k}^{(n)}$ est inversible dans $ℤ/mℤ$ et $\overline{k}^{(m)}$ inversible dans $ℤ/nℤ$ (l'inverse se construit composante par composante). On en déduit</p>
+<div class="maths">\[
+\varphi(mn)=\Card\left(\left(ℤ/mnℤ\right)^{\times}\right)
+=\Card\left(\left(ℤ/mℤ\right)^{\times}\right)\times\Card\left(\left(ℤ/nℤ\right)^{\times}\right)
+=\varphi(m)\varphi(n).
+\]</div>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Calcul de l'indicatrice d'Euler</span><div class="boite-corps"><p>Si $n\inℕ$, $n\geqslant2$, a pour décomposition en facteurs premiers $n=p_{1}^{k_{1}}\dots p_{r}^{k_{r}}$, alors</p>
+<div class="maths">\[
+\varphi(n)=\prod_{i=1}^{r}\left(p_{i}-1\right)p_{i}^{k_{i}-1}
+=n\prod_{i=1}^{r}\left(1-\frac{1}{p_{i}}\right).
+\]</div></div></section>
+<p><strong>Preuve.</strong> Les entiers $p_{1}^{k_{1}},\dots,p_{r}^{k_{r}}$ sont deux à deux premiers entre eux ; par multiplicativité de $\varphi$,</p>
+<div class="maths">\[
+\varphi(n)=\prod_{i=1}^{r}\varphi\left(p_{i}^{k_{i}}\right)
+=\prod_{i=1}^{r}\left(p_{i}-1\right)p_{i}^{k_{i}-1}.
+\]</div>
+<p>De plus,</p>
+<div class="maths">\[
+n\prod_{i=1}^{r}\left(1-\frac{1}{p_{i}}\right)
+=\prod_{i=1}^{r}p_{i}^{k_{i}}\prod_{i=1}^{r}\frac{p_{i}-1}{p_{i}}
+=\prod_{i=1}^{r}p_{i}^{k_{i}-1}\left(p_{i}-1\right),
+\]</div>
+<p>d'où la seconde formule.</p>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Euler</span><div class="boite-corps"><p>Si $n\inℕ$, $n\geqslant2$, si $a$ est un entier premier avec $n$, alors</p>
+<div class="maths">\[
+a^{\varphi(n)}\equiv1 \bmod n .
+\]</div></div></section>
+<p><strong>Preuve.</strong> Comme $a\wedge n=1$, la classe $\overline{a}$ est un élément du groupe $\left(ℤ/nℤ\right)^{\times}$, qui est un groupe fini de cardinal $\varphi(n)$. Son ordre $d$ divise donc $\varphi(n)$ (propriété de l'ordre d'un élément dans un groupe fini, chapitre 5), et</p>
+<div class="maths">\[
+\overline{a}^{\varphi(n)}=\left(\overline{a}^{d}\right)^{\varphi(n)/d}
+=\overline{1}^{\,\varphi(n)/d}=\overline{1},
+\]</div>
+<p>c'est-à-dire $a^{\varphi(n)}\equiv1 \bmod(n)$.</p>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Petit théorème de Fermat</span><div class="boite-corps"><p><em>Corollaire du théorème d'Euler.</em> Si $p$ est un nombre premier, si $a$ n'est pas multiple de $p$, alors</p>
+<div class="maths">\[
+a^{p-1}\equiv1 \bmod p .
+\]</div></div></section>
+<p><strong>Preuve.</strong> $p$ est premier et $a$ n'est pas multiple de $p$, donc $a\wedge p=1$. On a de plus $\varphi(p)=p-1$ ; le théorème d'Euler appliqué à $n=p$ donne donc $a^{p-1}=a^{\varphi(p)}\equiv1 \bmod(p)$.</p>
+  <p style="margin-top:2.5rem"><a href="../index.html#prepa-a-la-prepa">← Retour au site</a></p>
+</main>
+<script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
+</body>
+</html>

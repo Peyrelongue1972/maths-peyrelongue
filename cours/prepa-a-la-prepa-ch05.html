@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre 5 : Notion de groupe</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "GL": "{\\operatorname{GL}}", "SO": "{\\operatorname{SO}}", "OO": "{\\operatorname{O}}", "Ker": "{\\operatorname{Ker}}", "Ima": "{\\operatorname{Im}}", "Gr": "{\\operatorname{Gr}}", "Id": "{\\operatorname{Id}}", "pgcd": "{\\operatorname{pgcd}}", "ppcm": "{\\operatorname{ppcm}}", "Card": "{\\operatorname{Card}}", "Vect": "{\\operatorname{Vect}}", "degp": "{\\operatorname{deg}}", "K": "{\\mathbb{K}}", "U": "{\\mathbb{U}}", "Mn": "{\\mathcal{M}}", "LL": "{\\mathcal{L}}", "FF": "{\\mathcal{F}}", "seg": ["{\\llbracket #1\\,,#2\\rrbracket}", 2], "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
+<style>
+.cours{max-width:900px;margin:0 auto;padding:1.2rem 1.3rem 3.5rem}
+.cours h1{font-size:1.75rem;margin:.4rem 0 .2rem}
+.cours .sous-titre{color:var(--doux);margin:0 0 1.6rem}
+.cours h2{font-size:1.35rem;margin:2.2rem 0 .8rem;padding-bottom:.35rem;
+  border-bottom:2px solid var(--couleur,#2b6cb0)}
+.cours h2 .num-section{color:var(--couleur,#2b6cb0)}
+.cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
+.cours p{margin:.65rem 0;text-align:justify}
+.cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
+.cours li{margin:.28rem 0}
+.boite{border-radius:12px;padding:.75rem .95rem;margin:1rem 0;border:1px solid var(--bord);
+  background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.06);border-left:6px solid var(--accent,#2b6cb0)}
+.boite-titre{font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:.78rem;
+  color:var(--accent,#2b6cb0)}
+.boite-sous-titre{font-weight:600;font-size:.95rem}
+.boite-corps{margin-top:.35rem}
+.boite-def{--accent:#2b6cb0;background:#f2f7fd}
+.boite-prop{--accent:#2f855a;background:#f1f9f4}
+.boite-ex{--accent:#718096;background:#f7f8fa}
+.boite-exo{--accent:#c05621;background:#fdf6f0}
+.boite-thm{--accent:#c53030;background:#fdf2f2}
+.boite-rem{--accent:#718096;background:#f7fafc}
+.boite-rappel{--accent:#805ad5;background:#f7f4fd}
+.boite-info{--accent:#2c7a7b;background:#f0f9f9}
+.boite-meth{--accent:#2b6cb0;background:#eef4fb}
+.boite-corr{--accent:#2f855a;background:#f1f9f4}
+.boite-preuve{--accent:#4a5568;background:#f8f9fb}
+.tableau{border-collapse:collapse;margin:.9rem auto;font-size:.97rem;width:auto}
+.tableau td{border:1px solid var(--bord);padding:.35rem .7rem;text-align:center;vertical-align:middle}
+.tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
+.tableau td.vide{border:none;background:transparent}
+.figure-cours{margin:1.1rem 0;text-align:center}
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
+  border-radius:10px;padding:6px}
+.maths{overflow-x:auto;margin:.9rem 0}
+.figure-manquante{color:#b33;font-style:italic}
+.mini-fig{max-height:1.44rem;vertical-align:middle}
+.minipage{margin:.8rem 0}
+.verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
+a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
+a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
+.onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
+.onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
+.onglet.actif{background:var(--couleur,#2b6cb0);border-color:var(--couleur,#2b6cb0);color:#fff;font-weight:600}
+.sommaire{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:.8rem 1.1rem;
+  margin:1.2rem 0}
+.sommaire ol{margin:.3rem 0 .3rem 1.2rem}
+.sommaire a{color:var(--couleur,#2b6cb0);text-decoration:none}
+.sommaire a:hover{text-decoration:underline}
+</style>
+<script src="../assets/vue-manuscrite.js"></script>
+</head>
+<body style="--couleur:#2b6cb0">
+<main class="cours">
+  <p><a href="../index.html#prepa-a-la-prepa">← Retour au site</a></p>
+  <h1>Chapitre 5 : Notion de groupe</h1>
+  <p class="sous-titre">Prépa à la prépa · Chapitre 5 - Notion de groupe · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Notion de groupe</span><a class="onglet" href="../pdf/prepa-a-la-prepa/5-notion-de-groupe.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="prepa-a-la-prepa-ch05-manuscrit.html">Version cahier</a></nav>
+<nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Structure de groupe</a></li></ol></nav>
+<h2 id="s1"><span class="num-section">I.</span> Structure de groupe</h2>
+<h3 id="s1-1"><span class="num-section">I.1</span> Groupes, sous-groupes</h3>
+<h3 id="s1-2"><span class="num-section">I.2</span> Définitions et caractérisations</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Groupe</span><div class="boite-corps"><p>Un <strong>groupe</strong> est un couple $(E,\odot)$ formé d'un ensemble $E$ non vide et d'une loi de composition interne $\odot$ sur $E$ vérifiant les axiomes suivants :</p>
+<ul><li>la loi $\odot$ est associative : $\forall(a,b,c)\in E^{3}$, $a\odot(b\odot c)=(a\odot b)\odot c$ ;</li><li>un élément de $E$ est neutre pour $\odot$ : $\exists e\in E$, $\forall x\in E$, $e\odot x=x\odot e=x$ ;</li><li>dans $E$ tout élément est inversible : $\forall a\in E$, $\exists b\in E$, $a\odot b=b\odot a=e$.<br> $b$ est alors unique et sera noté $a^{-1}$ (ou $-a$ si la loi est $+$).</li></ul></div></section>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Sous-groupe</span><div class="boite-corps"><p>Si $(E,\odot)$ est un groupe, un sous-ensemble $F$ de $E$ est un <strong>sous-groupe</strong> de $E$ si et seulement si : $F$ est non vide, stable par $\odot$ et $(F,\odot)$ est un groupe.</p></div></section>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Caractérisations des sous-groupes</span><div class="boite-corps"><p>$F$ est un sous-groupe du groupe $(E,\odot)$ si et seulement si : $F$ est non vide, inclus dans $E$, stable par $\odot$ et les inverses des éléments de $F$ sont dans $F$.</p>
+<p>On a également les caractérisations suivantes :</p>
+<ol><li>$F$ est non vide, inclus dans $E$, stable par $\odot$ et les inverses des éléments de $F$ sont dans $F$.</li><li>$F\subset E$, $F\neq\varnothing$, et $\forall(a,b)\in F^{2}$, $a\odot b\in F$ et $\forall a\in F$, $a^{-1}\in F$.</li><li>$F\subset E$, $F\neq\varnothing$ et $\forall(a,b)\in F^{2}$, $a\odot b^{-1}\in F$.</li></ol></div></section>
+<p><strong>Preuve.</strong> Les assertions $1)$ et $2)$ sont la même propriété écrite avec deux notations différentes : il suffit donc de montrer l'équivalence entre $2)$ et $3)$.</p>
+<p><em>$2)\Rightarrow3)$</em> : soient $a,b\in F$. D'après $2)$, $b^{-1}\in F$ ; comme $F$ est stable par $\odot$, $a\odot b^{-1}\in F$.</p>
+<p><em>$3)\Rightarrow2)$</em> : on sait déjà que $F\subset E$ et $F\neq\varnothing$.</p>
+<ul><li><em>Le neutre appartient à $F$</em> : soit $a\in F$ ; en appliquant $3)$ au couple $(a,a)$, on obtient $a\odot a^{-1}=e\in F$.</li><li><em>Les inverses appartiennent à $F$</em> : soit $b\in F$ ; comme $e\in F$, en appliquant $3)$ au couple $(e,b)$ on obtient $e\odot b^{-1}=b^{-1}\in F$.</li><li><em>$F$ est stable</em> : soient $a,b\in F$ ; on vient de voir que $b^{-1}\in F$, donc en appliquant $3)$ au couple $(a,b^{-1})$ on obtient $a\odot\left(b^{-1}\right)^{-1}=a\odot b\in F$.</li></ul>
+<p>La loi $\odot$ est associative sur $F$ car elle l'est sur $E$. Muni de la loi induite, $F$ contient le neutre $e$, chaque élément de $F$ y admet un symétrique, et la loi y est associative : $(F,\odot)$ est donc un groupe, c'est-à-dire que $F$ est un sous-groupe de $(E,\odot)$.</p>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Intersection d'une famille de sous-groupes</span><div class="boite-corps"><p>L'intersection d'une famille de sous-groupes de $(E,\odot)$ est un sous-groupe de $(E,\odot)$.</p></div></section>
+<p><strong>Preuve.</strong> Soit $(F_{i})_{i\in I}$ une famille de sous-groupes de $(E,\odot)$ et $F=\bigcap_{i\in I}F_{i}$. Si $I=\varnothing$, alors $F=E$ et il n'y a rien à démontrer ; on suppose donc $I\neq\varnothing$.</p>
+<p><em>$F$ est non vide</em> : pour tout $i\in I$, $e\in F_{i}$ puisque $F_{i}$ est un sous-groupe, donc $e\in F$.</p>
+<p><em>$F$ vérifie la caractérisation $3)$</em> : soient $a,b\in F$. Pour tout $i\in I$, on a $a\in F_{i}$ et $b\in F_{i}$ ; comme $F_{i}$ est un sous-groupe, $a\odot b^{-1}\in F_{i}$. Ceci étant vrai pour tout $i\in I$, on a $a\odot b^{-1}\in F$.</p>
+<p>D'après la caractérisation $3)$ des sous-groupes, $F$ est donc un sous-groupe de $(E,\odot)$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Produit de groupes (propriété et définition)</span><div class="boite-corps"><p>Si $(G_{1},\star)$ et $(G_{2},\odot)$ sont deux groupes, on munit le produit cartésien $G_{1}\times G_{2}$ d'une loi de composition interne $\ast$ en posant :</p>
+<div class="maths">\[
+\forall\left((x_{1},x_{2}),(y_{1},y_{2})\right)\in(G_{1}\times G_{2})^{2},\qquad
+(x_{1},x_{2})\ast(y_{1},y_{2})=(x_{1}\star y_{1}\,;\,x_{2}\odot y_{2}).
+\]</div>
+<p>$(G_{1}\times G_{2},\ast)$ est alors un groupe, appelé <strong>groupe produit</strong> de $G_{1}$ et $G_{2}$.</p></div></section>
+<p><strong>Preuve.</strong> Tout se fait &lt;&lt; composante par composante &gt;&gt;.</p>
+<p><em>Associativité</em> : pour tous $x_{1},y_{1},z_{1}\in G_{1}$ et $x_{2},y_{2},z_{2}\in G_{2}$,</p>
+<div class="maths">\[
+\left((x_{1},x_{2})\ast(y_{1},y_{2})\right)\ast(z_{1},z_{2})
+=\left((x_{1}\star y_{1})\star z_{1}\,;\,(x_{2}\odot y_{2})\odot z_{2}\right)
+=\left(x_{1}\star(y_{1}\star z_{1})\,;\,x_{2}\odot(y_{2}\odot z_{2})\right),
+\]</div>
+<p>par associativité de $\star$ et de $\odot$, et cette dernière expression est égale à $(x_{1},x_{2})\ast\left((y_{1},y_{2})\ast(z_{1},z_{2})\right)$.</p>
+<p><em>Neutre</em> : notons $e_{1}$ le neutre de $G_{1}$ et $e_{2}$ celui de $G_{2}$. Alors, pour tout $(x_{1},x_{2})\in G_{1}\times G_{2}$,</p>
+<div class="maths">\[
+(x_{1},x_{2})\ast(e_{1},e_{2})=(x_{1}\star e_{1}\,;\,x_{2}\odot e_{2})=(x_{1},x_{2})
+=(e_{1},e_{2})\ast(x_{1},x_{2}).
+\]</div>
+<p>Le couple $(e_{1},e_{2})$ est donc neutre, et $G_{1}\times G_{2}$ est non vide.</p>
+<p><em>Inverse</em> : pour tout $(x_{1},x_{2})\in G_{1}\times G_{2}$,</p>
+<div class="maths">\[
+(x_{1},x_{2})\ast\left(x_{1}^{-1},x_{2}^{-1}\right)
+=\left(x_{1}\star x_{1}^{-1}\,;\,x_{2}\odot x_{2}^{-1}\right)=(e_{1},e_{2})
+=\left(x_{1}^{-1},x_{2}^{-1}\right)\ast(x_{1},x_{2}).
+\]</div>
+<p>Tout élément est donc inversible, d'inverse $\left(x_{1}^{-1},x_{2}^{-1}\right)$.</p>
+<p>Le couple $(G_{1}\times G_{2},\ast)$ vérifie les trois axiomes : c'est un groupe.</p>
+<p>Cette construction se généralise au produit cartésien d'un nombre fini de groupes.</p>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Exemples de groupes</span><div class="boite-corps"><ul><li>groupes pour la loi $+$ : $ℤ$, $ℚ$, $ℝ$, $ℂ$, $ℝ^{ℕ}$, $ℝ^{I}$, $\K[X]$, $\K(X)$, $\LL(E,F)$, $\Mn_{n}(\K)$…</li><li>groupes pour la loi $\times$ : $ℚ^{*}$, $ℝ^{*}$, $ℂ^{*}$, $\U_{n}$, $\GL_{n}(\K)$, $\OO(n)$, $\SO(n)$…</li><li>groupes pour la loi $\circ$ : $\GL(E)$, $\OO(E)$…</li></ul></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Sous-groupes de $(ℤ,+)$</span><div class="boite-corps"><p>Si $G$ est un sous-groupe de $(ℤ,+)$, non réduit à $\{0\}$, alors $G=nℤ$ où $n=\min\left(G\capℕ^{*}\right)$, en notant</p>
+<div class="maths">\[
+nℤ=\left\{x\inℤ \mid \exists p\inℤ,\ x=np\right\}.
+\]</div></div></section>
+<p><strong>Preuve.</strong> <em>Existence de $n$</em> : $G\neq\{0\}$, donc il existe $x\in G$ avec $x\neq0$. Si $x&gt;0$, alors $x\in G\capℕ^{*}$ ; si $x&lt;0$, alors $-x\in G$ (car $G$ est un sous-groupe, donc stable par passage au symétrique) et $-x\inℕ^{*}$. Dans les deux cas $G\capℕ^{*}$ est une partie non vide de $ℕ$, elle admet donc un plus petit élément $n$ ; en particulier $n\in G$ et $n\geqslant1$.</p>
+<p><em>On a $nℤ\subset G$</em> : montrons par récurrence sur $k\inℕ$ que $kn\in G$. On a $0\cdot n=0\in G$ puisque $G$ est un sous-groupe ; si $kn\in G$, alors $(k+1)n=kn+n\in G$ par stabilité de $G$ par $+$. Pour $k\inℕ$, $-kn=-(kn)\in G$ ; ainsi $nℤ\subset G$.</p>
+<p><em>On a $G\subset nℤ$</em> : soit $x\in G$. La division euclidienne de $x$ par $n$ s'écrit $x=qn+r$ avec $(q,r)\inℤ^{2}$ et $0\leqslant r&lt;n$. Alors $r=x-qn\in G$ comme différence de deux éléments de $G$. Si $r&gt;0$, alors $r\in G\capℕ^{*}$ et $r&lt;n$, ce qui contredit la minimalité de $n$. Donc $r=0$ et $x=qn\in nℤ$.</p>
+<p>Finalement $G=nℤ$.</p>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Sous-groupes de $(ℤ,+)$</span><div class="boite-corps"><p>Les sous-groupes de $(ℤ,+)$ sont les $nℤ$ avec $n\inℕ$.</p></div></section>
+<p><strong>Preuve.</strong> <em>Les $nℤ$ sont des sous-groupes</em> : soit $n\inℕ$. L'ensemble $nℤ$ contient $0=0\cdot n$, et pour $x=pn$, $y=qn$ on a $x-y=(p-q)n\in nℤ$ ; d'après la caractérisation $3)$, $nℤ$ est donc un sous-groupe de $(ℤ,+)$.</p>
+<p><em>Réciproquement</em> : soit $G$ un sous-groupe de $(ℤ,+)$. Si $G=\{0\}$, alors $G=0ℤ$. Sinon, la propriété précédente donne $G=nℤ$ avec $n=\min\left(G\capℕ^{*}\right)\inℕ^{*}$.</p>
+<p>Les sous-groupes de $(ℤ,+)$ sont donc exactement les $nℤ$, $n\inℕ$.</p>
+<p><strong>Notations.</strong> Dans la suite, sauf lorsqu'on travaillera avec un groupe bien défini, le groupe sera noté $(G,\cdot)$, son neutre $e_{G}$. On posera $x^{0}=e_{G}$, $x^{-1}$ le symétrique de $x$ et, pour $n\inℕ^{*}$, $x^{n}=x\cdot x\cdots x$ ($n$ facteurs $x$) et, pour $n\inℤ\setminusℕ$, $x^{n}=x^{-1}\cdot x^{-1}\cdots x^{-1}$ ($|n|$ facteurs $x^{-1}$).</p>
+<h3 id="s1-3"><span class="num-section">I.3</span> Groupe engendré par une partie</h3>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Intersection de sous-groupes</span><div class="boite-corps"><p>L'intersection d'une famille de sous-groupes est un sous-groupe.</p></div></section>
+<p>C'est le résultat démontré plus haut ; on le rappelle ici car il permet de définir le sous-groupe engendré par une partie.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Sous-groupe engendré par une partie</span><div class="boite-corps"><p>Étant donné une partie $A$ d'un groupe $G$, il existe un plus petit sous-groupe de $G$ qui contient $A$ : c'est l'intersection de tous les sous-groupes de $G$ qui contiennent $A$. Par définition, ce groupe est le <strong>sous-groupe engendré par $A$</strong>, noté $\Gr(A)$ ou $\langle A\rangle$.</p></div></section>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Partie génératrice</span><div class="boite-corps"><p>Une partie $A$ d'un groupe $G$ est dite <strong>génératrice</strong> de $G$ lorsque $\Gr(A)=G$.</p></div></section>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Exemples</span><div class="boite-corps"><ul><li>$\Gr(e_{G})=\Gr(\varnothing)=\{e_{G}\}$ et $\Gr(G)=G$ ;</li><li>si $G$ est le groupe $(ℤ,+)$ et si $p\inℤ$, alors $\Gr(p)=|p|ℤ$.</li></ul></div></section>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span><div class="boite-corps"><p>Si $A\subset G$, alors $\Gr(A)=A$ si et seulement si $A$ est un sous-groupe de $G$.</p></div></section>
+<p><strong>Preuve.</strong> <em>Sens réciproque</em> : supposons que $A$ soit un sous-groupe de $G$. Alors $A$ est l'un des sous-groupes de $G$ contenant $A$, donc l'intersection de tous ces sous-groupes est incluse dans $A$ : $\Gr(A)\subset A$. Comme $\Gr(A)$ contient $A$ par construction, on a $\Gr(A)=A$.</p>
+<p><em>Sens direct</em> : supposons $\Gr(A)=A$. Par définition, $\Gr(A)$ est l'intersection de la famille (non vide, car $G$ en est un élément) des sous-groupes de $G$ contenant $A$ ; d'après la propriété d'intersection, c'est un sous-groupe de $G$. Donc $A=\Gr(A)$ est un sous-groupe de $G$.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Groupe monogène</span><div class="boite-corps"><p>Un groupe $G$ est dit <strong>monogène</strong> lorsqu'il admet une partie génératrice $A$ réduite à un singleton $\{a\}$ ; on le note alors $G=\Gr(a)$ ou $\langle a\rangle$.</p></div></section>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Groupe cyclique</span><div class="boite-corps"><p>$G$ est dit <strong>cyclique</strong> lorsqu'il est monogène et fini.</p></div></section>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Exemples</span><div class="boite-corps"><ul><li>$(ℤ,+)$ est monogène, engendré par $1$ (ou par $-1$) ;</li><li>le groupe $(\U_{n},\times)$ des racines $n$-ièmes de l'unité est cyclique, engendré par $\mathrm{e}^{\frac{2\mathrm{i}\pi}{n}}$ ;</li><li>le groupe $(S_{n},\circ)$ des permutations de $\seg{1}{n}$ a pour parties génératrices l'ensemble $T$ des transpositions et l'ensemble $C$ des cycles.</li></ul></div></section>
+<h3 id="s1-4"><span class="num-section">I.4</span> Morphismes de groupes</h3>
+<h3 id="s1-5"><span class="num-section">I.5</span> Définition et propriétés</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Morphisme de groupes</span><div class="boite-corps"><p>$(G,\odot)$ et $(H,\ast)$ étant deux groupes, on nomme <strong>morphisme de groupes</strong> de $G$ dans $H$ toute application $\alpha$ de $G$ dans $H$ vérifiant :</p>
+<div class="maths">\[
+\forall(x,y)\in G^{2},\qquad \alpha(x\odot y)=\alpha(x)\ast\alpha(y).
+\]</div></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Propriétés des morphismes de groupes</span><div class="boite-corps"><p>Si $\alpha:(G,\cdot)\to(H,\cdot)$ est un morphisme de groupes, alors :</p>
+<ul><li>$\alpha(e_{G})=e_{H}$ ;</li><li>$\forall x\in G$, $\alpha\left(x^{-1}\right)=\left(\alpha(x)\right)^{-1}$ ;</li><li>$\forall x\in G$, $\forall n\inℕ^{*}$, $\alpha\left(x^{n}\right)=\left(\alpha(x)\right)^{n}$ ;</li><li>en résumé : $\forall x\in G$, $\forall k\inℤ$, $\alpha\left(x^{k}\right)=\left(\alpha(x)\right)^{k}$.</li></ul></div></section>
+<p><strong>Preuve.</strong> <em>Image du neutre</em> : on a $\alpha(e_{G})=\alpha\left(e_{G}\cdot e_{G}\right) =\alpha(e_{G})\cdot\alpha(e_{G})$. En multipliant à gauche par $\left(\alpha(e_{G})\right)^{-1}$ dans le groupe $H$, on obtient $e_{H}=\alpha(e_{G})$.</p>
+<p><em>Image de l'inverse</em> : soient $x\in G$. Alors</p>
+<div class="maths">\[
+\alpha(x)\cdot\alpha\left(x^{-1}\right)=\alpha\left(x\cdot x^{-1}\right)=\alpha(e_{G})=e_{H},
+\qquad
+\alpha\left(x^{-1}\right)\cdot\alpha(x)=\alpha\left(x^{-1}\cdot x\right)=e_{H}.
+\]</div>
+<p>Comme l'inverse est unique dans un groupe, $\alpha\left(x^{-1}\right)=\left(\alpha(x)\right)^{-1}$.</p>
+<p><em>Image des puissances</em> : on montre par récurrence sur $n\inℕ$ que $\alpha\left(x^{n}\right)=\left(\alpha(x)\right)^{n}$. Pour $n=0$ c'est l'égalité $\alpha(e_{G})=e_{H}$. Si le résultat est vrai au rang $n$, alors</p>
+<div class="maths">\[
+\alpha\left(x^{n+1}\right)=\alpha\left(x^{n}\cdot x\right)
+=\alpha\left(x^{n}\right)\cdot\alpha(x)
+=\left(\alpha(x)\right)^{n}\cdot\alpha(x)=\left(\alpha(x)\right)^{n+1}.
+\]</div>
+<p><em>Puissances négatives</em> : soit $k\inℤ\setminusℕ$ ; on écrit $k=-n$ avec $n\inℕ^{*}$. Alors, d'après les deux points précédents,</p>
+<div class="maths">\[
+\alpha\left(x^{k}\right)=\alpha\left(\left(x^{n}\right)^{-1}\right)
+=\left(\alpha\left(x^{n}\right)\right)^{-1}
+=\left(\left(\alpha(x)\right)^{n}\right)^{-1}
+=\left(\alpha(x)\right)^{-n}=\left(\alpha(x)\right)^{k}.
+\]</div>
+<p>Le résultat vaut donc pour tout $k\inℤ$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Composée de morphismes</span><div class="boite-corps"><p>La composée de deux morphismes de groupes est un morphisme de groupes.</p></div></section>
+<p><strong>Preuve.</strong> Soient $\alpha:(G,\star)\to(H,\star')$ et $\beta:(H,\star')\to(K,\star'')$ deux morphismes de groupes. Pour tous $x,y\in G$,</p>
+<div class="maths">\[
+(\beta\circ\alpha)(x\star y)=\beta\left(\alpha(x\star y)\right)
+=\beta\left(\alpha(x)\star'\alpha(y)\right)
+=\beta\left(\alpha(x)\right)\star''\beta\left(\alpha(y)\right)
+=(\beta\circ\alpha)(x)\star''(\beta\circ\alpha)(y).
+\]</div>
+<p>Ainsi $\beta\circ\alpha$ est un morphisme de groupes de $G$ dans $K$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Isomorphisme de groupes (propriété et définition)</span><div class="boite-corps"><p>Si $\alpha:(G,\top)\to(H,\odot)$ est un morphisme de groupes bijectif, alors $\alpha^{-1}$ est un morphisme de groupes. On dit dans ce cas que $\alpha$ est un <strong>isomorphisme de groupes</strong>.</p></div></section>
+<p><strong>Preuve.</strong> Notons $\beta=\alpha^{-1}:H\to G$. Soient $u,v\in H$ ; comme $\alpha$ est bijective, il existe $a,b\in G$ uniques tels que $u=\alpha(a)$ et $v=\alpha(b)$, et $\beta(u)=a$, $\beta(v)=b$. Alors, $\alpha$ étant un morphisme,</p>
+<div class="maths">\[
+\alpha(a\top b)=\alpha(a)\odot\alpha(b)=u\odot v,
+\]</div>
+<p>donc en appliquant $\beta$ aux deux membres, $\beta(u\odot v)=a\top b=\beta(u)\top\beta(v)$. Ainsi $\beta$ est un morphisme de groupes, et c'est une bijection : c'est un isomorphisme.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Automorphisme</span><div class="boite-corps"><p>Un <strong>automorphisme</strong> de groupes est un isomorphisme d'un groupe dans lui-même.</p></div></section>
+<p>Les applications suivantes sont des morphismes de groupes :</p>
+<ul><li>$\ln:\left(ℝ_{+}^{*},\times\right)\to(ℝ,+)$  <em>(logarithme népérien)</em></li><li>$\varepsilon:(S_{n},\circ)\to\left(\{-1,1\},\times\right)$  <em>(signature d'une permutation)</em></li><li>$\operatorname{Det}:\left(\GL_{n}(ℝ),\times\right)\to\left(ℝ^{*},\times\right)$  <em>(déterminant d'une matrice inversible)</em></li><li>$\Delta$, opérateur de dérivation, de $(ℝ[X],+)$ vers $(ℝ[X],+)$ <em>(dérivation des polynômes)</em>, ou de $\left(\mathcal{C}^{p+1}(I,F),+\right)$ vers $\left(\mathcal{C}^{p}(I,F),+\right)$ <em>(dérivation des fonctions de variable réelle)</em>.</li></ul>
+<h3 id="s1-6"><span class="num-section">I.6</span> Image d'un morphisme de groupes</h3>
+<p>Dans toute la suite, $\alpha$ désigne un morphisme d'un groupe $(G,\cdot)$ dans un groupe $(H,\cdot)$.</p>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Image directe d'un sous-groupe</span><div class="boite-corps"><p>Si $G_{1}$ est un sous-groupe de $G$, alors l'image directe $\alpha\left(G_{1}\right)$ est un sous-groupe de $H$.</p></div></section>
+<p><strong>Preuve.</strong> <em>$\alpha\left(G_{1}\right)$ est non vide</em> : $e_{G}\in G_{1}$ et $\alpha\left(e_{G}\right)=e_{H}$, donc $e_{H}\in\alpha\left(G_{1}\right)$.</p>
+<p><em>Caractérisation $3)$</em> : soient $u,v\in\alpha\left(G_{1}\right)$ ; il existe $a,b\in G_{1}$ tels que $u=\alpha(a)$ et $v=\alpha(b)$. Alors, d'après les propriétés des morphismes,</p>
+<div class="maths">\[
+u\cdot v^{-1}=\alpha(a)\cdot\left(\alpha(b)\right)^{-1}=\alpha(a)\cdot\alpha\left(b^{-1}\right)
+=\alpha\left(a\cdot b^{-1}\right).
+\]</div>
+<p>Or $G_{1}$ est un sous-groupe, donc $a\cdot b^{-1}\in G_{1}$ ; ainsi $u\cdot v^{-1}\in\alpha\left(G_{1}\right)$.</p>
+<p>D'après la caractérisation $3)$, $\alpha\left(G_{1}\right)$ est un sous-groupe de $H$.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Image d'un morphisme</span><div class="boite-corps"><p>L'<strong>image</strong> de $\alpha$ est $\Ima(\alpha)=\alpha(G)=\left\{\alpha(x),\ x\in G\right\}$. C'est un sous-groupe de $H$.</p></div></section>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Le morphisme $k\mapsto a^{k}$</span><div class="boite-corps"><p>Si $a$ est un élément d'un groupe $G$,</p>
+<div class="maths">\[
+\varphi_{a}:\begin{array}[t]{rcl}
+(ℤ,+)&\longrightarrow&\left(G,\cdot\right)\\
+k&\longmapsto&a^{k}
+\end{array}
+\]</div>
+<p>est un morphisme de groupes, et son image est le sous-groupe de $G$ engendré par $a$. On pourra donc écrire $\Gr(a)=\left\{a^{k},\ k\inℤ\right\}$.</p></div></section>
+<p><strong>Preuve.</strong> <em>$\varphi_{a}$ est un morphisme</em> : pour tous $k,l\inℤ$, les règles de calcul sur les puissances entières donnent $a^{k+l}=a^{k}\cdot a^{l}$, c'est-à-dire $\varphi_{a}(k+l)=\varphi_{a}(k)\cdot\varphi_{a}(l)$.</p>
+<p><em>$\Ima\left(\varphi_{a}\right)$ est un sous-groupe</em> : c'est l'image directe du sous-groupe $ℤ$ de $(ℤ,+)$, donc un sous-groupe de $G$ d'après le théorème précédent. Il contient $a=\varphi_{a}(1)$.</p>
+<p><em>$\Ima\left(\varphi_{a}\right)=\Gr(a)$</em> : notons $P=\left\{a^{k},\ k\inℤ\right\}$.</p>
+<ul><li>$P$ est un sous-groupe de $G$ : il contient $e_{G}=a^{0}$ ; pour $k,l\inℤ$, $a^{k}\left(a^{l}\right)^{-1}=a^{k}\cdot a^{-l}=a^{k-l}\in P$. De plus $a\in P$, donc $P$ est un sous-groupe contenant $a$.</li><li>$\Gr(a)$ est le plus petit sous-groupe contenant $a$, donc $\Gr(a)\subset P$.</li><li>Réciproquement, $\Gr(a)$ est un sous-groupe contenant $a$ : il contient donc $a^{k}$ pour tout $k\inℕ$ (par récurrence, par stabilité) et $a^{-k}=\left(a^{k}\right)^{-1}$ pour tout $k\inℕ$ (par passage au symétrique). Ainsi $P\subset\Gr(a)$.</li></ul>
+<p>Finalement $P=\Gr(a)$, c'est-à-dire $\Ima\left(\varphi_{a}\right)=\Gr(a)$.</p>
+<h3 id="s1-7"><span class="num-section">I.7</span> Noyau d'un morphisme de groupes</h3>
+<p>$\alpha$ désigne un morphisme d'un groupe $(G,\cdot)$ dans un groupe $(H,\cdot)$.</p>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Image réciproque d'un sous-groupe</span><div class="boite-corps"><p>Si $H_{1}$ est un sous-groupe de $H$, alors l'image réciproque $\alpha^{-1}\left(H_{1}\right)$ est un sous-groupe de $G$.</p></div></section>
+<p><strong>Preuve.</strong> Rappelons que $\alpha^{-1}\left(H_{1}\right) =\left\{x\in G \mid \alpha(x)\in H_{1}\right\}$.</p>
+<p><em>Non vide</em> : $\alpha\left(e_{G}\right)=e_{H}\in H_{1}$ puisque $H_{1}$ est un sous-groupe, donc $e_{G}\in\alpha^{-1}\left(H_{1}\right)$.</p>
+<p><em>Caractérisation $3)$</em> : soient $a,b\in\alpha^{-1}\left(H_{1}\right)$, c'est-à-dire $\alpha(a),\alpha(b)\in H_{1}$. Alors</p>
+<div class="maths">\[
+\alpha\left(a\cdot b^{-1}\right)=\alpha(a)\cdot\left(\alpha(b)\right)^{-1}\in H_{1}
+\]</div>
+<p>car $H_{1}$ est un sous-groupe. Donc $a\cdot b^{-1}\in\alpha^{-1}\left(H_{1}\right)$.</p>
+<p>D'après la caractérisation $3)$, $\alpha^{-1}\left(H_{1}\right)$ est un sous-groupe de $G$.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Noyau d'un morphisme</span><div class="boite-corps"><p>Le <strong>noyau</strong> de $\alpha$ est $\Ker(\alpha)=\left\{x\in G,\ \alpha(x)=e_{H}\right\}$. C'est un sous-groupe de $G$.</p></div></section>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Injectivité et noyau</span><div class="boite-corps"><p>$\alpha$ est injectif si et seulement si $\Ker(\alpha)=\left\{e_{G}\right\}$.</p></div></section>
+<p><strong>Preuve.</strong> <em>Sens direct</em> : supposons $\alpha$ injectif. On sait que $e_{G}\in\Ker(\alpha)$. Soit $x\in\Ker(\alpha)$ ; alors $\alpha(x)=e_{H}=\alpha\left(e_{G}\right)$, donc $x=e_{G}$ par injectivité. Ainsi $\Ker(\alpha)=\left\{e_{G}\right\}$.</p>
+<p><em>Sens réciproque</em> : supposons $\Ker(\alpha)=\left\{e_{G}\right\}$. Soient $a,b\in G$ tels que $\alpha(a)=\alpha(b)$. Alors</p>
+<div class="maths">\[
+\alpha\left(a\cdot b^{-1}\right)=\alpha(a)\cdot\left(\alpha(b)\right)^{-1}
+=\alpha(a)\cdot\left(\alpha(a)\right)^{-1}=e_{H},
+\]</div>
+<p>donc $a\cdot b^{-1}\in\Ker(\alpha)=\left\{e_{G}\right\}$, c'est-à-dire $a\cdot b^{-1}=e_{G}$, puis $a=b$ en multipliant à droite par $b$. Ainsi $\alpha$ est injectif.</p>
+<h3 id="s1-8"><span class="num-section">I.8</span> Les groupes $ℤ/nℤ$</h3>
+<h3 id="s1-9"><span class="num-section">I.9</span> Congruences arithmétiques</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Congruence arithmétique modulo $n$</span><div class="boite-corps"><p>$n$ étant un entier naturel non nul, on appelle <strong>congruence arithmétique modulo $n$</strong> la relation définie sur $ℤ$ par :</p>
+<div class="maths">\[
+\forall(a,b)\inℤ^{2},\qquad
+a\equiv b \bmod (n)\quad\text{si et seulement si}\quad b-a\in nℤ .
+\]</div></div></section>
+<ul><li>Si $n=0$, chaque entier est en relation uniquement avec lui-même, cette relation (relation d'égalité) ne présente aucun intérêt nouveau.</li><li>Si $n=1$, tous les entiers sont en relation entre eux, cette relation (dite triviale) ne présente aucun intérêt.</li></ul>
+<p>Désormais, on supposera $n\geqslant2$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Classes d'équivalence modulo $n$</span><div class="boite-corps"><p>La congruence modulo $n$ est une relation d'équivalence qui définit exactement $n$ classes d'équivalence distinctes : les classes des entiers $k\in\seg{0}{n-1}$, notées $\overline{0},\overline{1},\dots,\overline{n-1}$.</p></div></section>
+<p><strong>Preuve.</strong> <em>Relation d'équivalence</em> :</p>
+<ul><li><em>réflexivité</em> : pour tout $a\inℤ$, $a-a=0=n\cdot0\in nℤ$, donc $a\equiv a \bmod(n)$ ;</li><li><em>symétrie</em> : si $a\equiv b \bmod(n)$, alors $b-a\in nℤ$ ; comme $nℤ$ est un sous-groupe de $(ℤ,+)$, son symétrique $a-b=-(b-a)\in nℤ$, donc $b\equiv a \bmod(n)$ ;</li><li><em>transitivité</em> : si $a\equiv b$ et $b\equiv c \bmod(n)$, alors $b-a\in nℤ$ et $c-b\in nℤ$ ; par stabilité de $nℤ$ par $+$, $c-a=(c-b)+(b-a)\in nℤ$, donc $a\equiv c \bmod(n)$.</li></ul>
+<p><em>Il y a exactement $n$ classes</em> :</p>
+<ul><li><em>Les classes $\overline{0},\dots,\overline{n-1}$ sont distinctes</em> : soient $0\leqslant j&lt;k\leqslant n-1$ tels que $j\equiv k \bmod(n)$. Alors $n$ divise $k-j$ et $0&lt;k-j&lt;n$ : c'est impossible. Donc $\overline{j}\neq\overline{k}$.</li><li><em>Tout entier est congru à l'un des $k\in\seg{0}{n-1}$</em> : soit $p\inℤ$ ; la division euclidienne de $p$ par $n$ s'écrit $p=qn+r$ avec $0\leqslant r\leqslant n-1$. Alors $p-r=qn\in nℤ$, donc $p\equiv r \bmod(n)$ et $\overline{p}=\overline{r}$.</li></ul>
+<p>Il y a donc exactement $n$ classes d'équivalence, et ce sont les $\overline{k}$ pour $k\in\seg{0}{n-1}$.</p>
+<p>Soit $k\in\seg{0}{n-1}$ et $p\inℤ$ : on a $p\equiv k \bmod(n)$ si et seulement si le reste de la division euclidienne de $p$ par $n$ vaut $k$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Compatibilité avec l'addition et la multiplication</span><div class="boite-corps"><p>La relation de congruence modulo $n$ est compatible avec l'addition et la multiplication des entiers :</p>
+<div class="maths">\[
+\forall(a,b,c,d)\inℤ^{4},\qquad
+\begin{cases}
+a\equiv b \bmod(n)\\
+c\equiv d \bmod(n)
+\end{cases}
+\Longrightarrow
+\begin{cases}
+(a+c)\equiv(b+d) \bmod(n)\\
+(a\times c)\equiv(b\times d) \bmod(n)
+\end{cases}
+\]</div></div></section>
+<p><strong>Preuve.</strong> Supposons $a\equiv b \bmod(n)$ et $c\equiv d \bmod(n)$, c'est-à-dire $b-a\in nℤ$ et $d-c\in nℤ$ ; il existe donc $p,q\inℤ$ tels que $b-a=pn$ et $d-c=qn$.</p>
+<p><em>Addition</em> : $(b+d)-(a+c)=(b-a)+(d-c)=(p+q)n\in nℤ$, donc $a+c\equiv b+d \bmod(n)$.</p>
+<p><em>Multiplication</em> : on écrit</p>
+<div class="maths">\[
+bd-ac=bd-bc+bc-ac=b(d-c)+c(b-a)=bqn+cpn=(bq+cp)n\in nℤ,
+\]</div>
+<p>donc $ac\equiv bd \bmod(n)$.</p>
+<h3 id="s1-10"><span class="num-section">I.10</span> Les groupes $(ℤ/nℤ,+)$</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">L'ensemble $ℤ/nℤ$</span><div class="boite-corps"><p>On note $ℤ/nℤ$ l'ensemble des classes d'équivalence dans la relation de congruence modulo $n$. Cet ensemble est fini et son cardinal vaut $n$.</p></div></section>
+<p>On obtient une loi de composition interne $+$ dans l'ensemble $ℤ/nℤ$ en posant :</p>
+<div class="maths">\[
+\forall\left(\overline{a},\overline{b}\right)\in\left(ℤ/nℤ\right)^{2},\qquad
+\overline{a}+\overline{b}=\overline{a+b}.
+\]</div>
+<p>Remarquons que, par compatibilité de la relation de congruence modulo $n$ avec l'addition, le résultat de l'opération $\overline{a}+\overline{b}$ ne dépend pas des représentants choisis dans les classes de $a$ et de $b$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Le groupe $(ℤ/nℤ,+)$</span><div class="boite-corps"><p>$(ℤ/nℤ,+)$ est un groupe commutatif, son élément neutre est $\overline{0}$, le symétrique de $\overline{k}$ est $\overline{n-k}=-\overline{k}$.</p></div></section>
+<p><strong>Preuve.</strong> <em>La loi est bien définie</em> : c'est la compatibilité de la congruence avec l'addition ; si $\overline{a}=\overline{a'}$ et $\overline{b}=\overline{b'}$, alors $a\equiv a'$ et $b\equiv b' \bmod(n)$, donc $a+b\equiv a'+b' \bmod(n)$, c'est-à-dire $\overline{a+b}=\overline{a'+b'}$.</p>
+<p><em>Associativité et commutativité</em> : pour tous $a,b,c\inℤ$,</p>
+<div class="maths">\[
+\overline{a}+\left(\overline{b}+\overline{c}\right)
+=\overline{a}+\overline{b+c}=\overline{a+(b+c)}
+=\overline{(a+b)+c}=\overline{a+b}+\overline{c}
+=\left(\overline{a}+\overline{b}\right)+\overline{c},
+\]</div>
+<p>et de même $\overline{a}+\overline{b}=\overline{a+b}=\overline{b+a}=\overline{b}+\overline{a}$ : ces propriétés sont héritées de celles de $(ℤ,+)$.</p>
+<p><em>Neutre</em> : pour tout $a\inℤ$, $\overline{a}+\overline{0}=\overline{a+0}=\overline{a} =\overline{0+a}=\overline{0}+\overline{a}$.</p>
+<p><em>Symétrique</em> : pour tout $k\inℤ$, $\overline{k}+\overline{-k}=\overline{k-k}=\overline{0} =\overline{-k}+\overline{k}$. Comme $n-k\equiv-k \bmod(n)$, on a $\overline{n-k}=\overline{-k}$, donc le symétrique de $\overline{k}$ est bien $\overline{n-k}=-\overline{k}$.</p>
+<p>Muni de cette loi, $ℤ/nℤ$ est donc un groupe commutatif.</p>
+<section class="boite boite-thm"><span class="boite-titre">Théorème</span> <span class="boite-sous-titre">Générateurs de $(ℤ/nℤ,+)$</span><div class="boite-corps"><p>Le groupe $(ℤ/nℤ,+)$ est cyclique ; $\overline{1}$ en est un générateur, les autres générateurs sont les $\overline{k}$ où $k$ est un entier premier avec $n$.</p></div></section>
+<p><strong>Preuve.</strong> <em>$\overline{1}$ est générateur</em> : montrons par récurrence sur $m\inℕ$ que $\overline{m}=m\cdot\overline{1}$ (somme de $m$ termes égaux à $\overline{1}$). C'est vrai pour $m=0$ ($\overline{0}$ est le neutre) ; si $\overline{m}=m\cdot\overline{1}$, alors $\overline{m+1}=\overline{m}+\overline{1}=m\cdot\overline{1}+\overline{1} =(m+1)\cdot\overline{1}$. Pour $m&lt;0$, $\overline{m}=-\overline{-m}=-(-m)\cdot\overline{1}=m\cdot\overline{1}$. Tout élément de $ℤ/nℤ$ s'écrit donc sous la forme $m\cdot\overline{1}$, c'est-à-dire appartient à $\Gr\left(\overline{1}\right)$ : ainsi $\Gr\left(\overline{1}\right)=ℤ/nℤ$ et $(ℤ/nℤ,+)$ est monogène, donc cyclique.</p>
+<p><em>Générateurs</em> : soit $k\inℤ$. Alors $\overline{k}$ est générateur si et seulement si $\Gr\left(\overline{k}\right)=ℤ/nℤ$, c'est-à-dire si et seulement si $\overline{1}\in\Gr\left(\overline{k}\right)$, puisque $\Gr\left(\overline{k}\right)$ est un sous-groupe : en effet, si $\overline{1}\in\Gr\left(\overline{k}\right)$, alors tout $\overline{m}=m\cdot\overline{1}$ appartient aussi à $\Gr\left(\overline{k}\right)$ par stabilité.</p>
+<p>Or $\Gr\left(\overline{k}\right)=\left\{m\overline{k},\ m\inℤ\right\} =\left\{\overline{mk},\ m\inℤ\right\}$, donc</p>
+<div class="maths">\[
+\begin{aligned}
+\overline{1}\in\Gr\left(\overline{k}\right)
+&\iff \exists m\inℤ,\ \overline{mk}=\overline{1}
+\iff \exists m\inℤ,\ mk\equiv1 \bmod(n)\\
+&\iff \exists(m,v)\inℤ^{2},\ mk+vn=1 .
+\end{aligned}
+\]</div>
+<p>D'après le théorème de Bézout dans $ℤ$, une telle écriture existe si et seulement si $k\wedge n=1$. Les générateurs de $(ℤ/nℤ,+)$ sont donc exactement les $\overline{k}$ avec $k\wedge n=1$.</p>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Indicatrice d'Euler</span><div class="boite-corps"><p>Si $n\geqslant2$ on note $\varphi(n)$ le nombre de générateurs du groupe cyclique $(ℤ/nℤ,+)$. $\varphi$ est la <strong>fonction indicatrice d'Euler</strong>.</p></div></section>
+<h3 id="s1-11"><span class="num-section">I.11</span> Représentation des groupes monogènes</h3>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Le morphisme $\varphi_{a}$ est surjectif</span><div class="boite-corps"><p>Si $(G,\cdot)$ est un groupe et $a\in G$,</p>
+<div class="maths">\[
+\varphi_{a}:\begin{array}[t]{rcl}
+(ℤ,+)&\longrightarrow&\left(\Gr(a),\cdot\right)\\
+k&\longmapsto&a^{k}
+\end{array}
+\]</div>
+<p>est un morphisme de groupes surjectif.</p></div></section>
+<p><strong>Preuve.</strong> On a vu que $\varphi_{a}$ est un morphisme de $(ℤ,+)$ dans $(G,\cdot)$ et que son image est $\Gr(a)$. En restreignant l'ensemble d'arrivée à $\Gr(a)$, on obtient encore un morphisme, dont l'image est $\Gr(a)$ tout entier : il est donc surjectif.</p>
+<p>Le noyau de $\varphi_{a}$ est un sous-groupe de $ℤ$, c'est un ensemble $nℤ$ où $n\inℕ$.</p>
+<ul><li>Si $n=1$, $\Gr(a)$ est réduit au seul élément neutre de $\Gr(a)$, ce qui équivaut à $a=e_{G}$, et dans ce cas $\Gr(a)$ est cyclique.</li><li>Si $n=0$, $\varphi_{a}$ est injectif et $\Gr(a)$ est isomorphe à $ℤ$.</li><li>Si $n\geqslant2$, $\Gr(a)$ est cyclique, isomorphe à $ℤ/nℤ$. L'entier $n$ est le cardinal de $\Gr(a)$ et se nomme <strong>ordre</strong> de $a$.</li></ul>
+<p>On regroupe ces cas dans la propriété suivante.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Groupes monogènes</span><div class="boite-corps"><p>Tout groupe monogène infini est isomorphe à $(ℤ,+)$.</p>
+<p>Tout groupe monogène fini (dont le cardinal est noté $n$) est isomorphe à $(ℤ/nℤ,+)$.</p></div></section>
+<p><strong>Preuve.</strong> Soit $(G,\cdot)$ un groupe monogène : il existe $a\in G$ tel que $G=\Gr(a)$, et le morphisme $\varphi_{a}:(ℤ,+)\to(G,\cdot)$, $k\mapsto a^{k}$ est surjectif de noyau $nℤ$ ($n\inℕ$).</p>
+<p>Si $G$ est infini, $n=0$ : $\Ker\left(\varphi_{a}\right)=\{0\}$ donc $\varphi_{a}$ est injectif ; étant surjectif, c'est un isomorphisme de $(ℤ,+)$ sur $G$.</p>
+<p>Si $G$ est fini, $n\neq0$. Le noyau étant $nℤ$ et l'application $\varphi_{a}$ étant surjective, deux entiers $k$ et $l$ ont même image si et seulement si $a^{k-l}=e_{G}$, c'est-à-dire si et seulement si $k-l\in nℤ$. L'application $\varphi_{a}$ induit donc une bijection $\psi:ℤ/nℤ\to G$, $\overline{k}\mapsto a^{k}$, et l'on vérifie que $\psi\left(\overline{k}+\overline{l}\right)=\psi\left(\overline{k+l}\right) =a^{k+l}=a^{k}\cdot a^{l}=\psi\left(\overline{k}\right)\cdot\psi\left(\overline{l}\right)$ : c'est un isomorphisme de $(ℤ/nℤ,+)$ sur $G$. En particulier $n=\Card(G)$.</p>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Le groupe des racines $n$-ièmes de l'unité</span><div class="boite-corps"><p>Le groupe $(\U_{n},\times)$ des racines $n$-ièmes de l'unité est isomorphe à $(ℤ/nℤ,+)$. On en déduit que tout groupe monogène fini est isomorphe à un groupe $(\U_{n},\times)$.</p></div></section>
+<h3 id="s1-12"><span class="num-section">I.12</span> Ordre d'un élément dans un groupe</h3>
+<h3 id="s1-13"><span class="num-section">I.13</span> Définitions</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Élément d'ordre fini</span><div class="boite-corps"><p>$x$, élément d'un groupe $(G,\cdot)$ est dit <strong>d'ordre fini</strong> lorsque $\Gr(x)$ est fini (et donc cyclique).</p></div></section>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Ordre d'un élément</span><div class="boite-corps"><p>Si $x\in G$ est d'ordre fini, l'<strong>ordre de $x$</strong> est le cardinal de l'ensemble fini $\Gr(x)$.</p></div></section>
+<p>$e_{G}$ est d'ordre $1$, c'est le seul élément de $G$ ayant cet ordre.</p>
+<section class="boite boite-ex"><span class="boite-titre">Exemple</span> <span class="boite-sous-titre">Ordre d'un élément</span><div class="boite-corps"><p>Dans $(ℂ^{*},\times)$, $x=\mathrm{i}$ est d'ordre fini égal à $4$, $y=2$ n'est pas d'ordre fini.</p></div></section>
+<h3 id="s1-14"><span class="num-section">I.14</span> Propriétés</h3>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Ordre et puissances</span><div class="boite-corps"><p>Si $a\in G$ est d'ordre fini $d(a)$, on a $d(a)=\min\left\{k\inℕ^{*} \mid a^{k}=e_{G}\right\}$.</p></div></section>
+<p><strong>Preuve.</strong> Soit $n$ tel que $\Ker\left(\varphi_{a}\right)=nℤ$, où $\varphi_{a}:k\mapsto a^{k}$ est le morphisme surjectif de $(ℤ,+)$ sur $\Gr(a)$. Comme $\Gr(a)$ est fini de cardinal $d(a)=d$, on a vu que $n=d\geqslant1$.</p>
+<p>Or, pour $k\inℕ^{*}$, $a^{k}=e_{G}$ si et seulement si $k\in nℤ$, c'est-à-dire si et seulement si $n$ divise $k$. Le plus petit élément de $\left\{k\inℕ^{*} \mid a^{k}=e_{G}\right\}$ est donc $n$ lui-même : ce minimum vaut $d(a)$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Condition d'annulation des puissances</span><div class="boite-corps"><p>Si $x\in G$ est d'ordre fini $d(x)\geqslant2$ (et donc $x\neq e_{G}$), alors</p>
+<div class="maths">\[
+\forall n\inℤ,\qquad x^{n}=e_{G}\iff d(x)\mid n .
+\]</div></div></section>
+<p><strong>Preuve.</strong> Notons $d=d(x)$ et écrivons la division euclidienne de $n$ par $d$ : $n=qd+r$ avec $(q,r)\inℤ^{2}$ et $0\leqslant r&lt;d$. Les règles de calcul sur les puissances entières donnent</p>
+<div class="maths">\[
+x^{n}=x^{qd+r}=\left(x^{d}\right)^{q}\cdot x^{r}=e_{G}^{\,q}\cdot x^{r}=x^{r}.
+\]</div>
+<p><em>Sens réciproque</em> : si $d\mid n$, alors $x^{n}=\left(x^{d}\right)^{n/d}=e_{G}$. <em>Sens direct</em> : si $x^{n}=e_{G}$, alors $x^{r}=e_{G}$. Or $0\leqslant r&lt;d$ ; si $r&gt;0$, on aurait $r\inℕ^{*}$ et $x^{r}=e_{G}$ avec $r&lt;d$, ce qui contredit la minimalité de $d$ (caractérisation précédente). Donc $r=0$, c'est-à-dire $d\mid n$.</p>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Ordre et cardinal du groupe</span><div class="boite-corps"><p>Si $G$ est un groupe fini, de cardinal $N$, tout élément $x$ de $G$ a un ordre fini $d(x)$ et $d(x)\mid N$.</p></div></section>
+<p><strong>Preuve.</strong> <em>L'ordre de $x$ est fini</em> : les éléments $x^{0},x^{1},\dots,x^{N}$ sont $N+1$ éléments du groupe fini $G$, qui n'a que $N$ éléments : deux d'entre eux sont donc égaux. Il existe ainsi $0\leqslant k&lt;l\leqslant N$ tels que $x^{k}=x^{l}$, d'où $x^{l-k}=e_{G}$ avec $l-k&gt;0$. Le sous-groupe $\Gr(x)=\left\{x^{m},\ m\inℤ\right\}$ est alors contenu dans l'ensemble fini $\left\{e_{G},x,\dots,x^{l-k-1}\right\}$ : il est donc fini, et $x$ est d'ordre fini.</p>
+<p><em>$d(x)$ divise $N$</em> : posons $d=d(x)$ et $H=\Gr(x)$, de cardinal $d$. Pour $y\in G$, notons $yH=\left\{y\cdot h,\ h\in H\right\}$. Montrons que les ensembles $yH$, $y\in G$, forment une partition de $G$.</p>
+<ul><li>Chaque élément $g\in G$ appartient à $gH$ car $e_{G}\in H$ ; la réunion des $yH$ est donc $G$.</li><li>Si $yH\cap zH\neq\varnothing$, il existe $h,h'\in H$ tels que $yh=zh'$, d'où $z=yh\left(h'\right)^{-1}\in yH$ car $h\left(h'\right)^{-1}\in H$. Alors, pour tout $k\in H$, $zk=y\left(h\left(h'\right)^{-1}k\right)\in yH$ car $H$ est stable ; ainsi $zH\subset yH$, et de même $yH\subset zH$. Donc $yH=zH$.</li><li>Enfin, pour tout $y\in G$, l'application $h\mapsto yh$ est une bijection de $H$ sur $yH$ (de bijection réciproque $u\mapsto y^{-1}u$), donc $\Card(yH)=\Card(H)=d$.</li></ul>
+<p>Le groupe $G$ est donc la réunion de ces ensembles, deux à deux disjoints et tous de cardinal $d$. Si $k$ désigne leur nombre, on a donc $N=k\times d$ : en particulier $d$ divise $N$.</p>
+  <p style="margin-top:2.5rem"><a href="../index.html#prepa-a-la-prepa">← Retour au site</a></p>
+</main>
+<script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
+</body>
+</html>
