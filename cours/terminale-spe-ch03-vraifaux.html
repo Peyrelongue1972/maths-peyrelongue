@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vrai/Faux — Limite d'une suite</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
+<style>
+:root{--bleu:#143C6E;--vert:#146E46;--orange:#BE6914;--violet:#6B2FA0;--gris:#dfe6ee}
+.vf-page{max-width:900px;margin:0 auto;padding:1rem 1rem 3rem}
+.vf-retour{font-size:.92rem;margin:.2rem 0 1rem}
+.vf-entete h1{font-size:1.6rem;margin:.2rem 0 .35rem}
+.vf-sous-titre{margin:.1rem 0 .8rem;opacity:.8;font-size:.95rem}
+.vf-consigne{background:#f4f7fb;border-left:4px solid var(--couleur,#3182ce);border-radius:6px;
+  padding:.7rem .9rem;margin:.8rem 0 1.2rem;font-size:.95rem;line-height:1.45}
+.vf-barre{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);
+  border:1px solid var(--gris);border-radius:12px;padding:.7rem .9rem;margin:0 0 1.2rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
+.vf-compteur{font-weight:600;font-size:.95rem}
+.vf-progress{flex:1 1 220px;height:9px;border-radius:6px;background:#e8edf3;overflow:hidden;min-width:140px}
+.vf-progress>span{display:block;height:100%;width:0;background:var(--vert);transition:width .25s}
+.vf-filtres{display:flex;flex-wrap:wrap;gap:.35rem}
+.vf-filtres button,.vf-outils button{cursor:pointer;border:1px solid var(--gris);background:#fff;
+  border-radius:999px;padding:.3rem .75rem;font-size:.85rem;font-family:inherit}
+.vf-filtres button:hover,.vf-outils button:hover{border-color:var(--couleur,#3182ce)}
+.vf-filtres button[aria-pressed="true"]{background:var(--couleur,#3182ce);border-color:var(--couleur,#3182ce);color:#fff;font-weight:600}
+.vf-outils{display:flex;gap:.35rem}
+.vf{background:#fff;border:1px solid var(--gris);border-radius:12px;padding:.9rem 1rem 1rem;
+  margin:0 0 1rem;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.vf-haut{display:flex;gap:.75rem;align-items:flex-start}
+.vf-num{flex:0 0 auto;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--bleu);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem}
+.vf-enonce{flex:1 1 auto;line-height:1.5}
+.vf-boutons{display:flex;flex-wrap:wrap;gap:.5rem;margin:.85rem 0 .2rem;padding-left:2.65rem}
+.vf-choix,.vf-correction{font-family:inherit;font-size:.9rem;cursor:pointer;border-radius:8px;
+  padding:.4rem 1rem;border:1px solid var(--gris);background:#fff;transition:all .15s}
+.vf-choix{min-width:74px;font-weight:600}
+.vf-choix:hover:not(:disabled){border-color:var(--bleu);color:var(--bleu)}
+.vf-choix.actif{border-color:var(--bleu);background:#eaf0f8;color:var(--bleu)}
+.vf-choix.juste{border-color:#1d7a4f;background:#e6f4ec;color:#1d7a4f}
+.vf-choix.faux{border-color:#b33;background:#fbeaea;color:#b33}
+.vf-choix:disabled{cursor:default}
+.vf-correction{background:var(--couleur,#3182ce);border-color:var(--couleur,#3182ce);color:#fff;font-weight:600}
+.vf-correction:hover{filter:brightness(1.08)}
+.vf-rep{margin:.9rem 0 0;padding:.85rem 1rem;border-radius:10px;background:#f7f9fc;border:1px dashed #c9d4e2}
+.vf-verdict{font-weight:700;margin:0 0 .35rem}
+.vf-verdict.ok{color:#1d7a4f}
+.vf-verdict.non{color:#b33}
+.vf-verdict.neutre{color:#555}
+.vf-type{font-size:.88rem;margin:.15rem 0 .6rem;display:flex;align-items:center;gap:.45rem}
+.vf-badge{display:inline-block;padding:.12rem .55rem;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid}
+.vf-badge[data-type="theoreme"]{color:var(--bleu);border-color:var(--bleu);background:#eef3f9}
+.vf-badge[data-type="contre-exemple"]{color:var(--orange);border-color:var(--orange);background:#fdf3e7}
+.vf-badge[data-type="absurde"]{color:var(--violet);border-color:var(--violet);background:#f3ecfa}
+.vf-badge[data-type="recurrence"]{color:var(--vert);border-color:var(--vert);background:#e9f5ee}
+.vf-texte{line-height:1.55;font-size:.97rem}
+.vf-texte p{margin:.35rem 0}
+.vf-masque{display:none !important}
+.vf-pied{margin-top:1.6rem;font-size:.92rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+.vf-noscript{background:#fdf3e7;border:1px solid #e8c9a0;border-radius:8px;padding:.7rem .9rem;margin:1rem 0}
+@media print{
+  .vf-barre,.vf-boutons,.vf-retour{display:none !important}
+  .vf-rep[hidden]{display:block !important}
+  .vf{break-inside:avoid;box-shadow:none}
+  .vf-correction{display:none}
+}
+</style>
+</head>
+<body style="--couleur:#3182ce">
+<main class="vf-page">
+
+  <p class="vf-retour"><a href="terminale-spe-ch03.html">← Chapitre 3 — Limite d'une suite</a></p>
+
+  <header class="vf-entete">
+    <h1>Vrai/Faux — Limite d'une suite</h1>
+    <p class="vf-sous-titre">Terminale spécialité · Chapitre 3 · 12 affirmations</p>
+    <p class="vf-consigne">
+      Pour chaque affirmation, choisissez <strong>Vrai</strong> ou <strong>Faux</strong>, puis cliquez sur
+      <strong>Correction</strong>. La correction indique la <strong>nature du raisonnement</strong> attendu :
+      <em>théorème du cours</em>, <em>contre-exemple</em>, <em>récurrence</em> ou <em>raisonnement par l'absurde</em>.
+    </p>
+  </header>
+
+  <section class="vf-barre" aria-label="Progression et filtres">
+    <span class="vf-compteur" id="vf-compteur">0 / 12 justes</span>
+    <div class="vf-progress"><span id="vf-progression"></span></div>
+    <div class="vf-filtres" role="group" aria-label="Filtrer par type de raisonnement">
+      <button type="button" data-filtre="tous" aria-pressed="true">Tous</button>
+      <button type="button" data-filtre="theoreme" aria-pressed="false">Théorème du cours</button>
+      <button type="button" data-filtre="contre-exemple" aria-pressed="false">Contre-exemple</button>
+      <button type="button" data-filtre="recurrence" aria-pressed="false">Récurrence</button>
+      <button type="button" data-filtre="absurde" aria-pressed="false">Absurde</button>
+    </div>
+    <div class="vf-outils">
+      <button type="button" id="vf-tout">Tout corriger</button>
+      <button type="button" id="vf-reset">Réinitialiser</button>
+    </div>
+  </section>
+
+  <noscript><p class="vf-noscript">Cette page est interactive : activez JavaScript pour choisir Vrai ou Faux. Les corrections restent lisibles en imprimant la page.</p></noscript>
+
+  <section id="vf-liste">
+    <!-- 1 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">1</span>
+        <div class="vf-enonce">Si $(u_n)$ est une suite qui converge vers $2$, alors $u_n&gt;0$ à partir d'un certain rang.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>C'est le <strong>théorème du signe de la limite</strong> : si $\ell&gt;0$, alors $u_n&gt;0$ à partir d'un certain rang.</p>
+          <p>Ici, prenons $\varepsilon=1$ : il existe $N$ tel que, pour $n\geqslant N$, $\left|u_n-2\right|&lt;1$, donc $u_n&gt;1&gt;0$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="vf" data-type="contre-exemple" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">2</span>
+        <div class="vf-enonce">Toute suite bornée converge.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="contre-exemple">Contre-exemple</span></p>
+        <div class="vf-texte">
+          <p>Le cours dit : convergente $\Rightarrow$ bornée. La <strong>réciproque est fausse</strong>.</p>
+          <p><strong>Contre-exemple :</strong> $u_n=(-1)^{n}$ est bornée ($-1\leqslant u_n\leqslant1$) mais elle prend alternativement les valeurs $1$ et $-1$ : elle <strong>diverge</strong>.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="vf" data-type="contre-exemple" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">3</span>
+        <div class="vf-enonce">Si $(u_n)$ converge, alors $(u_n)$ est monotone à partir d'un certain rang.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="contre-exemple">Contre-exemple</span></p>
+        <div class="vf-texte">
+          <p>Une suite peut converger en <strong>oscillant</strong> autour de sa limite, sans jamais devenir monotone.</p>
+          <p><strong>Contre-exemple :</strong> $u_n=2+\dfrac{(-1)^{n}}{n}$. On a $u_1=1$, $u_2=2{,}5$, $u_3\approx1{,}67$, $u_4=2{,}25$… : la suite converge vers $2$ mais change de sens indéfiniment.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="vf" data-type="contre-exemple" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">4</span>
+        <div class="vf-enonce">Si $(u_n)$ converge vers $2$, alors $u_n=2$ à partir d'un certain rang.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="contre-exemple">Contre-exemple</span></p>
+        <div class="vf-texte">
+          <p>Converger vers $2$ ne signifie pas <strong>atteindre</strong> $2$ : la suite s'en approche seulement, d'aussi près que l'on veut.</p>
+          <p><strong>Contre-exemple :</strong> $u_n=2+\dfrac1n$ tend vers $2$, mais $u_n\neq2$ pour tout $n\geqslant1$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">5</span>
+        <div class="vf-enonce">$\displaystyle\lim_{n\to+\infty}\frac{n^{2}+3n}{2n^{2}-1}=\frac12$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>On factorise par le terme dominant, $n^{2}$, au numérateur et au dénominateur :
+          $\dfrac{n^{2}\left(1+\frac3n\right)}{n^{2}\left(2-\frac{1}{n^{2}}\right)}=\dfrac{1+\frac3n}{2-\frac{1}{n^{2}}}$.</p>
+          <p>Comme $\dfrac3n\to0$ et $\dfrac{1}{n^{2}}\to0$, le quotient tend vers $\dfrac{1+0}{2-0}=\dfrac12$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6 -->
+    <article class="vf" data-type="theoreme" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">6</span>
+        <div class="vf-enonce">Si $\displaystyle\lim_{n\to+\infty}u_n=+\infty$ et $\displaystyle\lim_{n\to+\infty}v_n=-\infty$, alors $\displaystyle\lim_{n\to+\infty}\left(u_n+v_n\right)=0$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>$+\infty-\infty$ est une <strong>forme indéterminée</strong> : tout est possible.</p>
+          <p><strong>Contre-exemples :</strong> $u_n=n$ et $v_n=-2n$ donnent $u_n+v_n=-n\to-\infty$ ; $u_n=n$ et $v_n=-n$ donnent $u_n+v_n=0$.</p>
+          <p>Il faut donc transformer l'expression (factorisation, expression conjuguée…) avant de conclure.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 7 -->
+    <article class="vf" data-type="contre-exemple" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">7</span>
+        <div class="vf-enonce">Si $\displaystyle\lim_{n\to+\infty}u_n=0$, alors $\displaystyle\lim_{n\to+\infty}u_nv_n=0$ pour toute suite $(v_n)$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="contre-exemple">Contre-exemple</span></p>
+        <div class="vf-texte">
+          <p>« $0\times\infty$ » est une forme indéterminée : il faut une hypothèse sur $(v_n)$ (par exemple qu'elle soit bornée).</p>
+          <p><strong>Contre-exemple :</strong> $u_n=\dfrac1n\to0$ et $v_n=n$ donnent $u_nv_n=1\to1\neq0$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 8 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">8</span>
+        <div class="vf-enonce">Si $\displaystyle\lim_{n\to+\infty}u_n=0$ et si $(v_n)$ est bornée, alors $\displaystyle\lim_{n\to+\infty}u_nv_n=0$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>$(v_n)$ est bornée : il existe $M&gt;0$ tel que $\left|v_n\right|\leqslant M$ pour tout $n$. Alors
+          $\left|u_nv_n\right|\leqslant M\left|u_n\right|$.</p>
+          <p>Comme $M\left|u_n\right|\to0$, le théorème des gendarmes donne $u_nv_n\to0$.</p>
+          <p>C'est le point qui manquait à l'affirmation 7 : c'est l'hypothèse « $(v_n)$ bornée » qui rend $0\times\infty$ calculable.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 9 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">9</span>
+        <div class="vf-enonce">Si $q$ est un réel tel que $\left|q\right|&lt;1$, alors $\displaystyle\lim_{n\to+\infty}q^{n}=0$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>C'est le résultat de référence sur les suites géométriques : pour $-1&lt;q&lt;1$, $q^{n}\to0$.</p>
+          <p>En particulier $\left(\dfrac12\right)^{n}\to0$ et $(-0{,}9)^{n}\to0$ : la puissance tend vers $0$ <strong>en valeur absolue</strong>, le signe éventuel n'empêche pas la convergence vers $0$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 10 -->
+    <article class="vf" data-type="theoreme" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">10</span>
+        <div class="vf-enonce">Si $\displaystyle\lim_{n\to+\infty}u_n=+\infty$ et $\displaystyle\lim_{n\to+\infty}v_n=+\infty$, alors $\displaystyle\lim_{n\to+\infty}\frac{u_n}{v_n}=1$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>$\dfrac{+\infty}{+\infty}$ est une <strong>forme indéterminée</strong> : le quotient dépend des vitesses de croissance.</p>
+          <p><strong>Contre-exemples :</strong> $u_n=n^{2}$ et $v_n=n$ donnent $\dfrac{u_n}{v_n}=n\to+\infty$ ; $u_n=n$ et $v_n=n^{2}$ donnent $\dfrac{u_n}{v_n}=\dfrac1n\to0$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 11 -->
+    <article class="vf" data-type="absurde" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">11</span>
+        <div class="vf-enonce">Une suite ne peut pas avoir deux limites distinctes.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="absurde">Raisonnement par l'absurde</span></p>
+        <div class="vf-texte">
+          <p>Supposons que $(u_n)$ converge à la fois vers $\ell$ et vers $\ell'$, avec $\ell&lt;\ell'$. Posons $\varepsilon=\dfrac{\ell'-\ell}{2}&gt;0$.</p>
+          <p>Il existe $N_1$ tel que $n\geqslant N_1\Rightarrow\left|u_n-\ell\right|&lt;\varepsilon$, et $N_2$ tel que $n\geqslant N_2\Rightarrow\left|u_n-\ell'\right|&lt;\varepsilon$. Pour $n\geqslant\max(N_1\,;N_2)$,
+          $\ell'-\ell=\left|\ell'-u_n+u_n-\ell\right|\leqslant\left|u_n-\ell\right|+\left|u_n-\ell'\right|&lt;2\varepsilon=\ell'-\ell$ : <strong>contradiction</strong>.</p>
+          <p>La limite d'une suite convergente est donc unique.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 12 -->
+    <article class="vf" data-type="recurrence" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">12</span>
+        <div class="vf-enonce">Pour tout entier $n\geqslant1$, $\displaystyle\lim_{p\to+\infty}p^{n}=+\infty$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="recurrence">Récurrence</span></p>
+        <div class="vf-texte">
+          <p><strong>Initialisation</strong> ($n=1$) : $\displaystyle\lim_{p\to+\infty}p=+\infty$.</p>
+          <p><strong>Hérédité :</strong> si $p^{n}\to+\infty$, alors $p^{n+1}=p^{n}\times p$ ; par produit de limites ($+\infty\times+\infty$), on obtient $p^{n+1}\to+\infty$.</p>
+          <p>Ainsi $p^{n}\to+\infty$ pour tout $n\geqslant1$ (la variable de limite est notée $p$ pour éviter la confusion avec l'entier $n$ fixé).</p>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <p class="vf-pied">
+    <a href="terminale-spe-ch03.html">← Revenir au cours</a>
+    <a href="../quiz/terminale-spe-3.html">Quiz du chapitre →</a>
+  </p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var cartes = Array.prototype.slice.call(document.querySelectorAll(".vf"));
+  var compteur = document.getElementById("vf-compteur");
+  var barre = document.getElementById("vf-progression");
+  var total = cartes.length;
+
+  function mot(v) { return v === "vrai" ? "Vrai" : "Faux"; }
+
+  function majScore() {
+    var corrigees = 0, justes = 0, repondues = 0;
+    cartes.forEach(function (c) {
+      if (c.dataset.choix) repondues++;
+      if (c.dataset.corrigee === "oui") {
+        corrigees++;
+        if (c.dataset.juste === "oui") justes++;
+      }
+    });
+    compteur.textContent = justes + " / " + total + " justes · " + corrigees + " corrigée" + (corrigees > 1 ? "s" : "");
+    barre.style.width = (100 * justes / total) + "%";
+  }
+
+  function reveler(carte) {
+    var attendu = carte.dataset.answer;
+    var choix = carte.dataset.choix || null;
+    var rep = carte.querySelector(".vf-rep");
+    var verdict = carte.querySelector(".vf-verdict");
+    var juste = choix !== null && choix === attendu;
+
+    carte.dataset.corrigee = "oui";
+    carte.dataset.juste = juste ? "oui" : "non";
+
+    Array.prototype.forEach.call(carte.querySelectorAll(".vf-choix"), function (b) {
+      b.disabled = true;
+      if (b.dataset.choix === attendu) b.classList.add("juste");
+      if (choix !== null && b.dataset.choix === choix && choix !== attendu) b.classList.add("faux");
+    });
+
+    if (choix === null) {
+      verdict.textContent = "Réponse attendue : " + mot(attendu) + ".";
+      verdict.className = "vf-verdict neutre";
+    } else if (juste) {
+      verdict.textContent = "Bonne réponse : " + mot(attendu) + ".";
+      verdict.className = "vf-verdict ok";
+    } else {
+      verdict.textContent = "Réponse attendue : " + mot(attendu) + " (vous avez répondu " + mot(choix) + ").";
+      verdict.className = "vf-verdict non";
+    }
+
+    rep.hidden = false;
+    carte.querySelector(".vf-correction").setAttribute("aria-expanded", "true");
+    majScore();
+  }
+
+  cartes.forEach(function (carte) {
+    var boutons = carte.querySelectorAll(".vf-choix");
+    Array.prototype.forEach.call(boutons, function (b) {
+      b.addEventListener("click", function () {
+        if (carte.dataset.corrigee === "oui") return;
+        Array.prototype.forEach.call(boutons, function (x) { x.classList.remove("actif"); });
+        b.classList.add("actif");
+        carte.dataset.choix = b.dataset.choix;
+        majScore();
+      });
+    });
+    carte.querySelector(".vf-correction").addEventListener("click", function () { reveler(carte); });
+  });
+
+  document.getElementById("vf-tout").addEventListener("click", function () {
+    cartes.forEach(function (c) { if (c.dataset.corrigee !== "oui") reveler(c); });
+  });
+
+  document.getElementById("vf-reset").addEventListener("click", function () {
+    cartes.forEach(function (c) {
+      delete c.dataset.choix;
+      delete c.dataset.corrigee;
+      delete c.dataset.juste;
+      c.querySelector(".vf-rep").hidden = true;
+      c.querySelector(".vf-verdict").textContent = "";
+      c.querySelector(".vf-verdict").className = "vf-verdict";
+      c.querySelector(".vf-correction").setAttribute("aria-expanded", "false");
+      Array.prototype.forEach.call(c.querySelectorAll(".vf-choix"), function (b) {
+        b.disabled = false;
+        b.classList.remove("actif", "juste", "faux");
+      });
+    });
+    majScore();
+  });
+
+  var filtres = document.querySelectorAll("[data-filtre]");
+  Array.prototype.forEach.call(filtres, function (btn) {
+    btn.addEventListener("click", function () {
+      Array.prototype.forEach.call(filtres, function (b) { b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      var type = btn.dataset.filtre;
+      cartes.forEach(function (c) {
+        c.classList.toggle("vf-masque", type !== "tous" && c.dataset.type !== type);
+      });
+    });
+  });
+
+  majScore();
+})();
+</script>
+</body>
+</html>

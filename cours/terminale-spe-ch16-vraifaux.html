@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vrai/Faux — Concentration et loi des grands nombres</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
+<style>
+:root{--bleu:#143C6E;--vert:#146E46;--orange:#BE6914;--violet:#6B2FA0;--gris:#dfe6ee}
+.vf-page{max-width:900px;margin:0 auto;padding:1rem 1rem 3rem}
+.vf-retour{font-size:.92rem;margin:.2rem 0 1rem}
+.vf-entete h1{font-size:1.6rem;margin:.2rem 0 .35rem}
+.vf-sous-titre{margin:.1rem 0 .8rem;opacity:.8;font-size:.95rem}
+.vf-consigne{background:#f4f7fb;border-left:4px solid var(--couleur,#3182ce);border-radius:6px;
+  padding:.7rem .9rem;margin:.8rem 0 1.2rem;font-size:.95rem;line-height:1.45}
+.vf-barre{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);
+  border:1px solid var(--gris);border-radius:12px;padding:.7rem .9rem;margin:0 0 1.2rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
+.vf-compteur{font-weight:600;font-size:.95rem}
+.vf-progress{flex:1 1 220px;height:9px;border-radius:6px;background:#e8edf3;overflow:hidden;min-width:140px}
+.vf-progress>span{display:block;height:100%;width:0;background:var(--vert);transition:width .25s}
+.vf-filtres{display:flex;flex-wrap:wrap;gap:.35rem}
+.vf-filtres button,.vf-outils button{cursor:pointer;border:1px solid var(--gris);background:#fff;
+  border-radius:999px;padding:.3rem .75rem;font-size:.85rem;font-family:inherit}
+.vf-filtres button:hover,.vf-outils button:hover{border-color:var(--couleur,#3182ce)}
+.vf-filtres button[aria-pressed="true"]{background:var(--couleur,#3182ce);border-color:var(--couleur,#3182ce);color:#fff;font-weight:600}
+.vf-outils{display:flex;gap:.35rem}
+.vf{background:#fff;border:1px solid var(--gris);border-radius:12px;padding:.9rem 1rem 1rem;
+  margin:0 0 1rem;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.vf-haut{display:flex;gap:.75rem;align-items:flex-start}
+.vf-num{flex:0 0 auto;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--bleu);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem}
+.vf-enonce{flex:1 1 auto;line-height:1.5}
+.vf-boutons{display:flex;flex-wrap:wrap;gap:.5rem;margin:.85rem 0 .2rem;padding-left:2.65rem}
+.vf-choix,.vf-correction{font-family:inherit;font-size:.9rem;cursor:pointer;border-radius:8px;
+  padding:.4rem 1rem;border:1px solid var(--gris);background:#fff;transition:all .15s}
+.vf-choix{min-width:74px;font-weight:600}
+.vf-choix:hover:not(:disabled){border-color:var(--bleu);color:var(--bleu)}
+.vf-choix.actif{border-color:var(--bleu);background:#eaf0f8;color:var(--bleu)}
+.vf-choix.juste{border-color:#1d7a4f;background:#e6f4ec;color:#1d7a4f}
+.vf-choix.faux{border-color:#b33;background:#fbeaea;color:#b33}
+.vf-choix:disabled{cursor:default}
+.vf-correction{background:var(--couleur,#3182ce);border-color:var(--couleur,#3182ce);color:#fff;font-weight:600}
+.vf-correction:hover{filter:brightness(1.08)}
+.vf-rep{margin:.9rem 0 0;padding:.85rem 1rem;border-radius:10px;background:#f7f9fc;border:1px dashed #c9d4e2}
+.vf-verdict{font-weight:700;margin:0 0 .35rem}
+.vf-verdict.ok{color:#1d7a4f}
+.vf-verdict.non{color:#b33}
+.vf-verdict.neutre{color:#555}
+.vf-type{font-size:.88rem;margin:.15rem 0 .6rem;display:flex;align-items:center;gap:.45rem}
+.vf-badge{display:inline-block;padding:.12rem .55rem;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid}
+.vf-badge[data-type="theoreme"]{color:var(--bleu);border-color:var(--bleu);background:#eef3f9}
+.vf-badge[data-type="contre-exemple"]{color:var(--orange);border-color:var(--orange);background:#fdf3e7}
+.vf-badge[data-type="absurde"]{color:var(--violet);border-color:var(--violet);background:#f3ecfa}
+.vf-badge[data-type="recurrence"]{color:var(--vert);border-color:var(--vert);background:#e9f5ee}
+.vf-texte{line-height:1.55;font-size:.97rem}
+.vf-texte p{margin:.35rem 0}
+.vf-masque{display:none !important}
+.vf-pied{margin-top:1.6rem;font-size:.92rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+.vf-noscript{background:#fdf3e7;border:1px solid #e8c9a0;border-radius:8px;padding:.7rem .9rem;margin:1rem 0}
+@media print{
+  .vf-barre,.vf-boutons,.vf-retour{display:none !important}
+  .vf-rep[hidden]{display:block !important}
+  .vf{break-inside:avoid;box-shadow:none}
+  .vf-correction{display:none}
+}
+</style>
+</head>
+<body style="--couleur:#3182ce">
+<main class="vf-page">
+
+  <p class="vf-retour"><a href="terminale-spe-ch16.html">← Chapitre 16 — Concentration et loi des grands nombres</a></p>
+
+  <header class="vf-entete">
+    <h1>Vrai/Faux — Concentration et loi des grands nombres</h1>
+    <p class="vf-sous-titre">Terminale spécialité · Chapitre 16 · 12 affirmations</p>
+    <p class="vf-consigne">
+      Pour chaque affirmation, choisissez <strong>Vrai</strong> ou <strong>Faux</strong>, puis cliquez sur
+      <strong>Correction</strong>. La correction indique la <strong>nature du raisonnement</strong> attendu :
+      <em>théorème du cours</em>, <em>contre-exemple</em>, <em>récurrence</em> ou <em>raisonnement par l'absurde</em>.
+    </p>
+  </header>
+
+  <section class="vf-barre" aria-label="Progression et filtres">
+    <span class="vf-compteur" id="vf-compteur">0 / 12 justes</span>
+    <div class="vf-progress"><span id="vf-progression"></span></div>
+    <div class="vf-filtres" role="group" aria-label="Filtrer par type de raisonnement">
+      <button type="button" data-filtre="tous" aria-pressed="true">Tous</button>
+      <button type="button" data-filtre="theoreme" aria-pressed="false">Théorème du cours</button>
+      <button type="button" data-filtre="contre-exemple" aria-pressed="false">Contre-exemple</button>
+      <button type="button" data-filtre="recurrence" aria-pressed="false">Récurrence</button>
+      <button type="button" data-filtre="absurde" aria-pressed="false">Absurde</button>
+    </div>
+    <div class="vf-outils">
+      <button type="button" id="vf-tout">Tout corriger</button>
+      <button type="button" id="vf-reset">Réinitialiser</button>
+    </div>
+  </section>
+
+  <noscript><p class="vf-noscript">Cette page est interactive : activez JavaScript pour choisir Vrai ou Faux. Les corrections restent lisibles en imprimant la page.</p></noscript>
+
+  <section id="vf-liste">
+    <!-- 1 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">1</span>
+        <div class="vf-enonce">D'après la loi des grands nombres, lors d'expériences aléatoires indépendantes identiques, la moyenne empirique des réalisations d'un même événement tend vers l'espérance avec le nombre d'expériences.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>C'est l'énoncé de la <strong>loi des grands nombres</strong> : pour des variables $X_1,\dots,X_n$ indépendantes et de même loi,
+          la moyenne $\dfrac{X_1+\cdots+X_n}{n}$ se concentre autour de $E(X_1)$ quand $n$ augmente.</p>
+          <p>Pour un événement $A$, la moyenne des indicatrices est la fréquence empirique, qui tend vers $P(A)=E(X_A)$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">2</span>
+        <div class="vf-enonce">$P\left(|X-E(X)|&gt;\delta\right)&lt;\dfrac{V(X)}{\delta^{2}}$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>L'inégalité de Bienaymé-Tchebychev s'écrit $P\left(|X-E(X)|\geqslant\delta\right)\leqslant\dfrac{V(X)}{\delta^{2}}$.</p>
+          <p>Comme $\left\{|X-E(X)|&gt;\delta\right\}\subset\left\{|X-E(X)|\geqslant\delta\right\}$, on en déduit
+          $P\left(|X-E(X)|&gt;\delta\right)\leqslant\dfrac{V(X)}{\delta^{2}}$. L'inégalité est même <strong>stricte</strong> dès que $V(X)&gt;0$ : l'égalité exigerait que $X$ ne prenne que les valeurs $E(X)\pm\delta$, et alors $P(|X-E(X)|&gt;\delta)=0$.</p>
+          <p>(Si $V(X)=0$, les deux membres sont nuls : c'est le seul cas d'égalité.)</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">3</span>
+        <div class="vf-enonce">Si $S_n$ est une variable aléatoire suivant la loi binomiale $\mathcal{B}(n\,;p)$, alors, d'après le corollaire 15.6, $\displaystyle\lim_{n\to+\infty}\frac{S_n}{n}=p$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>$S_n$ compte les succès de $n$ épreuves de Bernoulli indépendantes de paramètre $p$ : $S_n/n$ est la <strong>fréquence</strong> des succès.</p>
+          <p>Le corollaire de la loi des grands nombres dit que, pour tout $\varepsilon&gt;0$,
+          $\displaystyle\lim_{n\to+\infty}P\left(\left|\frac{S_n}{n}-p\right|\geqslant\varepsilon\right)=0$ : la fréquence converge <strong>en probabilité</strong> vers $p$.</p>
+          <p>C'est le sens de l'écriture $\lim S_n/n=p$ : la suite est aléatoire, la convergence s'entend en probabilité.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">4</span>
+        <div class="vf-enonce">Si $\delta&gt;0$, $P\left(|X-1-E(X-1)|\geqslant\delta\right)\leqslant\dfrac{V(X)}{\delta^{2}}$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>On a $E(X-1)=E(X)-1$ et $V(X-1)=V(X)$ (ajouter une constante ne change pas la variance).</p>
+          <p>Donc $|X-1-E(X-1)|=|X-E(X)|$, et l'inégalité de Tchebychev appliquée à $X-1$ donne exactement
+          $P\left(|X-E(X)|\geqslant\delta\right)\leqslant\dfrac{V(X)}{\delta^{2}}$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">5</span>
+        <div class="vf-enonce">Soit $S_n$ une variable aléatoire suivant la loi binomiale $\mathcal{B}(n\,;p)$. Alors $\dfrac{S_n}{n}\in[p-\delta\,;p+\delta]$ avec une probabilité au moins égale à $1-\dfrac{p(1-p)}{n\delta^{2}}$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>$S_n/n$ est la fréquence des succès : $E(S_n/n)=p$ et $V(S_n/n)=\dfrac{V(S_n)}{n^{2}}=\dfrac{np(1-p)}{n^{2}}=\dfrac{p(1-p)}{n}$.</p>
+          <p>Tchebychev appliqué à $S_n/n$ avec $\delta$ :
+          $P\left(\left|\frac{S_n}{n}-p\right|\geqslant\delta\right)\leqslant\dfrac{p(1-p)}{n\delta^{2}}$, d'où, par passage à l'événement contraire,
+          $P\left(\dfrac{S_n}{n}\in[p-\delta\,;p+\delta]\right)\geqslant1-\dfrac{p(1-p)}{n\delta^{2}}$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">6</span>
+        <div class="vf-enonce">Si $\sigma(X)&gt;0$, alors $P\left(|X-E(X)|\geqslant2\sigma(X)\right)\leqslant\dfrac14$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>On applique Tchebychev avec $\delta=2\sigma(X)&gt;0$ :
+          $P\left(|X-E(X)|\geqslant2\sigma(X)\right)\leqslant\dfrac{V(X)}{\left(2\sigma(X)\right)^{2}}=\dfrac{\sigma^{2}}{4\sigma^{2}}=\dfrac14$.</p>
+          <p>Au moins $75\,\%$ des valeurs sont donc à moins de deux écarts types de l'espérance.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 7 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">7</span>
+        <div class="vf-enonce">Plus les valeurs de $X$ sont éloignées de $E(X)$, moins il y en a.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>C'est la <strong>concentration</strong> : la probabilité de s'éloigner de $E(X)$ d'au moins $\delta$ est majorée par $V(X)/\delta^{2}$, qui décroît comme $1/\delta^{2}$.</p>
+          <p>Dit autrement : la masse de probabilité se rassemble autour de l'espérance, et les valeurs lointaines deviennent de plus en plus improbables.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 8 -->
+    <article class="vf" data-type="contre-exemple" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">8</span>
+        <div class="vf-enonce">$P\left(1\leqslant X\leqslant5\right)=P\left(|X-3|\leqslant2\right)&gt;1-\dfrac{V(X)}{4}$ d'après l'inégalité de Bienaymé-Tchebychev.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="contre-exemple">Contre-exemple</span></p>
+        <div class="vf-texte">
+          <p>L'égalité $P(1\leqslant X\leqslant5)=P(|X-3|\leqslant2)$ est vraie, mais Tchebychev ne s'applique à $|X-3|$ que si $E(X)=3$ — hypothèse absente de l'énoncé.</p>
+          <p><strong>Contre-exemple :</strong> si $X=0$ (constante), alors $P(1\leqslant X\leqslant5)=0$ et $1-\dfrac{V(X)}{4}=1$ : l'inégalité $0&gt;1$ est fausse.</p>
+          <p>De plus, même avec $E(X)=3$, le théorème donne $\geqslant$ et non $&gt;$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 9 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">9</span>
+        <div class="vf-enonce">Soit $S_n$ une variable aléatoire suivant la loi binomiale $\mathcal{B}(n\,;p)$. Alors $\displaystyle\lim_{n\to+\infty}P\left(|S_n-np|\leqslant nh\right)=1$ quel que soit le réel $h$ strictement positif.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>Tchebychev appliqué à $S_n$, avec $\delta=nh$ :
+          $P\left(|S_n-np|\geqslant nh\right)\leqslant\dfrac{V(S_n)}{n^{2}h^{2}}=\dfrac{np(1-p)}{n^{2}h^{2}}=\dfrac{p(1-p)}{nh^{2}}$.</p>
+          <p>Ce majorant tend vers $0$ : donc $P\left(|S_n-np|\leqslant nh\right)=1-P\left(|S_n-np|&gt;nh\right)\to1$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 10 -->
+    <article class="vf" data-type="theoreme" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">10</span>
+        <div class="vf-enonce">L'inégalité de Bienaymé-Tchebychev n'est pas toujours vérifiée.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>C'est un <strong>théorème</strong> : l'inégalité est vraie pour toute variable aléatoire $X$ et tout $\delta&gt;0$.</p>
+          <p>Sa démonstration : $V(X)=\displaystyle\sum_{i}p_i\left(x_i-E(X)\right)^{2}$ est supérieure à la somme des seuls termes pour lesquels $|x_i-E(X)|\geqslant\delta$, elle-même supérieure à $\delta^{2}P\left(|X-E(X)|\geqslant\delta\right)$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 11 -->
+    <article class="vf" data-type="absurde" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">11</span>
+        <div class="vf-enonce">Il existe une variable aléatoire $X$ et un réel $\delta&gt;0$ tels que
+          $P\left(|X-E(X)|\geqslant\delta\right)&gt;\dfrac{V(X)}{\delta^{2}}$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="absurde">Raisonnement par l'absurde</span></p>
+        <div class="vf-texte">
+          <p>Supposons qu'une telle variable $X$ et un tel $\delta&gt;0$ existent. L'inégalité de Bienaymé-Tchebychev affirme exactement le contraire : pour toute variable $X$ et tout $\delta&gt;0$,
+          $P\left(|X-E(X)|\geqslant\delta\right)\leqslant\dfrac{V(X)}{\delta^{2}}$. <strong>Contradiction.</strong></p>
+          <p><em>Vérification directe :</em> $V(X)=\displaystyle\sum_{i}p_i\left(x_i-E(X)\right)^{2}\geqslant\delta^{2}\sum_{|x_i-E(X)|\geqslant\delta}p_i=\delta^{2}P\left(|X-E(X)|\geqslant\delta\right)$, d'où l'inégalité.</p>
+        </div>
+      </div>
+    </article>
+    <!-- 12 -->
+    <article class="vf" data-type="recurrence" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">12</span>
+        <div class="vf-enonce">Si $X_1,\dots,X_n$ ($n\geqslant1$) sont des variables aléatoires mutuellement indépendantes, alors
+          $V\left(X_1+\cdots+X_n\right)=V(X_1)+\cdots+V(X_n)$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="recurrence">Récurrence</span></p>
+        <div class="vf-texte">
+          <p><strong>Initialisation</strong> ($n=1$) : $V(X_1)=V(X_1)$.</p>
+          <p><strong>Hérédité :</strong> posons $S_n=X_1+\cdots+X_n$. Si la propriété est vraie au rang $n$, alors $S_n$ et $X_{n+1}$ sont indépendantes, donc
+          \[
+          V\left(S_n+X_{n+1}\right)=V(S_n)+V(X_{n+1})
+          =V(X_1)+\cdots+V(X_n)+V(X_{n+1}).
+          \]</p>
+          <p>Le cas à deux variables est le théorème du cours ; on conclut par récurrence.</p>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <p class="vf-pied">
+    <a href="terminale-spe-ch16.html">← Revenir au cours</a>
+    <a href="../quiz/terminale-spe-16.html">Quiz du chapitre →</a>
+  </p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var cartes = Array.prototype.slice.call(document.querySelectorAll(".vf"));
+  var compteur = document.getElementById("vf-compteur");
+  var barre = document.getElementById("vf-progression");
+  var total = cartes.length;
+
+  function mot(v) { return v === "vrai" ? "Vrai" : "Faux"; }
+
+  function majScore() {
+    var corrigees = 0, justes = 0, repondues = 0;
+    cartes.forEach(function (c) {
+      if (c.dataset.choix) repondues++;
+      if (c.dataset.corrigee === "oui") {
+        corrigees++;
+        if (c.dataset.juste === "oui") justes++;
+      }
+    });
+    compteur.textContent = justes + " / " + total + " justes · " + corrigees + " corrigée" + (corrigees > 1 ? "s" : "");
+    barre.style.width = (100 * justes / total) + "%";
+  }
+
+  function reveler(carte) {
+    var attendu = carte.dataset.answer;
+    var choix = carte.dataset.choix || null;
+    var rep = carte.querySelector(".vf-rep");
+    var verdict = carte.querySelector(".vf-verdict");
+    var juste = choix !== null && choix === attendu;
+
+    carte.dataset.corrigee = "oui";
+    carte.dataset.juste = juste ? "oui" : "non";
+
+    Array.prototype.forEach.call(carte.querySelectorAll(".vf-choix"), function (b) {
+      b.disabled = true;
+      if (b.dataset.choix === attendu) b.classList.add("juste");
+      if (choix !== null && b.dataset.choix === choix && choix !== attendu) b.classList.add("faux");
+    });
+
+    if (choix === null) {
+      verdict.textContent = "Réponse attendue : " + mot(attendu) + ".";
+      verdict.className = "vf-verdict neutre";
+    } else if (juste) {
+      verdict.textContent = "Bonne réponse : " + mot(attendu) + ".";
+      verdict.className = "vf-verdict ok";
+    } else {
+      verdict.textContent = "Réponse attendue : " + mot(attendu) + " (vous avez répondu " + mot(choix) + ").";
+      verdict.className = "vf-verdict non";
+    }
+
+    rep.hidden = false;
+    carte.querySelector(".vf-correction").setAttribute("aria-expanded", "true");
+    majScore();
+  }
+
+  cartes.forEach(function (carte) {
+    var boutons = carte.querySelectorAll(".vf-choix");
+    Array.prototype.forEach.call(boutons, function (b) {
+      b.addEventListener("click", function () {
+        if (carte.dataset.corrigee === "oui") return;
+        Array.prototype.forEach.call(boutons, function (x) { x.classList.remove("actif"); });
+        b.classList.add("actif");
+        carte.dataset.choix = b.dataset.choix;
+        majScore();
+      });
+    });
+    carte.querySelector(".vf-correction").addEventListener("click", function () { reveler(carte); });
+  });
+
+  document.getElementById("vf-tout").addEventListener("click", function () {
+    cartes.forEach(function (c) { if (c.dataset.corrigee !== "oui") reveler(c); });
+  });
+
+  document.getElementById("vf-reset").addEventListener("click", function () {
+    cartes.forEach(function (c) {
+      delete c.dataset.choix;
+      delete c.dataset.corrigee;
+      delete c.dataset.juste;
+      c.querySelector(".vf-rep").hidden = true;
+      c.querySelector(".vf-verdict").textContent = "";
+      c.querySelector(".vf-verdict").className = "vf-verdict";
+      c.querySelector(".vf-correction").setAttribute("aria-expanded", "false");
+      Array.prototype.forEach.call(c.querySelectorAll(".vf-choix"), function (b) {
+        b.disabled = false;
+        b.classList.remove("actif", "juste", "faux");
+      });
+    });
+    majScore();
+  });
+
+  var filtres = document.querySelectorAll("[data-filtre]");
+  Array.prototype.forEach.call(filtres, function (btn) {
+    btn.addEventListener("click", function () {
+      Array.prototype.forEach.call(filtres, function (b) { b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      var type = btn.dataset.filtre;
+      cartes.forEach(function (c) {
+        c.classList.toggle("vf-masque", type !== "tous" && c.dataset.type !== type);
+      });
+    });
+  });
+
+  majScore();
+})();
+</script>
+</body>
+</html>

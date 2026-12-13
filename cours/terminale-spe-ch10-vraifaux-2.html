@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vrai/Faux n°2 — Équations paramétriques et plans</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
+<style>
+:root{--bleu:#143C6E;--vert:#146E46;--orange:#BE6914;--violet:#6B2FA0;--gris:#dfe6ee}
+.vf-page{max-width:900px;margin:0 auto;padding:1rem 1rem 3rem}
+.vf-retour{font-size:.92rem;margin:.2rem 0 1rem}
+.vf-entete h1{font-size:1.6rem;margin:.2rem 0 .35rem}
+.vf-sous-titre{margin:.1rem 0 .8rem;opacity:.8;font-size:.95rem}
+.vf-consigne{background:#f4f7fb;border-left:4px solid var(--couleur,#3182ce);border-radius:6px;
+  padding:.7rem .9rem;margin:.8rem 0 1.2rem;font-size:.95rem;line-height:1.45}
+.vf-barre{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);
+  border:1px solid var(--gris);border-radius:12px;padding:.7rem .9rem;margin:0 0 1.2rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
+.vf-compteur{font-weight:600;font-size:.95rem}
+.vf-progress{flex:1 1 220px;height:9px;border-radius:6px;background:#e8edf3;overflow:hidden;min-width:140px}
+.vf-progress>span{display:block;height:100%;width:0;background:var(--vert);transition:width .25s}
+.vf-filtres{display:flex;flex-wrap:wrap;gap:.35rem}
+.vf-filtres button,.vf-outils button{cursor:pointer;border:1px solid var(--gris);background:#fff;
+  border-radius:999px;padding:.3rem .75rem;font-size:.85rem;font-family:inherit}
+.vf-filtres button:hover,.vf-outils button:hover{border-color:var(--couleur,#3182ce)}
+.vf-filtres button[aria-pressed="true"]{background:var(--couleur,#3182ce);border-color:var(--couleur,#3182ce);color:#fff;font-weight:600}
+.vf-outils{display:flex;gap:.35rem}
+.vf{background:#fff;border:1px solid var(--gris);border-radius:12px;padding:.9rem 1rem 1rem;
+  margin:0 0 1rem;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.vf-haut{display:flex;gap:.75rem;align-items:flex-start}
+.vf-num{flex:0 0 auto;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--bleu);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem}
+.vf-enonce{flex:1 1 auto;line-height:1.5}
+.vf-boutons{display:flex;flex-wrap:wrap;gap:.5rem;margin:.85rem 0 .2rem;padding-left:2.65rem}
+.vf-choix,.vf-correction{font-family:inherit;font-size:.9rem;cursor:pointer;border-radius:8px;
+  padding:.4rem 1rem;border:1px solid var(--gris);background:#fff;transition:all .15s}
+.vf-choix{min-width:74px;font-weight:600}
+.vf-choix:hover:not(:disabled){border-color:var(--bleu);color:var(--bleu)}
+.vf-choix.actif{border-color:var(--bleu);background:#eaf0f8;color:var(--bleu)}
+.vf-choix.juste{border-color:#1d7a4f;background:#e6f4ec;color:#1d7a4f}
+.vf-choix.faux{border-color:#b33;background:#fbeaea;color:#b33}
+.vf-choix:disabled{cursor:default}
+.vf-correction{background:var(--couleur,#3182ce);border-color:var(--couleur,#3182ce);color:#fff;font-weight:600}
+.vf-correction:hover{filter:brightness(1.08)}
+.vf-rep{margin:.9rem 0 0;padding:.85rem 1rem;border-radius:10px;background:#f7f9fc;border:1px dashed #c9d4e2}
+.vf-verdict{font-weight:700;margin:0 0 .35rem}
+.vf-verdict.ok{color:#1d7a4f}
+.vf-verdict.non{color:#b33}
+.vf-verdict.neutre{color:#555}
+.vf-type{font-size:.88rem;margin:.15rem 0 .6rem;display:flex;align-items:center;gap:.45rem}
+.vf-badge{display:inline-block;padding:.12rem .55rem;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid}
+.vf-badge[data-type="theoreme"]{color:var(--bleu);border-color:var(--bleu);background:#eef3f9}
+.vf-badge[data-type="contre-exemple"]{color:var(--orange);border-color:var(--orange);background:#fdf3e7}
+.vf-badge[data-type="absurde"]{color:var(--violet);border-color:var(--violet);background:#f3ecfa}
+.vf-badge[data-type="recurrence"]{color:var(--vert);border-color:var(--vert);background:#e9f5ee}
+.vf-texte{line-height:1.55;font-size:.97rem}
+.vf-texte p{margin:.35rem 0}
+.vf-masque{display:none !important}
+.vf-pied{margin-top:1.6rem;font-size:.92rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+.vf-noscript{background:#fdf3e7;border:1px solid #e8c9a0;border-radius:8px;padding:.7rem .9rem;margin:1rem 0}
+@media print{
+  .vf-barre,.vf-boutons,.vf-retour{display:none !important}
+  .vf-rep[hidden]{display:block !important}
+  .vf{break-inside:avoid;box-shadow:none}
+  .vf-correction{display:none}
+}
+</style>
+</head>
+<body style="--couleur:#3182ce">
+<main class="vf-page">
+
+  <p class="vf-retour"><a href="terminale-spe-ch10.html">← Chapitre 10 — Géométrie dans l'espace</a></p>
+
+  <header class="vf-entete">
+    <h1>Vrai/Faux n°2 — Équations paramétriques et plans</h1>
+    <p class="vf-sous-titre">Terminale spécialité · Chapitre 10 · 12 affirmations</p>
+    <p class="vf-consigne">
+      Pour chaque affirmation, choisissez <strong>Vrai</strong> ou <strong>Faux</strong>, puis cliquez sur
+      <strong>Correction</strong>. La correction indique la <strong>nature du raisonnement</strong> attendu :
+      <em>théorème du cours</em>, <em>contre-exemple</em>, <em>récurrence</em> ou <em>raisonnement par l'absurde</em>.
+    </p>
+  </header>
+
+  <section class="vf-barre" aria-label="Progression et filtres">
+    <span class="vf-compteur" id="vf-compteur">0 / 12 justes</span>
+    <div class="vf-progress"><span id="vf-progression"></span></div>
+    <div class="vf-filtres" role="group" aria-label="Filtrer par type de raisonnement">
+      <button type="button" data-filtre="tous" aria-pressed="true">Tous</button>
+      <button type="button" data-filtre="theoreme" aria-pressed="false">Théorème du cours</button>
+      <button type="button" data-filtre="contre-exemple" aria-pressed="false">Contre-exemple</button>
+      <button type="button" data-filtre="recurrence" aria-pressed="false">Récurrence</button>
+      <button type="button" data-filtre="absurde" aria-pressed="false">Absurde</button>
+    </div>
+    <div class="vf-outils">
+      <button type="button" id="vf-tout">Tout corriger</button>
+      <button type="button" id="vf-reset">Réinitialiser</button>
+    </div>
+  </section>
+
+  <noscript><p class="vf-noscript">Cette page est interactive : activez JavaScript pour choisir Vrai ou Faux. Les corrections restent lisibles en imprimant la page.</p></noscript>
+
+  <section id="vf-liste">
+    <!-- 1 -->
+    <article class="vf" data-type="theoreme" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">1</span>
+        <div class="vf-enonce">La droite $\mathcal{D}:\begin{cases}x=1+t\\y=-1+2t\\z=3-t\end{cases}$ avec $t\in\R$ passe par le point $A(2\,;1\,;2)$ et admet le vecteur $\vec{u}(1\,;-1\,;3)$ pour vecteur directeur.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>Le point $A$ appartient bien à $\mathcal{D}$ : pour $t=1$, on obtient $(2\,;1\,;2)$.</p>
+          <p>Mais un vecteur directeur se lit sur les coefficients de $t$ : c'est $\vec{d}(1\,;2\,;-1)$, et non $\vec{u}(1\,;-1\,;3)$, qui n'est pas colinéaire à $\vec{d}$.</p>
+          <p>L'énoncé est donc faux (une seule des deux affirmations est vraie).</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">2</span>
+        <div class="vf-enonce">La droite $\mathcal{D}:\begin{cases}x=-3+5t\\y=-1\\z=1+2t\end{cases}$ avec $t\in\R$ est parallèle au plan $(O\,;\vec{i},\vec{k})$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>Le plan $(O\,;\vec{i},\vec{k})$ est le plan d'équation $y=0$. Un vecteur directeur de $\mathcal{D}$ est $\vec{d}(5\,;0\,;2)$ : sa composante selon $\vec{j}$ est nulle, donc $\vec{d}$ est un vecteur du plan $y=0$.</p>
+          <p>De plus tous les points de $\mathcal{D}$ ont pour ordonnée $-1$ : la droite est contenue dans le plan $y=-1$, qui est parallèle au plan $y=0$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">3</span>
+        <div class="vf-enonce">Dans un repère orthonormé, si $\mathcal{P}$ est le plan d'équation $x-y-z-2=0$ et si $\mathcal{D}$ est une droite dont un vecteur directeur est $\vec{u}(-2\,;2\,;2)$, alors $\mathcal{D}$ est orthogonale au plan $\mathcal{P}$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>Un vecteur normal à $\mathcal{P}$ est $\vec{n}(1\,;-1\,;-1)$ (coefficients de $x$, $y$, $z$).</p>
+          <p>Or $\vec{u}(-2\,;2\,;2)=-2\,\vec{n}$ : le vecteur directeur de $\mathcal{D}$ est colinéaire au vecteur normal, donc $\mathcal{D}$ est orthogonale à $\mathcal{P}$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="vf" data-type="theoreme" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">4</span>
+        <div class="vf-enonce">Les droites $\mathcal{D}:\begin{cases}x=2t-1\\y=-3t+2\\z=t\end{cases}$ et $\mathcal{D}':\begin{cases}x=3t'\\y=t'+2\\z=3t'-2\end{cases}$ avec $t,t'\in\R$, définies dans un repère orthonormé, sont orthogonales.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>Vecteurs directeurs : $\vec{d}(2\,;-3\,;1)$ pour $\mathcal{D}$ et $\vec{d}'\,(3\,;1\,;3)$ pour $\mathcal{D}'$.</p>
+          <p>$\vec{d}\cdot\vec{d}'=6-3+3=6\neq0$ : les directions ne sont pas orthogonales, donc les droites ne sont pas orthogonales.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">5</span>
+        <div class="vf-enonce">Dans un repère orthonormé, si $\mathcal{D}$ est la droite $\begin{cases}x=2t-1\\y=-3t+2\\z=t\end{cases}$ avec $t\in\R$, alors le plan $\mathcal{P}$ perpendiculaire à $\mathcal{D}$ et passant par l'origine a pour équation $2x-3y+z=0$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>Un vecteur directeur de $\mathcal{D}$ est $\vec{d}(2\,;-3\,;1)$ : c'est donc un vecteur normal au plan $\mathcal{P}$.</p>
+          <p>L'équation est de la forme $2x-3y+z+d=0$ ; le plan passant par $O(0\,;0\,;0)$ impose $d=0$. D'où $2x-3y+z=0$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">6</span>
+        <div class="vf-enonce">Dans un repère orthonormé, si $A(-1\,;0\,;2)$, $B(1\,;4\,;0)$ et $C(3\,;-4\,;-2)$, alors le plan $(ABC)$ a pour équation $x+z=1$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>On vérifie que les trois points satisfont l'équation : $A$ : $-1+2=1$ ; $B$ : $1+0=1$ ; $C$ : $3-2=1$.</p>
+          <p>Les points ne sont pas alignés ($\overrightarrow{AB}(2\,;4\,;-2)$ et $\overrightarrow{AC}(4\,;-4\,;-4)$ ne sont pas colinéaires) : le plan $(ABC)$ est donc bien le plan d'équation $x+z=1$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 7 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">7</span>
+        <div class="vf-enonce">Si $A(12\,;7\,;-13)$, $B(3\,;1\,;2)$ et si $\mathcal{P}$ est le plan d'équation $3x+2y-5z=1$, alors $B$ est le projeté orthogonal de $A$ sur $\mathcal{P}$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>D'une part $B\in\mathcal{P}$ : $3\times3+2\times1-5\times2=1$.</p>
+          <p>D'autre part $\overrightarrow{BA}=(9\,;6\,;-15)=3\,(3\,;2\,;-5)$ est colinéaire au vecteur normal $\vec{n}(3\,;2\,;-5)$ : la droite $(AB)$ est orthogonale à $\mathcal{P}$.</p>
+          <p>$B$ est donc bien le projeté orthogonal de $A$ sur $\mathcal{P}$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 8 -->
+    <article class="vf" data-type="contre-exemple" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">8</span>
+        <div class="vf-enonce">Deux droites dont les vecteurs directeurs ne sont pas colinéaires sont sécantes.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="contre-exemple">Contre-exemple</span></p>
+        <div class="vf-texte">
+          <p>Des directions non colinéaires n'assurent rien : les droites peuvent être <strong>non coplanaires</strong>.</p>
+          <p><strong>Contre-exemple :</strong> dans un cube $ABCDEFGH$, les droites $(AB)$ et $(CG)$ ont des directions non colinéaires et ne sont pas sécantes (elles ne sont pas coplanaires).</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 9 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">9</span>
+        <div class="vf-enonce">La droite passant par $A(1\,;0\,;2)$ et de vecteur directeur $\vec{d}(3\,;-1\,;2)$ a pour représentation paramétrique $\begin{cases}x=1+3t\\y=-t\\z=2+2t\end{cases}$ avec $t\in\R$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>Une représentation paramétrique de la droite passant par $A$ et de vecteur directeur $\vec{d}$ est
+          $M(t)=A+t\vec{d}$, soit
+          $x=1+3t$, $y=0-t=-t$, $z=2+2t$.</p>
+          <p>C'est exactement la représentation proposée (pour $t=0$, on retrouve $A$).</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 10 -->
+    <article class="vf" data-type="contre-exemple" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">10</span>
+        <div class="vf-enonce">Le point $A(1\,;2\,;3)$ appartient à la droite de représentation paramétrique $\begin{cases}x=2-t\\y=1+2t\\z=4+t\end{cases}$ avec $t\in\R$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="contre-exemple">Contre-exemple</span></p>
+        <div class="vf-texte">
+          <p>Cherchons un réel $t$ tel que $M(t)=A$ : la première équation donne $2-t=1$, donc $t=1$.</p>
+          <p>Mais alors $y=1+2\times1=3\neq2$ : le système est <strong>incompatible</strong>, $A$ n'appartient pas à la droite.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 11 -->
+    <article class="vf" data-type="absurde" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">11</span>
+        <div class="vf-enonce">Les plans d'équations $x+y=1$ et $x+y=2$ n'ont aucun point commun.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="absurde">Raisonnement par l'absurde</span></p>
+        <div class="vf-texte">
+          <p>Supposons qu'un point $M(x\,;y\,;z)$ appartienne aux deux plans. Alors $x+y=1$ et $x+y=2$.</p>
+          <p>En soustrayant : $0=1$ : <strong>contradiction</strong>. Les deux plans sont donc sans point commun (plans parallèles stricts, de même vecteur normal $(1\,;1\,;0)$).</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 12 -->
+    <article class="vf" data-type="recurrence" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">12</span>
+        <div class="vf-enonce">Soit $M_0$ un point et $\vec{u}$ un vecteur non nul. On définit les points $M_n$ par $\overrightarrow{M_nM_{n+1}}=\vec{u}$ pour tout $n\in\N$. Alors, pour tout $n\in\N$, $M_n$ appartient à la droite passant par $M_0$ et de vecteur directeur $\vec{u}$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="recurrence">Récurrence</span></p>
+        <div class="vf-texte">
+          <p><strong>Initialisation</strong> ($n=0$) : $M_0$ est bien sur la droite.</p>
+          <p><strong>Hérédité :</strong> supposons que $M_n$ soit sur la droite, c'est-à-dire $\overrightarrow{M_0M_n}=n\vec{u}$. Alors
+          $\overrightarrow{M_0M_{n+1}}=\overrightarrow{M_0M_n}+\overrightarrow{M_nM_{n+1}}=n\vec{u}+\vec{u}=(n+1)\vec{u}$ :
+          $M_{n+1}$ est encore sur la droite.</p>
+          <p>Ces points décrivent une suite « arithmétique » sur la droite : leur représentation paramétrique est $M_n=M_0+n\vec{u}$.</p>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <p class="vf-pied">
+    <a href="terminale-spe-ch10.html">← Revenir au cours</a>
+    <a href="terminale-spe-ch10-vraifaux.html">← Vrai/Faux n°1 — vecteurs et plans</a>
+    <a href="../quiz/terminale-spe-10.html">Quiz du chapitre →</a>
+  </p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var cartes = Array.prototype.slice.call(document.querySelectorAll(".vf"));
+  var compteur = document.getElementById("vf-compteur");
+  var barre = document.getElementById("vf-progression");
+  var total = cartes.length;
+
+  function mot(v) { return v === "vrai" ? "Vrai" : "Faux"; }
+
+  function majScore() {
+    var corrigees = 0, justes = 0, repondues = 0;
+    cartes.forEach(function (c) {
+      if (c.dataset.choix) repondues++;
+      if (c.dataset.corrigee === "oui") {
+        corrigees++;
+        if (c.dataset.juste === "oui") justes++;
+      }
+    });
+    compteur.textContent = justes + " / " + total + " justes · " + corrigees + " corrigée" + (corrigees > 1 ? "s" : "");
+    barre.style.width = (100 * justes / total) + "%";
+  }
+
+  function reveler(carte) {
+    var attendu = carte.dataset.answer;
+    var choix = carte.dataset.choix || null;
+    var rep = carte.querySelector(".vf-rep");
+    var verdict = carte.querySelector(".vf-verdict");
+    var juste = choix !== null && choix === attendu;
+
+    carte.dataset.corrigee = "oui";
+    carte.dataset.juste = juste ? "oui" : "non";
+
+    Array.prototype.forEach.call(carte.querySelectorAll(".vf-choix"), function (b) {
+      b.disabled = true;
+      if (b.dataset.choix === attendu) b.classList.add("juste");
+      if (choix !== null && b.dataset.choix === choix && choix !== attendu) b.classList.add("faux");
+    });
+
+    if (choix === null) {
+      verdict.textContent = "Réponse attendue : " + mot(attendu) + ".";
+      verdict.className = "vf-verdict neutre";
+    } else if (juste) {
+      verdict.textContent = "Bonne réponse : " + mot(attendu) + ".";
+      verdict.className = "vf-verdict ok";
+    } else {
+      verdict.textContent = "Réponse attendue : " + mot(attendu) + " (vous avez répondu " + mot(choix) + ").";
+      verdict.className = "vf-verdict non";
+    }
+
+    rep.hidden = false;
+    carte.querySelector(".vf-correction").setAttribute("aria-expanded", "true");
+    majScore();
+  }
+
+  cartes.forEach(function (carte) {
+    var boutons = carte.querySelectorAll(".vf-choix");
+    Array.prototype.forEach.call(boutons, function (b) {
+      b.addEventListener("click", function () {
+        if (carte.dataset.corrigee === "oui") return;
+        Array.prototype.forEach.call(boutons, function (x) { x.classList.remove("actif"); });
+        b.classList.add("actif");
+        carte.dataset.choix = b.dataset.choix;
+        majScore();
+      });
+    });
+    carte.querySelector(".vf-correction").addEventListener("click", function () { reveler(carte); });
+  });
+
+  document.getElementById("vf-tout").addEventListener("click", function () {
+    cartes.forEach(function (c) { if (c.dataset.corrigee !== "oui") reveler(c); });
+  });
+
+  document.getElementById("vf-reset").addEventListener("click", function () {
+    cartes.forEach(function (c) {
+      delete c.dataset.choix;
+      delete c.dataset.corrigee;
+      delete c.dataset.juste;
+      c.querySelector(".vf-rep").hidden = true;
+      c.querySelector(".vf-verdict").textContent = "";
+      c.querySelector(".vf-verdict").className = "vf-verdict";
+      c.querySelector(".vf-correction").setAttribute("aria-expanded", "false");
+      Array.prototype.forEach.call(c.querySelectorAll(".vf-choix"), function (b) {
+        b.disabled = false;
+        b.classList.remove("actif", "juste", "faux");
+      });
+    });
+    majScore();
+  });
+
+  var filtres = document.querySelectorAll("[data-filtre]");
+  Array.prototype.forEach.call(filtres, function (btn) {
+    btn.addEventListener("click", function () {
+      Array.prototype.forEach.call(filtres, function (b) { b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      var type = btn.dataset.filtre;
+      cartes.forEach(function (c) {
+        c.classList.toggle("vf-masque", type !== "tous" && c.dataset.type !== type);
+      });
+    });
+  });
+
+  majScore();
+})();
+</script>
+</body>
+</html>

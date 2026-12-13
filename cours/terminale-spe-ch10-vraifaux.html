@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vrai/Faux — Géométrie dans l'espace</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
+<style>
+:root{--bleu:#143C6E;--vert:#146E46;--orange:#BE6914;--violet:#6B2FA0;--gris:#dfe6ee}
+.vf-page{max-width:900px;margin:0 auto;padding:1rem 1rem 3rem}
+.vf-retour{font-size:.92rem;margin:.2rem 0 1rem}
+.vf-entete h1{font-size:1.6rem;margin:.2rem 0 .35rem}
+.vf-sous-titre{margin:.1rem 0 .8rem;opacity:.8;font-size:.95rem}
+.vf-consigne{background:#f4f7fb;border-left:4px solid var(--couleur,#3182ce);border-radius:6px;
+  padding:.7rem .9rem;margin:.8rem 0 1.2rem;font-size:.95rem;line-height:1.45}
+.vf-barre{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);
+  border:1px solid var(--gris);border-radius:12px;padding:.7rem .9rem;margin:0 0 1.2rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
+.vf-compteur{font-weight:600;font-size:.95rem}
+.vf-progress{flex:1 1 220px;height:9px;border-radius:6px;background:#e8edf3;overflow:hidden;min-width:140px}
+.vf-progress>span{display:block;height:100%;width:0;background:var(--vert);transition:width .25s}
+.vf-filtres{display:flex;flex-wrap:wrap;gap:.35rem}
+.vf-filtres button,.vf-outils button{cursor:pointer;border:1px solid var(--gris);background:#fff;
+  border-radius:999px;padding:.3rem .75rem;font-size:.85rem;font-family:inherit}
+.vf-filtres button:hover,.vf-outils button:hover{border-color:var(--couleur,#3182ce)}
+.vf-filtres button[aria-pressed="true"]{background:var(--couleur,#3182ce);border-color:var(--couleur,#3182ce);color:#fff;font-weight:600}
+.vf-outils{display:flex;gap:.35rem}
+.vf{background:#fff;border:1px solid var(--gris);border-radius:12px;padding:.9rem 1rem 1rem;
+  margin:0 0 1rem;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.vf-haut{display:flex;gap:.75rem;align-items:flex-start}
+.vf-num{flex:0 0 auto;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--bleu);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem}
+.vf-enonce{flex:1 1 auto;line-height:1.5}
+.vf-boutons{display:flex;flex-wrap:wrap;gap:.5rem;margin:.85rem 0 .2rem;padding-left:2.65rem}
+.vf-choix,.vf-correction{font-family:inherit;font-size:.9rem;cursor:pointer;border-radius:8px;
+  padding:.4rem 1rem;border:1px solid var(--gris);background:#fff;transition:all .15s}
+.vf-choix{min-width:74px;font-weight:600}
+.vf-choix:hover:not(:disabled){border-color:var(--bleu);color:var(--bleu)}
+.vf-choix.actif{border-color:var(--bleu);background:#eaf0f8;color:var(--bleu)}
+.vf-choix.juste{border-color:#1d7a4f;background:#e6f4ec;color:#1d7a4f}
+.vf-choix.faux{border-color:#b33;background:#fbeaea;color:#b33}
+.vf-choix:disabled{cursor:default}
+.vf-correction{background:var(--couleur,#3182ce);border-color:var(--couleur,#3182ce);color:#fff;font-weight:600}
+.vf-correction:hover{filter:brightness(1.08)}
+.vf-rep{margin:.9rem 0 0;padding:.85rem 1rem;border-radius:10px;background:#f7f9fc;border:1px dashed #c9d4e2}
+.vf-verdict{font-weight:700;margin:0 0 .35rem}
+.vf-verdict.ok{color:#1d7a4f}
+.vf-verdict.non{color:#b33}
+.vf-verdict.neutre{color:#555}
+.vf-type{font-size:.88rem;margin:.15rem 0 .6rem;display:flex;align-items:center;gap:.45rem}
+.vf-badge{display:inline-block;padding:.12rem .55rem;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid}
+.vf-badge[data-type="theoreme"]{color:var(--bleu);border-color:var(--bleu);background:#eef3f9}
+.vf-badge[data-type="contre-exemple"]{color:var(--orange);border-color:var(--orange);background:#fdf3e7}
+.vf-badge[data-type="absurde"]{color:var(--violet);border-color:var(--violet);background:#f3ecfa}
+.vf-badge[data-type="recurrence"]{color:var(--vert);border-color:var(--vert);background:#e9f5ee}
+.vf-texte{line-height:1.55;font-size:.97rem}
+.vf-texte p{margin:.35rem 0}
+.vf-masque{display:none !important}
+.vf-pied{margin-top:1.6rem;font-size:.92rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+.vf-noscript{background:#fdf3e7;border:1px solid #e8c9a0;border-radius:8px;padding:.7rem .9rem;margin:1rem 0}
+@media print{
+  .vf-barre,.vf-boutons,.vf-retour{display:none !important}
+  .vf-rep[hidden]{display:block !important}
+  .vf{break-inside:avoid;box-shadow:none}
+  .vf-correction{display:none}
+}
+</style>
+</head>
+<body style="--couleur:#3182ce">
+<main class="vf-page">
+
+  <p class="vf-retour"><a href="terminale-spe-ch10.html">← Chapitre 10 — Géométrie dans l'espace</a></p>
+
+  <header class="vf-entete">
+    <h1>Vrai/Faux — Géométrie dans l'espace</h1>
+    <p class="vf-sous-titre">Terminale spécialité · Chapitre 10 · 10 affirmations</p>
+    <p class="vf-consigne">
+      Pour chaque affirmation, choisissez <strong>Vrai</strong> ou <strong>Faux</strong>, puis cliquez sur
+      <strong>Correction</strong>. La correction indique la <strong>nature du raisonnement</strong> attendu :
+      <em>théorème du cours</em>, <em>contre-exemple</em>, <em>récurrence</em> ou <em>raisonnement par l'absurde</em>.
+    </p>
+  </header>
+
+  <section class="vf-barre" aria-label="Progression et filtres">
+    <span class="vf-compteur" id="vf-compteur">0 / 10 justes</span>
+    <div class="vf-progress"><span id="vf-progression"></span></div>
+    <div class="vf-filtres" role="group" aria-label="Filtrer par type de raisonnement">
+      <button type="button" data-filtre="tous" aria-pressed="true">Tous</button>
+      <button type="button" data-filtre="theoreme" aria-pressed="false">Théorème du cours</button>
+      <button type="button" data-filtre="contre-exemple" aria-pressed="false">Contre-exemple</button>
+      <button type="button" data-filtre="recurrence" aria-pressed="false">Récurrence</button>
+      <button type="button" data-filtre="absurde" aria-pressed="false">Absurde</button>
+    </div>
+    <div class="vf-outils">
+      <button type="button" id="vf-tout">Tout corriger</button>
+      <button type="button" id="vf-reset">Réinitialiser</button>
+    </div>
+  </section>
+
+  <noscript><p class="vf-noscript">Cette page est interactive : activez JavaScript pour choisir Vrai ou Faux. Les corrections restent lisibles en imprimant la page.</p></noscript>
+
+  <section id="vf-liste">
+    <!-- 1 -->
+    <article class="vf" data-type="contre-exemple" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">1</span>
+        <div class="vf-enonce">Deux droites non parallèles forment un plan.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="contre-exemple">Contre-exemple</span></p>
+        <div class="vf-texte">
+          <p>Deux droites déterminent un plan si elles sont <strong>sécantes</strong> ou <strong>parallèles</strong>. Deux droites non parallèles et non sécantes sont <strong>non coplanaires</strong>.</p>
+          <p><strong>Contre-exemple :</strong> dans un cube $ABCDEFGH$, les droites $(AB)$ et $(CG)$ ne sont ni parallèles ni sécantes : aucun plan ne les contient.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="vf" data-type="contre-exemple" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">2</span>
+        <div class="vf-enonce">Si $A$, $B$, $C$ sont trois points non alignés et si $\overrightarrow{DE}=\overrightarrow{BA}+3\overrightarrow{AC}$, les points $A$, $B$, $C$, $D$ et $E$ sont coplanaires.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="contre-exemple">Contre-exemple</span></p>
+        <div class="vf-texte">
+          <p>La relation dit seulement que le vecteur $\overrightarrow{DE}$ appartient à $\text{Vect}\left(\overrightarrow{BA},\overrightarrow{AC}\right)$, c'est-à-dire que la droite $(DE)$ est <strong>parallèle</strong> au plan $(ABC)$ — pas que $D$ et $E$ sont dans ce plan.</p>
+          <p><strong>Contre-exemple :</strong> $A(0;0;0)$, $B(1;0;0)$, $C(0;1;0)$ et $D(0;0;1)$. Alors $\overrightarrow{DE}=(-1;3;0)$ donne $E(-1;3;1)$ : $D$ et $E$ sont hors du plan $(ABC)$ (d'équation $z=0$), donc les cinq points ne sont pas coplanaires.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="vf" data-type="contre-exemple" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">3</span>
+        <div class="vf-enonce">Quatre points non alignés forment un repère de l'espace.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="contre-exemple">Contre-exemple</span></p>
+        <div class="vf-texte">
+          <p>Un repère de l'espace est la donnée d'un point et de <strong>trois vecteurs non coplanaires</strong> : il faut quatre points <strong>non coplanaires</strong>.</p>
+          <p><strong>Contre-exemple :</strong> les quatre sommets d'un carré (aucun triplet aligné) sont coplanaires : ils ne forment pas un repère de l'espace.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="vf" data-type="theoreme" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">4</span>
+        <div class="vf-enonce">Dans le tétraèdre $ABCD$ ci-dessus ($I$, $J$, $K$ milieux de $[BC]$, $[CD]$, $[BD]$ et $G$ centre de gravité de $BCD$), la somme $\overrightarrow{GB}+\overrightarrow{GC}$ est égale au vecteur $\overrightarrow{GI}$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>$I$ est le milieu de $[BC]$, donc (par la relation de Chasles en $G$) :
+          $\overrightarrow{GB}+\overrightarrow{GC}=2\overrightarrow{GI}$.</p>
+          <p>La somme vaut donc <strong>$2\overrightarrow{GI}$</strong>, et non $\overrightarrow{GI}$ (sauf si $G=I$, ce qui est exclu).</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">5</span>
+        <div class="vf-enonce">La décomposition du vecteur $\overrightarrow{BG}$ dans la base $\left(\overrightarrow{BI},\overrightarrow{BK}\right)$ est $\dfrac{2}{3}\overrightarrow{BI}+\dfrac{2}{3}\overrightarrow{BK}$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>On se place en $B$ : notons $\vec{u}=\overrightarrow{BC}$ et $\vec{v}=\overrightarrow{BD}$. Alors
+          $\overrightarrow{BI}=\dfrac{\vec{u}}{2}$, $\overrightarrow{BK}=\dfrac{\vec{v}}{2}$ et, $G$ étant le centre de gravité de $BCD$,
+          $\overrightarrow{BG}=\dfrac{\vec{u}+\vec{v}}{3}$.</p>
+          <p>Or
+          $\dfrac23\overrightarrow{BI}+\dfrac23\overrightarrow{BK}=\dfrac23\cdot\dfrac{\vec{u}}{2}+\dfrac23\cdot\dfrac{\vec{v}}{2}
+          =\dfrac{\vec{u}+\vec{v}}{3}=\overrightarrow{BG}$ : la décomposition est exacte.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">6</span>
+        <div class="vf-enonce">Le vecteur $\overrightarrow{KA}$ est coplanaire aux vecteurs $\overrightarrow{AB}$ et $\overrightarrow{IJ}$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>$I$ et $J$ sont les milieux de $[BC]$ et $[CD]$, donc dans le triangle $BCD$ :
+          $\overrightarrow{IJ}=\dfrac12\overrightarrow{BD}=\overrightarrow{BK}$.</p>
+          <p>Par la relation de Chasles, $\overrightarrow{KA}=\overrightarrow{KB}+\overrightarrow{BA}
+          =-\overrightarrow{BK}-\overrightarrow{AB}
+          =-\overrightarrow{IJ}-\overrightarrow{AB}$.</p>
+          <p>$\overrightarrow{KA}$ est donc combinaison linéaire de $\overrightarrow{AB}$ et $\overrightarrow{IJ}$ : il est coplanaire à ces deux vecteurs.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 7 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">7</span>
+        <div class="vf-enonce">Le vecteur $\overrightarrow{GC}+\overrightarrow{GD}$ est colinéaire au vecteur $\overrightarrow{GB}$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>$G$ est le centre de gravité du triangle $BCD$, donc
+          $\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}=\vec{0}$.</p>
+          <p>D'où $\overrightarrow{GC}+\overrightarrow{GD}=-\overrightarrow{GB}$ : le vecteur est colinéaire à $\overrightarrow{GB}$ (de sens opposé).</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 8 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">8</span>
+        <div class="vf-enonce">Dans le cube $ABCDEFGH$, si $I$ est le milieu de $[HG]$, $J$ le centre de la face $BCGF$ et $K$ le point tel que $\overrightarrow{AK}=\dfrac34\overrightarrow{AB}$, alors les points $A$, $I$, $J$ et $K$ sont coplanaires.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>Dans le repère $\left(A;\overrightarrow{AB},\overrightarrow{AD},\overrightarrow{AE}\right)$ :
+          $I\left(\tfrac12;1;1\right)$, $J\left(1;\tfrac12;\tfrac12\right)$, $K\left(\tfrac34;0;0\right)$.</p>
+          <p>On vérifie que $\overrightarrow{AK}=-\dfrac12\overrightarrow{AI}+\overrightarrow{AJ}$ :
+          $-\dfrac12\left(\tfrac12;1;1\right)+\left(1;\tfrac12;\tfrac12\right)=\left(\tfrac34;0;0\right)$.</p>
+          <p>Les vecteurs $\overrightarrow{AI}$, $\overrightarrow{AJ}$, $\overrightarrow{AK}$ sont donc coplanaires : les quatre points aussi.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 9 -->
+    <article class="vf" data-type="absurde" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">9</span>
+        <div class="vf-enonce">Une droite qui n'est pas contenue dans un plan $P$ coupe $P$ en au plus un point.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="absurde">Raisonnement par l'absurde</span></p>
+        <div class="vf-texte">
+          <p>Supposons que la droite $d$ coupe $P$ en deux points distincts $A$ et $B$.</p>
+          <p>Alors $d=(AB)$, et comme $A\in P$ et $B\in P$, la droite $(AB)$ est entièrement contenue dans $P$ : <strong>contradiction</strong> avec l'hypothèse.</p>
+          <p>Donc $d\cap P$ contient au plus un point (aucun si $d$ est strictement parallèle à $P$, un seul si $d$ est sécante).</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 10 -->
+    <article class="vf" data-type="recurrence" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">10</span>
+        <div class="vf-enonce">Pour tous vecteurs $\vec{u}_1,\dots,\vec{u}_n$ ($n\geqslant1$),
+          $\left\|\vec{u}_1+\cdots+\vec{u}_n\right\|\leqslant\left\|\vec{u}_1\right\|+\cdots+\left\|\vec{u}_n\right\|$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="recurrence">Récurrence</span></p>
+        <div class="vf-texte">
+          <p><strong>Initialisation</strong> ($n=1$) : $\|\vec{u}_1\|\leqslant\|\vec{u}_1\|$.</p>
+          <p><strong>Hérédité :</strong> en admettant l'inégalité au rang $n$,
+          \[
+          \left\|\vec{u}_1+\cdots+\vec{u}_n+\vec{u}_{n+1}\right\|
+          \leqslant\left\|\vec{u}_1+\cdots+\vec{u}_n\right\|+\left\|\vec{u}_{n+1}\right\|
+          \leqslant\left\|\vec{u}_1\right\|+\cdots+\left\|\vec{u}_{n+1}\right\|
+          \]
+          par l'inégalité triangulaire appliquée aux deux vecteurs $\vec{u}_1+\cdots+\vec{u}_n$ et $\vec{u}_{n+1}$, puis par hypothèse de récurrence.</p>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <p class="vf-pied">
+    <a href="terminale-spe-ch10.html">← Revenir au cours</a>
+    <a href="terminale-spe-ch10-vraifaux-2.html">Vrai/Faux n°2 — équations paramétriques →</a>
+    <a href="../quiz/terminale-spe-10.html">Quiz du chapitre →</a>
+  </p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var cartes = Array.prototype.slice.call(document.querySelectorAll(".vf"));
+  var compteur = document.getElementById("vf-compteur");
+  var barre = document.getElementById("vf-progression");
+  var total = cartes.length;
+
+  function mot(v) { return v === "vrai" ? "Vrai" : "Faux"; }
+
+  function majScore() {
+    var corrigees = 0, justes = 0, repondues = 0;
+    cartes.forEach(function (c) {
+      if (c.dataset.choix) repondues++;
+      if (c.dataset.corrigee === "oui") {
+        corrigees++;
+        if (c.dataset.juste === "oui") justes++;
+      }
+    });
+    compteur.textContent = justes + " / " + total + " justes · " + corrigees + " corrigée" + (corrigees > 1 ? "s" : "");
+    barre.style.width = (100 * justes / total) + "%";
+  }
+
+  function reveler(carte) {
+    var attendu = carte.dataset.answer;
+    var choix = carte.dataset.choix || null;
+    var rep = carte.querySelector(".vf-rep");
+    var verdict = carte.querySelector(".vf-verdict");
+    var juste = choix !== null && choix === attendu;
+
+    carte.dataset.corrigee = "oui";
+    carte.dataset.juste = juste ? "oui" : "non";
+
+    Array.prototype.forEach.call(carte.querySelectorAll(".vf-choix"), function (b) {
+      b.disabled = true;
+      if (b.dataset.choix === attendu) b.classList.add("juste");
+      if (choix !== null && b.dataset.choix === choix && choix !== attendu) b.classList.add("faux");
+    });
+
+    if (choix === null) {
+      verdict.textContent = "Réponse attendue : " + mot(attendu) + ".";
+      verdict.className = "vf-verdict neutre";
+    } else if (juste) {
+      verdict.textContent = "Bonne réponse : " + mot(attendu) + ".";
+      verdict.className = "vf-verdict ok";
+    } else {
+      verdict.textContent = "Réponse attendue : " + mot(attendu) + " (vous avez répondu " + mot(choix) + ").";
+      verdict.className = "vf-verdict non";
+    }
+
+    rep.hidden = false;
+    carte.querySelector(".vf-correction").setAttribute("aria-expanded", "true");
+    majScore();
+  }
+
+  cartes.forEach(function (carte) {
+    var boutons = carte.querySelectorAll(".vf-choix");
+    Array.prototype.forEach.call(boutons, function (b) {
+      b.addEventListener("click", function () {
+        if (carte.dataset.corrigee === "oui") return;
+        Array.prototype.forEach.call(boutons, function (x) { x.classList.remove("actif"); });
+        b.classList.add("actif");
+        carte.dataset.choix = b.dataset.choix;
+        majScore();
+      });
+    });
+    carte.querySelector(".vf-correction").addEventListener("click", function () { reveler(carte); });
+  });
+
+  document.getElementById("vf-tout").addEventListener("click", function () {
+    cartes.forEach(function (c) { if (c.dataset.corrigee !== "oui") reveler(c); });
+  });
+
+  document.getElementById("vf-reset").addEventListener("click", function () {
+    cartes.forEach(function (c) {
+      delete c.dataset.choix;
+      delete c.dataset.corrigee;
+      delete c.dataset.juste;
+      c.querySelector(".vf-rep").hidden = true;
+      c.querySelector(".vf-verdict").textContent = "";
+      c.querySelector(".vf-verdict").className = "vf-verdict";
+      c.querySelector(".vf-correction").setAttribute("aria-expanded", "false");
+      Array.prototype.forEach.call(c.querySelectorAll(".vf-choix"), function (b) {
+        b.disabled = false;
+        b.classList.remove("actif", "juste", "faux");
+      });
+    });
+    majScore();
+  });
+
+  var filtres = document.querySelectorAll("[data-filtre]");
+  Array.prototype.forEach.call(filtres, function (btn) {
+    btn.addEventListener("click", function () {
+      Array.prototype.forEach.call(filtres, function (b) { b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      var type = btn.dataset.filtre;
+      cartes.forEach(function (c) {
+        c.classList.toggle("vf-masque", type !== "tous" && c.dataset.type !== type);
+      });
+    });
+  });
+
+  majScore();
+})();
+</script>
+</body>
+</html>

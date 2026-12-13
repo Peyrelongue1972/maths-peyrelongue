@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vrai/Faux n°2 — Limites et continuité</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
+<style>
+:root{--bleu:#143C6E;--vert:#146E46;--orange:#BE6914;--violet:#6B2FA0;--gris:#dfe6ee}
+.vf-page{max-width:900px;margin:0 auto;padding:1rem 1rem 3rem}
+.vf-retour{font-size:.92rem;margin:.2rem 0 1rem}
+.vf-entete h1{font-size:1.6rem;margin:.2rem 0 .35rem}
+.vf-sous-titre{margin:.1rem 0 .8rem;opacity:.8;font-size:.95rem}
+.vf-consigne{background:#f4f7fb;border-left:4px solid var(--couleur,#3182ce);border-radius:6px;
+  padding:.7rem .9rem;margin:.8rem 0 1.2rem;font-size:.95rem;line-height:1.45}
+.vf-barre{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);
+  border:1px solid var(--gris);border-radius:12px;padding:.7rem .9rem;margin:0 0 1.2rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
+.vf-compteur{font-weight:600;font-size:.95rem}
+.vf-progress{flex:1 1 220px;height:9px;border-radius:6px;background:#e8edf3;overflow:hidden;min-width:140px}
+.vf-progress>span{display:block;height:100%;width:0;background:var(--vert);transition:width .25s}
+.vf-filtres{display:flex;flex-wrap:wrap;gap:.35rem}
+.vf-filtres button,.vf-outils button{cursor:pointer;border:1px solid var(--gris);background:#fff;
+  border-radius:999px;padding:.3rem .75rem;font-size:.85rem;font-family:inherit}
+.vf-filtres button:hover,.vf-outils button:hover{border-color:var(--couleur,#3182ce)}
+.vf-filtres button[aria-pressed="true"]{background:var(--couleur,#3182ce);border-color:var(--couleur,#3182ce);color:#fff;font-weight:600}
+.vf-outils{display:flex;gap:.35rem}
+.vf{background:#fff;border:1px solid var(--gris);border-radius:12px;padding:.9rem 1rem 1rem;
+  margin:0 0 1rem;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.vf-haut{display:flex;gap:.75rem;align-items:flex-start}
+.vf-num{flex:0 0 auto;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--bleu);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem}
+.vf-enonce{flex:1 1 auto;line-height:1.5}
+.vf-boutons{display:flex;flex-wrap:wrap;gap:.5rem;margin:.85rem 0 .2rem;padding-left:2.65rem}
+.vf-choix,.vf-correction{font-family:inherit;font-size:.9rem;cursor:pointer;border-radius:8px;
+  padding:.4rem 1rem;border:1px solid var(--gris);background:#fff;transition:all .15s}
+.vf-choix{min-width:74px;font-weight:600}
+.vf-choix:hover:not(:disabled){border-color:var(--bleu);color:var(--bleu)}
+.vf-choix.actif{border-color:var(--bleu);background:#eaf0f8;color:var(--bleu)}
+.vf-choix.juste{border-color:#1d7a4f;background:#e6f4ec;color:#1d7a4f}
+.vf-choix.faux{border-color:#b33;background:#fbeaea;color:#b33}
+.vf-choix:disabled{cursor:default}
+.vf-correction{background:var(--couleur,#3182ce);border-color:var(--couleur,#3182ce);color:#fff;font-weight:600}
+.vf-correction:hover{filter:brightness(1.08)}
+.vf-rep{margin:.9rem 0 0;padding:.85rem 1rem;border-radius:10px;background:#f7f9fc;border:1px dashed #c9d4e2}
+.vf-verdict{font-weight:700;margin:0 0 .35rem}
+.vf-verdict.ok{color:#1d7a4f}
+.vf-verdict.non{color:#b33}
+.vf-verdict.neutre{color:#555}
+.vf-type{font-size:.88rem;margin:.15rem 0 .6rem;display:flex;align-items:center;gap:.45rem}
+.vf-badge{display:inline-block;padding:.12rem .55rem;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid}
+.vf-badge[data-type="theoreme"]{color:var(--bleu);border-color:var(--bleu);background:#eef3f9}
+.vf-badge[data-type="contre-exemple"]{color:var(--orange);border-color:var(--orange);background:#fdf3e7}
+.vf-badge[data-type="absurde"]{color:var(--violet);border-color:var(--violet);background:#f3ecfa}
+.vf-badge[data-type="recurrence"]{color:var(--vert);border-color:var(--vert);background:#e9f5ee}
+.vf-texte{line-height:1.55;font-size:.97rem}
+.vf-texte p{margin:.35rem 0}
+.vf-masque{display:none !important}
+.vf-pied{margin-top:1.6rem;font-size:.92rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+.vf-noscript{background:#fdf3e7;border:1px solid #e8c9a0;border-radius:8px;padding:.7rem .9rem;margin:1rem 0}
+@media print{
+  .vf-barre,.vf-boutons,.vf-retour{display:none !important}
+  .vf-rep[hidden]{display:block !important}
+  .vf{break-inside:avoid;box-shadow:none}
+  .vf-correction{display:none}
+}
+</style>
+</head>
+<body style="--couleur:#3182ce">
+<main class="vf-page">
+
+  <p class="vf-retour"><a href="terminale-spe-ch05.html">← Chapitre 5 — Limite et continuité</a></p>
+
+  <header class="vf-entete">
+    <h1>Vrai/Faux n°2 — Limites et continuité</h1>
+    <p class="vf-sous-titre">Terminale spécialité · Chapitre 5 · 12 affirmations</p>
+    <p class="vf-consigne">
+      Pour chaque affirmation, choisissez <strong>Vrai</strong> ou <strong>Faux</strong>, puis cliquez sur
+      <strong>Correction</strong>. La correction indique la <strong>nature du raisonnement</strong> attendu :
+      <em>théorème du cours</em>, <em>contre-exemple</em>, <em>récurrence</em> ou <em>raisonnement par l'absurde</em>.
+    </p>
+  </header>
+
+  <section class="vf-barre" aria-label="Progression et filtres">
+    <span class="vf-compteur" id="vf-compteur">0 / 12 justes</span>
+    <div class="vf-progress"><span id="vf-progression"></span></div>
+    <div class="vf-filtres" role="group" aria-label="Filtrer par type de raisonnement">
+      <button type="button" data-filtre="tous" aria-pressed="true">Tous</button>
+      <button type="button" data-filtre="theoreme" aria-pressed="false">Théorème du cours</button>
+      <button type="button" data-filtre="contre-exemple" aria-pressed="false">Contre-exemple</button>
+      <button type="button" data-filtre="recurrence" aria-pressed="false">Récurrence</button>
+      <button type="button" data-filtre="absurde" aria-pressed="false">Absurde</button>
+    </div>
+    <div class="vf-outils">
+      <button type="button" id="vf-tout">Tout corriger</button>
+      <button type="button" id="vf-reset">Réinitialiser</button>
+    </div>
+  </section>
+
+  <noscript><p class="vf-noscript">Cette page est interactive : activez JavaScript pour choisir Vrai ou Faux. Les corrections restent lisibles en imprimant la page.</p></noscript>
+
+  <section id="vf-liste">
+    <!-- 1 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">1</span>
+        <div class="vf-enonce">Si la fonction $f$ est continue en $x_0$, alors $\displaystyle\lim_{x\to x_0}f(x)$ existe.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>C'est la <strong>définition</strong> : $f$ est continue en $x_0$ lorsque $\displaystyle\lim_{x\to x_0}f(x)=f(x_0)$.</p>
+          <p>La limite existe donc (et vaut $f(x_0)$). La réciproque est fausse : la limite peut exister sans valoir $f(x_0)$ (discontinuité « corrigeable »).</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="vf" data-type="contre-exemple" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">2</span>
+        <div class="vf-enonce">Si la fonction $f$ est continue en $x_0$, alors $f$ est dérivable en $x_0$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="contre-exemple">Contre-exemple</span></p>
+        <div class="vf-texte">
+          <p>La continuité est une condition <strong>nécessaire</strong> mais pas suffisante pour la dérivabilité : dérivable ⟹ continue, l'inverse est faux.</p>
+          <p><strong>Contre-exemple :</strong> $x\mapsto|x|$ est continue en $0$, mais le taux d'accroissement vaut $1$ à droite et $-1$ à gauche : la fonction n'est pas dérivable en $0$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="vf" data-type="contre-exemple" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">3</span>
+        <div class="vf-enonce">Soit $f$ une fonction continue sur $[0\,;1]$ telle que $f(0)=0$ et $f(1)=1$. Alors il existe un réel $c\in[0\,;1]$, unique, tel que $f(c)=\dfrac12$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="contre-exemple">Contre-exemple</span></p>
+        <div class="vf-texte">
+          <p>Le théorème des valeurs intermédiaires garantit l'<strong>existence</strong> d'un tel $c$, mais pas son <strong>unicité</strong> : celle-ci exige la stricte monotonie.</p>
+          <p><strong>Contre-exemple :</strong> la fonction affine par morceaux définie par $f(0)=0$, $f\left(\tfrac14\right)=\tfrac12$, $f\left(\tfrac12\right)=\tfrac14$, $f\left(\tfrac34\right)=\tfrac12$, $f(1)=1$ est continue, vérifie $f(0)=0$ et $f(1)=1$, et l'équation $f(c)=\tfrac12$ a <strong>deux</strong> solutions.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">4</span>
+        <div class="vf-enonce">La fonction définie par $f(0)=0$ et $f(x)=x\sin\left(\dfrac1x\right)$ pour $x\neq0$ est continue en $0$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>Pour $x\neq0$, $\left|f(x)\right|=\left|x\right|\left|\sin\dfrac1x\right|\leqslant\left|x\right|$.</p>
+          <p>Comme $|x|\to0$, le théorème des gendarmes donne $\displaystyle\lim_{x\to0}f(x)=0=f(0)$ : la fonction est continue en $0$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="vf" data-type="theoreme" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">5</span>
+        <div class="vf-enonce">La fonction inverse n'est pas continue en $0$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>$0$ n'appartient pas à l'ensemble de définition de $x\mapsto\dfrac1x$ : la <strong>continuité en $0$</strong> ne se pose pas.</p>
+          <p>La fonction inverse est continue sur chacun des intervalles de son domaine, $]-\infty\,;0[$ et $]0\,;+\infty[$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">6</span>
+        <div class="vf-enonce">Soit $(u_n)$ la suite définie par $u_0=1$ et, pour tout $n\in\N$, $u_{n+1}=f(u_n)$ où $f(x)=\dfrac12x+1$. Alors $(u_n)$ converge vers un réel $\ell$ tel que $\ell=f(\ell)$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>La suite vérifie $u_n=2-\left(\dfrac12\right)^{n}$ (récurrence immédiate), donc $(u_n)$ converge vers $\ell=2$.</p>
+          <p>Or $f(2)=\dfrac12\times2+1=2$ : on a bien $\ell=f(\ell)$. La continuité de $f$ permet de passer à la limite dans l'égalité $u_{n+1}=f(u_n)$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 7 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">7</span>
+        <div class="vf-enonce">Soit $(u_n)$ la suite définie par $u_0=3$ et, pour tout $n\in\N$, $u_{n+1}=\dfrac12u_n+1$. Alors $(u_n)$ converge vers un réel $\ell$ tel que $\ell=f(\ell)$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>Ici $u_n=2+\left(\dfrac12\right)^{n}$ : la suite converge vers $\ell=2$, et $f(2)=2$.</p>
+          <p>La valeur initiale ne change que la vitesse de convergence, pas la limite (point fixe attractif de $f$).</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 8 -->
+    <article class="vf" data-type="contre-exemple" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">8</span>
+        <div class="vf-enonce">Soit $(u_n)$ une suite définie par $u_0\in\R$ et $u_{n+1}=f(u_n)$ pour $n\in\N$, avec $f$ définie sur $\R$. Alors si $(u_n)$ converge, sa limite est l'abscisse d'un point d'intersection entre la courbe de $f$ et la droite d'équation $y=x$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="contre-exemple">Contre-exemple</span></p>
+        <div class="vf-texte">
+          <p>Le passage à la limite $u_{n+1}=f(u_n)\to f(\ell)$ n'est valable que si $f$ est <strong>continue</strong> en $\ell$ — hypothèse absente ici.</p>
+          <p><strong>Contre-exemple :</strong> $f(x)=\dfrac{x}{2}$ si $x\neq0$ et $f(0)=1$. Avec $u_0=1$, on a $u_n=2^{-n}\to0$, mais $f(0)=1\neq0$ : la limite n'est pas un point fixe.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 9 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">9</span>
+        <div class="vf-enonce">La fonction $f$ définie sur $\R^{*}$ par $f(x)=\dfrac{|x|}{x}$ n'est pas prolongeable par continuité en $0$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>Sur $\R^{*}$, $f(x)=1$ si $x&gt;0$ et $f(x)=-1$ si $x&lt;0$.</p>
+          <p>$\displaystyle\lim_{x\to0^{+}}f(x)=1$ et $\displaystyle\lim_{x\to0^{-}}f(x)=-1$ : les limites latérales diffèrent, donc $f$ n'a pas de limite en $0$ et ne peut pas être prolongée par continuité.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 10 -->
+    <article class="vf" data-type="contre-exemple" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">10</span>
+        <div class="vf-enonce">Si une fonction est définie et continue sur $\R^{*}$ et qu'elle ne tend pas vers l'infini en $0^{+}$ (ni en $0^{-}$), alors on peut la prolonger par continuité en $0$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="contre-exemple">Contre-exemple</span></p>
+        <div class="vf-texte">
+          <p>Ne pas tendre vers l'infini ne signifie pas avoir une limite : la fonction peut <strong>osciller</strong>.</p>
+          <p><strong>Contre-exemple :</strong> $f(x)=\sin\left(\dfrac1x\right)$ est définie et continue sur $\R^{*}$, bornée (donc ne tend pas vers l'infini), mais n'a pas de limite en $0$ : elle n'est pas prolongeable par continuité.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 11 -->
+    <article class="vf" data-type="absurde" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">11</span>
+        <div class="vf-enonce">Si $f$ est continue sur $[0\,;1]$ et ne s'annule pas sur $[0\,;1]$, alors $f$ garde un signe constant sur $[0\,;1]$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="absurde">Raisonnement par l'absurde</span></p>
+        <div class="vf-texte">
+          <p>Supposons que $f$ change de signe : il existe $a$ et $b$ dans $[0\,;1]$ tels que $f(a)&lt;0&lt;f(b)$.</p>
+          <p>Par le théorème des valeurs intermédiaires, $f$ s'annule entre $a$ et $b$ : <strong>contradiction</strong> avec l'hypothèse.</p>
+          <p>Donc $f$ garde un signe constant sur $[0\,;1]$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 12 -->
+    <article class="vf" data-type="recurrence" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">12</span>
+        <div class="vf-enonce">Si $f_1,\dots,f_n$ ($n\geqslant1$) sont continues en $x_0$, alors $f_1+\cdots+f_n$ est continue en $x_0$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="recurrence">Récurrence</span></p>
+        <div class="vf-texte">
+          <p><strong>Initialisation</strong> ($n=1$) : $f_1$ est continue en $x_0$ par hypothèse.</p>
+          <p><strong>Hérédité :</strong> si $f_1+\cdots+f_n$ est continue en $x_0$, alors
+          $f_1+\cdots+f_{n+1}=\left(f_1+\cdots+f_n\right)+f_{n+1}$ est continue en $x_0$ comme <strong>somme</strong> de deux fonctions continues en $x_0$.</p>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <p class="vf-pied">
+    <a href="terminale-spe-ch05.html">← Revenir au cours</a>
+    <a href="terminale-spe-ch05-vraifaux.html">← Vrai/Faux n°1 — limites</a>
+    <a href="../quiz/terminale-spe-5.html">Quiz du chapitre →</a>
+  </p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var cartes = Array.prototype.slice.call(document.querySelectorAll(".vf"));
+  var compteur = document.getElementById("vf-compteur");
+  var barre = document.getElementById("vf-progression");
+  var total = cartes.length;
+
+  function mot(v) { return v === "vrai" ? "Vrai" : "Faux"; }
+
+  function majScore() {
+    var corrigees = 0, justes = 0, repondues = 0;
+    cartes.forEach(function (c) {
+      if (c.dataset.choix) repondues++;
+      if (c.dataset.corrigee === "oui") {
+        corrigees++;
+        if (c.dataset.juste === "oui") justes++;
+      }
+    });
+    compteur.textContent = justes + " / " + total + " justes · " + corrigees + " corrigée" + (corrigees > 1 ? "s" : "");
+    barre.style.width = (100 * justes / total) + "%";
+  }
+
+  function reveler(carte) {
+    var attendu = carte.dataset.answer;
+    var choix = carte.dataset.choix || null;
+    var rep = carte.querySelector(".vf-rep");
+    var verdict = carte.querySelector(".vf-verdict");
+    var juste = choix !== null && choix === attendu;
+
+    carte.dataset.corrigee = "oui";
+    carte.dataset.juste = juste ? "oui" : "non";
+
+    Array.prototype.forEach.call(carte.querySelectorAll(".vf-choix"), function (b) {
+      b.disabled = true;
+      if (b.dataset.choix === attendu) b.classList.add("juste");
+      if (choix !== null && b.dataset.choix === choix && choix !== attendu) b.classList.add("faux");
+    });
+
+    if (choix === null) {
+      verdict.textContent = "Réponse attendue : " + mot(attendu) + ".";
+      verdict.className = "vf-verdict neutre";
+    } else if (juste) {
+      verdict.textContent = "Bonne réponse : " + mot(attendu) + ".";
+      verdict.className = "vf-verdict ok";
+    } else {
+      verdict.textContent = "Réponse attendue : " + mot(attendu) + " (vous avez répondu " + mot(choix) + ").";
+      verdict.className = "vf-verdict non";
+    }
+
+    rep.hidden = false;
+    carte.querySelector(".vf-correction").setAttribute("aria-expanded", "true");
+    majScore();
+  }
+
+  cartes.forEach(function (carte) {
+    var boutons = carte.querySelectorAll(".vf-choix");
+    Array.prototype.forEach.call(boutons, function (b) {
+      b.addEventListener("click", function () {
+        if (carte.dataset.corrigee === "oui") return;
+        Array.prototype.forEach.call(boutons, function (x) { x.classList.remove("actif"); });
+        b.classList.add("actif");
+        carte.dataset.choix = b.dataset.choix;
+        majScore();
+      });
+    });
+    carte.querySelector(".vf-correction").addEventListener("click", function () { reveler(carte); });
+  });
+
+  document.getElementById("vf-tout").addEventListener("click", function () {
+    cartes.forEach(function (c) { if (c.dataset.corrigee !== "oui") reveler(c); });
+  });
+
+  document.getElementById("vf-reset").addEventListener("click", function () {
+    cartes.forEach(function (c) {
+      delete c.dataset.choix;
+      delete c.dataset.corrigee;
+      delete c.dataset.juste;
+      c.querySelector(".vf-rep").hidden = true;
+      c.querySelector(".vf-verdict").textContent = "";
+      c.querySelector(".vf-verdict").className = "vf-verdict";
+      c.querySelector(".vf-correction").setAttribute("aria-expanded", "false");
+      Array.prototype.forEach.call(c.querySelectorAll(".vf-choix"), function (b) {
+        b.disabled = false;
+        b.classList.remove("actif", "juste", "faux");
+      });
+    });
+    majScore();
+  });
+
+  var filtres = document.querySelectorAll("[data-filtre]");
+  Array.prototype.forEach.call(filtres, function (btn) {
+    btn.addEventListener("click", function () {
+      Array.prototype.forEach.call(filtres, function (b) { b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      var type = btn.dataset.filtre;
+      cartes.forEach(function (c) {
+        c.classList.toggle("vf-masque", type !== "tous" && c.dataset.type !== type);
+      });
+    });
+  });
+
+  majScore();
+})();
+</script>
+</body>
+</html>

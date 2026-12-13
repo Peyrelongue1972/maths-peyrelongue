@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vrai/Faux — Calcul intégral</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
+<style>
+:root{--bleu:#143C6E;--vert:#146E46;--orange:#BE6914;--violet:#6B2FA0;--gris:#dfe6ee}
+.vf-page{max-width:900px;margin:0 auto;padding:1rem 1rem 3rem}
+.vf-retour{font-size:.92rem;margin:.2rem 0 1rem}
+.vf-entete h1{font-size:1.6rem;margin:.2rem 0 .35rem}
+.vf-sous-titre{margin:.1rem 0 .8rem;opacity:.8;font-size:.95rem}
+.vf-consigne{background:#f4f7fb;border-left:4px solid var(--couleur,#3182ce);border-radius:6px;
+  padding:.7rem .9rem;margin:.8rem 0 1.2rem;font-size:.95rem;line-height:1.45}
+.vf-barre{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);
+  border:1px solid var(--gris);border-radius:12px;padding:.7rem .9rem;margin:0 0 1.2rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
+.vf-compteur{font-weight:600;font-size:.95rem}
+.vf-progress{flex:1 1 220px;height:9px;border-radius:6px;background:#e8edf3;overflow:hidden;min-width:140px}
+.vf-progress>span{display:block;height:100%;width:0;background:var(--vert);transition:width .25s}
+.vf-filtres{display:flex;flex-wrap:wrap;gap:.35rem}
+.vf-filtres button,.vf-outils button{cursor:pointer;border:1px solid var(--gris);background:#fff;
+  border-radius:999px;padding:.3rem .75rem;font-size:.85rem;font-family:inherit}
+.vf-filtres button:hover,.vf-outils button:hover{border-color:var(--couleur,#3182ce)}
+.vf-filtres button[aria-pressed="true"]{background:var(--couleur,#3182ce);border-color:var(--couleur,#3182ce);color:#fff;font-weight:600}
+.vf-outils{display:flex;gap:.35rem}
+.vf{background:#fff;border:1px solid var(--gris);border-radius:12px;padding:.9rem 1rem 1rem;
+  margin:0 0 1rem;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.vf-haut{display:flex;gap:.75rem;align-items:flex-start}
+.vf-num{flex:0 0 auto;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--bleu);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem}
+.vf-enonce{flex:1 1 auto;line-height:1.5}
+.vf-fig{margin:.7rem 0 .2rem;text-align:center}
+.vf-fig svg{max-width:100%;height:auto}
+.vf-boutons{display:flex;flex-wrap:wrap;gap:.5rem;margin:.85rem 0 .2rem;padding-left:2.65rem}
+.vf-choix,.vf-correction{font-family:inherit;font-size:.9rem;cursor:pointer;border-radius:8px;
+  padding:.4rem 1rem;border:1px solid var(--gris);background:#fff;transition:all .15s}
+.vf-choix{min-width:74px;font-weight:600}
+.vf-choix:hover:not(:disabled){border-color:var(--bleu);color:var(--bleu)}
+.vf-choix.actif{border-color:var(--bleu);background:#eaf0f8;color:var(--bleu)}
+.vf-choix.juste{border-color:#1d7a4f;background:#e6f4ec;color:#1d7a4f}
+.vf-choix.faux{border-color:#b33;background:#fbeaea;color:#b33}
+.vf-choix:disabled{cursor:default}
+.vf-correction{background:var(--couleur,#3182ce);border-color:var(--couleur,#3182ce);color:#fff;font-weight:600}
+.vf-correction:hover{filter:brightness(1.08)}
+.vf-rep{margin:.9rem 0 0;padding:.85rem 1rem;border-radius:10px;background:#f7f9fc;border:1px dashed #c9d4e2}
+.vf-verdict{font-weight:700;margin:0 0 .35rem}
+.vf-verdict.ok{color:#1d7a4f}
+.vf-verdict.non{color:#b33}
+.vf-verdict.neutre{color:#555}
+.vf-type{font-size:.88rem;margin:.15rem 0 .6rem;display:flex;align-items:center;gap:.45rem}
+.vf-badge{display:inline-block;padding:.12rem .55rem;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid}
+.vf-badge[data-type="theoreme"]{color:var(--bleu);border-color:var(--bleu);background:#eef3f9}
+.vf-badge[data-type="contre-exemple"]{color:var(--orange);border-color:var(--orange);background:#fdf3e7}
+.vf-badge[data-type="absurde"]{color:var(--violet);border-color:var(--violet);background:#f3ecfa}
+.vf-badge[data-type="recurrence"]{color:var(--vert);border-color:var(--vert);background:#e9f5ee}
+.vf-texte{line-height:1.55;font-size:.97rem}
+.vf-texte p{margin:.35rem 0}
+.vf-masque{display:none !important}
+.vf-pied{margin-top:1.6rem;font-size:.92rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+.vf-noscript{background:#fdf3e7;border:1px solid #e8c9a0;border-radius:8px;padding:.7rem .9rem;margin:1rem 0}
+@media print{
+  .vf-barre,.vf-boutons,.vf-retour{display:none !important}
+  .vf-rep[hidden]{display:block !important}
+  .vf{break-inside:avoid;box-shadow:none}
+  .vf-correction{display:none}
+}
+</style>
+</head>
+<body style="--couleur:#3182ce">
+<main class="vf-page">
+
+  <p class="vf-retour"><a href="terminale-spe-ch14.html">← Chapitre 14 — Calcul intégral</a></p>
+
+  <header class="vf-entete">
+    <h1>Vrai/Faux — Calcul intégral</h1>
+    <p class="vf-sous-titre">Terminale spécialité · Chapitre 14 · 12 affirmations</p>
+    <p class="vf-consigne">
+      Pour chaque affirmation, choisissez <strong>Vrai</strong> ou <strong>Faux</strong>, puis cliquez sur
+      <strong>Correction</strong>. La correction indique la <strong>nature du raisonnement</strong> attendu :
+      <em>théorème du cours</em>, <em>contre-exemple</em>, <em>récurrence</em> ou <em>raisonnement par l'absurde</em>.
+    </p>
+  </header>
+
+  <section class="vf-barre" aria-label="Progression et filtres">
+    <span class="vf-compteur" id="vf-compteur">0 / 12 justes</span>
+    <div class="vf-progress"><span id="vf-progression"></span></div>
+    <div class="vf-filtres" role="group" aria-label="Filtrer par type de raisonnement">
+      <button type="button" data-filtre="tous" aria-pressed="true">Tous</button>
+      <button type="button" data-filtre="theoreme" aria-pressed="false">Théorème du cours</button>
+      <button type="button" data-filtre="contre-exemple" aria-pressed="false">Contre-exemple</button>
+      <button type="button" data-filtre="recurrence" aria-pressed="false">Récurrence</button>
+      <button type="button" data-filtre="absurde" aria-pressed="false">Absurde</button>
+    </div>
+    <div class="vf-outils">
+      <button type="button" id="vf-tout">Tout corriger</button>
+      <button type="button" id="vf-reset">Réinitialiser</button>
+    </div>
+  </section>
+
+  <noscript><p class="vf-noscript">Cette page est interactive : activez JavaScript pour choisir Vrai ou Faux. Les corrections restent lisibles en imprimant la page.</p></noscript>
+
+  <section id="vf-liste">
+    <!-- 1 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">1</span>
+        <div class="vf-enonce">On considère l'aire du domaine associé à l'intervalle $[1\,;3]$ dans le repère ci-dessous, où la fonction $f$ est représentée. L'aire de ce domaine est 2 u.a.
+          <figure class="vf-fig">
+            <svg viewBox="0 0 380 270" width="330" height="234" role="img" aria-label="Repère : droite passant par les points de coordonnées (0 ; 2) et (4 ; 0), domaine hachuré entre les abscisses 1 et 3">
+              <g stroke="#c9d4e2" stroke-dasharray="4 3" stroke-width="1">
+                <line x1="110" y1="50" x2="110" y2="230"/>
+                <line x1="180" y1="50" x2="180" y2="230"/>
+                <line x1="250" y1="50" x2="250" y2="230"/>
+                <line x1="40" y1="160" x2="330" y2="160"/>
+                <line x1="40" y1="90" x2="330" y2="90"/>
+              </g>
+              <polygon points="110,125 250,195 250,230 110,230" fill="#dce8f6" stroke="none"/>
+              <line x1="20" y1="230" x2="345" y2="230" stroke="#143C6E" stroke-width="1.6"/>
+              <line x1="40" y1="255" x2="40" y2="20" stroke="#143C6E" stroke-width="1.6"/>
+              <polygon points="345,230 336,226 336,234" fill="#143C6E"/>
+              <polygon points="40,20 36,29 44,29" fill="#143C6E"/>
+              <line x1="40" y1="90" x2="330" y2="235" stroke="#143C6E" stroke-width="2"/>
+              <text x="200" y="120" font-size="13" font-style="italic" fill="#143C6E">C<tspan font-size="9" dy="3">f</tspan></text>
+              <g font-size="12" fill="#143C6E" text-anchor="middle">
+                <text x="110" y="246">1</text>
+                <text x="180" y="246">2</text>
+                <text x="250" y="246">3</text>
+              </g>
+              <g font-size="12" fill="#143C6E" text-anchor="end">
+                <text x="32" y="164">1</text>
+                <text x="32" y="94">2</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>La droite passe par $(0\,;2)$ et $(4\,;0)$ : elle a pour équation $f(x)=2-\dfrac{x}{2}$.</p>
+          <p>Le domaine est un trapèze de hauteurs $f(1)=1{,}5$ et $f(3)=0{,}5$, de largeur $2$ :
+          $\dfrac{1{,}5+0{,}5}{2}\times 2=2$ u.a.</p>
+          <p><em>Par le calcul intégral :</em> $\displaystyle\int_1^3\left(2-\dfrac{x}{2}\right)\mathrm{d}x=\left[2x-\dfrac{x^2}{4}\right]_1^3=3{,}75-1{,}75=2$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="vf" data-type="theoreme" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">2</span>
+        <div class="vf-enonce">Sur la figure de la question précédente, l'unité graphique sur chaque axe est 0,5 cm. L'aire de ce domaine est 2 cm².</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>Si une unité mesure $0{,}5$ cm sur chaque axe, une unité d'aire mesure $0{,}5\times0{,}5=0{,}25$ cm².</p>
+          <p>L'aire vaut donc $2\times0{,}25=0{,}5$ cm², et non $2$ cm².</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">3</span>
+        <div class="vf-enonce">Soit $f$ une fonction continue sur l'intervalle $[a\,;b]$. On a : $\displaystyle\int_a^b f(x)\,\mathrm{d}x=\int_b^a -f(x)\,\mathrm{d}x$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>Par linéarité puis par inversion des bornes :
+          $\displaystyle\int_b^a -f(x)\,\mathrm{d}x=-\int_b^a f(x)\,\mathrm{d}x=-\left(-\int_a^b f(x)\,\mathrm{d}x\right)=\int_a^b f(x)\,\mathrm{d}x$.</p>
+          <p>Les deux signes « moins » se compensent : l'égalité est vraie.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="vf" data-type="contre-exemple" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">4</span>
+        <div class="vf-enonce">$\displaystyle\int_0^1 f(x)\,\mathrm{d}x$ est une aire exprimée en unités d'aire.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="contre-exemple">Contre-exemple</span></p>
+        <div class="vf-texte">
+          <p>Une intégrale est un <strong>nombre algébrique</strong> : elle peut être négative. Ce n'est une aire (en u.a.) que si $f\geqslant 0$ sur l'intervalle.</p>
+          <p><strong>Contre-exemple :</strong> $f(x)=-1$ sur $[0\,;1]$ donne $\displaystyle\int_0^1(-1)\,\mathrm{d}x=-1$, qui n'est pas une aire.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="vf" data-type="theoreme" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">5</span>
+        <div class="vf-enonce">$\displaystyle\int_0^1 x^2\,\mathrm{d}x=\dfrac{1}{3}\ \mathrm{cm}^2$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>Le calcul est juste : $\displaystyle\int_0^1 x^2\,\mathrm{d}x=\left[\dfrac{x^3}{3}\right]_0^1=\dfrac{1}{3}$.</p>
+          <p>Mais le résultat est $\dfrac{1}{3}$ <strong>u.a.</strong>, pas $\dfrac{1}{3}$ cm² : l'unité d'aire dépend du repère, elle ne vaut 1 cm² que si l'unité graphique mesure 1 cm sur chaque axe.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">6</span>
+        <div class="vf-enonce">Si $f\geqslant 0$ sur $[a\,;b]$ avec $a&lt;b$, alors $\displaystyle\int_a^b f(x)\,\mathrm{d}x\geqslant 0$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>C'est la <strong>positivité de l'intégrale</strong> : si $f\geqslant0$ et $a&lt;b$, l'intégrale est positive (c'est l'aire sous la courbe, comptée positivement).</p>
+          <p>Plus généralement, si $f\leqslant g$ alors $\displaystyle\int_a^b f\leqslant\int_a^b g$ (croissance de l'intégrale).</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 7 -->
+    <article class="vf" data-type="contre-exemple" data-answer="faux">
+      <div class="vf-haut"><span class="vf-num">7</span>
+        <div class="vf-enonce">Soit $f$ une fonction continue sur $[a\,;b]$. Si $\displaystyle\int_a^b f(x)\,\mathrm{d}x=0$, alors pour tout $x\in[a\,;b]$, $f(x)=0$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="contre-exemple">Contre-exemple</span></p>
+        <div class="vf-texte">
+          <p>Une intégrale nulle signifie que les aires positives et négatives se compensent, pas que la fonction est nulle.</p>
+          <p><strong>Contre-exemple :</strong> $f(x)=2x-1$ sur $[0\,;1]$ : $\displaystyle\int_0^1(2x-1)\,\mathrm{d}x=\left[x^2-x\right]_0^1=0$, et pourtant $f(0)=-1\neq0$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 8 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">8</span>
+        <div class="vf-enonce">Soit $F$ la fonction définie sur $[a\,;b]$ par $F(x)=\displaystyle\int_c^x f(t)\,\mathrm{d}t$, avec $f&gt;0$ sur $[a\,;b]$ et $c\in\,]a\,;b[$. Alors $F$ n'est pas de signe constant sur $[a\,;b]$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>$F$ est dérivable et $F'(x)=f(x)&gt;0$ : $F$ est strictement croissante. De plus $F(c)=0$.</p>
+          <p>Donc $F&lt;0$ sur $[a\,;c[$ et $F&gt;0$ sur $]c\,;b]$ : $F$ change de signe, elle n'est pas de signe constant.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 9 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">9</span>
+        <div class="vf-enonce">Soit $G$ la fonction définie sur $I$ par $G(x)=\displaystyle\int_1^{2x} f(t)\,\mathrm{d}t$, où $f$ est continue. $G$ a pour dérivée $x\mapsto 2f(2x)$ sur $I$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>$G=F\circ u$, avec $F(x)=\displaystyle\int_1^x f(t)\,\mathrm{d}t$ (donc $F'=f$) et $u(x)=2x$ (donc $u'=2$).</p>
+          <p>Par dérivation d'une composée : $G'(x)=u'(x)\times F'\bigl(u(x)\bigr)=2f(2x)$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 10 -->
+    <article class="vf" data-type="theoreme" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">10</span>
+        <div class="vf-enonce">Soit $F$ la fonction définie sur $\R$ par $F(x)=\displaystyle\int_0^x (t^2+2t+1)\,\mathrm{d}t$. $F$ est une fonction croissante sur $\R$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="theoreme">Théorème du cours</span></p>
+        <div class="vf-texte">
+          <p>Par le théorème fondamental, $F'(x)=x^2+2x+1=(x+1)^2\geqslant0$ pour tout réel $x$.</p>
+          <p>Une dérivée positive (nulle seulement en $-1$) donne une fonction strictement croissante sur $\R$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 11 -->
+    <article class="vf" data-type="absurde" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">11</span>
+        <div class="vf-enonce">Si $f$ est continue et positive sur $[a\,;b]$ et si $\displaystyle\int_a^b f(x)\,\mathrm{d}x=0$, alors $f$ est nulle sur $[a\,;b]$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="absurde">Raisonnement par l'absurde</span></p>
+        <div class="vf-texte">
+          <p>Supposons qu'il existe $x_0\in[a\,;b]$ tel que $f(x_0)&gt;0$. Par continuité, il existe un intervalle $[\alpha\,;\beta]$ contenant $x_0$ sur lequel $f(x)&gt;\dfrac{f(x_0)}{2}&gt;0$.</p>
+          <p>Alors $\displaystyle\int_a^b f\geqslant\int_\alpha^\beta f\geqslant\frac{f(x_0)}{2}(\beta-\alpha)&gt;0$, ce qui contredit l'hypothèse $\displaystyle\int_a^b f=0$.</p>
+          <p>Donc $f(x_0)=0$ pour tout $x_0$ : $f$ est nulle sur $[a\,;b]$.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 12 -->
+    <article class="vf" data-type="recurrence" data-answer="vrai">
+      <div class="vf-haut"><span class="vf-num">12</span>
+        <div class="vf-enonce">Pour tout entier $n\geqslant 1$, $\displaystyle\sum_{k=1}^{n}\int_k^{k+1}\frac{\mathrm{d}t}{t}=\ln(n+1)$.</div>
+      </div>
+      <div class="vf-boutons">
+        <button type="button" class="vf-choix" data-choix="vrai">Vrai</button>
+        <button type="button" class="vf-choix" data-choix="faux">Faux</button>
+        <button type="button" class="vf-correction" aria-expanded="false">Correction</button>
+      </div>
+      <div class="vf-rep" hidden>
+        <p class="vf-verdict"></p>
+        <p class="vf-type">Raisonnement : <span class="vf-badge" data-type="recurrence">Récurrence</span></p>
+        <div class="vf-texte">
+          <p>Notons $S_n$ la somme. <strong>Initialisation</strong> ($n=1$) : $\displaystyle\int_1^2\frac{\mathrm{d}t}{t}=\ln2-\ln1=\ln2$.</p>
+          <p><strong>Hérédité :</strong> si $S_n=\ln(n+1)$, alors
+          $S_{n+1}=S_n+\displaystyle\int_{n+1}^{n+2}\frac{\mathrm{d}t}{t}=\ln(n+1)+\ln(n+2)-\ln(n+1)=\ln(n+2)$.</p>
+          <p><em>Autre rédaction, par la relation de Chasles :</em> la somme vaut $\displaystyle\int_1^{n+1}\frac{\mathrm{d}t}{t}=\ln(n+1)$.</p>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <p class="vf-pied">
+    <a href="terminale-spe-ch14.html">← Revenir au cours</a>
+    <a href="../quiz/terminale-spe-14.html">Quiz du chapitre →</a>
+  </p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var cartes = Array.prototype.slice.call(document.querySelectorAll(".vf"));
+  var compteur = document.getElementById("vf-compteur");
+  var barre = document.getElementById("vf-progression");
+  var total = cartes.length;
+
+  function mot(v) { return v === "vrai" ? "Vrai" : "Faux"; }
+
+  function majScore() {
+    var corrigees = 0, justes = 0, repondues = 0;
+    cartes.forEach(function (c) {
+      if (c.dataset.choix) repondues++;
+      if (c.dataset.corrigee === "oui") {
+        corrigees++;
+        if (c.dataset.juste === "oui") justes++;
+      }
+    });
+    compteur.textContent = justes + " / " + total + " justes · " + corrigees + " corrigée" + (corrigees > 1 ? "s" : "");
+    barre.style.width = (100 * justes / total) + "%";
+  }
+
+  function reveler(carte) {
+    var attendu = carte.dataset.answer;
+    var choix = carte.dataset.choix || null;
+    var rep = carte.querySelector(".vf-rep");
+    var verdict = carte.querySelector(".vf-verdict");
+    var juste = choix !== null && choix === attendu;
+
+    carte.dataset.corrigee = "oui";
+    carte.dataset.juste = juste ? "oui" : "non";
+
+    Array.prototype.forEach.call(carte.querySelectorAll(".vf-choix"), function (b) {
+      b.disabled = true;
+      if (b.dataset.choix === attendu) b.classList.add("juste");
+      if (choix !== null && b.dataset.choix === choix && choix !== attendu) b.classList.add("faux");
+    });
+
+    if (choix === null) {
+      verdict.textContent = "Réponse attendue : " + mot(attendu) + ".";
+      verdict.className = "vf-verdict neutre";
+    } else if (juste) {
+      verdict.textContent = "Bonne réponse : " + mot(attendu) + ".";
+      verdict.className = "vf-verdict ok";
+    } else {
+      verdict.textContent = "Réponse attendue : " + mot(attendu) + " (vous avez répondu " + mot(choix) + ").";
+      verdict.className = "vf-verdict non";
+    }
+
+    rep.hidden = false;
+    carte.querySelector(".vf-correction").setAttribute("aria-expanded", "true");
+    majScore();
+  }
+
+  cartes.forEach(function (carte) {
+    var boutons = carte.querySelectorAll(".vf-choix");
+    Array.prototype.forEach.call(boutons, function (b) {
+      b.addEventListener("click", function () {
+        if (carte.dataset.corrigee === "oui") return;
+        Array.prototype.forEach.call(boutons, function (x) { x.classList.remove("actif"); });
+        b.classList.add("actif");
+        carte.dataset.choix = b.dataset.choix;
+        majScore();
+      });
+    });
+    carte.querySelector(".vf-correction").addEventListener("click", function () { reveler(carte); });
+  });
+
+  document.getElementById("vf-tout").addEventListener("click", function () {
+    cartes.forEach(function (c) { if (c.dataset.corrigee !== "oui") reveler(c); });
+  });
+
+  document.getElementById("vf-reset").addEventListener("click", function () {
+    cartes.forEach(function (c) {
+      delete c.dataset.choix;
+      delete c.dataset.corrigee;
+      delete c.dataset.juste;
+      c.querySelector(".vf-rep").hidden = true;
+      c.querySelector(".vf-verdict").textContent = "";
+      c.querySelector(".vf-verdict").className = "vf-verdict";
+      c.querySelector(".vf-correction").setAttribute("aria-expanded", "false");
+      Array.prototype.forEach.call(c.querySelectorAll(".vf-choix"), function (b) {
+        b.disabled = false;
+        b.classList.remove("actif", "juste", "faux");
+      });
+    });
+    majScore();
+  });
+
+  var filtres = document.querySelectorAll("[data-filtre]");
+  Array.prototype.forEach.call(filtres, function (btn) {
+    btn.addEventListener("click", function () {
+      Array.prototype.forEach.call(filtres, function (b) { b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      var type = btn.dataset.filtre;
+      cartes.forEach(function (c) {
+        c.classList.toggle("vf-masque", type !== "tous" && c.dataset.type !== type);
+      });
+    });
+  });
+
+  majScore();
+})();
+</script>
+</body>
+</html>
