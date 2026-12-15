@@ -1,6 +1,6 @@
 window.CATALOG = {
   "source": "index.html",
-  "total": 97,
+  "total": 100,
   "knownAvailable": [
     "cours/seconde-ch01.html",
     "cours/seconde-ch02.html",
@@ -15,6 +15,7 @@ window.CATALOG = {
     "cours/seconde-ch11.html",
     "cours/seconde-ch12.html",
     "cours/seconde-ch13.html",
+    "cours/seconde-ch14.html",
     "cours/premiere-spe-ch01.html",
     "cours/premiere-spe-ch02.html",
     "cours/premiere-spe-ch03.html",
@@ -184,6 +185,12 @@ window.CATALOG = {
           "titre": "Les fonctions de référence",
           "href": "cours/seconde-ch13.html",
           "id": "seconde-ch13"
+        },
+        {
+          "num": "14",
+          "titre": "Algorithmique et Python",
+          "href": "cours/seconde-ch14.html",
+          "id": "seconde-ch14"
         }
       ]
     },
@@ -282,6 +289,12 @@ window.CATALOG = {
           "titre": "Automatismes",
           "href": "cours/premiere-spe-automatismes.html",
           "id": "premiere-spe-automatismes"
+        },
+        {
+          "num": "P",
+          "titre": "Python — Première partie",
+          "href": "cours/premiere-spe-chP.html",
+          "id": "premiere-spe-chP"
         }
       ]
     },
@@ -472,6 +485,12 @@ window.CATALOG = {
           "titre": "Grand Oral",
           "href": "cours/terminale-spe-grand-oral.html",
           "id": "terminale-spe-grand-oral"
+        },
+        {
+          "num": "P",
+          "titre": "Python — Deuxième partie",
+          "href": "cours/terminale-spe-chP.html",
+          "id": "terminale-spe-chP"
         }
       ]
     },
