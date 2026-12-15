@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre P : Python et mathématiques (Première partie)</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
+<style>
+.cours{max-width:900px;margin:0 auto;padding:1.2rem 1.3rem 3.5rem}
+.cours h1{font-size:1.75rem;margin:.4rem 0 .2rem}
+.cours .sous-titre{color:var(--doux);margin:0 0 1.6rem}
+.cours h2{font-size:1.35rem;margin:2.2rem 0 .8rem;padding-bottom:.35rem;
+  border-bottom:2px solid var(--couleur,#2b6cb0)}
+.cours h2 .num-section{color:var(--couleur,#2b6cb0)}
+.cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
+.cours p{margin:.65rem 0;text-align:justify}
+.cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
+.cours li{margin:.28rem 0}
+.boite{border-radius:12px;padding:.75rem .95rem;margin:1rem 0;border:1px solid var(--bord);
+  background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.06);border-left:6px solid var(--accent,#2b6cb0)}
+.boite-titre{font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:.78rem;
+  color:var(--accent,#2b6cb0)}
+.boite-sous-titre{font-weight:600;font-size:.95rem}
+.boite-corps{margin-top:.35rem}
+.boite-def{--accent:#2b6cb0;background:#f2f7fd}
+.boite-prop{--accent:#2f855a;background:#f1f9f4}
+.boite-ex{--accent:#718096;background:#f7f8fa}
+.boite-exo{--accent:#c05621;background:#fdf6f0}
+.boite-thm{--accent:#c53030;background:#fdf2f2}
+.boite-rem{--accent:#718096;background:#f7fafc}
+.boite-rappel{--accent:#805ad5;background:#f7f4fd}
+.boite-info{--accent:#2c7a7b;background:#f0f9f9}
+.boite-meth{--accent:#2b6cb0;background:#eef4fb}
+.boite-corr{--accent:#2f855a;background:#f1f9f4}
+.boite-preuve{--accent:#4a5568;background:#f8f9fb}
+.tableau{border-collapse:collapse;margin:.9rem auto;font-size:.97rem;width:auto}
+.tableau td{border:1px solid var(--bord);padding:.35rem .7rem;text-align:center;vertical-align:middle}
+.tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
+.tableau td.vide{border:none;background:transparent}
+.figure-cours{margin:1.1rem 0;text-align:center}
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
+  border-radius:10px;padding:6px}
+.maths{overflow-x:auto;margin:.9rem 0}
+.figure-manquante{color:#b33;font-style:italic}
+.mini-fig{max-height:1.44rem;vertical-align:middle}
+.minipage{margin:.8rem 0}
+.verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
+a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
+a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
+.onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
+.onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
+.onglet.actif{background:var(--couleur,#2b6cb0);border-color:var(--couleur,#2b6cb0);color:#fff;font-weight:600}
+.sommaire{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:.8rem 1.1rem;
+  margin:1.2rem 0}
+.sommaire ol{margin:.3rem 0 .3rem 1.2rem}
+.sommaire a{color:var(--couleur,#2b6cb0);text-decoration:none}
+.sommaire a:hover{text-decoration:underline}
+</style>
+<script src="../assets/vue-manuscrite.js"></script>
+</head>
+<body style="--couleur:#2b6cb0">
+<main class="cours">
+  <p><a href="../index.html#premiere-spe" target="_top">← Retour au site</a></p>
+  <h1>Chapitre P : Python et mathématiques (Première partie)</h1>
+  <p class="sous-titre">Première spécialité · Python et mathématiques (Première partie) · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Python et mathématiques (Première partie)</span><a class="onglet" href="../pdf/premiere-spe/p-python-premiere-partie.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/premiere-spe/td01-python-premiere-partie.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/premiere-spe/td01-python-premiere-partie-corrige.pdf" target="_blank" rel="noopener">Corrigé TD n°1</a><a class="onglet" href="premiere-spe-chP-manuscrit.html">Version cahier</a></nav>
+<nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Le second degré : nombre et calcul des racines</a></li><li><a href="#s2">II Les suites : termes et recherche d'un seuil</a></li><li><a href="#s3">III Probabilités et tirage aléatoire</a></li><li><a href="#s4">IV Les listes et la méthode append</a></li></ol></nav>
+<section class="boite boite-info"><span class="boite-titre">Info</span> <span class="boite-sous-titre">Objectifs du chapitre</span><div class="boite-corps"><p>Ce chapitre applique les outils de Python vus en Seconde (variables, affectation, boucles, tests) à quatre thèmes du programme de Première :</p>
+<ul><li>le second degré : nombre de solutions et calcul des racines ;</li><li>les suites : termes d'une suite explicite ou récurrente, recherche d'un seuil ;</li><li>les probabilités : simulation d'un lancer de dé et estimation d'une fréquence ;</li><li>les listes : construction et parcours, avec la méthode <code>append</code>.</li></ul></div></section>
+<h2 id="s1"><span class="num-section">I.</span> Le second degré : nombre et calcul des racines</h2>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Rappel : discriminant</span><div class="boite-corps"><p>Soit l'équation $ax^2+bx+c=0$ avec $a\neq0$. On pose $\Delta=b^2-4ac$.</p>
+<ul><li>si $\Delta&lt;0$, l'équation n'a aucune solution réelle ;</li><li>si $\Delta=0$, elle a une unique solution : $x=-\dfrac{b}{2a}$ ;</li><li>si $\Delta&gt;0$, elle a deux solutions : $x_1=\dfrac{-b-\sqrt{\Delta}}{2a}$ et $x_2=\dfrac{-b+\sqrt{\Delta}}{2a}$.</li></ul></div></section>
+<p>On traduit ces trois cas dans un programme, en utilisant <code>if</code>, <code>elif</code> et <code>else</code> :</p>
+<pre class="code-python">from math import sqrt
+
+a = float(input(&quot;a = &quot;))
+b = float(input(&quot;b = &quot;))
+c = float(input(&quot;c = &quot;))
+
+delta = b*b - 4*a*c
+if delta &lt; 0:
+    print(&quot;Pas de solution réelle&quot;)
+elif delta == 0:
+    print(&quot;Une solution :&quot;, -b/(2*a))
+else:
+    x1 = (-b - sqrt(delta)) / (2*a)
+    x2 = (-b + sqrt(delta)) / (2*a)
+    print(&quot;Deux solutions :&quot;, x1, &quot;et&quot;, x2)</pre>
+<p>Voici quelques valeurs à tester :</p>
+<table class="tableau"><tr><td>Équation</td><td>$\Delta$</td><td>Solutions</td></tr><tr><td>$x^2-3x+2=0$</td><td>$1$</td><td>$1$ et $2$</td></tr><tr><td>$x^2+2x+1=0$</td><td>$0$</td><td>$-1$ (solution double)</td></tr><tr><td>$x^2+x+1=0$</td><td>$-3$</td><td>aucune</td></tr></table>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>Si $a=0$, l'équation n'est plus du second degré : il faut adapter le programme. La condition <code>delta == 0</code> est exacte lorsque les coefficients sont des entiers, comme dans les exercices.</p></div></section>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Exercice 1</span><div class="boite-corps"><p>Écrire un programme qui affiche d'abord le nombre de solutions de $ax^2+bx+c=0$, puis ces solutions, et le tester avec $2x^2+5x-3=0$ et $3x^2-2x+1=0$.</p></div></section>
+<h2 id="s2"><span class="num-section">II.</span> Les suites : termes et recherche d'un seuil</h2>
+<h3 id="s2-1"><span class="num-section">II.1</span> Suite définie de manière explicite</h3>
+<p>Pour une suite explicite $u_n=f(n)$, on calcule le terme de rang $n$ en remplaçant $n$ par sa valeur. Pour afficher les dix premiers termes de $u_n=1+\dfrac1n$ :</p>
+<pre class="code-python">for n in range(1, 11):
+    print(n, 1 + 1/n)</pre>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p><code>range(1, 11)</code> parcourt les entiers de $1$ à $10$ : la borne $11$ est exclue.</p></div></section>
+<h3 id="s2-2"><span class="num-section">II.2</span> Suite définie par une relation de récurrence</h3>
+<p>Pour $u_0=1$ et $u_{n+1}=0{,}5\,u_n+2$, on utilise une variable <code>u</code> que l'on met à jour à chaque tour de boucle :</p>
+<pre class="code-python">u = 1                       # u_0
+for n in range(10):
+    print(n, u)
+    u = 0.5*u + 2           # u_{n+1}</pre>
+<h3 id="s2-3"><span class="num-section">II.3</span> Recherche d'un seuil</h3>
+<p>On cherche à partir de quel rang $n$ la suite $u_n=1+\dfrac1n$ vérifie $\left|u_n-1\right|&lt;10^{-3}$. Comme $\left|u_n-1\right|=\dfrac1n$, la condition est $\dfrac1n&lt;10^{-3}$, c'est-à-dire $n&gt;1000$ : la réponse est $n=1001$.</p>
+<pre class="code-python">eps = 10**-3
+n = 1
+while 1/n &gt;= eps:
+    n = n + 1
+print(n)                    # 1001</pre>
+<p>On peut compléter le tableau suivant avec d'autres précisions :</p>
+<table class="tableau"><tr><td>Précision $\varepsilon$</td><td>Rang $n$ trouvé</td></tr><tr><td>$10^{-1}$</td><td>$11$</td></tr><tr><td>$10^{-2}$</td><td>$101$</td></tr><tr><td>$10^{-3}$</td><td>$1001$</td></tr><tr><td>$10^{-6}$</td><td>$1\,000\,001$</td></tr></table>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>On a remplacé le test $\left|u_n-1\right|\geqslant\varepsilon$ par le test équivalent $\dfrac1n\geqslant\varepsilon$. Le calcul direct de $\left|\left(1+\dfrac1n\right)-1\right|$ peut, à cause des arrondis de la machine, donner $1000$ au lieu de $1001$.</p>
+<p>La boucle <code>while</code> continue tant que la condition est vraie. Si la suite ne converge pas, la boucle peut ne jamais s'arrêter : il faut s'assurer que la suite converge avant de lancer le programme.</p></div></section>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Exercice 2</span><div class="boite-corps"><ol><li>Pour $v_n=2-\dfrac3n$, déterminer le rang à partir duquel $\left|v_n-2\right|&lt;10^{-2}$.</li><li>Pour $u_n=0{,}9^n$, déterminer le rang à partir duquel $u_n&lt;10^{-3}$.</li></ol></div></section>
+<h2 id="s3"><span class="num-section">III.</span> Probabilités et tirage aléatoire</h2>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Expérience aléatoire et probabilité</span><div class="boite-corps"><p>Une <strong>expérience aléatoire</strong> est une expérience dont on connaît les issues possibles mais pas le résultat exact. Lorsque les issues sont équiprobables, la probabilité d'un événement est le rapport du nombre d'issues favorables au nombre d'issues possibles.</p></div></section>
+<p>Le module <code>random</code> permet de simuler une expérience aléatoire. La fonction <code>randint(a, b)</code> renvoie un entier compris entre $a$ et $b$, bornes incluses.</p>
+<pre class="code-python">from random import randint
+
+de = randint(1, 6)          # simule un lancer de dé
+print(de)</pre>
+<h3 id="s3-1"><span class="num-section">III.1</span> Estimer une probabilité par la fréquence</h3>
+<p>Pour estimer la probabilité d'obtenir un 6, on simule un grand nombre $N$ de lancers et on calcule la fréquence de l'événement :</p>
+<pre class="code-python">from random import randint
+
+N = 10000
+compteur = 0
+for i in range(N):
+    if randint(1, 6) == 6:
+        compteur = compteur + 1
+print(compteur / N)        # proche de 1/6</pre>
+<p>La valeur théorique est $\dfrac16\approx0{,}1667$. Sur un grand nombre de lancers, la fréquence se rapproche de la probabilité : les fluctuations diminuent lorsque $N$ augmente.</p>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p><code>randint(1, 6)</code> donne un entier de $1$ à $6$ inclus. La fonction <code>random()</code> (sans argument) renvoie un réel de $[0\,;1[$.</p></div></section>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Exercice 3</span><div class="boite-corps"><p>Simuler $1000$ lancers de deux dés et estimer la fréquence de l'événement « la somme des deux dés vaut $7$ ». Comparer avec la valeur théorique $\dfrac{6}{36}=\dfrac16$.</p></div></section>
+<h2 id="s4"><span class="num-section">IV.</span> Les listes et la méthode append</h2>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Liste</span><div class="boite-corps"><p>Une <strong>liste</strong> est une suite ordonnée de valeurs. Chaque valeur est repérée par son indice, qui commence à $0$.</p></div></section>
+<pre class="code-python">carres = []
+for k in range(1, 11):
+    carres.append(k*k)
+print(carres)               # [1, 4, 9, ..., 100]
+print(carres[0])            # 1
+print(len(carres))          # 10</pre>
+<p>La méthode <code>append</code> ajoute un élément en fin de liste. La liste est modifiée sur place : il ne faut pas écrire <code>carres = carres.append(...)</code>. On peut ensuite utiliser les fonctions <code>sum</code>, <code>max</code> ou <code>min</code>.</p>
+<pre class="code-python">termes = []
+for n in range(1, 11):
+    termes.append(1 + 1/n)
+print(termes)
+print(sum(termes))</pre>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Exercice 4</span><div class="boite-corps"><p>Construire la liste des multiples de $7$ inférieurs à $100$, puis la liste des $15$ premiers termes de $u_n=2n+1$, et calculer la somme de cette liste.</p></div></section>
+  <p style="margin-top:2.5rem"><a href="../index.html#premiere-spe" target="_top">← Retour au site</a></p>
+</main>
+<script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
+</body>
+</html>
