@@ -99,7 +99,9 @@ window.CATALOG = {
     "cours/prepa-a-la-prepa-ch04.html",
     "cours/maths-expertes-ch08.html",
     "cours/prepa-a-la-prepa-ch05.html",
-    "cours/prepa-a-la-prepa-ch06.html"
+    "cours/prepa-a-la-prepa-ch06.html",
+    "cours/premiere-spe-chP.html",
+    "cours/terminale-spe-chP.html"
   ],
   "niveaux": [
     {
