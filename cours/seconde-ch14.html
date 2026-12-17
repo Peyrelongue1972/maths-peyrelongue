@@ -106,11 +106,68 @@ print(aire)
 print(Aire)      # !! Erreur !!</pre>
 <section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>Python distingue les majuscules des minuscules : <code>mavariable</code>, <code>Mavariable</code> et <code>MAVARIABLE</code> sont trois variables différentes.</p></div></section>
 <p><strong>Réaffectation.</strong> Imaginons que tu veuilles tenir tes comptes journaliers. Tu pars d'une somme $S_0 = 1000$ ; le lendemain tu gagnes $100$, donc $S_1 = S_0 + 100$ ; le jour d'après tu rajoutes $200$, donc $S_2 = S_1 + 200$ ; puis tu perds $50$, donc au troisième jour $S_3 = S_2 - 50$. Avec Python, on peut n'utiliser qu'une seule variable <code>S</code> pour toutes ces opérations :</p>
-<pre class="code-python">S = 1000
-S = S + 100
-S = S + 200
-S = S - 50
-print(S)</pre>
+<section class="applet py-applet" id="applet-py-affectation" data-program="affectation">
+  <h3>Animation — affectation et réaffectation</h3>
+  <p class="applet-consigne">
+    Exécute le programme pas à pas : la variable <code>S</code> est modifiée à chaque nouvelle affectation.
+  </p>
+  <div class="applet-corps">
+    <div class="py-code" data-role="code" role="group" aria-label="Programme Python"></div>
+    <div class="applet-panneau">
+      <div class="py-controls">
+        <button type="button" class="applet-btn py-prev" aria-label="Étape précédente">◀</button>
+        <button type="button" class="applet-btn py-next">Suivant ▶</button>
+        <button type="button" class="applet-btn py-play">Lecture</button>
+        <button type="button" class="applet-btn py-reset">Réinitialiser</button>
+      </div>
+      <p class="py-step" data-role="step" aria-live="polite"></p>
+      <div class="py-section">
+        <h4>Variables</h4>
+        <div class="py-vars" data-role="vars"></div>
+      </div>
+      <div class="py-section">
+        <h4>Console</h4>
+        <pre class="py-console" data-role="console"></pre>
+      </div>
+      <p class="applet-note" data-role="note" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .applet{border:1px solid #cdd8e2;border-radius:14px;padding:1rem 1.1rem;margin:1.6rem 0;background:#fbfdff}
+  .applet h3{margin:.1rem 0 .5rem;color:#0f6f9c;font-size:1.05rem}
+  .applet-consigne{margin:.2rem 0 .9rem;color:#1b2733;font-size:.95rem}
+  .applet-corps{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start}
+  .applet-panneau{flex:0 1 310px;min-width:235px;font-size:.9rem}
+  .applet-btn{margin:.2rem 0 .8rem;padding:.45rem .8rem;border:0;border-radius:9px;background:#0f6f9c;color:#fff;
+    font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
+  .applet-btn:hover{background:#0b5678}
+  .applet-note{color:#414f5c;font-size:.82rem;margin:.4rem 0 0}
+  .py-code{flex:1 1 360px;min-width:300px;background:#fff;border:1px solid #cdd8e2;border-radius:10px;padding:.55rem .6rem;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.88rem;line-height:1.55;overflow-x:auto}
+  .py-line{display:flex;gap:.55rem;padding:.04rem .2rem;border-radius:5px;white-space:pre}
+  .py-line .py-num{color:#8a9aab;min-width:1.2em;text-align:right;user-select:none}
+  .py-line code{font:inherit;white-space:pre;background:none;border:0;padding:0;border-radius:0;color:inherit;font-size:inherit}
+  .py-line.current{background:#fff3bf}
+  .py-line.current .py-num{color:#7a6a20}
+  .py-controls{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.55rem}
+  .py-controls .applet-btn{margin:0;padding:.38rem .65rem;font-size:.82rem}
+  .py-controls .applet-btn:disabled{opacity:.45;cursor:default}
+  .py-step{margin:.2rem 0 .55rem;font-size:.82rem;color:#4a5568}
+  .py-section{margin:.35rem 0 .65rem}
+  .py-section h4{margin:.1rem 0 .3rem;font-size:.8rem;color:#414f5c;text-transform:uppercase;letter-spacing:.03em}
+  .py-vars{display:flex;flex-wrap:wrap;gap:.35rem}
+  .py-var{background:#eef4f9;border:1px solid #d7e3ee;border-radius:6px;padding:.14rem .45rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem}
+  .py-var b{color:#0b5678}
+  .py-console{margin:0;border:0;min-height:2.2em;background:#0f1b2a;color:#e6edf3;border-radius:8px;padding:.4rem .55rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;white-space:pre-wrap}
+  .py-console:empty::before{content:"—";color:#8a9aab}
+  @media (max-width:720px){
+    .py-code{min-width:0;flex:1 1 100%}
+    .applet-panneau{flex:1 1 100%}
+  }
+</style>
+
 <section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>Il faut comprendre l'instruction <code>S = S + 100</code> comme ceci : « je prends le contenu de la boîte <code>S</code>, je rajoute $100$, je remets tout dans la même boîte ».</p></div></section>
 <h3 id="s2-3"><span class="num-section">II.3</span> Utiliser des fonctions mathématiques de Python</h3>
 <p>Tu connais déjà la fonction <code>print()</code> qui affiche une chaîne de caractères (ou des nombres). Elle s'utilise ainsi <code>print("Coucou")</code>, ou bien à travers une variable :</p>
@@ -150,10 +207,68 @@ def affiche_carres():
     return cube</pre>
 <p>Cette fonction calcule le cube d'un nombre : par exemple <code>calcule_cube(2)</code> n'affiche rien, mais renvoie la valeur $8$.</p>
 <p>Cette valeur peut être utilisée ailleurs dans le programme. Par exemple, que font les instructions suivantes ?</p>
-<pre class="code-python">x = 3
-y = 4
-z = calcule_cube(x) + calcule_cube(y)
-print(z)</pre>
+<section class="applet py-applet" id="applet-py-fonction" data-program="fonction">
+  <h3>Animation — appels de la fonction calcule_cube</h3>
+  <p class="applet-consigne">
+    On reprend la fonction <code>calcule_cube</code> définie plus haut. Exécute le programme pas à pas pour voir les appels et les valeurs renvoyées.
+  </p>
+  <div class="applet-corps">
+    <div class="py-code" data-role="code" role="group" aria-label="Programme Python"></div>
+    <div class="applet-panneau">
+      <div class="py-controls">
+        <button type="button" class="applet-btn py-prev" aria-label="Étape précédente">◀</button>
+        <button type="button" class="applet-btn py-next">Suivant ▶</button>
+        <button type="button" class="applet-btn py-play">Lecture</button>
+        <button type="button" class="applet-btn py-reset">Réinitialiser</button>
+      </div>
+      <p class="py-step" data-role="step" aria-live="polite"></p>
+      <div class="py-section">
+        <h4>Variables</h4>
+        <div class="py-vars" data-role="vars"></div>
+      </div>
+      <div class="py-section">
+        <h4>Console</h4>
+        <pre class="py-console" data-role="console"></pre>
+      </div>
+      <p class="applet-note" data-role="note" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .applet{border:1px solid #cdd8e2;border-radius:14px;padding:1rem 1.1rem;margin:1.6rem 0;background:#fbfdff}
+  .applet h3{margin:.1rem 0 .5rem;color:#0f6f9c;font-size:1.05rem}
+  .applet-consigne{margin:.2rem 0 .9rem;color:#1b2733;font-size:.95rem}
+  .applet-corps{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start}
+  .applet-panneau{flex:0 1 310px;min-width:235px;font-size:.9rem}
+  .applet-btn{margin:.2rem 0 .8rem;padding:.45rem .8rem;border:0;border-radius:9px;background:#0f6f9c;color:#fff;
+    font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
+  .applet-btn:hover{background:#0b5678}
+  .applet-note{color:#414f5c;font-size:.82rem;margin:.4rem 0 0}
+  .py-code{flex:1 1 360px;min-width:300px;background:#fff;border:1px solid #cdd8e2;border-radius:10px;padding:.55rem .6rem;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.88rem;line-height:1.55;overflow-x:auto}
+  .py-line{display:flex;gap:.55rem;padding:.04rem .2rem;border-radius:5px;white-space:pre}
+  .py-line .py-num{color:#8a9aab;min-width:1.2em;text-align:right;user-select:none}
+  .py-line code{font:inherit;white-space:pre;background:none;border:0;padding:0;border-radius:0;color:inherit;font-size:inherit}
+  .py-line.current{background:#fff3bf}
+  .py-line.current .py-num{color:#7a6a20}
+  .py-controls{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.55rem}
+  .py-controls .applet-btn{margin:0;padding:.38rem .65rem;font-size:.82rem}
+  .py-controls .applet-btn:disabled{opacity:.45;cursor:default}
+  .py-step{margin:.2rem 0 .55rem;font-size:.82rem;color:#4a5568}
+  .py-section{margin:.35rem 0 .65rem}
+  .py-section h4{margin:.1rem 0 .3rem;font-size:.8rem;color:#414f5c;text-transform:uppercase;letter-spacing:.03em}
+  .py-vars{display:flex;flex-wrap:wrap;gap:.35rem}
+  .py-var{background:#eef4f9;border:1px solid #d7e3ee;border-radius:6px;padding:.14rem .45rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem}
+  .py-var b{color:#0b5678}
+  .py-console{margin:0;border:0;min-height:2.2em;background:#0f1b2a;color:#e6edf3;border-radius:8px;padding:.4rem .55rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;white-space:pre-wrap}
+  .py-console:empty::before{content:"—";color:#8a9aab}
+  @media (max-width:720px){
+    .py-code{min-width:0;flex:1 1 100%}
+    .applet-panneau{flex:1 1 100%}
+  }
+</style>
+
 <p>En termes mathématiques, on pose $x = 3$, $y = 4$, puis on calcule le cube de $x$, le cube de $y$ et on les additionne :</p>
 <div class="maths">\[
 z = x^3 + y^3 = 3^3 + 4^3 = 27 + 64 = 91 .
@@ -177,10 +292,68 @@ z = x^3 + y^3 = 3^3 + 4^3 = 27 + 64 = 91 .
 <pre class="code-python">for p in [2,3,5,7,11,13]:
     print(p**3)</pre>
 <p><strong>Sommes des entiers.</strong> Voici un programme qui calcule $0 + 1 + 2 + 3 + \cdots + 15$ :</p>
-<pre class="code-python">somme = 0
-for i in range(16):
-    somme = somme + i
-print(somme)</pre>
+<section class="applet py-applet" id="applet-py-somme" data-program="somme">
+  <h3>Animation — la boucle « pour » et la somme</h3>
+  <p class="applet-consigne">
+    Exécute la boucle pas à pas : à chaque tour, <code>i</code> change puis <code>somme</code> est mise à jour. À la fin, la boucle a calculé 0 + 1 + ... + 15.
+  </p>
+  <div class="applet-corps">
+    <div class="py-code" data-role="code" role="group" aria-label="Programme Python"></div>
+    <div class="applet-panneau">
+      <div class="py-controls">
+        <button type="button" class="applet-btn py-prev" aria-label="Étape précédente">◀</button>
+        <button type="button" class="applet-btn py-next">Suivant ▶</button>
+        <button type="button" class="applet-btn py-play">Lecture</button>
+        <button type="button" class="applet-btn py-reset">Réinitialiser</button>
+      </div>
+      <p class="py-step" data-role="step" aria-live="polite"></p>
+      <div class="py-section">
+        <h4>Variables</h4>
+        <div class="py-vars" data-role="vars"></div>
+      </div>
+      <div class="py-section">
+        <h4>Console</h4>
+        <pre class="py-console" data-role="console"></pre>
+      </div>
+      <p class="applet-note" data-role="note" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .applet{border:1px solid #cdd8e2;border-radius:14px;padding:1rem 1.1rem;margin:1.6rem 0;background:#fbfdff}
+  .applet h3{margin:.1rem 0 .5rem;color:#0f6f9c;font-size:1.05rem}
+  .applet-consigne{margin:.2rem 0 .9rem;color:#1b2733;font-size:.95rem}
+  .applet-corps{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start}
+  .applet-panneau{flex:0 1 310px;min-width:235px;font-size:.9rem}
+  .applet-btn{margin:.2rem 0 .8rem;padding:.45rem .8rem;border:0;border-radius:9px;background:#0f6f9c;color:#fff;
+    font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
+  .applet-btn:hover{background:#0b5678}
+  .applet-note{color:#414f5c;font-size:.82rem;margin:.4rem 0 0}
+  .py-code{flex:1 1 360px;min-width:300px;background:#fff;border:1px solid #cdd8e2;border-radius:10px;padding:.55rem .6rem;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.88rem;line-height:1.55;overflow-x:auto}
+  .py-line{display:flex;gap:.55rem;padding:.04rem .2rem;border-radius:5px;white-space:pre}
+  .py-line .py-num{color:#8a9aab;min-width:1.2em;text-align:right;user-select:none}
+  .py-line code{font:inherit;white-space:pre;background:none;border:0;padding:0;border-radius:0;color:inherit;font-size:inherit}
+  .py-line.current{background:#fff3bf}
+  .py-line.current .py-num{color:#7a6a20}
+  .py-controls{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.55rem}
+  .py-controls .applet-btn{margin:0;padding:.38rem .65rem;font-size:.82rem}
+  .py-controls .applet-btn:disabled{opacity:.45;cursor:default}
+  .py-step{margin:.2rem 0 .55rem;font-size:.82rem;color:#4a5568}
+  .py-section{margin:.35rem 0 .65rem}
+  .py-section h4{margin:.1rem 0 .3rem;font-size:.8rem;color:#414f5c;text-transform:uppercase;letter-spacing:.03em}
+  .py-vars{display:flex;flex-wrap:wrap;gap:.35rem}
+  .py-var{background:#eef4f9;border:1px solid #d7e3ee;border-radius:6px;padding:.14rem .45rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem}
+  .py-var b{color:#0b5678}
+  .py-console{margin:0;border:0;min-height:2.2em;background:#0f1b2a;color:#e6edf3;border-radius:8px;padding:.4rem .55rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;white-space:pre-wrap}
+  .py-console:empty::before{content:"—";color:#8a9aab}
+  @media (max-width:720px){
+    .py-code{min-width:0;flex:1 1 100%}
+    .applet-panneau{flex:1 1 100%}
+  }
+</style>
+
 <p>Comprends bien ce code : une variable <code>somme</code> est initialisée à $0$. On va tour à tour lui ajouter $0$, puis $1$, puis $2$… On peut mieux comprendre cette boucle en complétant un tableau :</p>
 <table class="tableau"><tr><td>$i$</td><td><code>somme</code></td></tr><tr><td>$0$</td><td>$0$</td></tr><tr><td>$1$</td><td>$1$</td></tr><tr><td>$2$</td><td>$3$</td></tr><tr><td>$\vdots$</td><td>$\vdots$</td></tr><tr><td>$15$</td><td>$120$</td></tr></table>
 <p>Initialisation : <code>somme</code> $= 0$.   Affichage : $120$.</p>
@@ -214,10 +387,68 @@ else:
 <p>La boucle « tant que » exécute des instructions tant qu'une condition est vraie. Dès que la condition devient fausse, elle passe aux instructions suivantes.</p>
 <p><img class="img-cours" src="img/seconde-ch14-schema-while.png" alt=""></p>
 <p><strong>Exemple.</strong> Voici un programme qui affiche le compte à rebours $10, 9, 8, \dots, 3, 2, 1, 0$. Tant que la condition $n &gt; 0$ est vraie, on diminue $n$ de $1$. La dernière valeur affichée est $n = 0$, car ensuite $n = -1$ et la condition « $n &gt; 0$ » devient fausse : la boucle s'arrête.</p>
-<pre class="code-python">n = 10
-while n &gt;= 0:
-    print(n)
-    n = n - 1</pre>
+<section class="applet py-applet" id="applet-py-tantque" data-program="tantque">
+  <h3>Animation — la boucle « tant que »</h3>
+  <p class="applet-consigne">
+    Exécute le compte à rebours pas à pas : on vérifie la condition <code>n &gt;= 0</code>, puis on affiche <code>n</code> et on le diminue de 1.
+  </p>
+  <div class="applet-corps">
+    <div class="py-code" data-role="code" role="group" aria-label="Programme Python"></div>
+    <div class="applet-panneau">
+      <div class="py-controls">
+        <button type="button" class="applet-btn py-prev" aria-label="Étape précédente">◀</button>
+        <button type="button" class="applet-btn py-next">Suivant ▶</button>
+        <button type="button" class="applet-btn py-play">Lecture</button>
+        <button type="button" class="applet-btn py-reset">Réinitialiser</button>
+      </div>
+      <p class="py-step" data-role="step" aria-live="polite"></p>
+      <div class="py-section">
+        <h4>Variables</h4>
+        <div class="py-vars" data-role="vars"></div>
+      </div>
+      <div class="py-section">
+        <h4>Console</h4>
+        <pre class="py-console" data-role="console"></pre>
+      </div>
+      <p class="applet-note" data-role="note" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .applet{border:1px solid #cdd8e2;border-radius:14px;padding:1rem 1.1rem;margin:1.6rem 0;background:#fbfdff}
+  .applet h3{margin:.1rem 0 .5rem;color:#0f6f9c;font-size:1.05rem}
+  .applet-consigne{margin:.2rem 0 .9rem;color:#1b2733;font-size:.95rem}
+  .applet-corps{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start}
+  .applet-panneau{flex:0 1 310px;min-width:235px;font-size:.9rem}
+  .applet-btn{margin:.2rem 0 .8rem;padding:.45rem .8rem;border:0;border-radius:9px;background:#0f6f9c;color:#fff;
+    font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
+  .applet-btn:hover{background:#0b5678}
+  .applet-note{color:#414f5c;font-size:.82rem;margin:.4rem 0 0}
+  .py-code{flex:1 1 360px;min-width:300px;background:#fff;border:1px solid #cdd8e2;border-radius:10px;padding:.55rem .6rem;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.88rem;line-height:1.55;overflow-x:auto}
+  .py-line{display:flex;gap:.55rem;padding:.04rem .2rem;border-radius:5px;white-space:pre}
+  .py-line .py-num{color:#8a9aab;min-width:1.2em;text-align:right;user-select:none}
+  .py-line code{font:inherit;white-space:pre;background:none;border:0;padding:0;border-radius:0;color:inherit;font-size:inherit}
+  .py-line.current{background:#fff3bf}
+  .py-line.current .py-num{color:#7a6a20}
+  .py-controls{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.55rem}
+  .py-controls .applet-btn{margin:0;padding:.38rem .65rem;font-size:.82rem}
+  .py-controls .applet-btn:disabled{opacity:.45;cursor:default}
+  .py-step{margin:.2rem 0 .55rem;font-size:.82rem;color:#4a5568}
+  .py-section{margin:.35rem 0 .65rem}
+  .py-section h4{margin:.1rem 0 .3rem;font-size:.8rem;color:#414f5c;text-transform:uppercase;letter-spacing:.03em}
+  .py-vars{display:flex;flex-wrap:wrap;gap:.35rem}
+  .py-var{background:#eef4f9;border:1px solid #d7e3ee;border-radius:6px;padding:.14rem .45rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem}
+  .py-var b{color:#0b5678}
+  .py-console{margin:0;border:0;min-height:2.2em;background:#0f1b2a;color:#e6edf3;border-radius:8px;padding:.4rem .55rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;white-space:pre-wrap}
+  .py-console:empty::before{content:"—";color:#8a9aab}
+  @media (max-width:720px){
+    .py-code{min-width:0;flex:1 1 100%}
+    .applet-panneau{flex:1 1 100%}
+  }
+</style>
+
 <table class="tableau"><tr><td>$n$</td><td>« $n \geqslant 0$ » ?</td><td>nouvelle valeur de $n$</td></tr><tr><td>$10$</td><td>oui</td><td>$9$</td></tr><tr><td>$9$</td><td>oui</td><td>$8$</td></tr><tr><td>$\vdots$</td><td>$\vdots$</td><td>$\vdots$</td></tr><tr><td>$1$</td><td>oui</td><td>$0$</td></tr><tr><td>$0$</td><td>oui</td><td>$-1$</td></tr><tr><td>$-1$</td><td>non</td><td>—</td></tr></table>
 <p>Entrée : $n = 10$.   Affichage : $10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0$.</p>
 <h2 id="s7"><span class="num-section">VII.</span> Opérateurs logiques</h2>
@@ -255,6 +486,223 @@ while n &gt;= 0:
     obs.observe(a, { childList: true, characterData: true, subtree: true });
   });
 })();
+</script>
+<script id="python-applets-engine">
+(function () {
+  "use strict";
+
+  var PROGRAMS = {
+    affectation: {
+      code: [
+        "S = 1000",
+        "S = S + 100",
+        "S = S + 200",
+        "S = S - 50",
+        "print(S)"
+      ],
+      steps: function () {
+        return [
+          { line: 0, vars: { S: 1000 }, console: [], note: "S est créée et contient 1000." },
+          { line: 1, vars: { S: 1100 }, console: [], note: "S = S + 100 : S prend la valeur 1000 + 100 = 1100." },
+          { line: 2, vars: { S: 1300 }, console: [], note: "S = S + 200 : S prend la valeur 1100 + 200 = 1300." },
+          { line: 3, vars: { S: 1250 }, console: [], note: "S = S - 50 : S prend la valeur 1300 - 50 = 1250." },
+          { line: 4, vars: { S: 1250 }, console: ["1250"], note: "print(S) affiche 1250." }
+        ];
+      }
+    },
+
+    fonction: {
+      code: [
+        "x = 3",
+        "y = 4",
+        "z = calcule_cube(x) + calcule_cube(y)",
+        "print(z)"
+      ],
+      steps: function () {
+        return [
+          { line: 0, vars: { x: 3 }, console: [], note: "x vaut 3." },
+          { line: 1, vars: { x: 3, y: 4 }, console: [], note: "y vaut 4." },
+          { line: 2, vars: { x: 3, y: 4, a: 3 }, console: [], note: "On évalue calcule_cube(x) : c'est l'appel calcule_cube(3), donc a = 3 dans la fonction." },
+          { line: 2, vars: { x: 3, y: 4, a: 3, cube: 27 }, console: [], note: "cube = 3 × 3 × 3 = 27. La fonction renvoie 27." },
+          { line: 2, vars: { x: 3, y: 4, a: 4 }, console: [], note: "Deuxième appel : calcule_cube(4), donc a = 4." },
+          { line: 2, vars: { x: 3, y: 4, a: 4, cube: 64 }, console: [], note: "cube = 4 × 4 × 4 = 64. La fonction renvoie 64." },
+          { line: 2, vars: { x: 3, y: 4, z: 91 }, console: [], note: "z = 27 + 64 = 91." },
+          { line: 3, vars: { x: 3, y: 4, z: 91 }, console: ["91"], note: "print(z) affiche 91." }
+        ];
+      }
+    },
+
+    somme: {
+      code: [
+        "somme = 0",
+        "for i in range(16):",
+        "    somme = somme + i",
+        "print(somme)"
+      ],
+      steps: function () {
+        var steps = [
+          { line: 0, vars: { somme: 0 }, console: [], note: "Initialisation : somme vaut 0." }
+        ];
+        var s = 0;
+        for (var i = 0; i < 16; i++) {
+          steps.push({ line: 1, vars: { i: i, somme: s }, console: [], note: "La boucle attribue i = " + i + "." });
+          var avant = s;
+          s += i;
+          steps.push({ line: 2, vars: { i: i, somme: s }, console: [], note: "somme = somme + i = " + avant + " + " + i + " = " + s + "." });
+        }
+        steps.push({ line: 3, vars: { i: 15, somme: s }, console: [String(s)], note: "La boucle est terminée : print(somme) affiche " + s + "." });
+        return steps;
+      }
+    },
+
+    tantque: {
+      code: [
+        "n = 10",
+        "while n >= 0:",
+        "    print(n)",
+        "    n = n - 1"
+      ],
+      steps: function () {
+        var steps = [
+          { line: 0, vars: { n: 10 }, console: [], note: "Initialisation : n vaut 10." }
+        ];
+        var sortie = [];
+        for (var k = 10; k >= 0; k--) {
+          steps.push({ line: 1, vars: { n: k }, console: sortie.slice(), note: "La condition n >= 0 est vraie (n = " + k + ")." });
+          sortie.push(String(k));
+          steps.push({ line: 2, vars: { n: k }, console: sortie.slice(), note: "print(n) affiche " + k + "." });
+          steps.push({ line: 3, vars: { n: k - 1 }, console: sortie.slice(), note: "n = n - 1 : n devient " + (k - 1) + "." });
+        }
+        steps.push({ line: 1, vars: { n: -1 }, console: sortie.slice(), note: "La condition n >= 0 est fausse (n = -1) : la boucle s'arrête." });
+        return steps;
+      }
+    }
+  };
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function afficheVars(vars) {
+    var cles = Object.keys(vars || {});
+    if (!cles.length) return "—";
+    return cles.map(function (cle) {
+      return '<span class="py-var"><b>' + escapeHtml(cle) + "</b> = " + escapeHtml(vars[cle]) + "</span>";
+    }).join("");
+  }
+
+  function initApplet(root) {
+    if (root.dataset.pyReady) return;
+    root.dataset.pyReady = "1";
+
+    var programme = PROGRAMS[root.dataset.program];
+    if (!programme) return;
+    var steps = programme.steps();
+
+    var code = root.querySelector('[data-role="code"]');
+    var varsBox = root.querySelector('[data-role="vars"]');
+    var consoleBox = root.querySelector('[data-role="console"]');
+    var note = root.querySelector('[data-role="note"]');
+    var stepBox = root.querySelector('[data-role="step"]');
+    var btnPrev = root.querySelector(".py-prev");
+    var btnNext = root.querySelector(".py-next");
+    var btnPlay = root.querySelector(".py-play");
+    var btnReset = root.querySelector(".py-reset");
+    if (!code || !varsBox || !consoleBox || !note || !stepBox) return;
+
+    var index = 0;
+    var timer = null;
+
+    programme.code.forEach(function (ligne, i) {
+      var div = document.createElement("div");
+      div.className = "py-line";
+      div.dataset.line = String(i);
+      var num = document.createElement("span");
+      num.className = "py-num";
+      num.textContent = String(i + 1);
+      var txt = document.createElement("code");
+      txt.textContent = ligne;
+      div.appendChild(num);
+      div.appendChild(txt);
+      code.appendChild(div);
+    });
+
+    function stop() {
+      if (timer !== null) {
+        clearInterval(timer);
+        timer = null;
+      }
+      if (btnPlay) btnPlay.textContent = "Lecture";
+    }
+
+    function render() {
+      var etape = steps[index];
+      var lignes = code.querySelectorAll(".py-line");
+      for (var i = 0; i < lignes.length; i++) {
+        lignes[i].classList.toggle("current", Number(lignes[i].dataset.line) === etape.line);
+      }
+      varsBox.innerHTML = afficheVars(etape.vars);
+      consoleBox.textContent = (etape.console || []).join("\n");
+      note.textContent = etape.note || "";
+      stepBox.textContent = "Étape " + (index + 1) + " sur " + steps.length;
+      if (btnPrev) btnPrev.disabled = index === 0;
+      if (btnNext) btnNext.disabled = index === steps.length - 1;
+      if (btnPlay) btnPlay.disabled = steps.length < 2;
+    }
+
+    function suivant() {
+      if (index < steps.length - 1) {
+        index += 1;
+        render();
+      } else {
+        stop();
+      }
+    }
+
+    function precedent() {
+      if (index > 0) {
+        index -= 1;
+        render();
+      }
+    }
+
+    function lecture() {
+      if (timer !== null) {
+        stop();
+        return;
+      }
+      if (index >= steps.length - 1) return;
+      btnPlay.textContent = "Pause";
+      timer = setInterval(suivant, 500);
+    }
+
+    function reinitialiser() {
+      stop();
+      index = 0;
+      render();
+    }
+
+    btnPrev.addEventListener("click", function () { stop(); precedent(); });
+    btnNext.addEventListener("click", function () { stop(); suivant(); });
+    btnPlay.addEventListener("click", lecture);
+    btnReset.addEventListener("click", reinitialiser);
+
+    render();
+  }
+
+  function initAll() {
+    document.querySelectorAll(".py-applet").forEach(initApplet);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAll);
+  } else {
+    initAll();
+  }
+})();
+
 </script>
 </body>
 </html>
