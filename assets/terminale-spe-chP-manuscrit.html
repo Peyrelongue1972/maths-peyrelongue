@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre P : Python et mathématiques (Deuxième partie) — version cahier</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']], macros: {"R": "{\\mathbb{R}}", "N": "{\\mathbb{N}}", "Z": "{\\mathbb{Z}}", "Q": "{\\mathbb{Q}}", "C": "{\\mathbb{C}}", "D": "{\\mathbb{D}}", "e": "{\\mathrm{e}}", "dx": "{\\,\\mathrm{d}x}", "qedhere": "{}", "qed": "{\\blacksquare}", "vect": ["{\\overrightarrow{#1}}", 1], "abs": ["{\\left\\lvert #1\\right\\rvert}", 1], "llbracket": "{[\\\\![}", "rrbracket": "{]\\\\!]}", "norme": ["{\\left\\|#1\\right\\|}", 1], "prob": "{P}", "Pcond": ["{P_{#1}\\left(#2\\right)}", 2], "suite": ["{\\left(#1\\right)}", 1], "limn": "{\\lim\\limits_{n\\to+\\infty}}", "limx": ["{\\lim\\limits_{x\\to #1}}", 1]} },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script async src="../assets/mathjax/tex-svg.js"></script>
+<style>
+.cours{max-width:900px;margin:0 auto;padding:1.2rem 1.3rem 3.5rem}
+.cours h1{font-size:1.75rem;margin:.4rem 0 .2rem}
+.cours .sous-titre{color:var(--doux);margin:0 0 1.6rem}
+.cours h2{font-size:1.35rem;margin:2.2rem 0 .8rem;padding-bottom:.35rem;
+  border-bottom:2px solid var(--couleur,#2b6cb0)}
+.cours h2 .num-section{color:var(--couleur,#2b6cb0)}
+.cours h3{font-size:1.08rem;margin:1.5rem 0 .6rem;color:var(--couleur,#2b6cb0)}
+.cours h3 .num-section{color:var(--couleur,#2b6cb0);margin-right:.15em}
+.cours .fbox{display:inline-block;border:1px solid var(--bord,#cfd6e0);border-radius:8px;
+  padding:.15em .55em;background:#fffdf5}
+.cours p{margin:.65rem 0;text-align:justify}
+.cours ul,.cours ol{margin:.5rem 0 .8rem 1.4rem}
+.cours li{margin:.28rem 0}
+.boite{border-radius:12px;padding:.75rem .95rem;margin:1rem 0;border:1px solid var(--bord);
+  background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.06);border-left:6px solid var(--accent,#2b6cb0)}
+.boite-titre{font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:.78rem;
+  color:var(--accent,#2b6cb0)}
+.boite-sous-titre{font-weight:600;font-size:.95rem}
+.boite-corps{margin-top:.35rem}
+.boite-def{--accent:#2b6cb0;background:#f2f7fd}
+.boite-prop{--accent:#2f855a;background:#f1f9f4}
+.boite-ex{--accent:#718096;background:#f7f8fa}
+.boite-exo{--accent:#c05621;background:#fdf6f0}
+.boite-thm{--accent:#c53030;background:#fdf2f2}
+.boite-rem{--accent:#718096;background:#f7fafc}
+.boite-rappel{--accent:#805ad5;background:#f7f4fd}
+.boite-info{--accent:#2c7a7b;background:#f0f9f9}
+.boite-meth{--accent:#2b6cb0;background:#eef4fb}
+.boite-corr{--accent:#2f855a;background:#f1f9f4}
+.boite-preuve{--accent:#4a5568;background:#f8f9fb}
+.tableau{border-collapse:collapse;margin:.9rem auto;font-size:.97rem;width:auto}
+.tableau td{border:1px solid var(--bord);padding:.35rem .7rem;text-align:center;vertical-align:middle}
+.tableau td.note-tableau{max-width:36ch;text-align:left;font-size:.9rem}
+.tableau td.vide{border:none;background:transparent}
+.figure-cours{margin:1.1rem 0;text-align:center}
+.figure-cours img{max-width:60%;height:auto;background:#fff;border:1px solid var(--bord);
+  border-radius:10px;padding:6px}
+.maths{overflow-x:auto;margin:.9rem 0}
+.figure-manquante{color:#b33;font-style:italic}
+.mini-fig{max-height:1.44rem;vertical-align:middle}
+.minipage{margin:.8rem 0}
+.verbatim{background:#f4f7fb;border:1px solid var(--bord);border-radius:8px;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
+a.onglet[href*="quiz/"]{background:#fdeaf4;border-color:#f2b8d6;color:#9d2168;font-weight:600}
+a.onglet[href*="quiz/"]:hover{background:#fbdcec;border-color:#e79cc3}
+.img-cours{max-width:60%;height:auto;display:block;margin:1rem auto;border:1px solid var(--bord);border-radius:10px;padding:6px;background:#fff}
+.onglets{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
+.onglet{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bord);background:#fff;color:inherit;text-decoration:none;font-size:.92rem}
+.onglet:hover{border-color:var(--couleur,#2b6cb0);text-decoration:none}
+.onglet.actif{background:var(--couleur,#2b6cb0);border-color:var(--couleur,#2b6cb0);color:#fff;font-weight:600}
+.sommaire{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:.8rem 1.1rem;
+  margin:1.2rem 0}
+.sommaire ol{margin:.3rem 0 .3rem 1.2rem}
+.sommaire a{color:var(--couleur,#2b6cb0);text-decoration:none}
+.sommaire a:hover{text-decoration:underline}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/cours-manuscrit.css">
+<script src="../assets/cours-manuscrit-embed.js"></script>
+</head>
+<body class="cahier" style="--couleur:#2b6cb0">
+<main class="cours">
+  <div class="cahier-entete"><span>Cahier de maths</span><span>Version manuscrite</span></div>
+  <p><a href="../index.html#terminale-spe" target="_top">← Retour au site</a></p>
+  <h1>Chapitre P : Python et mathématiques (Deuxième partie)</h1>
+  <p class="sous-titre">Terminale spécialité · Python et mathématiques (Deuxième partie) · cours de Frederik de Peyrelongue</p>
+<nav class="onglets" aria-label="Documents du chapitre"><span class="onglet actif">Python et mathématiques (Deuxième partie)</span><a class="onglet" href="../pdf/terminale-spe/p-python-deuxieme-partie.pdf" target="_blank" rel="noopener">Cours PDF</a><a class="onglet" href="../pdf/terminale-spe/td01-python-deuxieme-partie.pdf" target="_blank" rel="noopener">TD n°1</a><a class="onglet" href="../pdf/terminale-spe/td01-python-deuxieme-partie-corrige.pdf" target="_blank" rel="noopener">Corrigé TD n°1</a><a class="onglet onglet--classique" href="terminale-spe-chP.html?classique=1">Version classique</a></nav>
+<nav class="sommaire"><strong>Sommaire</strong><ol><li><a href="#s1">I Sommes et démonstration par récurrence</a></li><li><a href="#s2">II Calcul de limite et recherche d'un seuil</a></li><li><a href="#s3">III Résolution de l'équation $f(x)=0$</a></li><li><a href="#s4">IV Calcul d'intégrales</a></li><li><a href="#s5">V Probabilités : le phénomène de concentration</a></li></ol></nav>
+<section class="boite boite-info"><span class="boite-titre">Info</span> <span class="boite-sous-titre">Objectifs du chapitre</span><div class="boite-corps"><p>Ce chapitre prolonge la première partie du chapitre P (Première spécialité). On y utilise Python pour :</p>
+<ul><li>calculer une somme et <em>conjecturer</em> une formule, que l'on démontre ensuite par récurrence ;</li><li>approcher la limite d'une suite et déterminer un seuil ;</li><li>résoudre une équation $f(x)=0$ par la méthode de la dichotomie et par la méthode de Newton ;</li><li>calculer une intégrale par les sommes de Riemann, la méthode de Simpson et la méthode de Monte-Carlo ;</li><li>illustrer le phénomène de concentration d'une fréquence.</li></ul></div></section>
+<h2 id="s1"><span class="num-section">I.</span> Sommes et démonstration par récurrence</h2>
+<p>Python permet de calculer rapidement une somme et de <em>conjecturer</em> une formule. Mais une vérification sur quelques valeurs, même nombreuses, n'est pas une démonstration : il faut ensuite prouver la formule, par exemple par récurrence.</p>
+<h3 id="s1-1"><span class="num-section">I.1</span> La somme des $n$ premiers carrés</h3>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Somme des $n$ premiers carrés</span><div class="boite-corps"><p>Pour tout entier $n\geqslant1$,</p>
+<div class="maths">\[
+1^2+2^2+\cdots+n^2=\frac{n(n+1)(2n+1)}{6}.
+\]</div></div></section>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p><strong>Initialisation.</strong> Pour $n=1$, $1^2=1$ et $\dfrac{1\times2\times3}{6}=1$.</p>
+<p><strong>Hérédité.</strong> Supposons la formule vraie au rang $n$. Alors</p>
+<div class="maths">\[
+1^2+\cdots+n^2+(n+1)^2
+=\frac{n(n+1)(2n+1)}{6}+(n+1)^2
+=(n+1)\frac{n(2n+1)+6(n+1)}{6}.
+\]</div>
+<p>Or $n(2n+1)+6(n+1)=2n^2+7n+6=(n+2)(2n+3)$, donc</p>
+<div class="maths">\[
+1^2+\cdots+(n+1)^2=\frac{(n+1)(n+2)(2n+3)}{6},
+\]</div>
+<p>ce qui est la formule au rang $n+1$. La propriété est donc vraie pour tout $n\geqslant1$.</p></div></section>
+<p>Le programme suivant calcule $S_n=1^2+\cdots+n^2$ :</p>
+<section class="applet py-applet" id="applet-py-somme-carres" data-program="sommecarres">
+  <h3>Animation — la somme des carrés</h3>
+  <p class="applet-consigne">
+    Exécute le programme avec n = 10 : la boucle additionne les carrés des entiers de 1 à 10.
+  </p>
+  <div class="applet-corps">
+    <div class="py-code" data-role="code" role="group" aria-label="Programme Python"></div>
+    <div class="applet-panneau">
+      <div class="py-controls">
+        <button type="button" class="applet-btn py-prev" aria-label="Étape précédente">◀</button>
+        <button type="button" class="applet-btn py-next">Suivant ▶</button>
+        <button type="button" class="applet-btn py-play">Lecture</button>
+        <button type="button" class="applet-btn py-reset">Réinitialiser</button>
+      </div>
+      <p class="py-step" data-role="step" aria-live="polite"></p>
+      <div class="py-section">
+        <h4>Variables</h4>
+        <div class="py-vars" data-role="vars"></div>
+      </div>
+      <div class="py-section">
+        <h4>Console</h4>
+        <pre class="py-console" data-role="console"></pre>
+      </div>
+      <p class="applet-note" data-role="note" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .applet{border:1px solid #cdd8e2;border-radius:14px;padding:1rem 1.1rem;margin:1.6rem 0;background:#fbfdff}
+  .applet h3{margin:.1rem 0 .5rem;color:#0f6f9c;font-size:1.05rem}
+  .applet-consigne{margin:.2rem 0 .9rem;color:#1b2733;font-size:.95rem}
+  .applet-corps{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start}
+  .applet-panneau{flex:0 1 310px;min-width:235px;font-size:.9rem}
+  .applet-btn{margin:.2rem 0 .8rem;padding:.45rem .8rem;border:0;border-radius:9px;background:#0f6f9c;color:#fff;
+    font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
+  .applet-btn:hover{background:#0b5678}
+  .applet-note{color:#414f5c;font-size:.82rem;margin:.4rem 0 0}
+  .py-code{flex:1 1 360px;min-width:300px;background:#fff;border:1px solid #cdd8e2;border-radius:10px;padding:.55rem .6rem;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.88rem;line-height:1.55;overflow-x:auto}
+  .py-line{display:flex;gap:.55rem;padding:.04rem .2rem;border-radius:5px;white-space:pre}
+  .py-line .py-num{color:#8a9aab;min-width:1.2em;text-align:right;user-select:none}
+  .py-line code{font:inherit;white-space:pre;background:none;border:0;padding:0;border-radius:0;color:inherit;font-size:inherit}
+  .py-line.current{background:#fff3bf}
+  .py-line.current .py-num{color:#7a6a20}
+  .py-controls{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.55rem}
+  .py-controls .applet-btn{margin:0;padding:.38rem .65rem;font-size:.82rem}
+  .py-controls .applet-btn:disabled{opacity:.45;cursor:default}
+  .py-step{margin:.2rem 0 .55rem;font-size:.82rem;color:#4a5568}
+  .py-section{margin:.35rem 0 .65rem}
+  .py-section h4{margin:.1rem 0 .3rem;font-size:.8rem;color:#414f5c;text-transform:uppercase;letter-spacing:.03em}
+  .py-vars{display:flex;flex-wrap:wrap;gap:.35rem}
+  .py-var{background:#eef4f9;border:1px solid #d7e3ee;border-radius:6px;padding:.14rem .45rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem}
+  .py-var b{color:#0b5678}
+  .py-console{margin:0;border:0;min-height:2.2em;background:#0f1b2a;color:#e6edf3;border-radius:8px;padding:.4rem .55rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;white-space:pre-wrap}
+  .py-console:empty::before{content:"—";color:#8a9aab}
+  @media (max-width:720px){
+    .py-code{min-width:0;flex:1 1 100%}
+    .applet-panneau{flex:1 1 100%}
+  }
+</style>
+
+<p>Pour $n=10$, il affiche $385$. On peut aussi comparer la valeur calculée et la formule :</p>
+<pre class="code-python">for n in range(1, 11):
+    S = 0
+    for k in range(1, n+1):
+        S = S + k*k
+    print(n, S, n*(n+1)*(2*n+1)//6)</pre>
+<table class="tableau"><tr><td>$n$</td><td>somme calculée</td><td>$\dfrac{n(n+1)(2n+1)}{6}$</td></tr><tr><td>$1$</td><td>$1$</td><td>$1$</td></tr><tr><td>$2$</td><td>$5$</td><td>$5$</td></tr><tr><td>$3$</td><td>$14$</td><td>$14$</td></tr><tr><td>$10$</td><td>$385$</td><td>$385$</td></tr><tr><td>$100$</td><td>$338\,350$</td><td>$338\,350$</td></tr></table>
+<h3 id="s1-2"><span class="num-section">I.2</span> La somme des $n$ premiers cubes</h3>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Somme des $n$ premiers cubes</span><div class="boite-corps"><p>Pour tout entier $n\geqslant1$,</p>
+<div class="maths">\[
+1^3+2^3+\cdots+n^3=\left(\frac{n(n+1)}{2}\right)^2.
+\]</div></div></section>
+<section class="boite boite-preuve"><span class="boite-titre">Démonstration</span><div class="boite-corps"><p><strong>Initialisation.</strong> Pour $n=1$, $1^3=1$ et $\left(\dfrac{1\times2}{2}\right)^2=1$.</p>
+<p><strong>Hérédité.</strong> Supposons la formule vraie au rang $n$. Alors</p>
+<div class="maths">\[
+1^3+\cdots+n^3+(n+1)^3
+=\left(\frac{n(n+1)}{2}\right)^2+(n+1)^3
+=(n+1)^2\left(\frac{n^2}{4}+(n+1)\right).
+\]</div>
+<p>Comme $\dfrac{n^2}{4}+(n+1)=\dfrac{n^2+4n+4}{4}=\dfrac{(n+2)^2}{4}$, on obtient</p>
+<div class="maths">\[
+1^3+\cdots+(n+1)^3=\left(\frac{(n+1)(n+2)}{2}\right)^2,
+\]</div>
+<p>ce qui est la formule au rang $n+1$.</p></div></section>
+<pre class="code-python">n = int(input(&quot;n = &quot;))
+C = 0
+for k in range(1, n+1):
+    C = C + k**3
+print(C)</pre>
+<p>Pour $n=10$, le programme affiche $3025$, car $1^3+\cdots+10^3=55^2=3025$.</p>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>Une vérification, même pour un grand nombre de valeurs de $n$, ne prouve pas une formule : seul le raisonnement (ici la récurrence) permet de conclure pour tout $n$.</p></div></section>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Exercice 1</span><div class="boite-corps"><ol><li>Écrire un programme qui calcule $1^2+2^2+\cdots+n^2$ pour un entier $n$ saisi par l'utilisateur.</li><li>Vérifier avec le programme que, pour $n=20$, cette somme vaut $2870$.</li><li>Écrire un programme qui calcule $1^3+2^3+\cdots+n^3$, puis vérifier la formule pour $n=20$.</li><li>Démontrer par récurrence la formule de la somme des cubes.</li></ol></div></section>
+<h2 id="s2"><span class="num-section">II.</span> Calcul de limite et recherche d'un seuil</h2>
+<h3 id="s2-1"><span class="num-section">II.1</span> Conjecturer une limite</h3>
+<p>Le programme suivant affiche les termes de la suite $u_n=\dfrac{3n+1}{n+2}$ pour quelques grandes valeurs de $n$ :</p>
+<pre class="code-python">for n in [10, 100, 1000, 10000]:
+    print(n, (3*n+1)/(n+2))</pre>
+<p>On observe :</p>
+<div class="maths">\[
+u_{10}\approx2{,}58,\quad u_{100}\approx2{,}95,\quad u_{1000}\approx2{,}995,\quad
+u_{10000}\approx2{,}9995.
+\]</div>
+<p>Ces valeurs suggèrent que la suite tend vers $3$. Pour le démontrer, on écrit</p>
+<div class="maths">\[
+u_n=\frac{3n+1}{n+2}=\frac{3(n+2)-5}{n+2}=3-\frac{5}{n+2}.
+\]</div>
+<p>Comme $\dfrac{5}{n+2}\to0$ quand $n\to+\infty$, on conclut que $\displaystyle\lim_{n\to+\infty}u_n=3$.</p>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>Le calcul de quelques termes ne permet que de <strong>conjecturer</strong> une limite : il ne remplace pas la démonstration. Il aide en revanche à savoir quoi démontrer.</p></div></section>
+<h3 id="s2-2"><span class="num-section">II.2</span> Recherche d'un seuil</h3>
+<section class="boite boite-meth"><span class="boite-titre">Méthode</span> <span class="boite-sous-titre">Déterminer un rang $n$ tel que $|u_n-\ell|&lt;\varepsilon$</span><div class="boite-corps"><p>On se place au rang initial $n=n_0$, puis on augmente $n$ de $1$ tant que $\left|u_n-\ell\right|\geqslant\varepsilon$. Le premier rang pour lequel l'inégalité est vraie est la réponse.</p></div></section>
+<p>On considère la suite $u_n=1+\dfrac{1}{2^n}$ ($n\geqslant0$), de limite $1$, et on cherche le plus petit $n$ tel que $\left|u_n-1\right|&lt;10^{-3}$.</p>
+<section class="applet py-applet" id="applet-py-seuil" data-program="seuil">
+  <h3>Animation — recherche d'un seuil</h3>
+  <p class="applet-consigne">
+    Exécute le programme pas à pas : n augmente jusqu'à ce que |u_n - 1| < 10⁻³. On part de n = 0 et u = 1 + 1/2ⁿ.
+  </p>
+  <div class="applet-corps">
+    <div class="py-code" data-role="code" role="group" aria-label="Programme Python"></div>
+    <div class="applet-panneau">
+      <div class="py-controls">
+        <button type="button" class="applet-btn py-prev" aria-label="Étape précédente">◀</button>
+        <button type="button" class="applet-btn py-next">Suivant ▶</button>
+        <button type="button" class="applet-btn py-play">Lecture</button>
+        <button type="button" class="applet-btn py-reset">Réinitialiser</button>
+      </div>
+      <p class="py-step" data-role="step" aria-live="polite"></p>
+      <div class="py-section">
+        <h4>Variables</h4>
+        <div class="py-vars" data-role="vars"></div>
+      </div>
+      <div class="py-section">
+        <h4>Console</h4>
+        <pre class="py-console" data-role="console"></pre>
+      </div>
+      <p class="applet-note" data-role="note" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .applet{border:1px solid #cdd8e2;border-radius:14px;padding:1rem 1.1rem;margin:1.6rem 0;background:#fbfdff}
+  .applet h3{margin:.1rem 0 .5rem;color:#0f6f9c;font-size:1.05rem}
+  .applet-consigne{margin:.2rem 0 .9rem;color:#1b2733;font-size:.95rem}
+  .applet-corps{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start}
+  .applet-panneau{flex:0 1 310px;min-width:235px;font-size:.9rem}
+  .applet-btn{margin:.2rem 0 .8rem;padding:.45rem .8rem;border:0;border-radius:9px;background:#0f6f9c;color:#fff;
+    font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
+  .applet-btn:hover{background:#0b5678}
+  .applet-note{color:#414f5c;font-size:.82rem;margin:.4rem 0 0}
+  .py-code{flex:1 1 360px;min-width:300px;background:#fff;border:1px solid #cdd8e2;border-radius:10px;padding:.55rem .6rem;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.88rem;line-height:1.55;overflow-x:auto}
+  .py-line{display:flex;gap:.55rem;padding:.04rem .2rem;border-radius:5px;white-space:pre}
+  .py-line .py-num{color:#8a9aab;min-width:1.2em;text-align:right;user-select:none}
+  .py-line code{font:inherit;white-space:pre;background:none;border:0;padding:0;border-radius:0;color:inherit;font-size:inherit}
+  .py-line.current{background:#fff3bf}
+  .py-line.current .py-num{color:#7a6a20}
+  .py-controls{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.55rem}
+  .py-controls .applet-btn{margin:0;padding:.38rem .65rem;font-size:.82rem}
+  .py-controls .applet-btn:disabled{opacity:.45;cursor:default}
+  .py-step{margin:.2rem 0 .55rem;font-size:.82rem;color:#4a5568}
+  .py-section{margin:.35rem 0 .65rem}
+  .py-section h4{margin:.1rem 0 .3rem;font-size:.8rem;color:#414f5c;text-transform:uppercase;letter-spacing:.03em}
+  .py-vars{display:flex;flex-wrap:wrap;gap:.35rem}
+  .py-var{background:#eef4f9;border:1px solid #d7e3ee;border-radius:6px;padding:.14rem .45rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem}
+  .py-var b{color:#0b5678}
+  .py-console{margin:0;border:0;min-height:2.2em;background:#0f1b2a;color:#e6edf3;border-radius:8px;padding:.4rem .55rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;white-space:pre-wrap}
+  .py-console:empty::before{content:"—";color:#8a9aab}
+  @media (max-width:720px){
+    .py-code{min-width:0;flex:1 1 100%}
+    .applet-panneau{flex:1 1 100%}
+  }
+</style>
+
+<p>Le programme affiche $10$. On le vérifie à la main :</p>
+<div class="maths">\[
+\left|u_n-1\right|=\frac{1}{2^n}&lt;10^{-3}\iff 2^n&gt;1000\iff n\geqslant10,
+\]</div>
+<p>car $2^9=512&lt;1000&lt;1024=2^{10}$.</p>
+<table class="tableau"><tr><td>Précision $\varepsilon$</td><td>plus petit $n$ tel que $|u_n-1|&lt;\varepsilon$</td></tr><tr><td>$10^{-1}$</td><td>$4$</td></tr><tr><td>$10^{-2}$</td><td>$7$</td></tr><tr><td>$10^{-3}$</td><td>$10$</td></tr><tr><td>$10^{-5}$</td><td>$17$</td></tr></table>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Exercice 2</span><div class="boite-corps"><ol><li>Conjecturer la limite de $w_n=\dfrac{2n+1}{n+1}$ à l'aide de $w_{10}$, $w_{100}$ et $w_{1000}$.</li><li>Démontrer que $w_n=2-\dfrac{1}{n+1}$ et conclure.</li><li>Écrire un programme qui donne le plus petit $n$ tel que $\left|w_n-2\right|&lt;10^{-3}$.</li><li>Même question avec la suite $u_n=1+\dfrac{1}{2^n}$ pour une précision de $10^{-5}$.</li></ol></div></section>
+<h2 id="s3"><span class="num-section">III.</span> Résolution de l'équation $f(x)=0$</h2>
+<h3 id="s3-1"><span class="num-section">III.1</span> La méthode de la dichotomie</h3>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Principe de la dichotomie</span><div class="boite-corps"><p>Soit $f$ une fonction continue sur $[a\,;b]$ telle que $f(a)$ et $f(b)$ soient de signes contraires. Alors l'équation $f(x)=0$ admet une solution dans $]a\,;b[$. En coupant l'intervalle en son milieu $m$, le signe de $f(m)$ permet de savoir dans lequel des deux intervalles $[a\,;m]$ ou $[m\,;b]$ se trouve une solution : on recommence jusqu'à obtenir une largeur d'intervalle inférieure à la précision souhaitée.</p></div></section>
+<section class="boite boite-meth"><span class="boite-titre">Méthode</span> <span class="boite-sous-titre">Algorithme de la dichotomie</span><div class="boite-corps"><p>Choisir $a$ et $b$ ; répéter tant que $b-a&gt;\text{précision}$ :</p>
+<ul><li>$m\gets\dfrac{a+b}{2}$ ;</li><li>si $f(a)$ et $f(m)$ sont de signes contraires (ou $f(m)=0$), poser $b\gets m$, sinon $a\gets m$.</li></ul>
+<p>La réponse est un point de l'intervalle $[a\,;b]$.</p></div></section>
+<p>On résout $f(x)=x^2-2=0$ sur $[1\,;2]$ (dont la solution positive est $\sqrt2$) avec une précision de $10^{-6}$ :</p>
+<section class="applet py-applet" id="applet-py-dichotomie" data-program="dichotomie">
+  <h3>Animation — méthode de la dichotomie</h3>
+  <p class="applet-consigne">
+    Exécute le programme pas à pas : à chaque tour, l'intervalle [a ; b] est partagé en deux et sa largeur est divisée par 2.
+  </p>
+  <div class="applet-corps">
+    <div class="py-code" data-role="code" role="group" aria-label="Programme Python"></div>
+    <div class="applet-panneau">
+      <div class="py-controls">
+        <button type="button" class="applet-btn py-prev" aria-label="Étape précédente">◀</button>
+        <button type="button" class="applet-btn py-next">Suivant ▶</button>
+        <button type="button" class="applet-btn py-play">Lecture</button>
+        <button type="button" class="applet-btn py-reset">Réinitialiser</button>
+      </div>
+      <p class="py-step" data-role="step" aria-live="polite"></p>
+      <div class="py-section">
+        <h4>Variables</h4>
+        <div class="py-vars" data-role="vars"></div>
+      </div>
+      <div class="py-section">
+        <h4>Console</h4>
+        <pre class="py-console" data-role="console"></pre>
+      </div>
+      <p class="applet-note" data-role="note" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .applet{border:1px solid #cdd8e2;border-radius:14px;padding:1rem 1.1rem;margin:1.6rem 0;background:#fbfdff}
+  .applet h3{margin:.1rem 0 .5rem;color:#0f6f9c;font-size:1.05rem}
+  .applet-consigne{margin:.2rem 0 .9rem;color:#1b2733;font-size:.95rem}
+  .applet-corps{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start}
+  .applet-panneau{flex:0 1 310px;min-width:235px;font-size:.9rem}
+  .applet-btn{margin:.2rem 0 .8rem;padding:.45rem .8rem;border:0;border-radius:9px;background:#0f6f9c;color:#fff;
+    font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
+  .applet-btn:hover{background:#0b5678}
+  .applet-note{color:#414f5c;font-size:.82rem;margin:.4rem 0 0}
+  .py-code{flex:1 1 360px;min-width:300px;background:#fff;border:1px solid #cdd8e2;border-radius:10px;padding:.55rem .6rem;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.88rem;line-height:1.55;overflow-x:auto}
+  .py-line{display:flex;gap:.55rem;padding:.04rem .2rem;border-radius:5px;white-space:pre}
+  .py-line .py-num{color:#8a9aab;min-width:1.2em;text-align:right;user-select:none}
+  .py-line code{font:inherit;white-space:pre;background:none;border:0;padding:0;border-radius:0;color:inherit;font-size:inherit}
+  .py-line.current{background:#fff3bf}
+  .py-line.current .py-num{color:#7a6a20}
+  .py-controls{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.55rem}
+  .py-controls .applet-btn{margin:0;padding:.38rem .65rem;font-size:.82rem}
+  .py-controls .applet-btn:disabled{opacity:.45;cursor:default}
+  .py-step{margin:.2rem 0 .55rem;font-size:.82rem;color:#4a5568}
+  .py-section{margin:.35rem 0 .65rem}
+  .py-section h4{margin:.1rem 0 .3rem;font-size:.8rem;color:#414f5c;text-transform:uppercase;letter-spacing:.03em}
+  .py-vars{display:flex;flex-wrap:wrap;gap:.35rem}
+  .py-var{background:#eef4f9;border:1px solid #d7e3ee;border-radius:6px;padding:.14rem .45rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem}
+  .py-var b{color:#0b5678}
+  .py-console{margin:0;border:0;min-height:2.2em;background:#0f1b2a;color:#e6edf3;border-radius:8px;padding:.4rem .55rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;white-space:pre-wrap}
+  .py-console:empty::before{content:"—";color:#8a9aab}
+  @media (max-width:720px){
+    .py-code{min-width:0;flex:1 1 100%}
+    .applet-panneau{flex:1 1 100%}
+  }
+</style>
+
+<p>Le programme affiche environ $1{,}414\,213\,66$, à comparer à $\sqrt2\approx1{,}414\,213\,56$. Il effectue $20$ itérations car $\dfrac{1}{2^{20}}\approx9{,}5\times10^{-7}&lt;10^{-6}$.</p>
+<h3 id="s3-2"><span class="num-section">III.2</span> La méthode de Newton</h3>
+<section class="boite boite-meth"><span class="boite-titre">Méthode</span> <span class="boite-sous-titre">Algorithme de Newton</span><div class="boite-corps"><p>On choisit un point de départ $x_0$ et on applique la relation</p>
+<div class="maths">\[
+x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)},
+\]</div>
+<p>où $f'$ est la fonction dérivée de $f$. Géométriquement, $x_{n+1}$ est l'abscisse de l'intersection de la tangente à la courbe en $x_n$ avec l'axe des abscisses.</p></div></section>
+<section class="applet py-applet" id="applet-py-newton" data-program="newton">
+  <h3>Animation — méthode de Newton</h3>
+  <p class="applet-consigne">
+    Exécute le programme pas à pas : x est mis à jour par x ← x - f(x)/f'(x), en partant de x = 1,5.
+  </p>
+  <div class="applet-corps">
+    <div class="py-code" data-role="code" role="group" aria-label="Programme Python"></div>
+    <div class="applet-panneau">
+      <div class="py-controls">
+        <button type="button" class="applet-btn py-prev" aria-label="Étape précédente">◀</button>
+        <button type="button" class="applet-btn py-next">Suivant ▶</button>
+        <button type="button" class="applet-btn py-play">Lecture</button>
+        <button type="button" class="applet-btn py-reset">Réinitialiser</button>
+      </div>
+      <p class="py-step" data-role="step" aria-live="polite"></p>
+      <div class="py-section">
+        <h4>Variables</h4>
+        <div class="py-vars" data-role="vars"></div>
+      </div>
+      <div class="py-section">
+        <h4>Console</h4>
+        <pre class="py-console" data-role="console"></pre>
+      </div>
+      <p class="applet-note" data-role="note" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .applet{border:1px solid #cdd8e2;border-radius:14px;padding:1rem 1.1rem;margin:1.6rem 0;background:#fbfdff}
+  .applet h3{margin:.1rem 0 .5rem;color:#0f6f9c;font-size:1.05rem}
+  .applet-consigne{margin:.2rem 0 .9rem;color:#1b2733;font-size:.95rem}
+  .applet-corps{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start}
+  .applet-panneau{flex:0 1 310px;min-width:235px;font-size:.9rem}
+  .applet-btn{margin:.2rem 0 .8rem;padding:.45rem .8rem;border:0;border-radius:9px;background:#0f6f9c;color:#fff;
+    font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
+  .applet-btn:hover{background:#0b5678}
+  .applet-note{color:#414f5c;font-size:.82rem;margin:.4rem 0 0}
+  .py-code{flex:1 1 360px;min-width:300px;background:#fff;border:1px solid #cdd8e2;border-radius:10px;padding:.55rem .6rem;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.88rem;line-height:1.55;overflow-x:auto}
+  .py-line{display:flex;gap:.55rem;padding:.04rem .2rem;border-radius:5px;white-space:pre}
+  .py-line .py-num{color:#8a9aab;min-width:1.2em;text-align:right;user-select:none}
+  .py-line code{font:inherit;white-space:pre;background:none;border:0;padding:0;border-radius:0;color:inherit;font-size:inherit}
+  .py-line.current{background:#fff3bf}
+  .py-line.current .py-num{color:#7a6a20}
+  .py-controls{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.55rem}
+  .py-controls .applet-btn{margin:0;padding:.38rem .65rem;font-size:.82rem}
+  .py-controls .applet-btn:disabled{opacity:.45;cursor:default}
+  .py-step{margin:.2rem 0 .55rem;font-size:.82rem;color:#4a5568}
+  .py-section{margin:.35rem 0 .65rem}
+  .py-section h4{margin:.1rem 0 .3rem;font-size:.8rem;color:#414f5c;text-transform:uppercase;letter-spacing:.03em}
+  .py-vars{display:flex;flex-wrap:wrap;gap:.35rem}
+  .py-var{background:#eef4f9;border:1px solid #d7e3ee;border-radius:6px;padding:.14rem .45rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem}
+  .py-var b{color:#0b5678}
+  .py-console{margin:0;border:0;min-height:2.2em;background:#0f1b2a;color:#e6edf3;border-radius:8px;padding:.4rem .55rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;white-space:pre-wrap}
+  .py-console:empty::before{content:"—";color:#8a9aab}
+  @media (max-width:720px){
+    .py-code{min-width:0;flex:1 1 100%}
+    .applet-panneau{flex:1 1 100%}
+  }
+</style>
+
+<table class="tableau"><tr><td>$k$</td><td>$x_k$</td></tr><tr><td>$1$</td><td>$1{,}416\,666\,7$</td></tr><tr><td>$2$</td><td>$1{,}414\,215\,7$</td></tr><tr><td>$3$</td><td>$1{,}414\,213\,6$</td></tr><tr><td>$4$</td><td>$1{,}414\,213\,562$</td></tr></table>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>La méthode de Newton converge très vite lorsque le point de départ est bien choisi et que $f'(x_n)\neq0$. Elle peut échouer si l'on part trop loin de la solution ou si la dérivée s'annule. La dichotomie, elle, ne demande que la continuité et un changement de signe.</p></div></section>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Exercice 3</span><div class="boite-corps"><p>On considère $f(x)=x^3-2$ sur $[1\,;2]$.</p>
+<ol><li>Justifier que $f$ est continue et que $f(1)$ et $f(2)$ sont de signes contraires.</li><li>Écrire un programme de dichotomie qui donne une solution à $10^{-3}$ près.</li><li>Écrire un programme de Newton avec $x_0=1{,}5$ et $f'(x)=3x^2$. Comparer les vitesses de convergence.</li></ol></div></section>
+<h2 id="s4"><span class="num-section">IV.</span> Calcul d'intégrales</h2>
+<h3 id="s4-1"><span class="num-section">IV.1</span> Méthode des rectangles (sommes de Riemann)</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Somme de Riemann</span><div class="boite-corps"><p>Pour approcher $\displaystyle\int_a^b f(t)\,dt$, on partage $[a\,;b]$ en $n$ intervalles de longueur $h=\dfrac{b-a}{n}$. Sur chaque intervalle, on remplace la courbe par un rectangle. La somme des aires de ces rectangles est une somme de Riemann ; elle se rapproche de l'intégrale quand $n$ augmente.</p></div></section>
+<pre class="code-python">def f(x):
+    return x*x
+
+n = 1000
+a = 0
+b = 1
+h = (b - a) / n
+S = 0
+for k in range(n):
+    S = S + f(a + k*h) * h
+print(S)</pre>
+<p>Pour $f(x)=x^2$ sur $[0\,;1]$, l'intégrale vaut $\displaystyle\int_0^1 x^2\,dx=\frac13$. Les sommes de Riemann à gauche donnent :</p>
+<table class="tableau"><tr><td>$n$</td><td>somme de Riemann</td></tr><tr><td>$10$</td><td>$0{,}285$</td></tr><tr><td>$100$</td><td>$0{,}328\,35$</td></tr><tr><td>$1000$</td><td>$0{,}332\,833\,5$</td></tr></table>
+<h3 id="s4-2"><span class="num-section">IV.2</span> Méthode de Simpson</h3>
+<section class="boite boite-meth"><span class="boite-titre">Méthode</span> <span class="boite-sous-titre">Formule de Simpson</span><div class="boite-corps"><p>Pour approcher $\displaystyle\int_a^b f(t)\,dt$ sur un intervalle $[a\,;b]$, on utilise</p>
+<div class="maths">\[
+\frac{b-a}{6}\left(f(a)+4f\left(\frac{a+b}{2}\right)+f(b)\right).
+\]</div>
+<p>Cette formule est exacte pour les fonctions polynômes de degré inférieur ou égal à $3$.</p></div></section>
+<pre class="code-python">def f(x):
+    return x*x
+
+a = 0
+b = 1
+m = (a + b) / 2
+I = (b - a) / 6 * (f(a) + 4*f(m) + f(b))
+print(I)</pre>
+<p>Le programme affiche $0{,}333\,333\,333\,3$ : pour $x^2$, la méthode de Simpson donne la valeur exacte $\frac13$ avec seulement trois évaluations de $f$.</p>
+<h3 id="s4-3"><span class="num-section">IV.3</span> Méthode de Monte-Carlo</h3>
+<section class="boite boite-def"><span class="boite-titre">Définition</span> <span class="boite-sous-titre">Principe de la méthode de Monte-Carlo</span><div class="boite-corps"><p>On tire $N$ points au hasard dans un rectangle contenant le domaine sous la courbe. La proportion de points situés sous la courbe, multipliée par l'aire du rectangle, donne une estimation de l'intégrale.</p></div></section>
+<p>Pour $\displaystyle\int_0^1 x^2\,dx$, on tire des points $(x\,;y)$ dans $[0\,;1]^2$ et on compte ceux pour lesquels $y\leqslant x^2$ :</p>
+<pre class="code-python">from random import random
+
+N = 100000
+compteur = 0
+for i in range(N):
+    x = random()
+    y = random()
+    if y &lt;= x*x:
+        compteur = compteur + 1
+print(compteur / N)</pre>
+<p>On obtient une valeur proche de $\frac13$. La méthode est d'autant plus précise que $N$ est grand. On peut aussi estimer $\pi$ en comptant les points du carré $[0\,;1]^2$ situés dans le quart de cercle $x^2+y^2\leqslant1$ :</p>
+<div class="maths">\[
+\pi\approx4\times\frac{\text{nombre de points dans le quart de cercle}}{N}.
+\]</div>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>Avec les méthodes de Riemann et de Simpson, l'erreur diminue vite quand on augmente le nombre de subdivisions. Avec la méthode de Monte-Carlo, l'erreur diminue lentement (comme $1/\sqrt N$), mais la méthode reste utilisable même dans des situations où l'on ne sait pas calculer de primitive.</p></div></section>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Exercice 4</span><div class="boite-corps"><p>On veut calculer $\displaystyle\int_0^2 x^2\,dx$.</p>
+<ol><li>Calculer cette intégrale à l'aide d'une primitive.</li><li>Écrire un programme de somme de Riemann avec $n=100$, puis $n=1000$.</li><li>Écrire un programme qui utilise la méthode de Simpson et vérifier le résultat.</li></ol></div></section>
+<h2 id="s5"><span class="num-section">V.</span> Probabilités : le phénomène de concentration</h2>
+<section class="boite boite-prop"><span class="boite-titre">Propriété</span> <span class="boite-sous-titre">Concentration de la fréquence</span><div class="boite-corps"><p>Soit $S_n$ une variable aléatoire suivant la loi binomiale $\mathcal{B}(n\,;p)$. La fréquence $\dfrac{S_n}{n}$ a pour espérance $p$ et pour variance $\dfrac{p(1-p)}{n}$. Pour tout $\varepsilon&gt;0$ :</p>
+<div class="maths">\[
+P\left(\left|\frac{S_n}{n}-p\right|\geqslant\varepsilon\right)
+\leqslant\frac{p(1-p)}{n\varepsilon^2}.
+\]</div></div></section>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>Cette inégalité est une conséquence de l'inégalité de Bienaymé-Tchebychev appliquée à la variable $\dfrac{S_n}{n}$.</p></div></section>
+<section class="boite boite-meth"><span class="boite-titre">Méthode</span> <span class="boite-sous-titre">Simuler l'expérience</span><div class="boite-corps"><p>On répète $N$ fois l'expérience « $n$ lancers » ; à chaque fois, on compte le nombre de succès $S_n$ et on regarde si $\left|\dfrac{S_n}{n}-p\right|$ dépasse $\varepsilon$. La proportion de cas où c'est le cas est une estimation de la probabilité.</p></div></section>
+<pre class="code-python">from random import random
+
+N = 1000
+n = 100
+eps = 0.1
+hors = 0
+for i in range(N):
+    S = 0
+    for k in range(n):
+        if random() &lt; 0.5:
+            S = S + 1
+    if abs(S/n - 0.5) &gt;= eps:
+        hors = hors + 1
+print(hors / N)</pre>
+<p>Ici $p=0{,}5$ et $\varepsilon=0{,}1$. Pour $n=100$, l'inégalité de concentration donne</p>
+<div class="maths">\[
+P\left(\left|\frac{S_n}{n}-0{,}5\right|\geqslant0{,}1\right)
+\leqslant\frac{0{,}25}{100\times0{,}01}=0{,}25.
+\]</div>
+<p>En multipliant $n$ par $4$, la borne est divisée par $4$ :</p>
+<table class="tableau"><tr><td>$n$</td><td>borne $\dfrac{p(1-p)}{n\varepsilon^2}$</td></tr><tr><td>$100$</td><td>$0{,}25$</td></tr><tr><td>$400$</td><td>$0{,}0625$</td></tr><tr><td>$1600$</td><td>$0{,}015625$</td></tr></table>
+<section class="boite boite-rem"><span class="boite-titre">Remarque</span><div class="boite-corps"><p>Quand $n$ augmente, la probabilité que la fréquence s'écarte de $p$ diminue : c'est le phénomène de concentration. La limite de cette probabilité, quand $n\to+\infty$, est $0$ : la fréquence $S_n/n$ se concentre autour de $p$. C'est la loi des grands nombres.</p></div></section>
+<section class="boite boite-exo"><span class="boite-titre">Exercice</span> <span class="boite-sous-titre">Exercice 5</span><div class="boite-corps"><ol><li>Pour $X$ suivant la loi de Bernoulli de paramètre $p$, rappeler $E(X)$ et $V(X)$.</li><li>En déduire $E(S_n/n)$ et $V(S_n/n)$ pour $S_n$ suivant $\mathcal{B}(n\,;p)$.</li><li>Pour $p=0{,}5$, $n=100$ et $\varepsilon=0{,}1$, calculer la borne de l'inégalité de concentration.</li><li>Quelle borne obtient-on pour $n=10\,000$ ?</li></ol></div></section>
+  <p style="margin-top:2.5rem"><a href="../index.html#terminale-spe" target="_top">← Retour au site</a></p>
+</main>
+<script src="../assets/acces.js"></script>
+
+<script id="applets-typeset">
+(function () {
+  if (!window.MathJax) return;
+  function rendre(node) {
+    if (!node) return;
+    if (window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]).catch(function () {});
+    else if (window.MathJax.Hub) window.MathJax.Hub.Queue(["Typeset", window.MathJax.Hub, node]);
+  }
+  var obs = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var cible = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (cible && cible.closest) rendre(cible.closest(".applet-note") || cible);
+    });
+  });
+  document.querySelectorAll(".applet").forEach(function (a) {
+    obs.observe(a, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
+<script id="python-applets-engine">
+(function () {
+  "use strict";
+
+  var PROGRAMS = {
+    affectation: {
+      code: [
+        "S = 1000",
+        "S = S + 100",
+        "S = S + 200",
+        "S = S - 50",
+        "print(S)"
+      ],
+      steps: function () {
+        return [
+          { line: 0, vars: { S: 1000 }, console: [], note: "S est créée et contient 1000." },
+          { line: 1, vars: { S: 1100 }, console: [], note: "S = S + 100 : S prend la valeur 1000 + 100 = 1100." },
+          { line: 2, vars: { S: 1300 }, console: [], note: "S = S + 200 : S prend la valeur 1100 + 200 = 1300." },
+          { line: 3, vars: { S: 1250 }, console: [], note: "S = S - 50 : S prend la valeur 1300 - 50 = 1250." },
+          { line: 4, vars: { S: 1250 }, console: ["1250"], note: "print(S) affiche 1250." }
+        ];
+      }
+    },
+
+    fonction: {
+      code: [
+        "x = 3",
+        "y = 4",
+        "z = calcule_cube(x) + calcule_cube(y)",
+        "print(z)"
+      ],
+      steps: function () {
+        return [
+          { line: 0, vars: { x: 3 }, console: [], note: "x vaut 3." },
+          { line: 1, vars: { x: 3, y: 4 }, console: [], note: "y vaut 4." },
+          { line: 2, vars: { x: 3, y: 4, a: 3 }, console: [], note: "On évalue calcule_cube(x) : c'est l'appel calcule_cube(3), donc a = 3 dans la fonction." },
+          { line: 2, vars: { x: 3, y: 4, a: 3, cube: 27 }, console: [], note: "cube = 3 × 3 × 3 = 27. La fonction renvoie 27." },
+          { line: 2, vars: { x: 3, y: 4, a: 4 }, console: [], note: "Deuxième appel : calcule_cube(4), donc a = 4." },
+          { line: 2, vars: { x: 3, y: 4, a: 4, cube: 64 }, console: [], note: "cube = 4 × 4 × 4 = 64. La fonction renvoie 64." },
+          { line: 2, vars: { x: 3, y: 4, z: 91 }, console: [], note: "z = 27 + 64 = 91." },
+          { line: 3, vars: { x: 3, y: 4, z: 91 }, console: ["91"], note: "print(z) affiche 91." }
+        ];
+      }
+    },
+
+    somme: {
+      code: [
+        "somme = 0",
+        "for i in range(16):",
+        "    somme = somme + i",
+        "print(somme)"
+      ],
+      steps: function () {
+        var steps = [
+          { line: 0, vars: { somme: 0 }, console: [], note: "Initialisation : somme vaut 0." }
+        ];
+        var s = 0;
+        for (var i = 0; i < 16; i++) {
+          steps.push({ line: 1, vars: { i: i, somme: s }, console: [], note: "La boucle attribue i = " + i + "." });
+          var avant = s;
+          s += i;
+          steps.push({ line: 2, vars: { i: i, somme: s }, console: [], note: "somme = somme + i = " + avant + " + " + i + " = " + s + "." });
+        }
+        steps.push({ line: 3, vars: { i: 15, somme: s }, console: [String(s)], note: "La boucle est terminée : print(somme) affiche " + s + "." });
+        return steps;
+      }
+    },
+
+    tantque: {
+      code: [
+        "n = 10",
+        "while n >= 0:",
+        "    print(n)",
+        "    n = n - 1"
+      ],
+      steps: function () {
+        var steps = [
+          { line: 0, vars: { n: 10 }, console: [], note: "Initialisation : n vaut 10." }
+        ];
+        var sortie = [];
+        for (var k = 10; k >= 0; k--) {
+          steps.push({ line: 1, vars: { n: k }, console: sortie.slice(), note: "La condition n >= 0 est vraie (n = " + k + ")." });
+          sortie.push(String(k));
+          steps.push({ line: 2, vars: { n: k }, console: sortie.slice(), note: "print(n) affiche " + k + "." });
+          steps.push({ line: 3, vars: { n: k - 1 }, console: sortie.slice(), note: "n = n - 1 : n devient " + (k - 1) + "." });
+        }
+        steps.push({ line: 1, vars: { n: -1 }, console: sortie.slice(), note: "La condition n >= 0 est fausse (n = -1) : la boucle s'arrête." });
+        return steps;
+      }
+    },
+
+    seconddegre: {
+      code: [
+        "from math import sqrt",
+        "a = float(input(\"a = \"))",
+        "b = float(input(\"b = \"))",
+        "c = float(input(\"c = \"))",
+        "delta = b*b - 4*a*c",
+        "if delta < 0:",
+        "    print(\"Pas de solution réelle\")",
+        "elif delta == 0:",
+        "    print(\"Une solution :\", -b/(2*a))",
+        "else:",
+        "    x1 = (-b - sqrt(delta)) / (2*a)",
+        "    x2 = (-b + sqrt(delta)) / (2*a)",
+        "    print(\"Deux solutions :\", x1, \"et\", x2)"
+      ],
+      steps: function () {
+        return [
+          { line: 0, vars: {}, console: [], note: "On importe la fonction sqrt du module math." },
+          { line: 1, vars: { a: "1.0" }, console: [], note: "Saisie de a : a = 1." },
+          { line: 2, vars: { a: "1.0", b: "-3.0" }, console: [], note: "Saisie de b : b = -3." },
+          { line: 3, vars: { a: "1.0", b: "-3.0", c: "2.0" }, console: [], note: "Saisie de c : c = 2." },
+          { line: 4, vars: { a: "1.0", b: "-3.0", c: "2.0", delta: "1.0" }, console: [], note: "delta = (-3)² - 4 × 1 × 2 = 1." },
+          { line: 5, vars: { a: "1.0", b: "-3.0", c: "2.0", delta: "1.0" }, console: [], note: "delta = 1 n'est pas négatif : le test delta < 0 est faux." },
+          { line: 7, vars: { a: "1.0", b: "-3.0", c: "2.0", delta: "1.0" }, console: [], note: "delta = 1 n'est pas nul : le test delta == 0 est faux." },
+          { line: 9, vars: { a: "1.0", b: "-3.0", c: "2.0", delta: "1.0" }, console: [], note: "On entre donc dans le bloc else." },
+          { line: 10, vars: { a: "1.0", b: "-3.0", c: "2.0", delta: "1.0", x1: "1.0" }, console: [], note: "x1 = (3 - sqrt(1)) / (2 × 1) = 1.0." },
+          { line: 11, vars: { a: "1.0", b: "-3.0", c: "2.0", delta: "1.0", x1: "1.0", x2: "2.0" }, console: [], note: "x2 = (3 + sqrt(1)) / (2 × 1) = 2.0." },
+          { line: 12, vars: { a: "1.0", b: "-3.0", c: "2.0", delta: "1.0", x1: "1.0", x2: "2.0" }, console: ["Deux solutions : 1.0 et 2.0"], note: "Le programme affiche les deux solutions." }
+        ];
+      }
+    },
+
+    suiteexplicite: {
+      code: [
+        "for n in range(1, 11):",
+        "    print(n, 1 + 1/n)"
+      ],
+      steps: function () {
+        var steps = [];
+        var sortie = [];
+        for (var n = 1; n <= 10; n++) {
+          steps.push({ line: 0, vars: { n: n }, console: sortie.slice(), note: "La boucle attribue n = " + n + "." });
+          var u = 1 + 1 / n;
+          sortie.push(n + " " + pyFloat(u));
+          steps.push({ line: 1, vars: { n: n }, console: sortie.slice(), note: "print(n, 1 + 1/n) affiche " + n + " puis " + fmt(u) + "." });
+        }
+        return steps;
+      }
+    },
+
+    recurrence: {
+      code: [
+        "u = 1",
+        "for n in range(10):",
+        "    print(n, u)",
+        "    u = 0.5*u + 2"
+      ],
+      steps: function () {
+        var steps = [
+          { line: 0, vars: { u: 1 }, console: [], note: "Initialisation : u = u_0 = 1." }
+        ];
+        var sortie = [];
+        var u = 1;
+        for (var n = 0; n < 10; n++) {
+          steps.push({ line: 1, vars: { n: n, u: u }, console: sortie.slice(), note: "La boucle attribue n = " + n + "." });
+          sortie.push(n + " " + String(u));
+          steps.push({ line: 2, vars: { n: n, u: u }, console: sortie.slice(), note: "print(n, u) affiche " + n + " puis " + fmt(u) + "." });
+          var avant = u;
+          u = 0.5 * u + 2;
+          steps.push({ line: 3, vars: { n: n, u: u }, console: sortie.slice(), note: "u = 0,5 × " + fmt(avant) + " + 2 = " + fmt(u) + "." });
+        }
+        steps.push({ line: 1, vars: { u: u }, console: sortie.slice(), note: "La boucle est terminée : u contient u_10 = " + fmt(u) + "." });
+        return steps;
+      }
+    },
+
+    liste: {
+      code: [
+        "carres = []",
+        "for k in range(1, 11):",
+        "    carres.append(k*k)",
+        "print(carres)",
+        "print(carres[0])",
+        "print(len(carres))"
+      ],
+      steps: function () {
+        var steps = [];
+        var carres = [];
+        var sortie = [];
+        steps.push({ line: 0, vars: { carres: "[]" }, console: [], note: "On crée une liste vide." });
+        for (var k = 1; k <= 10; k++) {
+          steps.push({ line: 1, vars: { k: k, carres: "[" + carres.join(", ") + "]" }, console: sortie.slice(), note: "La boucle attribue k = " + k + "." });
+          carres.push(k * k);
+          steps.push({ line: 2, vars: { k: k, carres: "[" + carres.join(", ") + "]" }, console: sortie.slice(), note: "append ajoute k² = " + (k * k) + " à la liste." });
+        }
+        var listeTexte = "[" + carres.join(", ") + "]";
+        sortie.push(listeTexte);
+        steps.push({ line: 3, vars: { carres: listeTexte }, console: sortie.slice(), note: "print(carres) affiche la liste complète." });
+        sortie.push(String(carres[0]));
+        steps.push({ line: 4, vars: { carres: listeTexte }, console: sortie.slice(), note: "carres[0] vaut " + carres[0] + "." });
+        sortie.push(String(carres.length));
+        steps.push({ line: 5, vars: { carres: listeTexte }, console: sortie.slice(), note: "len(carres) vaut " + carres.length + "." });
+        return steps;
+      }
+    },
+
+    sommecarres: {
+      code: [
+        "n = int(input(\"n = \"))",
+        "S = 0",
+        "for k in range(1, n+1):",
+        "    S = S + k*k",
+        "print(S)"
+      ],
+      steps: function () {
+        var n = 10;
+        var s = 0;
+        var steps = [
+          { line: 0, vars: { n: n }, console: [], note: "Saisie de n : n = 10." },
+          { line: 1, vars: { n: n, S: s }, console: [], note: "Initialisation : S = 0." }
+        ];
+        for (var k = 1; k <= n; k++) {
+          steps.push({ line: 2, vars: { n: n, k: k, S: s }, console: [], note: "La boucle attribue k = " + k + "." });
+          var avant = s;
+          s += k * k;
+          steps.push({ line: 3, vars: { n: n, k: k, S: s }, console: [], note: "S = S + k² = " + avant + " + " + (k * k) + " = " + s + "." });
+        }
+        steps.push({ line: 4, vars: { n: n, k: 10, S: s }, console: [String(s)], note: "print(S) affiche " + s + "." });
+        return steps;
+      }
+    },
+
+    seuil: {
+      code: [
+        "eps = 10**-3",
+        "n = 0",
+        "u = 1 + 1/2**0",
+        "while abs(u - 1) >= eps:",
+        "    n = n + 1",
+        "    u = 1 + 1/2**n",
+        "print(n)"
+      ],
+      steps: function () {
+        var eps = Math.pow(10, -3);
+        var steps = [
+          { line: 0, vars: { eps: eps }, console: [], note: "eps = 10⁻³ = 0,001." },
+          { line: 1, vars: { eps: eps, n: 0 }, console: [], note: "n = 0." },
+          { line: 2, vars: { eps: eps, n: 0, u: 2 }, console: [], note: "u = 1 + 1/2⁰ = 2." }
+        ];
+        var n = 0;
+        var u = 2;
+        while (Math.abs(u - 1) >= eps) {
+          steps.push({ line: 3, vars: { eps: eps, n: n, u: u }, console: [], note: "abs(u - 1) = " + fmt(Math.abs(u - 1)) + " >= eps : la condition est vraie." });
+          n += 1;
+          steps.push({ line: 4, vars: { eps: eps, n: n, u: u }, console: [], note: "n = n + 1 : n devient " + n + "." });
+          u = 1 + 1 / Math.pow(2, n);
+          steps.push({ line: 5, vars: { eps: eps, n: n, u: u }, console: [], note: "u = 1 + 1/2ⁿ = " + fmt(u) + "." });
+        }
+        steps.push({ line: 3, vars: { eps: eps, n: n, u: u }, console: [], note: "abs(u - 1) = " + fmt(Math.abs(u - 1)) + " < eps : la condition est fausse, la boucle s'arrête." });
+        steps.push({ line: 6, vars: { eps: eps, n: n, u: u }, console: [String(n)], note: "print(n) affiche " + n + "." });
+        return steps;
+      }
+    },
+
+    dichotomie: {
+      code: [
+        "def f(x):",
+        "    return x*x - 2",
+        "a = 1",
+        "b = 2",
+        "while b - a > 10**-6:",
+        "    m = (a + b) / 2",
+        "    if f(a) * f(m) <= 0:",
+        "        b = m",
+        "    else:",
+        "        a = m",
+        "print((a + b) / 2)"
+      ],
+      steps: function () {
+        var f = function (x) { return x * x - 2; };
+        var a = 1;
+        var b = 2;
+        var steps = [
+          { line: 0, vars: {}, console: [], note: "On définit la fonction f(x) = x² - 2." },
+          { line: 2, vars: { a: a }, console: [], note: "a = 1." },
+          { line: 3, vars: { a: a, b: b }, console: [], note: "b = 2." }
+        ];
+        while (b - a > Math.pow(10, -6)) {
+          var m = (a + b) / 2;
+          steps.push({ line: 5, vars: { a: a, b: b, m: m }, console: [], note: "m = (a + b) / 2 = " + fmt(m) + "." });
+          if (f(a) * f(m) <= 0) {
+            b = m;
+            steps.push({ line: 7, vars: { a: a, b: b, m: m }, console: [], note: "f(a) × f(m) <= 0 : la racine est dans [a ; m], donc b prend la valeur m." });
+          } else {
+            a = m;
+            steps.push({ line: 9, vars: { a: a, b: b, m: m }, console: [], note: "f(a) × f(m) > 0 : la racine est dans [m ; b], donc a prend la valeur m." });
+          }
+        }
+        steps.push({ line: 4, vars: { a: a, b: b }, console: [], note: "b - a <= 10⁻⁶ : la boucle s'arrête." });
+        var resultat = (a + b) / 2;
+        steps.push({ line: 10, vars: { a: a, b: b }, console: [String(resultat)], note: "print((a + b) / 2) affiche " + fmt(resultat) + "." });
+        return steps;
+      }
+    },
+
+    newton: {
+      code: [
+        "def f(x):",
+        "    return x*x - 2",
+        "def fprime(x):",
+        "    return 2*x",
+        "x = 1.5",
+        "for k in range(4):",
+        "    x = x - f(x) / fprime(x)",
+        "    print(k + 1, x)"
+      ],
+      steps: function () {
+        var f = function (x) { return x * x - 2; };
+        var fp = function (x) { return 2 * x; };
+        var x = 1.5;
+        var steps = [
+          { line: 0, vars: {}, console: [], note: "On définit f(x) = x² - 2." },
+          { line: 2, vars: {}, console: [], note: "On définit fprime(x) = 2x." },
+          { line: 4, vars: { x: x }, console: [], note: "x = 1,5." }
+        ];
+        var sortie = [];
+        for (var k = 0; k < 4; k++) {
+          steps.push({ line: 5, vars: { k: k, x: x }, console: sortie.slice(), note: "La boucle attribue k = " + k + "." });
+          x = x - f(x) / fp(x);
+          steps.push({ line: 6, vars: { k: k, x: x }, console: sortie.slice(), note: "x = x - f(x) / fprime(x) = " + fmt(x) + "." });
+          sortie.push((k + 1) + " " + String(x));
+          steps.push({ line: 7, vars: { k: k, x: x }, console: sortie.slice(), note: "print(k + 1, x) affiche " + (k + 1) + " puis " + fmt(x) + "." });
+        }
+        return steps;
+      }
+    }
+  };
+
+  function fmt(v) {
+    if (typeof v === "number" && isFinite(v)) {
+      if (Math.abs(v - Math.round(v)) < 1e-12) return String(Math.round(v));
+      return String(Number(v.toPrecision(10)));
+    }
+    return String(v);
+  }
+
+  function pyFloat(v) {
+    if (Number.isInteger(v)) return String(v) + ".0";
+    return String(v);
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function afficheVars(vars) {
+    var cles = Object.keys(vars || {});
+    if (!cles.length) return "—";
+    return cles.map(function (cle) {
+      return '<span class="py-var"><b>' + escapeHtml(cle) + "</b> = " + escapeHtml(fmt(vars[cle])) + "</span>";
+    }).join("");
+  }
+
+  function initApplet(root) {
+    if (root.dataset.pyReady) return;
+    root.dataset.pyReady = "1";
+
+    var programme = PROGRAMS[root.dataset.program];
+    if (!programme) return;
+    var steps = programme.steps();
+
+    var code = root.querySelector('[data-role="code"]');
+    var varsBox = root.querySelector('[data-role="vars"]');
+    var consoleBox = root.querySelector('[data-role="console"]');
+    var note = root.querySelector('[data-role="note"]');
+    var stepBox = root.querySelector('[data-role="step"]');
+    var btnPrev = root.querySelector(".py-prev");
+    var btnNext = root.querySelector(".py-next");
+    var btnPlay = root.querySelector(".py-play");
+    var btnReset = root.querySelector(".py-reset");
+    if (!code || !varsBox || !consoleBox || !note || !stepBox) return;
+
+    var index = 0;
+    var timer = null;
+
+    programme.code.forEach(function (ligne, i) {
+      var div = document.createElement("div");
+      div.className = "py-line";
+      div.dataset.line = String(i);
+      var num = document.createElement("span");
+      num.className = "py-num";
+      num.textContent = String(i + 1);
+      var txt = document.createElement("code");
+      txt.textContent = ligne;
+      div.appendChild(num);
+      div.appendChild(txt);
+      code.appendChild(div);
+    });
+
+    function stop() {
+      if (timer !== null) {
+        clearInterval(timer);
+        timer = null;
+      }
+      if (btnPlay) btnPlay.textContent = "Lecture";
+    }
+
+    function render() {
+      var etape = steps[index];
+      var lignes = code.querySelectorAll(".py-line");
+      for (var i = 0; i < lignes.length; i++) {
+        lignes[i].classList.toggle("current", Number(lignes[i].dataset.line) === etape.line);
+      }
+      varsBox.innerHTML = afficheVars(etape.vars);
+      consoleBox.textContent = (etape.console || []).join("\n");
+      note.textContent = etape.note || "";
+      stepBox.textContent = "Étape " + (index + 1) + " sur " + steps.length;
+      if (btnPrev) btnPrev.disabled = index === 0;
+      if (btnNext) btnNext.disabled = index === steps.length - 1;
+      if (btnPlay) btnPlay.disabled = steps.length < 2;
+    }
+
+    function suivant() {
+      if (index < steps.length - 1) {
+        index += 1;
+        render();
+      } else {
+        stop();
+      }
+    }
+
+    function precedent() {
+      if (index > 0) {
+        index -= 1;
+        render();
+      }
+    }
+
+    function lecture() {
+      if (timer !== null) {
+        stop();
+        return;
+      }
+      if (index >= steps.length - 1) return;
+      btnPlay.textContent = "Pause";
+      timer = setInterval(suivant, 500);
+    }
+
+    function reinitialiser() {
+      stop();
+      index = 0;
+      render();
+    }
+
+    btnPrev.addEventListener("click", function () { stop(); precedent(); });
+    btnNext.addEventListener("click", function () { stop(); suivant(); });
+    btnPlay.addEventListener("click", lecture);
+    btnReset.addEventListener("click", reinitialiser);
+
+    render();
+  }
+
+  function initAll() {
+    document.querySelectorAll(".py-applet").forEach(initApplet);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAll);
+  } else {
+    initAll();
+  }
+})();
+
+</script>
+</body>
+</html>
