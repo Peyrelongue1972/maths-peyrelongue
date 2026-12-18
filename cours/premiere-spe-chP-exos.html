@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche d&#x27;exercices interactive — Python et mathématiques (Première partie)</title>
+<meta name="description" content="Fiche d'exercices interactive de Python : l'élève écrit son programme et l'exécute dans la console.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/python-sandbox.css">
+</head>
+<body style="--couleur:#2b6cb0">
+<main class="python-sheet">
+  <p class="retour-ligne"><a href="premiere-spe-chP.html">← Retour au cours</a><a href="../index.html#premiere-spe" target="_top">Retour au site</a></p>
+  <h1>Fiche d'exercices interactive</h1>
+  <p class="sous-titre">Première spécialité · Python et mathématiques (Première partie)</p>
+
+  <section class="py-intro">
+    <h2>Mode d'emploi</h2>
+    <p>Écris ton programme dans la fenêtre ci-dessous, puis clique sur <strong>Exécuter</strong>. La console affiche le résultat ou le message d'erreur. Tu peux modifier le code et relancer autant de fois que tu veux.</p>
+    <ul>
+      <li>La touche <kbd>Tab</kbd> insère quatre espaces ; <kbd>Ctrl</kbd> + <kbd>Entrée</kbd> lance l'exécution.</li>
+      <li><strong>Réinitialiser</strong> remet le code de départ.</li>
+      <li><code>input()</code> ouvre une boîte de dialogue. Les modules <code>math</code> et <code>random</code> sont disponibles.</li>
+      <li>Python s'exécute localement dans ton navigateur : ton code n'est pas envoyé sur Internet.</li>
+    </ul>
+  </section>
+
+  <section class="py-exo" id="exo-premiere-1">
+    <div class="py-exo-head">
+      <span class="py-exo-num">1</span>
+      <h2>Résolution du second degré</h2>
+    </div>
+    <p class="py-enonce">Pour <code>a = 1</code>, <code>b = -3</code>, <code>c = 2</code>, écris un programme qui calcule et affiche le discriminant <code>delta = b**2 - 4*a*c</code>, puis les solutions réelles de <code>a*x**2 + b*x + c = 0</code>.</p>
+    <p class="py-attendu"><strong>Résultat attendu :</strong> la console affiche le discriminant égal à 1 et les deux solutions 1.0 et 2.0. Tu peux modifier <code>a</code>, <code>b</code> et <code>c</code> pour tester d'autres équations.</p>
+    <div class="py-editor">
+      <div class="py-editor-bar"><span>Code Python</span><span>Python 3</span></div>
+      <textarea class="py-code" rows="8" wrap="off" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Code Python de l'exercice 1 : Résolution du second degré">from math import sqrt
+
+a = 1
+b = -3
+c = 2
+
+# Calcule delta, puis affiche les solutions réelles.</textarea>
+    </div>
+    <div class="py-actions">
+      <button class="py-btn py-run" type="button" title="Exécuter le programme (Ctrl + Entrée)">▶ Exécuter</button>
+      <button class="py-btn py-reset" type="button" title="Revenir au code de départ">↺ Réinitialiser</button>
+      <span class="py-status" role="status" aria-live="polite">Prêt</span>
+    </div>
+    <div class="py-console">
+      <div class="py-console-head"><span>Console</span><span>Sortie du programme</span></div>
+      <pre class="py-output" aria-live="polite"></pre>
+    </div>
+  </section>
+
+  <section class="py-exo" id="exo-premiere-2">
+    <div class="py-exo-head">
+      <span class="py-exo-num">2</span>
+      <h2>Suite définie par récurrence</h2>
+    </div>
+    <p class="py-enonce">On considère <code>u_0 = 1</code> et <code>u_{n+1} = 0.5*u_n + 2</code>. Écris un programme qui affiche <code>n</code> et <code>u_n</code> pour <code>n</code> allant de 0 à 9.</p>
+    <p class="py-attendu"><strong>Résultat attendu :</strong> la console affiche, sur chaque ligne, <code>n</code> puis <code>u_n</code> : <code>0 1</code>, <code>1 2.5</code>, <code>2 3.25</code>, ...</p>
+    <div class="py-editor">
+      <div class="py-editor-bar"><span>Code Python</span><span>Python 3</span></div>
+      <textarea class="py-code" rows="8" wrap="off" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Code Python de l'exercice 2 : Suite définie par récurrence">u = 1
+# Complète : boucle for pour n allant de 0 à 9.</textarea>
+    </div>
+    <div class="py-actions">
+      <button class="py-btn py-run" type="button" title="Exécuter le programme (Ctrl + Entrée)">▶ Exécuter</button>
+      <button class="py-btn py-reset" type="button" title="Revenir au code de départ">↺ Réinitialiser</button>
+      <span class="py-status" role="status" aria-live="polite">Prêt</span>
+    </div>
+    <div class="py-console">
+      <div class="py-console-head"><span>Console</span><span>Sortie du programme</span></div>
+      <pre class="py-output" aria-live="polite"></pre>
+    </div>
+  </section>
+
+  <section class="py-exo" id="exo-premiere-3">
+    <div class="py-exo-head">
+      <span class="py-exo-num">3</span>
+      <h2>Recherche d&#x27;un seuil</h2>
+    </div>
+    <p class="py-enonce">On cherche le plus petit entier <code>n</code> tel que <code>1/n &lt; 10**-3</code>. Écris un programme qui détermine et affiche ce <code>n</code>.</p>
+    <p class="py-attendu"><strong>Résultat attendu :</strong> la console affiche <code>1001</code>.</p>
+    <div class="py-editor">
+      <div class="py-editor-bar"><span>Code Python</span><span>Python 3</span></div>
+      <textarea class="py-code" rows="8" wrap="off" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Code Python de l'exercice 3 : Recherche d&#x27;un seuil">eps = 10**-3
+n = 1
+# Complète avec une boucle while.
+
+print(n)</textarea>
+    </div>
+    <div class="py-actions">
+      <button class="py-btn py-run" type="button" title="Exécuter le programme (Ctrl + Entrée)">▶ Exécuter</button>
+      <button class="py-btn py-reset" type="button" title="Revenir au code de départ">↺ Réinitialiser</button>
+      <span class="py-status" role="status" aria-live="polite">Prêt</span>
+    </div>
+    <div class="py-console">
+      <div class="py-console-head"><span>Console</span><span>Sortie du programme</span></div>
+      <pre class="py-output" aria-live="polite"></pre>
+    </div>
+  </section>
+
+  <section class="py-exo" id="exo-premiere-4">
+    <div class="py-exo-head">
+      <span class="py-exo-num">4</span>
+      <h2>Estimer une probabilité</h2>
+    </div>
+    <p class="py-enonce">Simule <code>N = 10000</code> lancers d'un dé à six faces et affiche la fréquence d'apparition du 6. La fréquence doit être proche de <code>1/6</code>.</p>
+    <p class="py-attendu"><strong>Résultat attendu :</strong> la console affiche une valeur proche de <code>0.166…</code> (elle varie selon les tirages).</p>
+    <div class="py-editor">
+      <div class="py-editor-bar"><span>Code Python</span><span>Python 3</span></div>
+      <textarea class="py-code" rows="8" wrap="off" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Code Python de l'exercice 4 : Estimer une probabilité">from random import randint
+
+N = 10000
+compteur = 0
+# Complète : boucle for sur N lancers.
+
+print(compteur / N)</textarea>
+    </div>
+    <div class="py-actions">
+      <button class="py-btn py-run" type="button" title="Exécuter le programme (Ctrl + Entrée)">▶ Exécuter</button>
+      <button class="py-btn py-reset" type="button" title="Revenir au code de départ">↺ Réinitialiser</button>
+      <span class="py-status" role="status" aria-live="polite">Prêt</span>
+    </div>
+    <div class="py-console">
+      <div class="py-console-head"><span>Console</span><span>Sortie du programme</span></div>
+      <pre class="py-output" aria-live="polite"></pre>
+    </div>
+  </section>
+
+  <section class="py-exo" id="exo-premiere-5">
+    <div class="py-exo-head">
+      <span class="py-exo-num">5</span>
+      <h2>Construire une liste</h2>
+    </div>
+    <p class="py-enonce">Construis la liste <code>carres</code> des carrés des entiers de 1 à 10 avec la méthode <code>append</code>, puis affiche la liste, son premier élément et sa longueur.</p>
+    <p class="py-attendu"><strong>Résultat attendu :</strong> la console affiche <code>[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]</code>, puis <code>1</code>, puis <code>10</code>.</p>
+    <div class="py-editor">
+      <div class="py-editor-bar"><span>Code Python</span><span>Python 3</span></div>
+      <textarea class="py-code" rows="8" wrap="off" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Code Python de l'exercice 5 : Construire une liste">carres = []
+# Complète : boucle for et append.
+
+print(carres)
+print(carres[0])
+print(len(carres))</textarea>
+    </div>
+    <div class="py-actions">
+      <button class="py-btn py-run" type="button" title="Exécuter le programme (Ctrl + Entrée)">▶ Exécuter</button>
+      <button class="py-btn py-reset" type="button" title="Revenir au code de départ">↺ Réinitialiser</button>
+      <span class="py-status" role="status" aria-live="polite">Prêt</span>
+    </div>
+    <div class="py-console">
+      <div class="py-console-head"><span>Console</span><span>Sortie du programme</span></div>
+      <pre class="py-output" aria-live="polite"></pre>
+    </div>
+  </section>
+
+  <footer class="py-footer">
+    <span>Moteur Python : Skulpt 1.2.0 · <a href="../assets/python/LICENSE-skulpt.txt">licence MIT</a></span>
+    <span>Fiche d'exercices interactive — mathématiques</span>
+  </footer>
+</main>
+<script src="../assets/python/skulpt.min.js"></script>
+<script src="../assets/python/skulpt-stdlib.js"></script>
+<script src="../assets/python-sandbox.js"></script>
+<script src="../assets/acces.js"></script>
+</body>
+</html>

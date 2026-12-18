@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche d&#x27;exercices interactive — Python et mathématiques (Deuxième partie)</title>
+<meta name="description" content="Fiche d'exercices interactive de Python : l'élève écrit son programme et l'exécute dans la console.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/python-sandbox.css">
+</head>
+<body style="--couleur:#2b6cb0">
+<main class="python-sheet">
+  <p class="retour-ligne"><a href="terminale-spe-chP.html">← Retour au cours</a><a href="../index.html#terminale-spe" target="_top">Retour au site</a></p>
+  <h1>Fiche d'exercices interactive</h1>
+  <p class="sous-titre">Terminale spécialité · Python et mathématiques (Deuxième partie)</p>
+
+  <section class="py-intro">
+    <h2>Mode d'emploi</h2>
+    <p>Écris ton programme dans la fenêtre ci-dessous, puis clique sur <strong>Exécuter</strong>. La console affiche le résultat ou le message d'erreur. Tu peux modifier le code et relancer autant de fois que tu veux.</p>
+    <ul>
+      <li>La touche <kbd>Tab</kbd> insère quatre espaces ; <kbd>Ctrl</kbd> + <kbd>Entrée</kbd> lance l'exécution.</li>
+      <li><strong>Réinitialiser</strong> remet le code de départ.</li>
+      <li><code>input()</code> ouvre une boîte de dialogue. Les modules <code>math</code> et <code>random</code> sont disponibles.</li>
+      <li>Python s'exécute localement dans ton navigateur : ton code n'est pas envoyé sur Internet.</li>
+    </ul>
+  </section>
+
+  <section class="py-exo" id="exo-terminale-1">
+    <div class="py-exo-head">
+      <span class="py-exo-num">1</span>
+      <h2>Somme des carrés</h2>
+    </div>
+    <p class="py-enonce">Écris un programme qui calcule <code>S = 1² + 2² + ... + 10²</code> avec une boucle <code>for</code>, puis affiche <code>S</code>.</p>
+    <p class="py-attendu"><strong>Résultat attendu :</strong> la console affiche <code>385</code>.</p>
+    <div class="py-editor">
+      <div class="py-editor-bar"><span>Code Python</span><span>Python 3</span></div>
+      <textarea class="py-code" rows="8" wrap="off" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Code Python de l'exercice 1 : Somme des carrés">n = 10
+S = 0
+# Complète avec une boucle for.
+
+print(S)</textarea>
+    </div>
+    <div class="py-actions">
+      <button class="py-btn py-run" type="button" title="Exécuter le programme (Ctrl + Entrée)">▶ Exécuter</button>
+      <button class="py-btn py-reset" type="button" title="Revenir au code de départ">↺ Réinitialiser</button>
+      <span class="py-status" role="status" aria-live="polite">Prêt</span>
+    </div>
+    <div class="py-console">
+      <div class="py-console-head"><span>Console</span><span>Sortie du programme</span></div>
+      <pre class="py-output" aria-live="polite"></pre>
+    </div>
+  </section>
+
+  <section class="py-exo" id="exo-terminale-2">
+    <div class="py-exo-head">
+      <span class="py-exo-num">2</span>
+      <h2>Recherche d&#x27;un seuil</h2>
+    </div>
+    <p class="py-enonce">On considère <code>u_n = 1 + 1/2**n</code>. Cherche le plus petit entier <code>n</code> tel que <code>abs(u_n - 1) &lt; 10**-3</code>. Écris un programme qui affiche ce <code>n</code>.</p>
+    <p class="py-attendu"><strong>Résultat attendu :</strong> la console affiche <code>10</code>.</p>
+    <div class="py-editor">
+      <div class="py-editor-bar"><span>Code Python</span><span>Python 3</span></div>
+      <textarea class="py-code" rows="8" wrap="off" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Code Python de l'exercice 2 : Recherche d&#x27;un seuil">eps = 10**-3
+n = 0
+u = 1 + 1/2**0
+# Complète avec une boucle while.
+
+print(n)</textarea>
+    </div>
+    <div class="py-actions">
+      <button class="py-btn py-run" type="button" title="Exécuter le programme (Ctrl + Entrée)">▶ Exécuter</button>
+      <button class="py-btn py-reset" type="button" title="Revenir au code de départ">↺ Réinitialiser</button>
+      <span class="py-status" role="status" aria-live="polite">Prêt</span>
+    </div>
+    <div class="py-console">
+      <div class="py-console-head"><span>Console</span><span>Sortie du programme</span></div>
+      <pre class="py-output" aria-live="polite"></pre>
+    </div>
+  </section>
+
+  <section class="py-exo" id="exo-terminale-3">
+    <div class="py-exo-head">
+      <span class="py-exo-num">3</span>
+      <h2>Méthode de la dichotomie</h2>
+    </div>
+    <p class="py-enonce">On cherche une solution de <code>f(x) = x**2 - 2 = 0</code> dans <code>[1, 2]</code>. Complète le programme pour obtenir une approximation à <code>10**-6</code> près.</p>
+    <p class="py-attendu"><strong>Résultat attendu :</strong> la console affiche une valeur proche de <code>1.4142136573791504</code>.</p>
+    <div class="py-editor">
+      <div class="py-editor-bar"><span>Code Python</span><span>Python 3</span></div>
+      <textarea class="py-code" rows="8" wrap="off" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Code Python de l'exercice 3 : Méthode de la dichotomie">def f(x):
+    return x*x - 2
+
+a = 1
+b = 2
+# Complète avec une boucle while.
+
+print((a + b) / 2)</textarea>
+    </div>
+    <div class="py-actions">
+      <button class="py-btn py-run" type="button" title="Exécuter le programme (Ctrl + Entrée)">▶ Exécuter</button>
+      <button class="py-btn py-reset" type="button" title="Revenir au code de départ">↺ Réinitialiser</button>
+      <span class="py-status" role="status" aria-live="polite">Prêt</span>
+    </div>
+    <div class="py-console">
+      <div class="py-console-head"><span>Console</span><span>Sortie du programme</span></div>
+      <pre class="py-output" aria-live="polite"></pre>
+    </div>
+  </section>
+
+  <section class="py-exo" id="exo-terminale-4">
+    <div class="py-exo-head">
+      <span class="py-exo-num">4</span>
+      <h2>Méthode de Newton</h2>
+    </div>
+    <p class="py-enonce">Pour <code>f(x) = x**2 - 2</code> et <code>fprime(x) = 2*x</code>, complète la boucle pour effectuer 4 itérations de la méthode de Newton à partir de <code>x = 1.5</code>. Le programme doit afficher <code>k + 1</code> et <code>x</code> à chaque itération.</p>
+    <p class="py-attendu"><strong>Résultat attendu :</strong> la console affiche quatre lignes ; les valeurs approchent <code>1.414213562</code>.</p>
+    <div class="py-editor">
+      <div class="py-editor-bar"><span>Code Python</span><span>Python 3</span></div>
+      <textarea class="py-code" rows="8" wrap="off" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Code Python de l'exercice 4 : Méthode de Newton">def f(x):
+    return x*x - 2
+
+def fprime(x):
+    return 2*x
+
+x = 1.5
+for k in range(4):
+    # Complète : mets x à jour, puis affiche k + 1 et x.
+    print(k + 1, x)</textarea>
+    </div>
+    <div class="py-actions">
+      <button class="py-btn py-run" type="button" title="Exécuter le programme (Ctrl + Entrée)">▶ Exécuter</button>
+      <button class="py-btn py-reset" type="button" title="Revenir au code de départ">↺ Réinitialiser</button>
+      <span class="py-status" role="status" aria-live="polite">Prêt</span>
+    </div>
+    <div class="py-console">
+      <div class="py-console-head"><span>Console</span><span>Sortie du programme</span></div>
+      <pre class="py-output" aria-live="polite"></pre>
+    </div>
+  </section>
+
+  <section class="py-exo" id="exo-terminale-5">
+    <div class="py-exo-head">
+      <span class="py-exo-num">5</span>
+      <h2>Méthode des rectangles</h2>
+    </div>
+    <p class="py-enonce">Calcule une approximation de l'intégrale de <code>x**2</code> sur <code>[0, 1]</code> par la méthode des rectangles avec <code>n = 1000</code>. On utilise <code>h = (b - a) / n</code> et on additionne <code>f(a + k*h) * h</code> pour <code>k</code> de 0 à <code>n - 1</code>.</p>
+    <p class="py-attendu"><strong>Résultat attendu :</strong> la console affiche une valeur proche de <code>0.3328335</code>.</p>
+    <div class="py-editor">
+      <div class="py-editor-bar"><span>Code Python</span><span>Python 3</span></div>
+      <textarea class="py-code" rows="8" wrap="off" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Code Python de l'exercice 5 : Méthode des rectangles">def f(x):
+    return x*x
+
+n = 1000
+a = 0
+b = 1
+h = (b - a) / n
+S = 0
+# Complète avec une boucle for.
+
+print(S)</textarea>
+    </div>
+    <div class="py-actions">
+      <button class="py-btn py-run" type="button" title="Exécuter le programme (Ctrl + Entrée)">▶ Exécuter</button>
+      <button class="py-btn py-reset" type="button" title="Revenir au code de départ">↺ Réinitialiser</button>
+      <span class="py-status" role="status" aria-live="polite">Prêt</span>
+    </div>
+    <div class="py-console">
+      <div class="py-console-head"><span>Console</span><span>Sortie du programme</span></div>
+      <pre class="py-output" aria-live="polite"></pre>
+    </div>
+  </section>
+
+  <section class="py-exo" id="exo-terminale-6">
+    <div class="py-exo-head">
+      <span class="py-exo-num">6</span>
+      <h2>Méthode de Monte-Carlo</h2>
+    </div>
+    <p class="py-enonce">Estime l'intégrale de <code>x**2</code> sur <code>[0, 1]</code> par la méthode de Monte-Carlo avec <code>N = 10000</code> points. On tire <code>x</code> et <code>y</code> au hasard dans <code>[0, 1]</code> ; on compte les points tels que <code>y &lt;= x**2</code>.</p>
+    <p class="py-attendu"><strong>Résultat attendu :</strong> la console affiche une valeur proche de <code>0.333…</code> (elle varie selon les tirages).</p>
+    <div class="py-editor">
+      <div class="py-editor-bar"><span>Code Python</span><span>Python 3</span></div>
+      <textarea class="py-code" rows="8" wrap="off" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Code Python de l'exercice 6 : Méthode de Monte-Carlo">from random import random
+
+N = 10000
+compteur = 0
+# Complète : boucle for sur N tirages.
+
+print(compteur / N)</textarea>
+    </div>
+    <div class="py-actions">
+      <button class="py-btn py-run" type="button" title="Exécuter le programme (Ctrl + Entrée)">▶ Exécuter</button>
+      <button class="py-btn py-reset" type="button" title="Revenir au code de départ">↺ Réinitialiser</button>
+      <span class="py-status" role="status" aria-live="polite">Prêt</span>
+    </div>
+    <div class="py-console">
+      <div class="py-console-head"><span>Console</span><span>Sortie du programme</span></div>
+      <pre class="py-output" aria-live="polite"></pre>
+    </div>
+  </section>
+
+  <footer class="py-footer">
+    <span>Moteur Python : Skulpt 1.2.0 · <a href="../assets/python/LICENSE-skulpt.txt">licence MIT</a></span>
+    <span>Fiche d'exercices interactive — mathématiques</span>
+  </footer>
+</main>
+<script src="../assets/python/skulpt.min.js"></script>
+<script src="../assets/python/skulpt-stdlib.js"></script>
+<script src="../assets/python-sandbox.js"></script>
+<script src="../assets/acces.js"></script>
+</body>
+</html>
