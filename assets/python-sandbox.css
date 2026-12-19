@@ -1,0 +1,55 @@
+/* Fiches d'exercices Python interactives */
+.python-sheet{max-width:980px;margin:0 auto;padding:1.2rem 1.3rem 3.5rem}
+.python-sheet h1{font-size:1.75rem;margin:.4rem 0 .15rem}
+.python-sheet .sous-titre{color:var(--doux);margin:0 0 1.2rem}
+.python-sheet a{color:var(--couleur,#2b6cb0)}
+.python-sheet .retour-ligne{display:flex;gap:.9rem;flex-wrap:wrap;margin:0 0 1rem;font-size:.92rem}
+.py-intro{background:#f0f7ff;border:1px solid #cfe0f5;border-left:6px solid var(--couleur,#2b6cb0);border-radius:12px;padding:.85rem 1rem;margin:0 0 1.5rem}
+.py-intro h2{font-size:1.02rem;margin:0 0 .45rem;color:var(--couleur,#2b6cb0)}
+.py-intro p{margin:.35rem 0}
+.py-intro ul{margin:.35rem 0 .15rem 1.2rem;padding:0}
+.py-intro li{margin:.2rem 0}
+.py-intro kbd{font:600 .78rem ui-monospace,Consolas,monospace;background:#fff;border:1px solid #cbd5e0;border-bottom-width:2px;border-radius:5px;padding:.05rem .35rem}
+.py-exo{background:var(--carte,#fff);border:1px solid var(--bord,#e2e8f0);border-left:6px solid var(--couleur,#2b6cb0);border-radius:14px;box-shadow:var(--ombre,0 1px 3px rgba(16,24,40,.1));padding:1rem 1.1rem 1.1rem;margin:1.25rem 0;break-inside:avoid}
+.py-exo-head{display:flex;align-items:flex-start;gap:.7rem;margin-bottom:.45rem}
+.py-exo-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:1.8rem;height:1.8rem;border-radius:999px;background:var(--couleur,#2b6cb0);color:#fff;font-weight:700;font-size:.95rem}
+.py-exo h2{font-size:1.12rem;line-height:1.35;margin:.05rem 0 0}
+.py-enonce{margin:.45rem 0 .6rem;text-align:justify}
+.py-enonce code,.py-attendu code,.py-intro code{font-family:ui-monospace,Consolas,"Liberation Mono",monospace;font-size:.9em;background:#eef2f7;border:1px solid #dbe4ee;border-radius:5px;padding:.05em .35em;white-space:normal;overflow-wrap:break-word}
+.py-attendu{margin:.55rem 0 .75rem;background:#f0fff4;border:1px solid #c6f6d5;border-radius:9px;padding:.45rem .7rem;font-size:.92rem;color:#22543d}
+.py-editor{border:1px solid var(--bord,#dbe4ee);border-radius:10px;overflow:hidden;background:#f8fafc;margin-top:.45rem}
+.py-editor-bar{display:flex;justify-content:space-between;gap:.6rem;align-items:center;background:#eaf0f6;border-bottom:1px solid #dbe4ee;padding:.28rem .65rem;font-size:.76rem;color:#4a5568;letter-spacing:.02em}
+.py-editor-bar span:last-child{font-family:ui-monospace,Consolas,monospace}
+.py-code{display:block;width:100%;min-height:11rem;resize:vertical;border:0;outline:0;background:#f8fafc;color:#1a202c;padding:.7rem .8rem;font: .9rem/1.5 ui-monospace,Consolas,"Liberation Mono",monospace;tab-size:4;white-space:pre;overflow:auto}
+.py-code:focus{background:#fff;box-shadow:inset 0 0 0 2px rgba(43,108,176,.22)}
+.py-actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+.py-btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;font:600 .88rem system-ui,sans-serif;padding:.42rem .8rem;border-radius:8px;border:1px solid var(--couleur,#2b6cb0);background:#fff;color:var(--couleur,#2b6cb0);cursor:pointer;transition:filter .15s ease,background .15s ease}
+.py-btn:hover{background:#f0f7ff}
+.py-btn:disabled{opacity:.55;cursor:wait}
+.py-run{background:var(--couleur,#2b6cb0);color:#fff}
+.py-run:hover{filter:brightness(1.08);background:var(--couleur,#2b6cb0)}
+.py-status{margin-left:auto;font-size:.78rem;color:var(--doux,#4a5568)}
+.py-status::before{content:"";display:inline-block;width:.48rem;height:.48rem;border-radius:50%;background:#cbd5e0;margin-right:.35rem;vertical-align:middle}
+.py-status.termine::before{background:#38a169}
+.py-status.erreur::before{background:#e53e3e}
+.py-console{margin-top:.75rem;border-radius:10px;background:#0f172a;color:#e2e8f0;overflow:hidden;border:1px solid #1e293b}
+.py-console-head{display:flex;justify-content:space-between;gap:.8rem;padding:.35rem .7rem;background:#1e293b;color:#94a3b8;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+.py-output{margin:0;padding:.65rem .75rem;min-height:3.1rem;max-height:18rem;overflow:auto;font: .85rem/1.45 ui-monospace,Consolas,"Liberation Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.py-output:empty::before{content:"La console affichera le résultat ici.";color:#94a3b8;font-style:italic}
+.py-output .py-error{color:#fca5a5}
+.py-output .py-muted{color:#94a3b8;font-style:italic}
+.py-footer{margin-top:2rem;padding-top:.9rem;border-top:1px solid var(--bord,#e2e8f0);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:var(--doux,#4a5568)}
+.py-footer a{color:inherit}
+@media (max-width:640px){
+  .python-sheet{padding:1rem .85rem 2.5rem}
+  .python-sheet h1{font-size:1.45rem}
+  .py-exo{padding:.85rem .8rem .95rem}
+  .py-exo-head{gap:.55rem}
+  .py-code{min-height:9rem;font-size:.84rem}
+  .py-status{margin-left:0;width:100%}
+}
+@media print{
+  .python-sheet{padding:0}
+  .python-sheet .retour-ligne,.py-intro,.py-editor,.py-actions,.py-console,.py-footer{display:none!important}
+  .py-exo{box-shadow:none;break-inside:avoid;margin:.9rem 0}
+}
